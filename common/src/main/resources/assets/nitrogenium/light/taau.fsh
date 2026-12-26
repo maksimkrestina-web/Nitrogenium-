@@ -52,7 +52,7 @@ void main() {
         ivec2 at = q + (i == 0 ? ivec2(0) : i == 1 ? ivec2(corner.x, 0) : i == 2 ? ivec2(0, corner.y) : i == 3 ? corner : i == 4 ? ivec2(-corner.x, 0) : ivec2(0, -corner.y));
         vec2 d = vec2(at) + 0.5 - p;
         vec3 c = toYcc(squeeze(texelFetch(Current, clamp(at, ivec2(0), top), 0).rgb));
-        float r = dot(d, d), w = exp(-3.0 * r), f = exp(-1.6 * r * size * size);
+        float r = dot(d, d), w = exp(-3.0 * r), f = exp(-1.3 * r * size * size);
         wide += c * w;
         square += c * c * w;
         wideSum += w;
@@ -63,7 +63,7 @@ void main() {
     }
     wide /= wideSum;
     vec3 spread = sqrt(max(square / wideSum - wide * wide, 0.0));
-    vec3 now = fineSum > 1e-4 ? mix(wide, fine / fineSum, sat(fineSum * 1.5) * sat(have)) : wide;
+    vec3 now = fineSum > 1e-4 ? mix(wide, fine / fineSum, sat(fineSum * 4.0) * sat(have)) : wide;
     if (have <= 0.0) {
         result = vec4(expand(max(fromYcc(now), 0.0)), 1.0 / MOST * 0.6);
         return;
