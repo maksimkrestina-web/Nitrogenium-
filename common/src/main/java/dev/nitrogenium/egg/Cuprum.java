@@ -203,7 +203,8 @@ public final class Cuprum {
 				if (!weather(client, false) || !place(client, near ? 40 : 60, near ? 65 : 110, called ? 0 : 80, called ? 30 : 180, true)) return;
 			}
 			default -> {
-				if (!weather(client, false) || !place(client, 24, 42, called ? 0 : 60, called ? 30 : 180, true)) return;
+				// this time he does not hide: any place will do if there is no good one
+				if (!weather(client, false) || !place(client, 24, 42, called ? 0 : 60, called ? 30 : 180, true) && !place(client, 18, 60, 0, 180, false)) return;
 			}
 		}
 		what = which;
@@ -220,7 +221,7 @@ public final class Cuprum {
 		if (to <= from) from = to * 3 / 4;
 		double best = -1e9;
 		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
-		for (int i = 0; i < 90; i++) {
+		for (int i = 0; i < 160; i++) {
 			double way = Math.toRadians(p.getYRot() + (LUCK.nextBoolean() ? 1 : -1) * (beside + LUCK.nextDouble() * (most - beside))), d = from + LUCK.nextDouble() * (to - from);
 			int bx = Mth.floor(eye.x - Math.sin(way) * d), bz = Mth.floor(eye.z + Math.cos(way) * d);
 			if (!level.getChunkSource().hasChunk(bx >> 4, bz >> 4)) continue;
@@ -334,7 +335,7 @@ public final class Cuprum {
 		Minecraft client = Minecraft.getInstance();
 		if (own || photo != 0 || what != 0 || client.screen != null || !home(client) || next() != PHOTO || !due() || !weather(client, false)) return false;
 		int side = Math.min(30, client.options.fov().get() / 3);
-		if (Math.abs(client.player.getXRot()) > 25 || !client.options.getCameraType().isFirstPerson() || !place(client, 34, 70, 0, side, false)) return false;
+		if (Math.abs(client.player.getXRot()) > 25 || !client.options.getCameraType().isFirstPerson() || !place(client, 24, 44, 0, side, false) && !place(client, 44, 70, 0, side, false)) return false;
 		Screenshot.grab(where, NAME.format(LocalDateTime.now()) + "-clean.png", picture, 1, c -> { });
 		folder = where;
 		consumer = say;
