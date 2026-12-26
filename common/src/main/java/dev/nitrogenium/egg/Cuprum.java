@@ -51,6 +51,8 @@ public final class Cuprum {
 	private static int what, age, seen, far, ticks;
 	private static float shown, wanted, light, gone;
 	private static long rest;
+	/** Nothing is between him and the eyes of the player. */
+	private static boolean free;
 	private static boolean called;
 
 	private static final List<Animal> HERDED = new ArrayList<>();
@@ -249,7 +251,7 @@ public final class Cuprum {
 	private static void watch(Minecraft client, LocalPlayer p) {
 		double dx = x - p.getX(), dz = z - p.getZ(), d = Math.sqrt(dx * dx + dz * dz), side = beside(p);
 		if (age == 1) far = (int) d;
-		boolean free = age % 4 != 0 ? light > 0.4f || shown > 0f : open(client, p.getEyePosition(), x, y + 1.6, z);
+		if (age % 4 == 1) free = open(client, p.getEyePosition(), x, y + 1.6, z);
 		if (free && side < 30 && client.screen == null) seen++;
 
 		if (what == FACE) {

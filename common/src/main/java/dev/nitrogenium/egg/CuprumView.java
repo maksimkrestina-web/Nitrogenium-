@@ -96,7 +96,7 @@ final class CuprumView {
 			b.putFloat(w).putFloat(h).putFloat(2f).putFloat(-1f);
 			Vector4f p = SEEN.transform(new Vector4f((float) (Cuprum.x - camX), (float) (Cuprum.y - camY) + 1.3f, (float) (Cuprum.z - camZ), 1f));
 			float light = p.w <= 0 ? 0f : Cuprum.light();
-			b.putFloat(p.x / p.w * 0.5f + 0.5f).putFloat(p.y / p.w * 0.5f + 0.5f).putFloat(light).putFloat(Math.max(1.1f, h / 1080f * 1.9f));
+			b.putFloat(p.x / p.w * 0.5f + 0.5f).putFloat(p.y / p.w * 0.5f + 0.5f).putFloat(light).putFloat(Math.max(1.1f, h / 1080f * 2.5f));
 			b.putFloat(1f).putFloat(0f).putFloat(0f).putFloat(0f).flip();
 			numbers.write(b);
 			try (Pass pass = Pass.into("cuprum", screen, false, null, false)) {
