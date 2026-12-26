@@ -122,6 +122,10 @@ public final class NitrogeniumConfig {
 	public double themeClear = 0.1;
 	/** Day of the last visit and of the last jerk at three, as numbers of days. */
 	public long lastSeen, lastJerk;
+	/** Seconds played in worlds of one's own, and how far a certain story has come. */
+	public long cuprumTime;
+	public int cuprumStep;
+	public boolean cuprumFound;
 	/** The minimap as a model seen from above at a slant, and how steeply, in degrees. */
 	public boolean minimap3d = false;
 	public int minimapTilt = 46;

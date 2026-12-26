@@ -103,6 +103,11 @@ public final class Pic implements AutoCloseable {
 		RenderSystem.getDevice().createCommandEncoder().copyTextureToTexture(screen().texture, texture, 0, 0, 0, 0, 0, width(), height());
 	}
 
+	/** Becomes the same as another of its size and kind. */
+	public void copy(Pic from) {
+		RenderSystem.getDevice().createCommandEncoder().copyTextureToTexture(from.texture, texture, 0, 0, 0, 0, 0, width(), height());
+	}
+
 	private static final class Shown extends AbstractTexture {
 		private Shown(Pic p) {
 			texture = p.texture;

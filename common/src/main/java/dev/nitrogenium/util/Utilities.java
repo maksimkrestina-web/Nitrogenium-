@@ -74,6 +74,7 @@ public final class Utilities {
 	public static void onFrame(Minecraft client) {
 		dev.nitrogenium.bench.Benchmark.onFrame(client);
 		ViewKeys.onFrame(client);
+		dev.nitrogenium.egg.Cuprum.onFrame(client);
 	}
 
 	/** Leaving the world: nothing of it is kept. */

@@ -11,7 +11,7 @@ public final class LightSettings {
 	public enum Preset { OFF, LOW, MEDIUM, HIGH, ULTRA, CUSTOM }
 
 	/** Colours, independent of quality. */
-	public enum Look { NEUTRAL, WARM, COLD, CINEMATIC, VIVID, NOIR, NOON, SUMMER, NEON, CODE, DUNE, BLOOD, DEEP, STONE, OTHER, FILM, NIGHTCAM, CUSTOM }
+	public enum Look { NEUTRAL, WARM, COLD, CINEMATIC, VIVID, NOIR, NOON, SUMMER, NEON, CODE, DUNE, BLOOD, DEEP, STONE, OTHER, FILM, NIGHTCAM, CUPRUM, CUSTOM }
 
 	/** Size of a shadow map, how many of them, and how often they are read for one pixel. */
 	public enum Shadows {
@@ -289,6 +289,15 @@ public final class LightSettings {
 				shadowTone = 0.12;
 				vignette = 0.5;
 				grain = 0.5;
+			}
+			case CUPRUM -> {
+				contrast = 1.1;
+				saturation = 1.05;
+				shadowHue = 172;
+				shadowTone = 0.34;
+				highlightHue = 22;
+				highlightTone = 0.26;
+				vignette = 0.24;
 			}
 			case NIGHTCAM -> {
 				contrast = 1.08;

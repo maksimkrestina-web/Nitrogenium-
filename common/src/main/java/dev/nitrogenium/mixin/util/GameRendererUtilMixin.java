@@ -70,7 +70,9 @@ public abstract class GameRendererUtilMixin {
 
 	@Inject(method = "renderLevel", at = @At("RETURN"))
 	private void nitrogenium$endScaledWorld(DeltaTracker tickCounter, CallbackInfo ci) {
+		dev.nitrogenium.egg.Cuprum.afterHand();
 		RenderScaler.endWorld(minecraft);
+		dev.nitrogenium.egg.Cuprum.draw();
 		dev.nitrogenium.egg.Effect.draw(minecraft);
 	}
 
@@ -91,6 +93,7 @@ public abstract class GameRendererUtilMixin {
 			dev.nitrogenium.render.light.Lighting.worldDone();
 			dev.nitrogenium.render.post.LightOverlay.render(minecraft, scratch);
 			dev.nitrogenium.util.map.WaypointMarkers.capture(minecraft, scratch);
+			dev.nitrogenium.egg.Cuprum.afterWorld(minecraft, scratch);
 		} finally {
 			scratch[0] = scratch[1] = scratch[2] = null; // no frame's matrices kept alive
 		}

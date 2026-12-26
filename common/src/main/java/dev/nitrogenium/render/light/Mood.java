@@ -38,6 +38,8 @@ final class Mood {
 		style(Look.OTHER).day(0.24f, 0.48f, 1.00f, 1.00f, 0.74f, 0.66f, 1.40f, 0.85f).dusk(0.62f, 0.48f, 0.82f, 1.00f, 0.70f, 0.38f, 1.25f, 0.80f)
 				.night(0.18f, 0.18f, 0.58f, 0.44f, 0.36f, 0.70f, 1.70f, 0.60f).sun(1.05f, 1.00f, 0.90f).shade(1.02f, 0.98f, 1.06f).rest(1.35f, 1.55f, 1.1f, 0.05f, 0f, 0f, 0f);
 		style(Look.FILM).mono(1.32f, 0.97f, 0.48f, 0.58f).rest(1.2f, 1.2f, 1.0f, 0f, 0f, 0f, 0f);
+		style(Look.CUPRUM).day(0.10f, 0.46f, 0.44f, 1.00f, 0.66f, 0.42f, 1.05f, 0.82f).dusk(0.10f, 0.40f, 0.40f, 1.00f, 0.40f, 0.18f, 1.15f, 0.92f)
+				.night(0.02f, 0.26f, 0.24f, 0.62f, 0.30f, 0.16f, 1.60f, 0.88f).sun(1.12f, 0.96f, 0.80f).moon(0.70f, 1.15f, 1.02f).shade(0.90f, 1.05f, 1.02f).rest(1.3f, 1.3f, 1.15f, 0.02f, 0f, 0f, 0f);
 		style(Look.NIGHTCAM).mono(0.30f, 1.20f, 0.42f, 1.00f).rest(1.0f, 1.3f, 0.8f, 0f, 0f, 0.30f, 1.70f);
 	}
 

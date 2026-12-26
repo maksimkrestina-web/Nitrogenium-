@@ -294,6 +294,14 @@ public final class Lighting {
 				.m01(m.m01() + y * m.m03()).m11(m.m11() + y * m.m13()).m21(m.m21() + y * m.m23()).m31(m.m31() + y * m.m33());
 	}
 
+	/** Takes the shift of {@link #jitter} out of a projection again. */
+	public static Matrix4f steady(Matrix4f m) {
+		if (!drawing || !settings().smoothEdges) return m;
+		float x = -jitterX * 2f / width, y = -jitterY * 2f / height;
+		return m.m00(m.m00() + x * m.m03()).m10(m.m10() + x * m.m13()).m20(m.m20() + x * m.m23()).m30(m.m30() + x * m.m33())
+				.m01(m.m01() + y * m.m03()).m11(m.m11() + y * m.m13()).m21(m.m21() + y * m.m23()).m31(m.m31() + y * m.m33());
+	}
+
 	/** Right before the world is drawn. {@code matrices}: the ones the game draws it with; {@code fog}: colour of its fog. */
 	public static boolean beginWorld(Minecraft client, Matrix4f[] matrices, Vector4f fog) {
 		drawing = false;

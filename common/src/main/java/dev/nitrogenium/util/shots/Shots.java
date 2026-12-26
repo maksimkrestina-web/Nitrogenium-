@@ -67,7 +67,7 @@ public final class Shots {
 		long after = since;
 		IoExecutor.submit(() -> {
 			try {
-				File[] all = folder.listFiles((d, n) -> n.endsWith(".png"));
+				File[] all = folder.listFiles((d, n) -> n.endsWith(".png") && !n.endsWith("-clean.png"));
 				File last = null;
 				if (all != null) for (File f : all) if (f.lastModified() >= after && f.length() > 0 && !f.equals(fresh) && (last == null || f.lastModified() > last.lastModified())) last = f;
 				if (last == null) return;

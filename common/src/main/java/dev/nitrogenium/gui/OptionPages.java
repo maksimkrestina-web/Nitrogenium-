@@ -213,7 +213,7 @@ public final class OptionPages {
 							sh().apply(v);
 							if (sh().enabled) Lighting.retry();
 						}, FREE, () -> Component.translatable("nitrogenium.shader.preset.custom")).withStatus(OptionPages::shaderStatus),
-				new CycleOption<>("shader_look", Arrays.asList(LightSettings.Look.values()), OptionPages::shaderEnum,
+				new CycleOption<>("shader_look", Arrays.stream(LightSettings.Look.values()).filter(l -> l != LightSettings.Look.CUPRUM || cfg().cuprumFound).toList(), OptionPages::shaderEnum,
 						() -> sh().look, v -> sh().applyLook(v), FREE),
 				new BooleanOption("shader_auto_reduce", () -> sh().autoReduce, v -> sh().autoReduce = v, FREE),
 
