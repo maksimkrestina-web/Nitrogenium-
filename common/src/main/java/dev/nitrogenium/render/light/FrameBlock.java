@@ -18,7 +18,7 @@ import org.lwjgl.system.MemoryUtil;
 final class FrameBlock {
 	/** Far above what the game uses. */
 	static final int BINDING = 15;
-	static final int FLOATS = 6 * 16 + 19 * 4;
+	static final int FLOATS = 6 * 16 + 20 * 4;
 	/** The interface; also outside a frame. */
 	static final int GUI = 0;
 	/** The solid world, before the air is drawn over it. */

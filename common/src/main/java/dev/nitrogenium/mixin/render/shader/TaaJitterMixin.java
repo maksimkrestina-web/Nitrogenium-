@@ -7,8 +7,6 @@ import net.minecraft.client.renderer.GameRenderer;
 import org.joml.Matrix4f;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /** Shifts the camera by a part of a pixel, another one every frame: averaged, the frames have smooth edges. */
 @Mixin(GameRenderer.class)
@@ -22,15 +20,5 @@ public abstract class TaaJitterMixin {
 	@ModifyReturnValue(method = "getDepthFar", at = @At("RETURN"))
 	private float nitrogenium$far(float usual) {
 		return FarWorld.on() ? Math.max(usual, FarWorld.reach(usual) * 1.5f + 512f) : usual;
-	}
-
-	@Inject(method = "renderItemInHand", at = @At("HEAD"))
-	private void nitrogenium$handStart(float tickProgress, boolean sleeping, Matrix4f positionMatrix, CallbackInfo ci) {
-		Lighting.inHand = true;
-	}
-
-	@Inject(method = "renderItemInHand", at = @At("RETURN"))
-	private void nitrogenium$handEnd(float tickProgress, boolean sleeping, Matrix4f positionMatrix, CallbackInfo ci) {
-		Lighting.inHand = false;
 	}
 }

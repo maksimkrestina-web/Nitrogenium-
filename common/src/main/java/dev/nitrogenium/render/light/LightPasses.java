@@ -30,7 +30,7 @@ public final class LightPasses {
 	private static final Object[][] SHARED = {{"nitroSkyView", SKY}, {"nitroLightTable", TABLE}, {"nitroShadowTest", SHADOW_TEST},
 			{"nitroShadowMap", SHADOW_MAP}, {"nitroCloudShadow", CLOUD_SHADOW}, {"nitroNoise", NOISE}, {"nitroScene", SCENE}, {"nitroDepth", DEPTH}, {"nitroClouds", CLOUDS}};
 
-	private static final String[] VIEW = {"clouds", "depth", "corners", "corners_blur", "solid", "shafts", "shafts_add", "taa", "final"};
+	private static final String[] VIEW = {"clouds", "depth", "corners", "corners_blur", "solid", "shafts", "shafts_add", "moved", "taau", "final"};
 	private static final String[] SCREEN = {"sky_transmittance", "sky_multi", "sky_view", "light_table", "noise3d", "cloud_shadow",
 			"bloom_down", "bloom_up", "exposure"};
 
@@ -98,6 +98,8 @@ public final class LightPasses {
 	/** The solid world with sky and air: what water and glass show. */
 	private final Image scene = new Image(GL30.GL_RGBA16F, true);
 	private final Image[] history = {new Image(GL30.GL_RGBA16F, true), new Image(GL30.GL_RGBA16F, true)};
+	/** Where everything small was a frame ago; the same of that frame. */
+	private final Image[] moved = {new Image(GL30.GL_RGBA16F, false), new Image(GL30.GL_RGBA16F, false)};
 	private final Image[] exposure = {new Image(GL30.GL_RG16F, false), new Image(GL30.GL_RG16F, false)};
 	private Image[] down = {}, up = {};
 	/** The finished picture of a world drawn smaller than the window. */
@@ -423,26 +425,42 @@ public final class LightPasses {
 		GlState.replace();
 	}
 
-	/** Averages this frame with the ones before. Returns the texture with the result. */
-	int average(int color, int depthBuffer, float keep) {
-		Image now = history[historyAt ^ 1], before = history[historyAt];
-		boolean lost = now.ensure(width, height);
-		lost |= before.ensure(width, height);
-		GlProgram p = use("taa");
+	/**
+	 * Puts a picture of w by h points together from this frame and the ones before, each of which knows other points of it.
+	 *
+	 * @param known whether the last picture shows the same place
+	 * @return the texture with the result
+	 */
+	int average(int color, int depthBuffer, boolean known, int w, int h) {
+		int at = historyAt ^ 1;
+		Image now = history[at], before = history[historyAt];
+		boolean lost = now.ensure(w, h);
+		lost |= before.ensure(w, h);
+		boolean first = moved[at].ensure(width, height);
+		first |= moved[historyAt].ensure(width, height);
+		GlProgram p = use("moved");
+		input(p, "Depth", 0, lastDepth.id);
+		input(p, "HandDepth", 1, depthBuffer);
+		input(p, "Before", 2, moved[historyAt].id);
+		p.set("First", first ? 1f : 0f);
+		moved[at].output();
+		GlState.draw();
+		p = use("taau");
 		input(p, "Current", 0, color);
 		input(p, "History", 1, before.id);
-		input(p, "Depth", 2, lastDepth.id);
-		input(p, "HandDepth", 3, depthBuffer);
-		p.set("Keep", lost ? 0f : keep);
+		input(p, "Moved", 2, moved[at].id);
+		p.set("Keep", lost || !known ? 0f : 1f);
 		now.output();
 		GlState.draw();
-		historyAt ^= 1;
+		historyAt = at;
 		return now.id;
 	}
 
 	void dropHistory() {
 		history[0].delete();
 		history[1].delete();
+		moved[0].delete();
+		moved[1].delete();
 	}
 
 	/** Glow of bright things and the exposure. {@code step}: how far the eye adapts this frame. Returns the glow. */
@@ -488,8 +506,8 @@ public final class LightPasses {
 		return small.id;
 	}
 
-	/** Light becomes a picture: exposure, colours, sharpening, written into {@code out} (same size). */
-	void picture(int picture, int glow, int out, float[] grade, float[] lens, float[] shadows, float[] highlights, float[] mono, float scan) {
+	/** Light becomes a picture: exposure, colours, sharpening, written into {@code out}. Both have w by h points. */
+	void picture(int picture, int glow, int out, int w, int h, float[] grade, float[] lens, float[] shadows, float[] highlights, float[] mono, float scan) {
 		GlProgram p = use("final");
 		input(p, "Picture", 0, picture);
 		input(p, "Glow", 1, glow);
@@ -500,8 +518,9 @@ public final class LightPasses {
 		p.set("Lights", highlights[0], highlights[1], highlights[2], highlights[3]);
 		p.set("Mono", mono[0], mono[1], mono[2], mono[3]);
 		p.set("Scan", scan);
+		p.set("Size", (float) w, (float) h);
 		target(GL30.GL_FRAMEBUFFER, out);
-		GL11.glViewport(0, 0, width, height);
+		GL11.glViewport(0, 0, w, h);
 		GlState.draw();
 	}
 
@@ -516,7 +535,7 @@ public final class LightPasses {
 		programs.clear();
 		map = null;
 		for (Image i : new Image[]{transmittance, multi, sky, table, cloudShadow, depth, lastDepth, rawCorners, corners, clouds, beams, scene,
-				history[0], history[1], exposure[0], exposure[1], white, noClouds, small}) i.delete();
+				history[0], history[1], moved[0], moved[1], exposure[0], exposure[1], white, noClouds, small}) i.delete();
 		for (Image i : down) i.delete();
 		for (Image i : up) i.delete();
 		down = new Image[0];

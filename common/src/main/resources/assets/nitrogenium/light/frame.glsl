@@ -25,4 +25,5 @@ layout(std140) uniform NitroFrame {
     vec4 nfWind;          // x: leaves, y: plants, z: speed, w: wet ground
     vec4 nfClouds;        // x: cover, y: base height, z: thickness, w: density
     vec4 nfJitter;        // xy: offset of this frame in uv, z: frame number, w: 1 if noise may change every frame
+    vec4 nfPicture;       // x: size of a point of the finished picture as a part of one that is drawn; yz: its width and height
 };

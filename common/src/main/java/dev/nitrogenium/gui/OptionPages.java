@@ -253,6 +253,7 @@ public final class OptionPages {
 				new SectionOption("shader_camera", true),
 				pick("shader_detail", LightSettings.Detail.values(), () -> sh().detail, v -> sh().detail = v),
 				tg("shader_smooth", () -> sh().smoothEdges, v -> sh().smoothEdges = v),
+				tg("shader_smart", () -> sh().smartScale, v -> sh().smartScale = v),
 				sl("shader_sharpness", 0, 1, 0.05, OptionPages::percent, () -> sh().sharpness, v -> sh().sharpness = v),
 				sl("shader_glow", 0, 2, 0.1, OptionPages::percent, () -> sh().glow, v -> sh().glow = v),
 				sl("shader_adaptation", 0, 1, 0.05, OptionPages::percent, () -> sh().adaptation, v -> sh().adaptation = v),

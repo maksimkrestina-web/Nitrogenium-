@@ -1,3 +1,8 @@
+// how much finer the finished picture is than the one that is drawn
+#ifndef FAR_FINE
+#define FAR_FINE 1.0
+#endif
+
 const vec3 FAR_NORMAL[8] = vec3[8](vec3(0, -1, 0), vec3(0, 1, 0), vec3(0, 0, -1), vec3(0, 0, 1), vec3(-1, 0, 0), vec3(1, 0, 0), vec3(0, 0, 1), vec3(1, 0, 0));
 
 #ifndef MODEL
@@ -13,7 +18,7 @@ vec4 farPoint(vec2 corner, vec2 at, float mip) {
 /** What the picture of a block shows here. Sides 6 and 7 stand upright in the middle of it. */
 vec4 farPicture(int picture, int side, vec3 at) {
     vec2 uv = side < 2 ? at.xz : side < 4 || side == 6 ? vec2(at.x, -at.y) : vec2(at.z, -at.y);
-    vec2 dx = dFdx(uv), dy = dFdy(uv);
+    vec2 dx = dFdx(uv) * FAR_FINE, dy = dFdy(uv) * FAR_FINE;
     float mip = clamp(0.5 * log2(max(max(dot(dx, dx), dot(dy, dy)), 1e-8)) + 4.0, 0.0, 4.0);
     vec2 corner = vec2(picture & 127, picture >> 7) * 16.0, f = fract(uv) * 16.0;
 #ifndef FAR_PLAIN

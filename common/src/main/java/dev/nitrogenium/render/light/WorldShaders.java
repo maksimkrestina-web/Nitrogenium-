@@ -127,7 +127,7 @@ public final class WorldShaders {
 	 */
 	public static Pair patch(String namespace, String path, String vertex, String fragment, String defines) throws IOException {
 		// the mod's own far world: its fragment shader goes with a vertex shader of another name
-		if (path.equals("far/field") && fragment != null) return new Pair(vertex, ShaderFiles.withDefines(fragment, defines + "#define NITRO_LIGHT\n").replace("//#light", ShaderFiles.source("frame.glsl") + ShaderFiles.source("far.glsl")));
+		if (path.equals("far/field") && fragment != null) return new Pair(vertex, ShaderFiles.withDefines(fragment, defines + "#define NITRO_LIGHT\n#define FAR_FINE nfPicture.x\n").replace("//#frame", ShaderFiles.source("frame.glsl")).replace("//#light", ShaderFiles.source("far.glsl")));
 		if (vertex == null || fragment == null) return null;
 		Kind kind = kind(namespace, path, vertex);
 		if (kind == Kind.NONE) return null;
@@ -155,10 +155,29 @@ public final class WorldShaders {
 		String v = ShaderFiles.withDefines(vertex.substring(0, vm[0]), defines) + vertex.substring(vm[2]) + "\n" + ShaderFiles.source("frame.glsl")
 				+ own("terrain.vsh", "#define NITRO_POSITION (" + position + ")\n#define NITRO_GAME_OUTPUTS " + keep + "\n");
 		String visibility = fades ? "#define NITRO_VISIBILITY chunkVisibility\n" : fragment.contains("ChunkVisibility") ? "#define NITRO_VISIBILITY ChunkVisibility\n" : "";
-		String f = ShaderFiles.withDefines(fragment.substring(0, fm[0]), defines) + fragment.substring(fm[2]) + "\n" + ShaderFiles.source("frame.glsl")
-				+ own("terrain.fsh", "#define NITRO_TEXTURE (" + texture + ")\n" + visibility);
+		String game = fine(ShaderFiles.withDefines(fragment.substring(0, fm[0]), defines) + fragment.substring(fm[2])) + "\n";
+		String f = game + own("terrain.fsh", "#define NITRO_TEXTURE (" + fine(texture) + ")\n" + visibility);
 		return new Pair(v, f);
 	}
+
+	private static final Pattern SLOPE = Pattern.compile("\\b(dFd[xy]\\s*\\(\\s*uv\\s*\\))");
+	private static final Pattern READ = Pattern.compile("^(texture\\s*\\(\\s*Sampler0\\s*,[^,()]*)\\)$");
+
+	/**
+	 * When the picture is put together from several frames, blocks are read as finely as the finished picture shows them, not as the
+	 * small one that is drawn: {@code nfPicture.x} is the size of its points as a part of those that are drawn. The numbers of the
+	 * frame come first in the shader then, because the game's functions need them.
+	 */
+	private static String fine(String src) throws IOException {
+		Matcher whole = READ.matcher(src);
+		if (whole.find()) return whole.group(1) + ", log2(nfPicture.x))";
+		src = SLOPE.matcher(src).replaceAll("($1 * nfPicture.x)");
+		int at = 0;
+		for (Matcher m = HEAD.matcher(src); m.find(); ) at = m.end();
+		return at == 0 ? src : src.substring(0, at) + ShaderFiles.source("frame.glsl") + src.substring(at);
+	}
+
+	private static final Pattern HEAD = Pattern.compile("(?m)^\\s*#(?:version|extension)\\b.*\\n");
 
 	private static String litVertex(Kind kind, String src, String defines) throws IOException {
 		int[] m = mainOf(src);

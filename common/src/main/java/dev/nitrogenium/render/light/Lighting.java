@@ -57,10 +57,11 @@ public final class Lighting {
 	private static boolean prepared, drawing, finished;
 	private static int stage;
 	private static int color, depth, width, height;
-	private static int frame, averaged;
+	private static int frame, averaged, turn;
 	private static float jitterX, jitterY;
-	/** The hand is not part of the averaged frames, so it must not jitter. */
-	public static boolean inHand;
+	/** The window, and the size of one of its points as a part of a point that is drawn; 1 if the picture is stretched afterwards. */
+	private static int fullWidth, fullHeight;
+	private static float fine = 1f;
 	private static long lastNanos;
 	private static float dt, wet;
 	private static int world;
@@ -141,10 +142,12 @@ public final class Lighting {
 
 	/** Every frame, before anything is drawn. */
 	public static void onFrame(Minecraft client) {
-		drawing = prepared = inHand = false;
+		drawing = prepared = false;
 		frame = (frame + 1) & 63;
-		jitterX = halton((frame & 7) + 1, 2) - 0.5f;
-		jitterY = halton((frame & 7) + 1, 3) - 0.5f;
+		// the smaller the drawn picture, the more frames it takes until every point of the window was met
+		turn = (turn + 1) % Math.max(8, Math.min(64, (int) Math.ceil(8f / (fine * fine))));
+		jitterX = halton(turn + 1, 2) - 0.5f;
+		jitterY = halton(turn + 1, 3) - 0.5f;
 		if (GamePrograms.replaced() && running()) stale = true;
 		boolean broken = running() && failure != null || stale;
 		// compiling takes a moment: not while a menu is open, so dragging a slider does not stutter
@@ -260,6 +263,8 @@ public final class Lighting {
 				GlState.restore();
 			}
 		}
+		fullWidth = client.getMainRenderTarget().width;
+		fullHeight = client.getMainRenderTarget().height;
 		prepared = true;
 		return true;
 	}
@@ -280,7 +285,7 @@ public final class Lighting {
 
 	/** Shift of the picture by a part of a pixel, for the world's projection. */
 	public static Matrix4f jitter(Matrix4f m) {
-		if (!prepared || inHand || !settings().smoothEdges) return m;
+		if (!prepared || !settings().smoothEdges) return m;
 		RenderTarget t = RenderScaler.override();
 		if (t == null) return m;
 		// clip.x += shift * clip.w; the game makes a new matrix for every call
@@ -314,6 +319,8 @@ public final class Lighting {
 		depth = ((GlTexture) target.getDepthTexture()).glId();
 		width = target.width;
 		height = target.height;
+		boolean whole = s.smoothEdges && s.smartScale && NitrogeniumConfig.get().upscaleFilter != NitrogeniumConfig.UpscaleFilter.NEAREST;
+		fine = whole ? Math.min(1f, (float) width / Math.max(1, fullWidth)) : 1f;
 
 		int worldId = System.identityHashCode(client.level);
 		double mx = at.x - lastX, my = at.y - lastY, mz = at.z - lastZ;
@@ -424,6 +431,7 @@ public final class Lighting {
 		FrameBlock.put((float) s.windLeaves, (float) s.windPlants, 1f, wet < 0.004f ? 0f : wet);
 		FrameBlock.put((float) s.cloudCover + mood.cover + rain * 0.5f, (float) s.cloudHeight, 110f, s.clouds ? 1f : 0f);
 		FrameBlock.put(smooth ? jitterX / width : 0f, smooth ? jitterY / height : 0f, frame, smooth ? 1f : 0f);
+		FrameBlock.put(fine, fine < 1f ? fullWidth : width, fine < 1f ? fullHeight : height, 0f);
 	}
 
 	private static boolean rainsHere(Minecraft client) {
@@ -488,7 +496,10 @@ public final class Lighting {
 	public static boolean finish(RenderTarget out) {
 		if (!drawing) return false;
 		drawing = prepared = false;
-		boolean same = out.width == width && out.height == height;
+		// put together from several frames it has the size of the window already
+		boolean whole = fine < 1f && out.width == fullWidth && out.height == fullHeight;
+		int w = whole ? out.width : width, h = whole ? out.height : height;
+		boolean same = whole || out.width == width && out.height == height;
 		int window = ((GlTexture) out.getColorTexture()).glId(), picture = window;
 		boolean ok = false;
 		GlState.save(GlState.UNITS);
@@ -496,8 +507,8 @@ public final class Lighting {
 			LightSettings s = settings();
 			int light = color;
 			if (s.smoothEdges) {
-				light = PASSES.average(color, depth, averaged == 0 ? 0f : Math.min(0.92f, 1f - 1f / (averaged + 1)));
-				averaged = Math.min(averaged + 1, 100);
+				light = PASSES.average(color, depth, averaged != 0, w, h);
+				averaged = 1;
 			} else {
 				PASSES.dropHistory();
 				averaged = 0;
@@ -508,7 +519,7 @@ public final class Lighting {
 			tint(TONES, s.shadowHue, s.shadowTone);
 			tint(LIGHTS, s.highlightHue, s.highlightTone);
 			if (!same) picture = PASSES.small();
-			PASSES.picture(light, glow, picture, GRADE, LENS, TONES, LIGHTS, mood.mono, mood.scan);
+			PASSES.picture(light, glow, picture, w, h, GRADE, LENS, TONES, LIGHTS, mood.mono, mood.scan);
 			PASSES.letGo();
 			fresh = false;
 			ok = true;

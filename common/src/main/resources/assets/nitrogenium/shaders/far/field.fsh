@@ -22,6 +22,7 @@ flat in ivec2 what;
 
 out vec4 fragColor;
 
+//#frame
 #moj_import <nitrogenium:far_pixel.glsl>
 
 //#light
@@ -43,7 +44,7 @@ void main() {
 #endif
     vec3 own = tint;
 #ifdef MODEL
-    vec4 p = farTexel(Atlas, uv, dFdx(uv), dFdy(uv));
+    vec4 p = farTexel(Atlas, uv, dFdx(uv) * FAR_FINE, dFdy(uv) * FAR_FINE);
     if (p.a < 0.5) discard;
     own *= p.rgb;
 #else

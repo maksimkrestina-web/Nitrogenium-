@@ -88,6 +88,7 @@ public final class LightSettings {
 
 	// picture
 	public boolean smoothEdges = true;  // frames are averaged (TAA)
+	public boolean smartScale = true;   // below 100 % the picture is put together from several frames instead of stretched
 	public double sharpness = 0.45;     // 0..1
 	public double glow = 1.0;           // 0..2
 	public double exposure = 0.0;       // stops, -2..2

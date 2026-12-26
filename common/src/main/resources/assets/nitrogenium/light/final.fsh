@@ -9,11 +9,12 @@ uniform vec4 Lens;    // glow, vignette, sharpness, grain
 uniform vec4 Tones;   // tint of the shadows rgb, its strength
 uniform vec4 Lights;  // tint of the highlights rgb, its strength
 uniform vec4 Mono;    // everything in one colour rgb, how much of it
+uniform vec2 Size;    // of the picture
 uniform float Scan;   // lines of an old screen
 in vec2 uv;
 out vec4 result;
 
-vec3 at(ivec2 p) { return texelFetch(Picture, clamp(p, ivec2(0), ivec2(nfScreen.xy) - 1), 0).rgb; }
+vec3 at(ivec2 p) { return texelFetch(Picture, clamp(p, ivec2(0), ivec2(Size) - 1), 0).rgb; }
 vec3 squeeze(vec3 c) { return c / (1.0 + max(c.r, max(c.g, c.b))); }
 
 /** Contrast curve with a soft shoulder (T. Lottes, "Advanced Techniques and Optimization of HDR Color Pipelines"). */
@@ -40,7 +41,7 @@ void main() {
     vec3 glow = textureLod(Glow, uv, 0.0).rgb;
     c = mix(c, glow, 0.13 * Lens.x);
     c *= texelFetch(Exposure, ivec2(0), 0).r * Grade.x;
-    vec2 v = (uv - 0.5) * vec2(1.0, nfScreen.y * nfScreen.z * 1.25);
+    vec2 v = (uv - 0.5) * vec2(1.0, Size.y / Size.x * 1.25);
     c *= 1.0 - Lens.y * smoothstep(0.12, 0.75, dot(v, v) * 1.9);
     // warmth: a shift between red and blue that keeps the brightness
     vec3 warm = vec3(1.0 + 0.16 * Grade.w, 1.0 + 0.01 * Grade.w, 1.0 - 0.20 * Grade.w);
@@ -62,7 +63,7 @@ void main() {
     c = mix(c, c * Lights.rgb * 2.0, Lights.w * smoothstep(0.15, 0.8, l));
     c = mix(c, luma(c) * Mono.rgb, Mono.w);
     c = toDisplay(sat(c));
-    if (Scan > 0.0) c *= 1.0 - Scan * (0.5 - 0.5 * cos(6.2831853 * float(px.y) / max(3.0, floor(nfScreen.y / 270.0 + 0.5))));
+    if (Scan > 0.0) c *= 1.0 - Scan * (0.5 - 0.5 * cos(6.2831853 * float(px.y) / max(3.0, floor(Size.y / 270.0 + 0.5))));
     c = sat((c - 0.42) * Grade.y + 0.42);
     float grain = hash13(ivec3(px, int(nfJitter.z)));
     c += (grain - 0.5) * Lens.w * 0.10 * (1.0 - l);
