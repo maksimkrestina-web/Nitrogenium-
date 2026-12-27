@@ -106,6 +106,8 @@ public final class LightSettings {
 	public boolean clouds = true;
 	public double cloudCover = 0.42;    // 0..1
 	public double cloudHeight = 240;    // 160..400
+	/** Galaxies, figures and what each style has of its own by night; the star of the End. Null: as the quality level has it. */
+	public Boolean heaven = null;
 	public double haze = 1.0;           // 0..3
 	public double beams = 1.0;          // 0..2, 0 = off
 
@@ -142,6 +144,7 @@ public final class LightSettings {
 		own.sanitize();
 		if (shadows == null) shadows = Shadows.HIGH;
 		if (detail == null) detail = Detail.HIGH;
+		if (heaven == null) heaven = preset == Preset.CUSTOM ? detail.ordinal() >= Detail.HIGH.ordinal() : preset.ordinal() >= Preset.HIGH.ordinal();
 		if (version < VERSION) {
 			// written by the old shaders: their quality level and look carry over, single values do not
 			version = VERSION;
@@ -201,6 +204,7 @@ public final class LightSettings {
 		ownShadow = q >= 1;
 		corners = q >= 1 ? 1.0 : 0.0;
 		clouds = q >= 1;
+		heaven = q >= 2;
 		beams = q >= 1 ? 1.0 : 0.0;
 		mirror = q >= 1;
 		coloredLight = true;
@@ -347,7 +351,7 @@ public final class LightSettings {
 
 	/** Changes whenever {@link #defines} does. */
 	int compileKey() {
-		return shadows.ordinal() | detail.ordinal() << 3 | (mirror ? 32 : 0) | (clouds ? 64 : 0) | (corners > 0 ? 128 : 0) | (wetGround ? 256 : 0);
+		return shadows.ordinal() | detail.ordinal() << 3 | (mirror ? 32 : 0) | (clouds ? 64 : 0) | (corners > 0 ? 128 : 0) | (wetGround ? 256 : 0) | (heaven() ? 512 : 0);
 	}
 
 	/** Everything that is fixed when a shader is compiled; other values can change from frame to frame. */
@@ -362,7 +366,12 @@ public final class LightSettings {
 		if (clouds) b.append("#define NITRO_CLOUDS\n");
 		if (corners > 0) b.append("#define NITRO_CORNERS\n");
 		if (wetGround) b.append("#define NITRO_WET\n");
+		if (heaven()) b.append("#define NITRO_HEAVEN\n");
 		return b.toString();
+	}
+
+	public boolean heaven() {
+		return heaven != null && heaven;
 	}
 
 	private static void define(StringBuilder b, String name, int value) {

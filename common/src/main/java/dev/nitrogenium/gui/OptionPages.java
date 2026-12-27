@@ -130,7 +130,7 @@ public final class OptionPages {
 			"shader_warmth", "shader_shadow_hue", "shader_shadow_tone", "shader_highlight_hue", "shader_highlight_tone", "shader_vignette", "shader_grain");
 	/** What a quality level decides; the rest is taste and leaves its name alone. */
 	private static final java.util.Set<String> QUALITY_KEYS = java.util.Set.of("shader_shadows", "shader_shadow_distance", "shader_entity_shadows",
-			"shader_own_shadow", "shader_corners", "shader_clouds", "shader_beams", "shader_mirror", "shader_wet", "shader_detail", "shader_smooth",
+			"shader_own_shadow", "shader_corners", "shader_clouds", "shader_heaven", "shader_beams", "shader_mirror", "shader_wet", "shader_detail", "shader_smooth",
 			"shader_colored_light", "shader_hand_light");
 
 	/** A manual change turns the quality level or the look into "Custom". */
@@ -241,6 +241,7 @@ public final class OptionPages {
 				sl("shader_corners", 0, 1, 0.05, OptionPages::percent, () -> sh().corners, v -> sh().corners = v),
 
 				new SectionOption("shader_sky", true),
+				tg("shader_heaven", () -> sh().heaven(), v -> sh().heaven = v),
 				tg("shader_clouds", () -> sh().clouds, v -> sh().clouds = v),
 				sl("shader_cloud_cover", 0, 1, 0.02, OptionPages::percent, () -> sh().cloudCover, v -> sh().cloudCover = v),
 				sl("shader_cloud_height", 160, 400, 8, v -> Component.literal("Y " + (int) Math.round(v)), () -> sh().cloudHeight, v -> sh().cloudHeight = v),

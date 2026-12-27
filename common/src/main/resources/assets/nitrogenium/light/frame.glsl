@@ -28,4 +28,5 @@ layout(std140) uniform NitroFrame {
     vec4 nfPicture;       // x: size of a point of the finished picture as a part of one that is drawn; yz: its width and height
     vec4 nfWaterTint;     // colour of the player's own for water, w: 1 if there is one
     vec4 nfCloudTint;     // the same for clouds
+    vec4 nfNight;         // x: number of the style, y: how much of the far lights is there yet, z: 1 fine 0 plain, w: beat of the star of the End
 };

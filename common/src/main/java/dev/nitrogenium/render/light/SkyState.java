@@ -24,6 +24,9 @@ final class SkyState {
 	private static final double TILT = Math.toRadians(28);
 	static final Vector3f AXIS = new Vector3f(0, (float) -Math.sin(TILT), (float) Math.cos(TILT));
 
+	/** The star of the End stands still. */
+	static final Vector3f HEART = new Vector3f(-0.80f, 0.47f, 0.36f).normalize();
+
 	static final int AIR = 0, WATER = 1, LAVA = 2, SNOW = 3, BLIND = 4;
 
 	final Vector3f sun = new Vector3f(0, 1, 0);
@@ -74,6 +77,11 @@ final class SkyState {
 		light.set(sun);
 		if (!day) light.negate();
 		fade = dimension == 0 ? smooth(-0.03f, 0.06f, light.y) : 0f;
+		if (dimension == 2 && settings.heaven()) {
+			light.set(HEART);
+			// without shadows it would shine through the ground
+			fade = settings.shadows != LightSettings.Shadows.OFF && SunShadows.possible() ? 1f : 0f;
+		}
 
 		Camera camera = client.gameRenderer.getMainCamera();
 		LocalPlayer player = client.player;
@@ -124,6 +132,15 @@ final class SkyState {
 		heldColor[2] = b * k;
 		// held low in front of the body, it lights a little less than one on a wall
 		return level * 0.93f / 15f;
+	}
+
+	/** How near one of the beams of the star of the End is to the eye, 0 to 1; as beamOf() in night.glsl turns them. */
+	float beat() {
+		float a = seconds * 0.42f;
+		Vector3f u = new Vector3f(HEART).cross(new Vector3f(0f, 1f, 0f)).normalize(), v = new Vector3f(u).cross(HEART);
+		Vector3f pole = new Vector3f(v).mul(0.80f).fma(0.42f, u).fma(0.18f, HEART).normalize(), s = new Vector3f(pole).cross(HEART).normalize(), t = new Vector3f(pole).cross(s);
+		Vector3f beam = pole.mul(0.62f).fma((float) Math.cos(a) * 0.78f, s).fma((float) Math.sin(a) * 0.78f, t).normalize();
+		return smooth(0.35f, 1f, Math.abs(beam.dot(HEART)));
 	}
 
 	static float smooth(float a, float b, float x) {

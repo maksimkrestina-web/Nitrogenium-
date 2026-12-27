@@ -38,3 +38,36 @@ vec3 asShown(vec3 c) {
 vec3 directLight() {
     return texelFetch(nitroLightTable, ivec2(6, 0), 0).rgb;
 }
+
+#ifdef NITRO_HEAVEN
+uniform sampler2D nitroHeaven; // the far lights of the night, or of the End, in every direction (heaven_map.fsh); a: lines between stars
+
+/** Share of the picture that repeats what lies behind its edge. */
+const float HEAVEN_EDGE = 0.0166;
+
+/** Place in that picture: the sphere is folded into a square. */
+vec2 heavenUv(vec3 d) {
+    d /= abs(d.x) + abs(d.y) + abs(d.z);
+    vec2 p = d.y >= 0.0 ? d.xz : (1.0 - abs(d.zx)) * vec2(d.x < 0.0 ? -1.0 : 1.0, d.z < 0.0 ? -1.0 : 1.0);
+    return (p * 0.5 + 0.5) * (1.0 - 2.0 * HEAVEN_EDGE) + HEAVEN_EDGE;
+}
+
+/** The sky turns around the pole: a direction in the world as one among the stars. */
+vec3 amongStars(vec3 dir) {
+    float s = sin(nfAxis.w), c = cos(nfAxis.w);
+    vec3 k = nfAxis.xyz;
+    return dir * c + cross(k, dir) * s + k * dot(k, dir) * (1.0 - c);
+}
+
+/** How much of the night is there. */
+float nightShare() { return smoothstep(0.02, -0.16, nfSun.y) * (1.0 - nfState.z); }
+
+/** High up the night is deeper than the light it gives. */
+vec3 deepNight(vec3 c, vec3 dir) { return c * mix(1.0, 0.42, nightShare() * smoothstep(0.0, 0.55, dir.y)); }
+
+/** Only the wide lights, for water, haze and for the light they give. {@code points}: how fine, across the whole picture. */
+vec3 heavenGlow(vec3 dir, float points) {
+    float lod = max(log2(float(textureSize(nitroHeaven, 0).x) / points), 0.0);
+    return textureLod(nitroHeaven, heavenUv(nfState.y > 1.5 ? dir : amongStars(dir)), lod).rgb * nfNight.y;
+}
+#endif

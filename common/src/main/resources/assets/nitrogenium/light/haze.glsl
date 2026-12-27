@@ -26,6 +26,10 @@ vec4 haze(vec3 rel) {
     if (nfState.y > 0.5) { // Nether, End and worlds without a sky
         float d = dist / max(nfState.y < 1.5 ? min(nfMedium.z, nfRange.x) : nfRange.x, 1.0);
         float left = exp(-d * d * 2.2 - d * 0.35) * (1.0 - smoothstep(0.85, 1.0, d));
+#ifdef NITRO_HEAVEN
+        // far islands melt into the clouds behind them
+        if (nfState.y > 1.5 && nfState.y < 2.5) return vec4((heavenGlow(dir, 40.0) * 0.85 + vec3(0.0022, 0.0014, 0.0038)) * (1.0 - left), left);
+#endif
         return vec4(nfFogColor.rgb * (1.0 - left), left);
     }
     // haze is thicker near the ground (sea level) and thins out upwards

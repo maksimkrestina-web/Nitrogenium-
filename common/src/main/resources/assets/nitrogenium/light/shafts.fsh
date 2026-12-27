@@ -42,5 +42,9 @@ void main() {
     }
     float phase = wet ? 0.6 + 0.4 * phaseHg(c, 0.6) : 0.35 + 0.45 * phaseHg(c, 0.62) + 0.06 * phaseHg(c, 0.86);
     vec3 color = directLight() * (wet ? vec3(0.25, 0.75, 0.85) * 0.030 : vec3(0.0016));
+    if (nfState.y > 1.5) { // the void of the End is clear: only towards its star there is something in the air
+        phase = 0.012 + 0.16 * phaseHg(c, 0.66) + 0.07 * phaseHg(c, 0.88);
+        color = directLight() * vec3(0.0013, 0.0014, 0.0019);
+    }
     result = vec4(color * sum * phase * Strength, 1.0);
 }

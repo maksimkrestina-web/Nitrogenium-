@@ -36,9 +36,12 @@ void main() {
     vec4 c = texelFetch(Color, px, 0);
     float z = texelFetch(Depth, px, 0).r;
     vec3 rel = ray * z, light;
+#ifdef NITRO_HEAVEN
+    skyPoint = max(length(fwidth(normalize(ray))) * 0.7, 1e-5);
+#endif
     if (z > 5e5) {
         // things without depth (a glowing beam) lie on the sky already
-        light = heaven(normalize(ray)) * (1.0 - sat(c.a)) + max(c.rgb, 0.0);
+        light = heaven(normalize(ray), pixelNoise(gl_FragCoord.xy)) * (1.0 - sat(c.a)) + max(c.rgb, 0.0);
         if (nfMedium.x > 0.5) {
             vec4 h = haze(normalize(ray) * nfRange.x);
             light = light * h.a + h.rgb;

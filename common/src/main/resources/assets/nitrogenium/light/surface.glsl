@@ -31,14 +31,15 @@ vec3 surfaceLight(Surface s, float noise, out float directShare) {
     vec3 direct = vec3(0.0);
     float facing = dot(n, l);
     float shaded = 1.0;
-    if (nfLight.w > 0.0 && s.sky > 0.02 && nfState.y < 0.5) {
-        float outdoors = smoothstep(0.90, 0.97, s.sky);
+    bool end = nfState.y > 1.5 && nfState.y < 2.5; // its star shines everywhere, the game knows no light from its sky
+    if (nfLight.w > 0.0 && (end || s.sky > 0.02 && nfState.y < 0.5)) {
+        float outdoors = end ? 1.0 : smoothstep(0.90, 0.97, s.sky);
         // the hand is shaded by the world, not by the body it belongs to
         vec3 at = nfState.x > 2.5 ? s.rel + l * 1.6 : s.rel;
         shaded = (facing > 0.0 || s.leaf > 0.5) ? sunShadow(at, n, noise, s.leaf > 0.5 ? 0.03 : 0.0) : 0.0;
         float range = length(s.rel) / nfRange.y;
         shaded = shaded < 0.0 ? outdoors : mix(shaded, outdoors * shaded + outdoors * (1.0 - shaded) * 0.35, smoothstep(0.85, 1.0, range));
-        shaded *= smoothstep(0.02, 0.3, s.sky) * cloudShadow(s.rel);
+        if (!end) shaded *= smoothstep(0.02, 0.3, s.sky) * cloudShadow(s.rel);
         float lambert = max(facing, 0.0);
         if (s.leaf > 0.5) {
             // a leaf is thin: the side away from the sun glows with the light that passes through
@@ -67,6 +68,10 @@ vec3 surfaceLight(Surface s, float noise, out float directShare) {
     float corner = open * mix(open, 1.0, 0.4);
     vec3 shade = mix(vec3(corner), vec3(1.0), s.color * (1.0 - corner) * 0.5); // bright corners send light back
     vec3 soft = ambient * shade + lamps * mix(1.0, corner, 0.75) + nfLook.y * (1.0 + 14.0 * nfFogColor.w) * vec3(0.9, 0.95, 1.1) * shade;
+#ifdef NITRO_HEAVEN
+    if (end) soft += (heavenGlow(n, 8.0) * 2.0 + vec3(0.030, 0.025, 0.041)) * shade;
+    else
+#endif
     if (nfState.y > 0.5) soft += (nfFogColor.rgb * 0.5 + vec3(luma(nfFogColor.rgb)) * 0.6 + 0.045) * shade * (n.y * 0.2 + 0.9);
     direct *= mix(1.0, corner, 0.2);
     vec3 total = soft + direct;

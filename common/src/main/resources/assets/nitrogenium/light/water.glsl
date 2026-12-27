@@ -72,8 +72,15 @@ vec4 traceScreen(vec3 from, vec3 dir, float noise) {
 
 /** Sky a mirror shows: no sun disc, that comes from the highlight. */
 vec3 mirrorSky(vec3 dir, float sky) {
+#ifdef NITRO_HEAVEN
+    if (nfState.y > 1.5 && nfState.y < 2.5) return heavenGlow(dir, 200.0);
+#endif
     if (nfState.y > 0.5) return nfFogColor.rgb;
     vec3 c = skyColor(dir);
+#ifdef NITRO_HEAVEN
+    float night = nightShare();
+    if (night > 0.0) c = deepNight(c, dir) + heavenGlow(dir, 300.0) * night * smoothstep(-0.02, 0.22, dir.y);
+#endif
     vec4 cl = cloudSketch(dir);
     c = c * (1.0 - cl.a) + cl.rgb;
     return c * smoothstep(0.1, 0.85, sky);

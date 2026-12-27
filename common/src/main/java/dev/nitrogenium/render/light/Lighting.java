@@ -64,6 +64,8 @@ public final class Lighting {
 	private static float fine = 1f;
 	private static long lastNanos;
 	private static float dt, wet;
+	/** How much of the far lights is there: they are drawn in small pieces first. */
+	private static float farLights;
 	private static int world;
 	private static boolean fresh = true;
 	private static float skyAngle = Float.NaN, skyRain, skyMoon;
@@ -353,7 +355,7 @@ public final class Lighting {
 			if (PASSES.resize(width, height) || fresh) averaged = 0;
 			if (averaged == 0) LAST_FROM_HERE.set(STEADY);
 			else LAST_FROM_HERE.set(LAST).translate((float) mx, (float) my, (float) mz);
-			boolean shadows = s.shadows != LightSettings.Shadows.OFF && SKY.dimension == 0 && SKY.fade > 0f && SunShadows.possible();
+			boolean shadows = s.shadows != LightSettings.Shadows.OFF && SKY.fade > 0f && SunShadows.possible();
 			if (shadows) {
 				SunShadows.aim(worldId, at.x, at.y, at.z, SKY.light, SkyState.AXIS, s.shadows.size, s.shadows.maps, (float) s.shadowDistance);
 			}
@@ -371,6 +373,10 @@ public final class Lighting {
 				GlState.baseline();
 			} else if (s.shadows == LightSettings.Shadows.OFF) {
 				SunShadows.release();
+			}
+			if (s.heaven() && (SKY.dimension == 0 || SKY.dimension == 2)) {
+				boolean whole1 = PASSES.heaven(SKY.dimension == 2 ? 0 : s.mood.ordinal(), SKY.dimension == 2, s.detail == LightSettings.Detail.ULTRA ? 2048 : 1024);
+				farLights = whole1 ? Math.min(1f, farLights + dt * 0.8f) : 0f;
 			}
 			PASSES.share();
 			float moon = 0.17f * (float) Math.PI * (0.35f + 0.65f * Math.abs(4f - SKY.moonPhase) / 4f), sun = 2.75f * (float) Math.PI * (1f - 0.35f * SKY.thunder);
@@ -446,6 +452,7 @@ public final class Lighting {
 		FrameBlock.put(fine, fine < 1f ? fullWidth : width, fine < 1f ? fullHeight : height, 0f);
 		FrameBlock.put(mood.water[0], mood.water[1], mood.water[2], mood.water[3]);
 		FrameBlock.put(mood.clouds[0], mood.clouds[1], mood.clouds[2], mood.clouds[3]);
+		FrameBlock.put(s.mood.ordinal(), farLights, s.detail == LightSettings.Detail.ULTRA ? 1f : 0f, k.dimension == 2 ? k.beat() : 0f);
 	}
 
 	private static boolean rainsHere(Minecraft client) {
@@ -493,7 +500,7 @@ public final class Lighting {
 		try {
 			LightSettings s = settings();
 			float strength = 0f;
-			if (s.beams > 0 && !reduced() && SKY.dimension == 0 && SKY.fade > 0f && SunShadows.maps() > 0
+			if (s.beams > 0 && !reduced() && SKY.fade > 0f && SunShadows.maps() > 0
 					&& (SKY.medium == SkyState.AIR || SKY.medium == SkyState.WATER)) {
 				strength = (float) s.beams * (0.35f + 0.5f * (1f - SkyState.smooth(0.05f, 0.6f, SKY.light.y)));
 			}
@@ -549,12 +556,17 @@ public final class Lighting {
 
 	/** Where the sun is, as a direction, if it throws shadows at the moment; else null. */
 	public static org.joml.Vector3f sun() {
-		return finished && SKY.day && SKY.fade > 0.5f && SKY.rain < 0.1f && settings().shadows != LightSettings.Shadows.OFF ? SKY.light : null;
+		return finished && SKY.day && SKY.dimension == 0 && SKY.fade > 0.5f && SKY.rain < 0.1f && settings().shadows != LightSettings.Shadows.OFF ? SKY.light : null;
 	}
 
 	/** The style on the screen, or null without the shaders. */
 	public static LightSettings.Look shown() {
 		return finished ? settings().mood : null;
+	}
+
+	/** 0 to 1: how much of the far lights of the sky is drawn (diagnostics). */
+	public static float farLights() {
+		return farLights;
 	}
 
 	/** Whether the last frame was drawn with light from start to end (diagnostics). */

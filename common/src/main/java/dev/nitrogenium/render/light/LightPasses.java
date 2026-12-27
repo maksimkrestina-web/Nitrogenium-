@@ -24,15 +24,16 @@ import org.lwjgl.opengl.GL33;
  */
 public final class LightPasses {
 	/** Texture units for what the world's own shaders read; far above the units the game uses. */
-	static final int SKY = 20, SHADOW_TEST = 22, SHADOW_MAP = 23, CLOUD_SHADOW = 24, NOISE = 25, SCENE = 26, DEPTH = 27, CLOUDS = 28;
+	static final int SKY = 20, SHADOW_TEST = 22, SHADOW_MAP = 23, CLOUD_SHADOW = 24, NOISE = 25, SCENE = 26, DEPTH = 27, CLOUDS = 28, HEAVEN = 29, STARS = 30;
 	/** The light table; its last entry is the exposure of the last frame. */
 	public static final int TABLE = 21;
 	private static final Object[][] SHARED = {{"nitroSkyView", SKY}, {"nitroLightTable", TABLE}, {"nitroShadowTest", SHADOW_TEST},
-			{"nitroShadowMap", SHADOW_MAP}, {"nitroCloudShadow", CLOUD_SHADOW}, {"nitroNoise", NOISE}, {"nitroScene", SCENE}, {"nitroDepth", DEPTH}, {"nitroClouds", CLOUDS}};
+			{"nitroShadowMap", SHADOW_MAP}, {"nitroCloudShadow", CLOUD_SHADOW}, {"nitroNoise", NOISE}, {"nitroScene", SCENE}, {"nitroDepth", DEPTH}, {"nitroClouds", CLOUDS},
+			{"nitroHeaven", HEAVEN}, {"nitroStars", STARS}};
 
 	private static final String[] VIEW = {"clouds", "depth", "corners", "corners_blur", "solid", "shafts", "shafts_add", "moved", "taau", "final"};
 	private static final String[] SCREEN = {"sky_transmittance", "sky_multi", "sky_view", "light_table", "noise3d", "cloud_shadow",
-			"bloom_down", "bloom_up", "exposure"};
+			"bloom_down", "bloom_up", "exposure", "heaven_map"};
 
 	/** A texture with a framebuffer of its own. */
 	static final class Image {
@@ -108,6 +109,11 @@ public final class LightPasses {
 	private final Image white = new Image(GL11.GL_RGBA8, false);
 	/** One texel that adds nothing and hides nothing: a sky without clouds. */
 	private final Image noClouds = new Image(GL11.GL_RGBA8, false);
+
+	/** The far lights of the sky in every direction, with smaller copies of itself. */
+	private final Image heaven = new Image(GL30.GL_RGBA16F, true);
+	private static final int TILES = 8;
+	private int heavenKey = -1, heavenTile, stars, starLines;
 
 	private int noise, noDepth, targetFbo, atlasSampler, testSampler, plainSampler;
 	private int historyAt, exposureAt;
@@ -274,6 +280,8 @@ public final class LightPasses {
 		put(SCENE, GL11.GL_TEXTURE_2D, scene.id, 0);
 		put(DEPTH, GL11.GL_TEXTURE_2D, depth.id, 0);
 		put(CLOUDS, GL11.GL_TEXTURE_2D, noClouds.id, 0);
+		put(HEAVEN, GL11.GL_TEXTURE_2D, heaven.id != 0 ? heaven.id : noClouds.id, 0);
+		put(STARS, GL11.GL_TEXTURE_2D, stars != 0 ? stars : noClouds.id, 0);
 		GL13.glActiveTexture(GL13.GL_TEXTURE0);
 	}
 
@@ -327,6 +335,67 @@ public final class LightPasses {
 		p.set("Shade", shade[0], shade[1], shade[2]);
 		table.output();
 		GlState.draw();
+	}
+
+	/**
+	 * Draws the far lights of a style, or those of the End: one piece per frame, for it is much at once.
+	 *
+	 * @return whether they are all there
+	 */
+	boolean heaven(int style, boolean end, int size) {
+		int key = style * 2 + (end ? 1 : 0) | size << 8;
+		if (key != heavenKey) {
+			heavenKey = key;
+			heavenTile = 0;
+			heaven.ensure(size, size);
+			Constellations c = Constellations.make(style == LightSettings.Look.CUPRUM.ordinal());
+			if (stars == 0) stars = GL11.glGenTextures();
+			GlState.bindTex(0, stars);
+			var data = org.lwjgl.system.MemoryUtil.memAllocFloat(c.picture().length);
+			// the game leaves its own way of reading pictures behind
+			int[] ways = {GL11.GL_UNPACK_ROW_LENGTH, GL11.GL_UNPACK_SKIP_ROWS, GL11.GL_UNPACK_SKIP_PIXELS, GL11.GL_UNPACK_ALIGNMENT}, before = new int[4];
+			for (int i = 0; i < 4; i++) {
+				before[i] = GL11.glGetInteger(ways[i]);
+				GL11.glPixelStorei(ways[i], i == 3 ? 4 : 0);
+			}
+			int buffer = GL11.glGetInteger(org.lwjgl.opengl.GL21.GL_PIXEL_UNPACK_BUFFER_BINDING);
+			if (buffer != 0) org.lwjgl.opengl.GL15.glBindBuffer(org.lwjgl.opengl.GL21.GL_PIXEL_UNPACK_BUFFER, 0);
+			try {
+				data.put(c.picture()).flip();
+				GL11.glTexImage2D(GL11.GL_TEXTURE_2D, 0, GL30.GL_RGBA32F, Constellations.WIDTH, Constellations.HEIGHT, 0, GL11.GL_RGBA, GL11.GL_FLOAT, data);
+			} finally {
+				org.lwjgl.system.MemoryUtil.memFree(data);
+				for (int i = 0; i < 4; i++) GL11.glPixelStorei(ways[i], before[i]);
+				if (buffer != 0) org.lwjgl.opengl.GL15.glBindBuffer(org.lwjgl.opengl.GL21.GL_PIXEL_UNPACK_BUFFER, buffer);
+			}
+			GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_NEAREST);
+			GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_NEAREST);
+			starLines = c.lineCount();
+		}
+		if (heavenTile >= TILES * TILES) return true;
+		GlProgram p = use("heaven_map");
+		input(p, "Stars", 0, stars);
+		p.set("Size", (float) size);
+		p.set("Style", style);
+		p.set("Place", end ? 1 : 0);
+		p.set("Lines", starLines);
+		p.set("Heart", SkyState.HEART.x, SkyState.HEART.y, SkyState.HEART.z);
+		direction(p, "Core", Constellations.CORE);
+		direction(p, "Pole", Constellations.POLE);
+		direction(p, "Zenith", Constellations.ZENITH);
+		heaven.output();
+		int part = size / TILES;
+		GL11.glViewport(heavenTile % TILES * part, heavenTile / TILES * part, part, part);
+		GlState.draw();
+		if (++heavenTile < TILES * TILES) return false;
+		GlState.bindTex(0, heaven.id);
+		GL30.glGenerateMipmap(GL11.GL_TEXTURE_2D);
+		GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_LINEAR_MIPMAP_LINEAR);
+		return true;
+	}
+
+	private static void direction(GlProgram p, String name, double[] d) {
+		p.set(name, (float) d[0], (float) d[1], (float) d[2]);
 	}
 
 	void cloudShadow() {
@@ -535,13 +604,16 @@ public final class LightPasses {
 		programs.clear();
 		map = null;
 		for (Image i : new Image[]{transmittance, multi, sky, table, cloudShadow, depth, lastDepth, rawCorners, corners, clouds, beams, scene,
-				history[0], history[1], moved[0], moved[1], exposure[0], exposure[1], white, noClouds, small}) i.delete();
+				history[0], history[1], moved[0], moved[1], exposure[0], exposure[1], white, noClouds, small, heaven}) i.delete();
 		for (Image i : down) i.delete();
 		for (Image i : up) i.delete();
 		down = new Image[0];
 		up = new Image[0];
 		if (noise != 0) GL11.glDeleteTextures(noise);
 		if (noDepth != 0) GL11.glDeleteTextures(noDepth);
+		if (stars != 0) GL11.glDeleteTextures(stars);
+		stars = 0;
+		heavenKey = -1;
 		if (targetFbo != 0) GL30.glDeleteFramebuffers(targetFbo);
 		for (int s : new int[]{atlasSampler, testSampler, plainSampler}) if (s != 0) GL33.glDeleteSamplers(s);
 		noise = noDepth = targetFbo = atlasSampler = testSampler = plainSampler = 0;
