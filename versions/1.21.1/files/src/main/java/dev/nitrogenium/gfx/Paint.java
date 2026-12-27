@@ -22,7 +22,7 @@ public final class Paint {
 	public enum Form { ALL, FIELD, MODEL }
 
 	/** Blocks of numbers have the same place for all shaders. */
-	static final List<String> BLOCKS = List.of("FarView", "FarTile", "Fog", "Egg");
+	static final List<String> BLOCKS = List.of("FarView", "FarTile", "Fog", "Egg", "Cuprum");
 	private static final List<Paint> ALL = new ArrayList<>();
 
 	/** The air as this version of the game draws it, for shaders that expect the way of later ones. */
