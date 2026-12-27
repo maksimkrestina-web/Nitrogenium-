@@ -1,0 +1,34 @@
+@@ -7,7 +7,6 @@
+ import com.mojang.blaze3d.systems.RenderSystem;
+ import net.minecraft.client.Minecraft;
+ import net.minecraft.client.renderer.texture.AbstractTexture;
+-import com.mojang.blaze3d.textures.FilterMode;
+ import com.mojang.blaze3d.textures.GpuTexture;
+ import com.mojang.blaze3d.textures.GpuTextureView;
+ import net.minecraft.resources.ResourceLocation;
+@@ -38,7 +37,7 @@
+ 		target = new TextureTarget("Nitrogenium film", width, height, true);
+ 		GpuTexture color = target.getColorTexture();
+ 		for (int i = 0; i < WAYS; i++) {
+-			back[i] = RenderSystem.getDevice().createBuffer(() -> "nitrogenium film", GpuBuffer.USAGE_MAP_READ | GpuBuffer.USAGE_COPY_DST, (long) width * height * color.getFormat().pixelSize());
++			back[i] = RenderSystem.getDevice().createBuffer(() -> "nitrogenium film", GpuBuffer.USAGE_MAP_READ | GpuBuffer.USAGE_COPY_DST, width * height * color.getFormat().pixelSize());
+ 		}
+ 		Minecraft.getInstance().getTextureManager().register(name, new Shown(color, target.getColorTextureView()));
+ 	}
+@@ -94,7 +93,7 @@
+ 		int at = i;
+ 		busy[at] = true;
+ 		CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
+-		encoder.copyTextureToBuffer(target.getColorTexture(), back[at], 0L, () -> {
++		encoder.copyTextureToBuffer(target.getColorTexture(), back[at], 0, () -> {
+ 			if (!closed) {
+ 				try (GpuBuffer.MappedView view = RenderSystem.getDevice().createCommandEncoder().mapBuffer(back[at], true, false)) {
+ 					then.accept(view.data());
+@@ -119,7 +118,6 @@
+ 		private Shown(GpuTexture t, GpuTextureView v) {
+ 			texture = t;
+ 			textureView = v;
+-			sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
+ 		}
+ 
+ 		@Override

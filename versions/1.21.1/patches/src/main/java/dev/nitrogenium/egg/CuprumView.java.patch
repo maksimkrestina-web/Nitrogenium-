@@ -1,0 +1,11 @@
+@@ -58,8 +58,8 @@
+ 			int w = depth.width(), h = depth.height();
+ 			if (world == null || world.width() != w || world.height() != h) {
+ 				free();
+-				world = Pic.depth("cuprum world", w, h);
+-				hand = Pic.depth("cuprum hand", w, h);
++				world = Pic.gameDepth("cuprum world", w, h);
++				hand = Pic.gameDepth("cuprum hand", w, h);
+ 				numbers = Buf.numbers("cuprum", NUMBERS);
+ 			}
+ 			world.copy(depth);

@@ -1,0 +1,9 @@
+@@ -20,7 +20,7 @@
+ final class CuprumView {
+ 	private static final int NUMBERS = 64 + 6 * 16;
+ 	/** From a number in the depth buffer to its place between the near and the far end; where nothing is. */
+-	private static final float DEPTH_TIMES = 2f, DEPTH_PLUS = -1f, DEPTH_NONE = 1f;
++	private static final float DEPTH_TIMES = -2f, DEPTH_PLUS = 1f, DEPTH_NONE = 0f;
+ 	private static final Matrix4f SEEN = new Matrix4f(), BACK = new Matrix4f();
+ 	private static double camX, camY, camZ;
+ 	private static boolean ready, held, failed;

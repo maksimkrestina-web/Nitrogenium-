@@ -48,8 +48,8 @@
  	}
  
  	/** How bright lamps and sky make things: 16 by 16. */
-@@ -102,32 +110,18 @@
- 		RenderSystem.getDevice().createCommandEncoder().copyTextureToTexture(screen().texture, texture, 0, 0, 0, 0, 0, width(), height());
+@@ -107,32 +115,18 @@
+ 		RenderSystem.getDevice().createCommandEncoder().copyTextureToTexture(from.texture, texture, 0, 0, 0, 0, 0, width(), height());
  	}
  
 -	private static final class Shown extends AbstractTexture {

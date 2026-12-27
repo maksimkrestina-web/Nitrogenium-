@@ -65,7 +65,6 @@ public abstract class GameRendererUtilMixin {
 	private void nitrogenium$behindMap(GameRenderer renderer, DeltaTracker counter, Operation<Void> original) {
 		if (!dev.nitrogenium.far.FarScreen.covers(minecraft) && !dev.nitrogenium.film.Film.skips()) {
 			original.call(renderer, counter);
-			dev.nitrogenium.film.Film.after(minecraft);
 		} else if (minecraft.level != null) {
 			minecraft.level.pollLightUpdates();
 			minecraft.level.getChunkSource().getLightEngine().runLightUpdates();

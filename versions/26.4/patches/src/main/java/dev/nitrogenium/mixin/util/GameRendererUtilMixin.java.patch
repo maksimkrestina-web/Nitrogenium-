@@ -6,7 +6,7 @@
  import dev.nitrogenium.render.scale.RenderScaler;
  import dev.nitrogenium.util.view.Zoom;
  import net.minecraft.client.Camera;
-@@ -80,15 +79,14 @@
+@@ -82,15 +81,14 @@
  
  	/** Built-in shaders: sky and shadows right before the world, beams of light right after it, before the hand. */
  	@WrapOperation(method = "renderLevel", at = @At(value = "INVOKE",
@@ -24,5 +24,5 @@
 -		original.call(renderer, allocator, outline, camera, fog, light ? new Vector4f(0f, 0f, 0f, 0f) : fogColor, thickFog, flag);
 +		original.call(renderer, allocator, outline, camera, fog, flag);
  		if (light) Lighting.worldDone();
- 		nitrogenium$projection = null;
- 		Matrix4f[] scratch = NITROGENIUM$MATRICES;
+ 		if (nitrogenium$projection != null) {
+ 			NITROGENIUM$SEEN[0] = camera.viewRotationMatrix;

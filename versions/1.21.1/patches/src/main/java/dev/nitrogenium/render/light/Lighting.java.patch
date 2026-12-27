@@ -5,7 +5,7 @@
  import com.mojang.blaze3d.pipeline.RenderTarget;
  import dev.nitrogenium.Nitrogenium;
  import dev.nitrogenium.compat.Compat;
-@@ -266,7 +265,7 @@
+@@ -274,7 +273,7 @@
  
  	/** Gives a target a colour texture that holds light: numbers far above 1, and fine steps in the dark. */
  	public static void makeBright(RenderTarget target) {
@@ -14,7 +14,7 @@
  		fresh = true;
  	}
  
-@@ -293,7 +292,7 @@
+@@ -309,7 +308,7 @@
  	public static boolean beginWorld(Minecraft client, Matrix4f[] matrices, Vector4f fog) {
  		drawing = false;
  		RenderTarget target = RenderScaler.override();
@@ -23,22 +23,22 @@
  		Matrix4f rotation = null, projection = null;
  		for (Matrix4f m : matrices) {
  			if (m == null) continue;
-@@ -307,11 +306,11 @@
+@@ -323,11 +322,11 @@
  		dt = lastNanos == 0 ? 0.05f : Math.min(0.25f, (now - lastNanos) / 1e9f);
  		lastNanos = now;
  		var camera = client.gameRenderer.getMainCamera();
 -		var at = camera.position();
 +		var at = camera.getPosition();
  		SKY.update(client, s, camera.getPartialTickTime(), dt);
- 		mood = Mood.at(s.mood, SKY.sun.y, SKY.rain, (float) at.y, SKY.eyeSky, SKY.dimension);
+ 		mood = Mood.at(s.mood, s.own, SKY.sun.y, SKY.rain, (float) at.y, SKY.eyeSky, SKY.dimension);
 -		color = ((GlTexture) target.getColorTexture()).glId();
 -		depth = ((GlTexture) target.getDepthTexture()).glId();
 +		color = target.getColorTextureId();
 +		depth = target.getDepthTextureId();
  		width = target.width;
  		height = target.height;
- 
-@@ -428,7 +427,7 @@
+ 		boolean whole = s.smoothEdges && s.smartScale && NitrogeniumConfig.get().upscaleFilter != NitrogeniumConfig.UpscaleFilter.NEAREST;
+@@ -450,7 +449,7 @@
  
  	private static boolean rainsHere(Minecraft client) {
  		var at = client.gameRenderer.getMainCamera().getBlockPosition();
@@ -47,7 +47,7 @@
  				== net.minecraft.world.level.biome.Biome.Precipitation.RAIN;
  	}
  
-@@ -443,7 +442,7 @@
+@@ -465,7 +464,7 @@
  
  	private static int atlas(Minecraft client) {
  		AbstractTexture t = client.getTextureManager().getTexture(TextureAtlas.LOCATION_BLOCKS);
@@ -56,10 +56,10 @@
  	}
  
  	/** Everything solid is drawn; water, glass and particles follow. */
-@@ -489,7 +488,7 @@
- 		if (!drawing) return false;
- 		drawing = prepared = false;
- 		boolean same = out.width == width && out.height == height;
+@@ -514,7 +513,7 @@
+ 		boolean whole = fine < 1f && out.width == fullWidth && out.height == fullHeight;
+ 		int w = whole ? out.width : width, h = whole ? out.height : height;
+ 		boolean same = whole || out.width == width && out.height == height;
 -		int window = ((GlTexture) out.getColorTexture()).glId(), picture = window;
 +		int window = out.getColorTextureId(), picture = window;
  		boolean ok = false;

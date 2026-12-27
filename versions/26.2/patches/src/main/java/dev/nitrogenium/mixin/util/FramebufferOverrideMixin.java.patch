@@ -15,4 +15,4 @@
 +	@ModifyReturnValue(method = "mainRenderTarget", at = @At("RETURN"))
  	private RenderTarget nitrogenium$scaledWorldFramebuffer(RenderTarget original) {
  		RenderTarget scaled = RenderScaler.override();
- 		return scaled != null ? scaled : original;
+ 		if (scaled == null) scaled = dev.nitrogenium.film.Film.target();

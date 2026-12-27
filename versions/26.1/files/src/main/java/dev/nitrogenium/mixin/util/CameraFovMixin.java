@@ -5,6 +5,7 @@ import dev.nitrogenium.far.FarWorld;
 import dev.nitrogenium.util.view.Zoom;
 import net.minecraft.client.Camera;
 import net.minecraft.client.DeltaTracker;
+import net.minecraft.client.Minecraft;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -26,6 +27,6 @@ public abstract class CameraFovMixin {
 
 	@ModifyReturnValue(method = "calculateFov", at = @At("RETURN"))
 	private float nitrogenium$zoomFov(float fov) {
-		return Zoom.applyToFov(fov);
+		return dev.nitrogenium.film.Film.camera() != null ? Minecraft.getInstance().options.fov().get() : Zoom.applyToFov(fov);
 	}
 }

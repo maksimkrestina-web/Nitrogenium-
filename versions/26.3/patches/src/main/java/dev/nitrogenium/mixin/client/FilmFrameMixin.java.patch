@@ -1,0 +1,20 @@
+@@ -34,7 +34,7 @@
+ 				original.call(renderer, time);
+ 				renderer.extract(time, true);
+ 				try (Gizmos.TemporaryCollection ignored = client.levelRenderer.collectPerFrameRenderThreadGizmos()) {
+-					renderer.render(time, true);
++					renderer.render();
+ 				}
+ 			} finally {
+ 				Film.wholeEnds(client);
+@@ -48,10 +48,5 @@
+ 	private void nitrogenium$window(GameRenderer renderer, DeltaTracker time, boolean world, Operation<Void> original) {
+ 		original.call(renderer, time, world && !Film.skips());
+ 	}
+-
+-	@WrapOperation(method = "renderFrame", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;render(Lnet/minecraft/client/DeltaTracker;Z)V"))
+-	private void nitrogenium$show(GameRenderer renderer, DeltaTracker time, boolean world, Operation<Void> original) {
+-		original.call(renderer, time, world && !Film.skips());
+-	}
+ }
+ 

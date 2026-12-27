@@ -1,13 +1,14 @@
-@@ -13,6 +13,8 @@
- 		"client.ClientTickTimingMixin",
+@@ -15,6 +15,9 @@
+ 		"client.GameModeAccessor",
  		"client.GameOptionsScreenAccessor",
  		"client.GameRendererTimingMixin",
++		"client.GuiAccessor",
 +		"client.GuiScreenMixin",
 +		"client.HudAccessor",
  		"client.InactivityFpsLimiterMixin",
  		"client.MinecraftClientInvoker",
  		"client.MinecraftClientMixin",
-@@ -48,8 +50,8 @@
+@@ -50,8 +53,8 @@
  		"render.pass.CommandEncoderMixin",
  		"render.pass.FirstClearMixin",
  		"render.pass.OutlineMixin",
@@ -17,7 +18,7 @@
  		"render.shader.FogValuesMixin",
  		"render.shader.GlCommandEncoderAccessor",
  		"render.shader.ProgramUniformsMixin",
-@@ -61,7 +63,9 @@
+@@ -63,7 +66,9 @@
  		"render.terrain.ChunkSectionsToRenderMixin",
  		"render.terrain.ClientChunkCacheMixin",
  		"render.terrain.FrustumAccessor",
@@ -27,7 +28,7 @@
  		"render.terrain.OctreeMixin",
  		"render.terrain.SectionCompilerMixin",
  		"render.terrain.SectionOcclusionGraphMixin",
-@@ -85,11 +89,13 @@
+@@ -87,11 +92,13 @@
  		"util.GameRendererUtilMixin",
  		"util.GuiLayersMixin",
  		"util.GuiNodeMixin",
@@ -38,6 +39,6 @@
  		"util.PlayerListHudMixin",
  		"util.ScreenshotMixin",
 +		"util.SkyRendererTargetMixin",
- 		"util.WeatherRenderingMixin"
- 	],
- 	"injectors": {
+ 		"util.WeatherRenderingMixin",
+ 		"world.FilmServerMixin",
+ 		"world.TickRateAccessor"

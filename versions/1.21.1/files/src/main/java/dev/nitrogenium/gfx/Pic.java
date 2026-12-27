@@ -8,6 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.ResourceManager;
 import org.lwjgl.opengl.GL11;
 import org.lwjgl.opengl.GL12;
+import org.lwjgl.opengl.GL20;
 import org.lwjgl.opengl.GL30;
 
 import java.nio.ByteBuffer;
@@ -48,6 +49,11 @@ public final class Pic implements AutoCloseable {
 
 	public static Pic depth(String name, int w, int h) {
 		return make(GL30.GL_DEPTH_COMPONENT32F, GL11.GL_DEPTH_COMPONENT, GL11.GL_FLOAT, w, h, 1);
+	}
+
+	/** Of the same kind as the depth of the game's own pictures, so that it can be copied into this. */
+	public static Pic gameDepth(String name, int w, int h) {
+		return make(GL11.GL_DEPTH_COMPONENT, GL11.GL_DEPTH_COMPONENT, GL11.GL_FLOAT, w, h, 1);
 	}
 
 	// ---- the game's own, asked for anew in every frame
@@ -106,6 +112,25 @@ public final class Pic implements AutoCloseable {
 		GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, from.frameBufferId);
 		Gfx.bind(id);
 		GL11.glCopyTexSubImage2D(GL11.GL_TEXTURE_2D, 0, 0, 0, 0, 0, width, height);
+	}
+
+	private static int out, in;
+
+	/** Becomes the same as another depth of its size and kind. */
+	public void copy(Pic from) {
+		int before = GlStateManager.getBoundFramebuffer();
+		if (out == 0) {
+			out = GL30.glGenFramebuffers();
+			in = GL30.glGenFramebuffers();
+		}
+		GlStateManager._glBindFramebuffer(GL30.GL_READ_FRAMEBUFFER, out);
+		GL30.glFramebufferTexture2D(GL30.GL_READ_FRAMEBUFFER, GL30.GL_DEPTH_ATTACHMENT, GL11.GL_TEXTURE_2D, from.id, 0);
+		GL11.glReadBuffer(GL11.GL_NONE);
+		GlStateManager._glBindFramebuffer(GL30.GL_DRAW_FRAMEBUFFER, in);
+		GL30.glFramebufferTexture2D(GL30.GL_DRAW_FRAMEBUFFER, GL30.GL_DEPTH_ATTACHMENT, GL11.GL_TEXTURE_2D, id, 0);
+		GL20.glDrawBuffers(GL11.GL_NONE);
+		GL30.glBlitFramebuffer(0, 0, width, height, 0, 0, width, height, GL11.GL_DEPTH_BUFFER_BIT, GL11.GL_NEAREST);
+		GlStateManager._glBindFramebuffer(GL30.GL_FRAMEBUFFER, before);
 	}
 
 	private static final class Shown extends AbstractTexture {

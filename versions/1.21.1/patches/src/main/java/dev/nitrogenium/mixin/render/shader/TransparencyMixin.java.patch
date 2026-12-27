@@ -1,0 +1,9 @@
+@@ -11,7 +11,7 @@
+ public abstract class TransparencyMixin {
+ 	@ModifyReturnValue(method = "useShaderTransparency", at = @At("RETURN"))
+ 	private static boolean nitrogenium$oneTarget(boolean improved) {
+-		return improved && !Lighting.running();
++		return improved && !Lighting.running() && !dev.nitrogenium.film.Film.busy();
+ 	}
+ }
+ 

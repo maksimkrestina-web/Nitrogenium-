@@ -1,0 +1,47 @@
+@@ -1,6 +1,7 @@
+ package dev.nitrogenium.gfx;
+ 
+ import com.mojang.blaze3d.buffers.GpuBuffer;
++import com.mojang.blaze3d.GpuFormat;
+ import com.mojang.blaze3d.pipeline.RenderTarget;
+ import com.mojang.blaze3d.pipeline.TextureTarget;
+ import com.mojang.blaze3d.systems.CommandEncoder;
+@@ -11,6 +12,7 @@
+ import com.mojang.blaze3d.textures.GpuTexture;
+ import com.mojang.blaze3d.textures.GpuTextureView;
+ import net.minecraft.resources.Identifier;
++import org.joml.Vector4f;
+ 
+ import java.nio.ByteBuffer;
+ import java.util.function.Consumer;
+@@ -35,10 +37,10 @@
+ 		this.name = name;
+ 		this.width = width;
+ 		this.height = height;
+-		target = new TextureTarget("Nitrogenium film", width, height, true);
++		target = new TextureTarget("Nitrogenium film", width, height, true, GpuFormat.RGBA8_UNORM);
+ 		GpuTexture color = target.getColorTexture();
+ 		for (int i = 0; i < WAYS; i++) {
+-			back[i] = RenderSystem.getDevice().createBuffer(() -> "nitrogenium film", GpuBuffer.USAGE_MAP_READ | GpuBuffer.USAGE_COPY_DST, (long) width * height * color.getFormat().pixelSize());
++			back[i] = RenderSystem.getDevice().createBuffer(() -> "nitrogenium film", GpuBuffer.USAGE_MAP_READ | GpuBuffer.USAGE_COPY_DST, (long) width * height * color.getFormat().blockSize());
+ 		}
+ 		Minecraft.getInstance().getTextureManager().register(name, new Shown(color, target.getColorTextureView()));
+ 	}
+@@ -54,7 +56,7 @@
+ 		windowHeight = w.getHeight();
+ 		w.setWidth(width);
+ 		w.setHeight(height);
+-		RenderSystem.getDevice().createCommandEncoder().clearColorAndDepthTextures(target.getColorTexture(), 0xFF000000, target.getDepthTexture(), 1.0);
++		RenderSystem.getDevice().createCommandEncoder().clearColorAndDepthTextures(target.getColorTexture(), new Vector4f(0f, 0f, 0f, 1f), target.getDepthTexture(), 0.0);
+ 	}
+ 
+ 	public void end(Minecraft client) {
+@@ -96,7 +98,7 @@
+ 		CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
+ 		encoder.copyTextureToBuffer(target.getColorTexture(), back[at], 0L, () -> {
+ 			if (!closed) {
+-				try (GpuBuffer.MappedView view = RenderSystem.getDevice().createCommandEncoder().mapBuffer(back[at], true, false)) {
++				try (var view = back[at].map(true, false)) {
+ 					then.accept(view.data());
+ 				}
+ 			}

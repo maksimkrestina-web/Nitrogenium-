@@ -1,0 +1,37 @@
+@@ -7,6 +7,7 @@
+ import net.minecraft.client.DeltaTracker;
+ import net.minecraft.client.Minecraft;
+ import net.minecraft.client.renderer.GameRenderer;
++import net.minecraft.gizmos.Gizmos;
+ import org.spongepowered.asm.mixin.Mixin;
+ import org.spongepowered.asm.mixin.injection.At;
+ import org.spongepowered.asm.mixin.injection.ModifyArg;
+@@ -24,20 +25,22 @@
+ 		return Clock.millis();
+ 	}
+ 
+-	@WrapOperation(method = "renderFrame", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;update(Lnet/minecraft/client/DeltaTracker;Z)V"))
+-	private void nitrogenium$film(GameRenderer renderer, DeltaTracker time, boolean world, Operation<Void> original) {
++	@WrapOperation(method = "renderFrame", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/GameRenderer;update(Lnet/minecraft/client/DeltaTracker;)V"))
++	private void nitrogenium$film(GameRenderer renderer, DeltaTracker time, Operation<Void> original) {
+ 		Minecraft client = (Minecraft) (Object) this;
+ 		Film.before(client);
+ 		if (Film.wholeBegins(client)) {
+ 			try {
+-				original.call(renderer, time, world);
+-				renderer.extract(time, world);
+-				renderer.render(time, world);
++				original.call(renderer, time);
++				renderer.extract(time, true);
++				try (Gizmos.TemporaryCollection ignored = client.levelRenderer.collectPerFrameRenderThreadGizmos()) {
++					renderer.render(time, true);
++				}
+ 			} finally {
+ 				Film.wholeEnds(client);
+ 			}
+ 		}
+-		original.call(renderer, time, world);
++		original.call(renderer, time);
+ 	}
+ 
+ 	/** While it is made the window shows only the interface: the world is in the picture already. */

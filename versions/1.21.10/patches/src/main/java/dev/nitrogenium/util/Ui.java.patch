@@ -1,0 +1,14 @@
+@@ -191,11 +191,11 @@
+ 
+ 	/** Where the camera looks, degrees. */
+ 	public static float yaw(net.minecraft.client.Camera c) {
+-		return c.yRot();
++		return c.getYRot();
+ 	}
+ 
+ 	public static float pitch(net.minecraft.client.Camera c) {
+-		return c.xRot();
++		return c.getXRot();
+ 	}
+ 
+ 	/** Name of the dimension somebody is in, such as {@code minecraft:the_nether}. */

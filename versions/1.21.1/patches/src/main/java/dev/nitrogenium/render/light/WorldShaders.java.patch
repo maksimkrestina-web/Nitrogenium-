@@ -89,9 +89,9 @@
 +		Matcher cut = CUTOUT.matcher(fragment).region(fm[0], fm[2]);
 +		String holes = cut.find() ? "#define ALPHA_CUTOUT " + cut.group(1) + "\n" : "";
  		String visibility = fades ? "#define NITRO_VISIBILITY chunkVisibility\n" : fragment.contains("ChunkVisibility") ? "#define NITRO_VISIBILITY ChunkVisibility\n" : "";
- 		String f = ShaderFiles.withDefines(fragment.substring(0, fm[0]), defines) + fragment.substring(fm[2]) + "\n" + ShaderFiles.source("frame.glsl")
--				+ own("terrain.fsh", "#define NITRO_TEXTURE (" + texture + ")\n" + visibility);
-+				+ own("terrain.fsh", "#define NITRO_TEXTURE (" + texture + ")\n" + holes + visibility);
+ 		String game = fine(ShaderFiles.withDefines(fragment.substring(0, fm[0]), defines) + fragment.substring(fm[2])) + "\n";
+-		String f = game + own("terrain.fsh", "#define NITRO_TEXTURE (" + fine(texture) + ")\n" + visibility);
++		String f = game + own("terrain.fsh", "#define NITRO_TEXTURE (" + fine(texture) + ")\n" + holes + visibility);
  		return new Pair(v, f);
  	}
  

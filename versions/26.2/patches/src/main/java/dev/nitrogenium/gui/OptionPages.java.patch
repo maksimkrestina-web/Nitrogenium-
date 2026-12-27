@@ -11,15 +11,15 @@
  	/** Why the shaders are not running although they are switched on. */
  	private static Component shaderStatus() {
  		String fail = Lighting.failure();
-@@ -213,6 +219,7 @@
+@@ -218,6 +224,7 @@
  							sh().apply(v);
  							if (sh().enabled) Lighting.retry();
  						}, FREE, () -> Component.translatable("nitrogenium.shader.preset.custom")).withStatus(OptionPages::shaderStatus),
 +				new VanillaOption("graphics_api", Options::preferredGraphicsBackend, FREE),
- 				new CycleOption<>("shader_look", Arrays.asList(LightSettings.Look.values()), OptionPages::shaderEnum,
+ 				new CycleOption<>("shader_look", Arrays.stream(LightSettings.Look.values()).filter(l -> l != LightSettings.Look.CUPRUM || cfg().cuprumFound).toList(), OptionPages::shaderEnum,
  						() -> sh().look, v -> sh().applyLook(v), FREE),
- 				new BooleanOption("shader_auto_reduce", () -> sh().autoReduce, v -> sh().autoReduce = v, FREE),
-@@ -340,7 +347,7 @@
+ 				new ActionOption("shader_palette", () -> open(p -> new dev.nitrogenium.util.preset.PaletteScreen(p)), FREE),
+@@ -348,7 +355,7 @@
  							Impact.of(Level.HIGH, Target.GPU, Level.HIGH))
  							.withStatus(() -> dev.nitrogenium.compat.Compat.IRIS
  									? Component.translatable("nitrogenium.status.iris_scale").withStyle(net.minecraft.ChatFormatting.GOLD)

@@ -356,12 +356,12 @@ public final class Cuprum {
 	/** Degrees between where one looks and that place. */
 	private static double beside(LocalPlayer p) {
 		Vec3 to = new Vec3(atX, atY, atZ).subtract(p.getEyePosition()).normalize();
-		return Math.toDegrees(Math.acos(Mth.clamp(to.dot(p.getViewVector(1f)), -1, 1)));
+		return Math.toDegrees(Math.acos(Math.clamp(to.dot(p.getViewVector(1f)), -1, 1)));
 	}
 
 	private static double beside(LocalPlayer p, double x, double y, double z) {
 		Vec3 to = new Vec3(x, y, z).subtract(p.getEyePosition()).normalize();
-		return Math.toDegrees(Math.acos(Mth.clamp(to.dot(p.getViewVector(1f)), -1, 1)));
+		return Math.toDegrees(Math.acos(Math.clamp(to.dot(p.getViewVector(1f)), -1, 1)));
 	}
 
 	private static void watch(Minecraft client, LocalPlayer p) {
@@ -431,7 +431,7 @@ public final class Cuprum {
 			if (a.isRemoved() || a.hurtTime > 0) continue;
 			float to = (float) Math.toDegrees(Math.atan2(-(x - a.getX()), z - a.getZ()));
 			// a neck does not turn all the way round
-			to = a.yBodyRot + Mth.clamp(Mth.wrapDegrees(to - a.yBodyRot), -78f, 78f);
+			to = a.yBodyRot + Math.clamp(Mth.wrapDegrees(to - a.yBodyRot), -78f, 78f);
 			a.yHeadRot = Mth.rotLerp(Math.max(0f, k), HEADS.get(i), to);
 			a.setXRot(a.getXRot() * (1f - k));
 		}

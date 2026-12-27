@@ -1,5 +1,5 @@
-@@ -3,16 +3,16 @@
- import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+@@ -4,16 +4,16 @@
+ import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
  import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
  import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 -import com.mojang.blaze3d.buffers.GpuBufferSlice;
@@ -17,7 +17,7 @@
  import org.joml.Matrix4f;
  import org.spongepowered.asm.mixin.Final;
  import org.spongepowered.asm.mixin.Mixin;
-@@ -29,19 +29,19 @@
+@@ -30,19 +30,19 @@
  	@Final
  	private Minecraft minecraft;
  
@@ -32,18 +32,18 @@
  
  	@ModifyReturnValue(method = "getFov", at = @At("RETURN"), require = 0)
 -	private float nitrogenium$zoomFov(float fov) {
--		return Zoom.applyToFov(fov);
+-		return dev.nitrogenium.film.Film.camera() != null ? minecraft.options.fov().get() : Zoom.applyToFov(fov);
 +	private double nitrogenium$zoomFov(double fov) {
-+		return Zoom.applyToFov((float) fov);
++		return dev.nitrogenium.film.Film.camera() != null ? minecraft.options.fov().get() : Zoom.applyToFov((float) fov);
  	}
  
  	@Inject(method = "renderItemInHand", at = @At("HEAD"), cancellable = true, require = 0)
 -	private void nitrogenium$hideHandWhileZoomed(float tickProgress, boolean sleeping, Matrix4f positionMatrix, CallbackInfo ci) {
 +	private void nitrogenium$hideHandWhileZoomed(Camera camera, float tickProgress, Matrix4f positionMatrix, CallbackInfo ci) {
- 		if (Zoom.hideHand()) ci.cancel();
+ 		if (Zoom.hideHand() || dev.nitrogenium.film.Film.hidesHand()) ci.cancel();
  	}
  
-@@ -69,23 +69,22 @@
+@@ -86,24 +86,23 @@
  
  	/** Built-in shaders: sky and shadows right before the world, beams of light right after it, before the hand. */
  	@WrapOperation(method = "renderLevel", at = @At(value = "INVOKE",
@@ -71,6 +71,7 @@
  			dev.nitrogenium.render.light.Lighting.worldDone();
  			dev.nitrogenium.render.post.LightOverlay.render(minecraft, scratch);
  			dev.nitrogenium.util.map.WaypointMarkers.capture(minecraft, scratch);
+ 			dev.nitrogenium.egg.Cuprum.afterWorld(minecraft, scratch);
  		} finally {
 -			scratch[0] = scratch[1] = scratch[2] = null; // no frame's matrices kept alive
 +			scratch[0] = scratch[1] = null; // no frame's matrices kept alive

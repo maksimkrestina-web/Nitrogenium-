@@ -1,4 +1,4 @@
-@@ -13,12 +13,12 @@
+@@ -17,12 +17,12 @@
   */
  @Mixin(Camera.class)
  public abstract class CameraMixin {
@@ -13,3 +13,12 @@
  	private float nitrogenium$pitch(float pitch) {
  		return FreeLook.overridesCamera() ? FreeLook.pitch() : pitch;
  	}
+@@ -43,7 +43,7 @@
+ 	protected abstract void setPosition(double x, double y, double z);
+ 
+ 	/** A film is being made: the camera is where its way leads. */
+-	@Inject(method = "setup", at = @At("RETURN"))
++	@Inject(method = "alignWithEntity", at = @At("RETURN"))
+ 	private void nitrogenium$film(CallbackInfo ci) {
+ 		double[] at = Film.camera();
+ 		if (at == null) return;

@@ -1,0 +1,48 @@
+@@ -1,5 +1,7 @@
+ package dev.nitrogenium.film;
+ 
++import dev.nitrogenium.mixin.client.GuiAccessor;
++import dev.nitrogenium.mixin.client.HudAccessor;
+ import com.mojang.blaze3d.pipeline.RenderTarget;
+ import dev.nitrogenium.Nitrogenium;
+ import dev.nitrogenium.config.NitrogeniumConfig;
+@@ -221,7 +223,7 @@
+ 		view = client.options.getCameraType();
+ 		client.options.setCameraType(CameraType.FIRST_PERSON);
+ 		gui = client.gui.hud.isHidden();
+-		client.options.hideGui = true;
++		((HudAccessor) client.gui.hud).nitrogenium$setHidden(true);
+ 		state = State.STARTS;
+ 		since = System.nanoTime();
+ 		told = null;
+@@ -309,7 +311,7 @@
+ 			client.options.enableVsync().set(vsync);
+ 			Clock.release();
+ 		}
+-		client.options.hideGui = gui;
++		((HudAccessor) client.gui.hud).nitrogenium$setHidden(gui);
+ 		client.options.setCameraType(view);
+ 		wantsFile = false;
+ 		waits = "";
+@@ -473,17 +475,17 @@
+ 		whole = true;
+ 		canvas.gui(client);
+ 		screen = client.gui.screen();
+-		client.gui.screen() = null;
+-		client.options.hideGui = WISH.face == 0;
++		((GuiAccessor) client.gui).nitrogenium$screen(null);
++		((HudAccessor) client.gui.hud).nitrogenium$setHidden(WISH.face == 0);
+ 		if (WISH.face > 0) ((GameModeAccessor) client.gameMode).nitrogenium$mode(mode);
+ 		return true;
+ 	}
+ 
+ 	/** That frame is drawn; one with the screen that shows how far the film is comes next. */
+ 	public static void wholeEnds(Minecraft client) {
+-		client.gui.screen() = screen;
++		((GuiAccessor) client.gui).nitrogenium$screen(screen);
+ 		screen = null;
+-		client.options.hideGui = true;
++		((HudAccessor) client.gui.hud).nitrogenium$setHidden(true);
+ 		if (client.gameMode != null && WISH.face > 0) ((GameModeAccessor) client.gameMode).nitrogenium$mode(GameType.SPECTATOR);
+ 		whole = false;
+ 		Canvas c = canvas;

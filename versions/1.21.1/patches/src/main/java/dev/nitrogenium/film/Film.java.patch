@@ -1,0 +1,27 @@
+@@ -165,7 +165,7 @@
+ 	public static void setPoint(Minecraft client) {
+ 		here(client);
+ 		var c = client.gameRenderer.getMainCamera();
+-		Vec3 p = c.position();
++		Vec3 p = c.getPosition();
+ 		TRACK.set(p.x, p.y, p.z, Ui.yaw(c), Ui.pitch(c));
+ 	}
+ 
+@@ -189,7 +189,7 @@
+ 		if (!busy()) Stay.restore(client);
+ 		if (!recording || !Ui.noScreen(client)) return;
+ 		var c = client.gameRenderer.getMainCamera();
+-		Vec3 p = c.position();
++		Vec3 p = c.getPosition();
+ 		if (!where(client).equals(place) || !TRACK.fly(p.x, p.y, p.z, Ui.yaw(c), Ui.pitch(c))) {
+ 			stopRecording();
+ 			return;
+@@ -601,7 +601,7 @@
+ 	/** The player goes with the camera, so that the server brings the land around it. */
+ 	private static void stand(LocalPlayer p) {
+ 		double x = now[0], y = now[1] - p.getEyeHeight(), z = now[2];
+-		p.snapTo(x, y, z, (float) now[3], (float) now[4]);
++		p.moveTo(x, y, z, (float) now[3], (float) now[4]);
+ 		p.setDeltaMovement(Vec3.ZERO);
+ 		if (told == null || told.distanceToSqr(x, y, z) > 4) {
+ 			told = new Vec3(x, y, z);

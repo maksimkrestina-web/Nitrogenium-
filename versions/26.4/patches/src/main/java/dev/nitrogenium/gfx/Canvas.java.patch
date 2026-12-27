@@ -1,0 +1,68 @@
+@@ -7,10 +7,10 @@
+ import com.mojang.renderpearl.api.commands.CommandEncoder;
+ import com.mojang.blaze3d.systems.RenderSystem;
+ import net.minecraft.client.Minecraft;
+-import net.minecraft.client.renderer.texture.AbstractTexture;
+ import com.mojang.renderpearl.api.textures.FilterMode;
+ import com.mojang.renderpearl.api.textures.GpuTexture;
+-import com.mojang.renderpearl.api.textures.GpuTextureView;
++import net.minecraft.client.renderer.texture.ExternalTextureProvider;
++import net.minecraft.client.renderer.texture.TextureResources;
+ import net.minecraft.resources.Identifier;
+ import org.joml.Vector4f;
+ 
+@@ -37,12 +37,12 @@
+ 		this.name = name;
+ 		this.width = width;
+ 		this.height = height;
+-		target = new TextureTarget("Nitrogenium film", width, height, true, GpuFormat.RGBA8_UNORM);
++		target = new TextureTarget("Nitrogenium film", width, height, GpuFormat.RGBA8_UNORM, Minecraft.getInstance().gameRenderer.mainRenderTarget().getDepthTexture().getFormat());
+ 		GpuTexture color = target.getColorTexture();
+ 		for (int i = 0; i < WAYS; i++) {
+ 			back[i] = RenderSystem.getDevice().createBuffer(() -> "nitrogenium film", GpuBuffer.USAGE_MAP_READ | GpuBuffer.USAGE_COPY_DST, (long) width * height * color.getFormat().blockSize());
+ 		}
+-		Minecraft.getInstance().getTextureManager().register(name, new Shown(color, target.getColorTextureView()));
++		Minecraft.getInstance().getTextureManager().registerProvider(name, new ExternalTextureProvider(new TextureResources(color, target.getColorTextureView(), RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR))));
+ 	}
+ 
+ 	public RenderTarget target() {
+@@ -96,7 +96,8 @@
+ 		int at = i;
+ 		busy[at] = true;
+ 		CommandEncoder encoder = RenderSystem.getDevice().createCommandEncoder();
+-		encoder.copyTextureToBuffer(target.getColorTexture(), back[at], 0L, () -> {
++		encoder.copyTextureToBuffer(target.getColorTexture(), back[at], 0L, 0);
++		RenderSystem.queueFencedTask(() -> {
+ 			if (!closed) {
+ 				try (var view = back[at].map(true, false)) {
+ 					then.accept(view.data());
+@@ -104,7 +105,7 @@
+ 			}
+ 			busy[at] = false;
+ 			if (closed) back[at].close();
+-		}, 0);
++		});
+ 	}
+ 
+ 	@Override
+@@ -115,20 +116,5 @@
+ 		target.destroyBuffers();
+ 		for (int i = 0; i < WAYS; i++) if (!busy[i]) back[i].close();
+ 	}
+-
+-	/** For the interface; the picture itself belongs to the canvas. */
+-	private static final class Shown extends AbstractTexture {
+-		private Shown(GpuTexture t, GpuTextureView v) {
+-			texture = t;
+-			textureView = v;
+-			sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
+-		}
+-
+-		@Override
+-		public void close() {
+-			texture = null;
+-			textureView = null;
+-		}
+-	}
+ }
+ 

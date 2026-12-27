@@ -16,7 +16,7 @@
  			original.call(renderer, counter);
  		} else if (minecraft.level != null) {
  			minecraft.level.pollLightUpdates();
-@@ -79,15 +79,15 @@
+@@ -81,19 +81,19 @@
  
  	/** Built-in shaders: sky and shadows right before the world, beams of light right after it, before the hand. */
  	@WrapOperation(method = "renderLevel", at = @At(value = "INVOKE",
@@ -33,5 +33,10 @@
 -		original.call(renderer, allocator, counter, outline, camera, modelView, fog, light ? new Vector4f(0f, 0f, 0f, 0f) : fogColor, thickFog, sections);
 +		original.call(renderer, allocator, counter, outline, camera, modelView, fog, light ? new Vector4f(0f, 0f, 0f, 0f) : fogColor, thickFog);
  		if (light) Lighting.worldDone();
- 		nitrogenium$projection = null;
- 		Matrix4f[] scratch = NITROGENIUM$MATRICES;
+ 		if (nitrogenium$projection != null) {
+ 			NITROGENIUM$SEEN[0] = camera.viewRotationMatrix;
+-			NITROGENIUM$SEEN[1] = nitrogenium$projection;
++			NITROGENIUM$SEEN[1] = dev.nitrogenium.compat.DepthConvention.classic(nitrogenium$projection, new Matrix4f());
+ 			dev.nitrogenium.egg.Cuprum.afterWorld(minecraft, NITROGENIUM$SEEN);
+ 			NITROGENIUM$SEEN[0] = NITROGENIUM$SEEN[1] = null;
+ 		}

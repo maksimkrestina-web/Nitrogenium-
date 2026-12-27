@@ -1,0 +1,42 @@
+@@ -9,7 +9,6 @@
+ import dev.nitrogenium.util.Ui;
+ import net.minecraft.client.gui.GuiGraphics;
+ import net.minecraft.client.gui.screens.Screen;
+-import dev.nitrogenium.compat.input.MouseButtonEvent;
+ import net.minecraft.network.chat.Component;
+ 
+ import java.util.Random;
+@@ -154,9 +153,8 @@
+ 	}
+ 
+ 	@Override
+-	public boolean mouseClicked(MouseButtonEvent click, boolean doubled) {
+-		if (super.mouseClicked(click, doubled)) return true;
+-		double x = click.x(), y = click.y();
++	public boolean mouseClicked(double x, double y, int button) {
++		if (super.mouseClicked(x, y, button)) return true;
+ 		if (x < 8 + wide() && y >= 6 && y < 6 + row() * NAMES.length) {
+ 			chosen = (int) (y - 6) / row();
+ 			Lighting.hour = HOUR[chosen];
+@@ -171,16 +169,16 @@
+ 	}
+ 
+ 	@Override
+-	public boolean mouseDragged(MouseButtonEvent click, double dx, double dy) {
+-		if (held < 0) return super.mouseDragged(click, dx, dy);
+-		slide(click.x());
++	public boolean mouseDragged(double x, double y, int button, double dx, double dy) {
++		if (held < 0) return super.mouseDragged(x, y, button, dx, dy);
++		slide(x);
+ 		return true;
+ 	}
+ 
+ 	@Override
+-	public boolean mouseReleased(MouseButtonEvent click) {
++	public boolean mouseReleased(double x, double y, int button) {
+ 		held = -1;
+-		return super.mouseReleased(click);
++		return super.mouseReleased(x, y, button);
+ 	}
+ 
+ 	@Override

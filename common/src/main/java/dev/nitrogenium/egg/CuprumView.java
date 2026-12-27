@@ -19,6 +19,8 @@ import java.nio.ByteBuffer;
  */
 final class CuprumView {
 	private static final int NUMBERS = 64 + 6 * 16;
+	/** From a number in the depth buffer to its place between the near and the far end; where nothing is. */
+	private static final float DEPTH_TIMES = 2f, DEPTH_PLUS = -1f, DEPTH_NONE = 1f;
 	private static final Matrix4f SEEN = new Matrix4f(), BACK = new Matrix4f();
 	private static double camX, camY, camZ;
 	private static boolean ready, held, failed;
@@ -93,11 +95,11 @@ final class CuprumView {
 			b.position(64);
 			b.putFloat((float) (Cuprum.x - camX)).putFloat((float) (Cuprum.y - camY)).putFloat((float) (Cuprum.z - camZ)).putFloat(2.15f);
 			b.putFloat(Cuprum.shown()).putFloat(Cuprum.face()).putFloat((System.nanoTime() / 1_000_000L % 3_600_000L) / 1000f).putFloat(Cuprum.gone());
-			b.putFloat(w).putFloat(h).putFloat(2f).putFloat(-1f);
+			b.putFloat(w).putFloat(h).putFloat(DEPTH_TIMES).putFloat(DEPTH_PLUS);
 			Vector4f p = SEEN.transform(new Vector4f((float) (Cuprum.x - camX), (float) (Cuprum.y - camY) + 1.3f, (float) (Cuprum.z - camZ), 1f));
 			float light = p.w <= 0 ? 0f : Cuprum.light();
 			b.putFloat(p.x / p.w * 0.5f + 0.5f).putFloat(p.y / p.w * 0.5f + 0.5f).putFloat(light).putFloat(Math.max(1.1f, h / 1080f * 2.5f));
-			b.putFloat(1f).putFloat(Cuprum.shade()).putFloat(Cuprum.mirror()).putFloat((float) (Cuprum.water - camY));
+			b.putFloat(DEPTH_NONE).putFloat(Cuprum.shade()).putFloat(Cuprum.mirror()).putFloat((float) (Cuprum.water - camY));
 			b.putFloat(Cuprum.SUN.x).putFloat(Cuprum.SUN.y).putFloat(Cuprum.SUN.z).putFloat(0f).flip();
 			numbers.write(b);
 			try (Pass pass = Pass.into("cuprum", screen, false, null, false)) {

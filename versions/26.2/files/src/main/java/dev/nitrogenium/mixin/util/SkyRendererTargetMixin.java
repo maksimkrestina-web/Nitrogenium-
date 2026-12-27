@@ -19,6 +19,7 @@ public abstract class SkyRendererTargetMixin {
 			target = "Lnet/minecraft/client/renderer/SkyRenderer;renderTarget:Lcom/mojang/blaze3d/pipeline/RenderTarget;"))
 	private RenderTarget nitrogenium$scaledTarget(RenderTarget original) {
 		RenderTarget scaled = RenderScaler.override();
+		if (scaled == null) scaled = dev.nitrogenium.film.Film.target();
 		return scaled != null ? scaled : original;
 	}
 }

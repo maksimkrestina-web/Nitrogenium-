@@ -5,7 +5,7 @@
 -	private void nitrogenium$hideHandWhileZoomed(CameraRenderState camera, float partialTicks, Matrix4fc modelView, CallbackInfo ci) {
 +	private void nitrogenium$hideHandWhileZoomed(CameraRenderState camera, net.minecraft.client.renderer.state.level.PlayerRenderState player,
 +			com.mojang.renderpearl.api.textures.GpuTextureView target, CallbackInfo ci) {
- 		if (Zoom.hideHand()) ci.cancel();
+ 		if (Zoom.hideHand() || dev.nitrogenium.film.Film.hidesHand()) ci.cancel();
  	}
  
  	/** Behind the open 3D map nothing of the world can be seen. What the game does besides drawing there goes on. */
@@ -32,10 +32,10 @@
  	@Inject(method = "renderLevel", at = @At("RETURN"))
 -	private void nitrogenium$endScaledWorld(DeltaTracker tickCounter, CallbackInfo ci) {
 +	private void nitrogenium$endScaledWorld(CallbackInfo ci) {
+ 		dev.nitrogenium.egg.Cuprum.afterHand();
  		RenderScaler.endWorld(minecraft);
- 		dev.nitrogenium.egg.Effect.draw(minecraft);
- 	}
-@@ -79,19 +80,19 @@
+ 		dev.nitrogenium.egg.Cuprum.draw();
+@@ -81,15 +82,15 @@
  
  	/** Built-in shaders: sky and shadows right before the world, beams of light right after it, before the hand. */
  	@WrapOperation(method = "renderLevel", at = @At(value = "INVOKE",
@@ -53,6 +53,10 @@
 -		original.call(renderer, allocator, counter, outline, camera, modelView, fog, light ? new Vector4f(0f, 0f, 0f, 0f) : fogColor, thickFog);
 +		original.call(renderer, allocator, outline, camera, fog, light ? new Vector4f(0f, 0f, 0f, 0f) : fogColor, thickFog, flag);
  		if (light) Lighting.worldDone();
+ 		if (nitrogenium$projection != null) {
+ 			NITROGENIUM$SEEN[0] = camera.viewRotationMatrix;
+@@ -99,7 +100,7 @@
+ 		}
  		nitrogenium$projection = null;
  		Matrix4f[] scratch = NITROGENIUM$MATRICES;
 -		scratch[0] = NITROGENIUM$MODEL_VIEW.set(modelView);
