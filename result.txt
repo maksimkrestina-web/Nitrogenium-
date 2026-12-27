@@ -1,0 +1,52 @@
+commit: a93c45ffe95938af8b12f803e5fee5482a36cc5f
+89:[07:03:47] [main/INFO] (Nitrogenium) [Nitrogenium] Environment: launcher=Desktop, android=false, arch=amd64, cores=4 (big 4), soc=AMD EPYC 9V74 80-Core Processor, heap=3996 MB, ram=15983 MB, renderer hint=OpenGL
+90:[07:03:47] [main/INFO] (Nitrogenium) [Nitrogenium] Worker threads: at most 3 of 4 cores (4 performance cores)
+95:[07:03:53] [Nitrogenium-Thermal/INFO] (Nitrogenium) [Nitrogenium] Temperature sensors: 0 readable
+96:[07:03:53] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Initialized
+100:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+150:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/build/classes/java/gametest:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/build/resources/gametest:/home/runner/.gradle/caches/fabric-loom/1.21.1/loom.mappings.1_21_1.layered+hash.2198-v2/mappings.jar:/home/runner/.gradle/cach
+166:[07:03:55] [Render thread/INFO] (Nitrogenium) [Nitrogenium] GL: renderer='llvmpipe (LLVM 20.1.2, 256 bits)', vendor='Mesa', version='4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5' -> backend=OpenGL, gpu=Unknown, workarounds: desktop OpenGL
+167:[07:03:55] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Garbage collector: G1 Young Generation, G1 Concurrent GC (beside the game), G1 Old Generation; heap up to 3996 MB; arguments: -XX:StartFlightRecording=filename=nitrogenium.jfr,settings=profile,dumponexit=true
+169:[07:03:55] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 442.1 ms (usually 0.0): tick 5.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 44.9, garbage collector 0.0, the rest 392.2
+190:java.lang.IllegalStateException: Failed to open OpenAL device
+227:[07:03:58] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 759.7 ms (usually 23.9): tick 2.8, world 0.0 (chunks 0.0, drawing them 0.0), swap 4.5, garbage collector 57.0, the rest 695.4
+228:[07:03:59] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 98.6 ms (usually 18.8): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 0.9, garbage collector 0.0, the rest 97.7
+229:[07:04:00] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 113.6 ms (usually 17.1): tick 0.4, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.2, garbage collector 0.0, the rest 112.0
+233:[07:04:01] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 67.0 ms (usually 18.8): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 7.6, garbage collector 0.0, the rest 59.4
+253:java.lang.IllegalStateException: Failed to open OpenAL device
+290:[07:04:03] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 58.8 ms (usually 17.6): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.0, garbage collector 0.0, the rest 57.8
+299:[07:04:06] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 382.0 ms (usually 18.0): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 3.0, garbage collector 0.0, the rest 379.0
+317:[07:04:21] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 796.1 ms (usually 165.8): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 19.0, garbage collector 14.0, the rest 763.1
+322:[07:04:23] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders on
+334:[07:04:40] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 775.5 ms (usually 249.8): tick 16.1, world 357.4 (chunks 3.2, drawing them 155.8), swap 7.8, garbage collector 12.0, the rest 382.1
+357:[07:06:12] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] palette-empty: off, gl error 0
+358:[07:06:25] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] surprise-0-5000: off, gl error 0
+359:[07:06:37] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] surprise-0-12600: off, gl error 0
+360:[07:06:48] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] surprise-0-18500: off, gl error 0
+361:[07:07:00] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] surprise-1-5000: off, gl error 0
+362:[07:07:12] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] surprise-1-12600: off, gl error 0
+363:[07:07:24] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] surprise-1-18500: off, gl error 0
+364:[07:07:36] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] surprise-2-5000: off, gl error 0
+365:[07:07:48] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] surprise-3-5000: off, gl error 0
+366:[07:07:49] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] code: NITRO1-0u0XoihwLeQp8v-TKrFEuyux_zgsDRteLZKiHy75_88v1Lv_MO7j_w
+371:[07:08:04] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] presets: off, gl error 0
+372:[07:08:05] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] files: Test preset  1.json, Test preset  1.png
+373:[07:08:10] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] try: off, gl error 0
+374:[07:08:20] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] back: false NEUTRAL
+387:[07:09:00] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] water-colour: off, gl error 0
+416:[07:09:23] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] called: chapter 5, now 7, age 213, seen 213, shown 0.9, light 0.0, gone 0.0, at -269.5 63.0 329.5
+434:[07:09:30] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] water: chapter 5, now 7, age 356, seen 356, shown 0.9, light 0.0, gone 0.0, at -269.5 63.0 329.5
+458:[07:09:40] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] mirror: off, gl error 1281
+471:[07:12:47] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] called: chapter 3, now 0, age 0, seen 0, shown 0.0, light 0.0, gone 0.0, at -269.5 63.0 329.5
+472:[07:12:48] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] shade: chapter 3, now 0, age 0, seen 0, shown 0.0, light 0.0, gone 0.0, at -269.5 63.0 329.5
+473:[07:12:55] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] shade: off, gl error 1281
+489:[07:13:26] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] film-screen: off, gl error 0
+494:[07:14:17] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] film 0: Готово: films/film-2026-12-27_07.13.28.mp4 (2.2 МБ), filmed false
+499:[07:14:44] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] film-screen-2: off, gl error 0
+501:[07:15:30] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] film 1: Готово: films/film-2026-12-27_07.14.45.mp4 (2.2 МБ), filmed true
+506:[07:15:52] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] player: (-269.5, 100.0, 370.5) SURVIVAL gui false scale 2.0
+507:[07:15:52] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] last: off, gl error 1281
+508:[07:15:53] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] end
+512:BUILD SUCCESSFUL in 12m 21s
+BUILD SUCCESSFUL in 1m 5s
+10 actionable tasks: 10 executed
