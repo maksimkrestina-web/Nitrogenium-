@@ -445,8 +445,8 @@ vec3 endSky(vec3 dir, float noise) {
     // the star
     float beat = 0.8 + 0.5 * nfNight.w;
     vec3 u = normalize(cross(heart, vec3(0.0, 1.0, 0.0))), v = cross(u, heart);
-    float turn = atan(dot(dir, v), dot(dir, u));
-    float needles = pow(max(0.0, noiseSlope(vec2(turn * 5.1 + 40.0, nfCamera.w * 0.25)).x), 3.0) + pow(max(0.0, noiseSlope(vec2(turn * 13.0 - 9.0, nfCamera.w * 0.4)).x), 3.0) * 0.6;
+    vec2 turn = normalize(vec2(dot(dir, u), dot(dir, v)) + 1e-6);
+    float needles = pow(noiseSlope(turn * 5.0 + vec2(40.0, nfCamera.w * 0.20)).x, 3.0) + pow(noiseSlope(turn * 13.0 + vec2(nfCamera.w * -0.31, 9.0)).x, 3.0) * 0.6;
     light += vec3(0.80, 0.93, 1.0) * beat * (0.00024 / (r * r + 0.000012) + exp(-r * 26.0) * 0.34 + needles * exp(-r * 17.0) * 0.55);
     return light;
 }

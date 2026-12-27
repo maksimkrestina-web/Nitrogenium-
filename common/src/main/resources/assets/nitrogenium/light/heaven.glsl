@@ -39,9 +39,10 @@ vec3 moon(vec3 dir) {
     int style = int(nfNight.x + 0.5);
     if (style == BLOOD) { // it stands before something brighter: a black disc in a burning wreath
         vec2 q = (floor(p * 6.0) + 0.5) / 6.0;
-        float r = length(q), a = atan(q.y, q.x);
+        float r = length(q);
+        vec2 a = q / r;
         if (r < 1.0) return vec3(0.0);
-        float flame = 0.55 + 0.9 * noiseSlope(vec2(a * 2.6 + 9.0, r * 1.3 - nfCamera.w * 0.10)).x * noiseSlope(vec2(a * 6.0 - 5.0, nfCamera.w * 0.07)).x;
+        float flame = 0.55 + 0.9 * noiseSlope(a * 2.6 + 9.0 - nfCamera.w * 0.05).x * noiseSlope(a * 6.0 + vec2(-5.0, nfCamera.w * 0.07)).x;
         return vec3(1.0, 0.16, 0.05) * nfNight.y * (0.95 * exp(-(r - 1.0) * 5.5) + 0.42 * flame * exp(-(r - 1.0) * 1.5)) * smoothstep(5.2, 2.5, r) + vec3(1.0, 0.62, 0.36) * 0.8 * step(r, 1.17);
     }
 #endif
