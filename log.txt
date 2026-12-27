@@ -1,0 +1,725 @@
+Picked up JAVA_TOOL_OPTIONS: -Dfabric.client.gametest.disableNetworkSynchronizer=true
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava
+> Task :deleteGameTestRunDir UP-TO-DATE
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig
+> Task :generateRemapClasspath
+> Task :generateDLIConfig
+> Task :configureLaunch
+> Task :downloadAssets
+> Task :configureClientLaunch
+> Task :processGametestResources
+> Task :gametestClasses
+
+> Task :runClientGameTest
+Picked up JAVA_TOOL_OPTIONS: -Dfabric.client.gametest.disableNetworkSynchronizer=true
+[0.373s][info][jfr,startup] Started recording 1. No limit specified, using maxsize=250MB as default.
+[0.373s][info][jfr,startup] 
+[0.373s][info][jfr,startup] Use jcmd 3122 JFR.dump name=1 to copy recording data to file.
+[13:28:12] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.1 with Fabric Loader 0.18.4
+[13:28:12] [main/INFO] (FabricLoader) Loading 57 mods:
+	- fabric-api 0.116.19+1.21.1
+	- fabric-api-base 0.4.42+6573ed8c19
+	- fabric-api-lookup-api-v1 1.6.72+7b3d111d19
+	- fabric-biome-api-v1 13.0.31+d527f9fd19
+	- fabric-block-api-v1 1.1.0+0bc3503219
+	- fabric-block-view-api-v2 1.0.11+ebb2264e19
+	- fabric-blockrenderlayer-v1 1.1.52+0af3f5a719
+	- fabric-client-tags-api-v1 1.2.1+1eb36c0719
+	- fabric-command-api-v1 1.2.49+f71b366f19
+	- fabric-command-api-v2 2.2.28+6ced4dd919
+	- fabric-commands-v0 0.2.66+df3654b319
+	- fabric-content-registries-v0 8.0.20+b559734419
+	- fabric-convention-tags-v1 2.1.7+7f945d5b19
+	- fabric-convention-tags-v2 2.12.0+c3656daa19
+	- fabric-crash-report-info-v1 0.2.29+0af3f5a719
+	- fabric-data-attachment-api-v1 1.4.8+5b36e0f719
+	- fabric-data-generation-api-v1 20.3.2+7439032a19
+	- fabric-dimensions-v1 4.0.1+65213ef819
+	- fabric-entity-events-v1 1.8.0+2b27e0a419
+	- fabric-events-interaction-v0 0.7.14+ba9dae0619
+	- fabric-game-rule-api-v1 1.0.53+6ced4dd919
+	- fabric-gametest-api-v1 2.0.6+6fc22b9919
+	- fabric-item-api-v1 11.3.1+467044f319
+	- fabric-item-group-api-v1 4.1.8+def88e3a19
+	- fabric-key-binding-api-v1 1.0.47+0af3f5a719
+	- fabric-keybindings-v0 0.2.45+df3654b319
+	- fabric-lifecycle-events-v1 2.6.0+0865547519
+	- fabric-loot-api-v2 3.0.16+3f89f5a519
+	- fabric-loot-api-v3 1.0.4+3f89f5a519
+	- fabric-message-api-v1 6.0.14+8aaf3aca19
+	- fabric-model-loading-api-v1 2.1.0+b4d813fc19
+	- fabric-networking-api-v1 4.3.1+d30f6a7919
+	- fabric-object-builder-api-v1 15.2.2+40875a9319
+	- fabric-particles-v1 4.0.2+6573ed8c19
+	- fabric-recipe-api-v1 5.0.16+2475392c19
+	- fabric-registry-sync-v0 5.3.2+e3eddc2119
+	- fabric-renderer-api-v1 3.4.1+b4d813fc19
+	- fabric-renderer-indigo 1.7.1+c705a49c19
+	- fabric-renderer-registries-v1 3.2.71+df3654b319
+	- fabric-rendering-data-attachment-v1 0.3.49+73761d2e19
+	- fabric-rendering-fluids-v1 3.1.6+1daea21519
+	- fabric-rendering-v0 1.1.74+df3654b319
+	- fabric-rendering-v1 5.2.1+f44c2eea19
+	- fabric-resource-conditions-api-v1 4.4.0+7439032a19
+	- fabric-resource-loader-v0 1.3.2+c57a902519
+	- fabric-screen-api-v1 2.0.26+639b4c0719
+	- fabric-screen-handler-api-v1 1.3.91+b559734419
+	- fabric-sound-api-v1 1.0.23+6573ed8c19
+	- fabric-tag-api-v1 1.3.1+1eb36c0719
+	- fabric-transfer-api-v1 5.4.5+9eaf054019
+	- fabric-transitive-access-wideners-v1 6.2.0+45b9699719
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.1
+	- mixinextras 0.5.0
+	- nitrogenium 3.0.0-alpha.12
+	- nitrogenium-gametest 1.0.0
+[13:28:12] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=CLIENT
+[13:28:13] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[13:28:13] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_17
+[13:28:13] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[13:28:13] [main/INFO] (Nitrogenium) [Nitrogenium] Environment: launcher=Desktop, android=false, arch=amd64, cores=4 (big 4), soc=Intel(R) Xeon(R) 6975P-C, heap=3926 MB, ram=15701 MB, renderer hint=OpenGL
+[13:28:13] [main/INFO] (Nitrogenium) [Nitrogenium] Worker threads: at most 3 of 4 cores (4 performance cores)
+[13:28:13] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[13:28:14] [Datafixer Bootstrap/INFO] (Minecraft) 226 Datafixer optimizations took 304 milliseconds
+[13:28:18] [Render thread/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[13:28:18] [Render thread/INFO] (Minecraft) Setting user: Player726
+[13:28:19] [Nitrogenium-Thermal/INFO] (Nitrogenium) [Nitrogenium] Temperature sensors: 0 readable
+[13:28:19] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Initialized
+[13:28:19] [Render thread/INFO] (Indigo) [Indigo] Registering Indigo renderer!
+[13:28:19] [Render thread/INFO] (Minecraft) Backend library: LWJGL version 3.3.3-snapshot
+[13:28:21] [Render thread/ERROR] (Minecraft) Error while loading the narrator
+com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+	at knot/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:69) ~[text2speech-1.17.9.jar:?]
+	at knot/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar:?]
+	at knot/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) [text2speech-1.17.9.jar:?]
+	at knot/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:19) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.client.Minecraft.<init>(Minecraft.java:675) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.client.main.Main.main(Main.java:239) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:514) [fabric-loader-0.18.4.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72) [fabric-loader-0.18.4.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) [fabric-loader-0.18.4.jar:?]
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86) [dev-launch-injector-0.2.1+build.8.jar:?]
+Caused by: java.lang.UnsatisfiedLinkError: Unable to load library 'flite':
+libflite.so: cannot open shared object file: No such file or directory
+libflite.so: cannot open shared object file: No such file or directory
+Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/build/classes/java/gametest:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/build/resources/gametest:/home/runner/.gradle/caches/fabric-loom/1.21.1/loom.mappings.1_21_1.layered+hash.2198-v2/mappings.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.9/c29635c8a7afa03d74b33c1884df8abb2b3f3dcc/asm-9.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.9/bf4fa6e66638851c1cd22c2caea0c3ee5d5f437/asm-analysis-9.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.9/db9165a3bf908ded6b08612d583a15d1d0c7bda0/asm-commons-9.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.9/f8de6eead6d24dd0f45bd065bbe112b2cda6ea21/asm-tree-9.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.9/42fdfc0508b43807c8078d6e82ecff2ce2112ae8/asm-util-9.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.github.llamalad7/mixinextras-fabric/0.5.0/91a83dfb7abd320f6236bd1fcf5c0ff143d59a13/mixinextras-fabric-0.5.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/dev-launch-injector/0.2.1+build.8/da8bef7e6e2f952da707f282bdb46882a0fce5e3/dev-launch-injector-0.2.1+build.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-log4j-util/1.0.2/ef0b3fb613356feb75a67d54f2fad6f03a006648/fabric-log4j-util-1.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/32.1.2-jre/5e64ec7e056456bef3a4bc4c6fdaef71e8ab6318/guava-32.1.2-jre.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/73.2/61ad4ef7f9131fcf6d25c34b817f90d6da06c9e9/icu4j-73.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.54/de8bc95660e1b2fe8793fd427a7a10dcec5b3ea7/authlib-6.0.54.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.3.10/d15b53a14cf20fdcaa98f731af5dda654452c010/brigadier-1.3.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/8.0.16/67d4de6d7f95d89bcf5862995fb854ebaec02a34/datafixerupper-8.0.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.2.7/24cb95ffb0e3433fd6e844c04e68009e504ca1c0/logging-1.2.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.17.9/3cad216e3a7f0c19b4b394388bc9ffc446f13b14/text2speech-1.17.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.16.0/4e3eb3d79888d76b54e28b350915b5dc3919c9de/commons-codec-1.16.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.15.1/f11560da189ab563a5c8e351941415430e9304ea/commons-io-2.15.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-logging/commons-logging/1.2/4bfc12adfe4842bf07b657f0369c4cb522955686/commons-logging-1.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.97.Final/f8f3d8644afa5e6e1a40a3a6aeb9d9aa970ecb4f/netty-buffer-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.97.Final/384ba4d75670befbedb45c4d3b497a93639c206d/netty-codec-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.1.97.Final/7cceacaf11df8dc63f23d0fb58e9d4640fc88404/netty-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.1.97.Final/abb86c6906bf512bf2b797a41cd7d2e8d3cd7c36/netty-handler-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.1.97.Final/cec8348108dc76c47cf87c669d514be52c922144/netty-resolver-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.1.97.Final/795da37ded759e862457a82d9d92c4d39ce8ecee/netty-transport-classes-epoll-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/5514744c588190ffda076b35a9b8c9f24946a960/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/54188f271e388e7f313aea995e82f58ce2cdb809/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.1.97.Final/d469d84265ab70095b01b40886cabdd433b6e664/netty-transport-native-unix-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.1.97.Final/f37380d23c9bb079bc702910833b2fd532c9abd0/netty-transport-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.12/c24946d46824bd528054bface3231d2ecb7e95e8/fastutil-8.5.12.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.14.0/28934d48aed814f11e4c584da55c49fa7032b31b/jna-platform-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.14.0/67bf3eaea4f0718cb376a181a629e5f88fa1c9dd/jna-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.26.0/659feffdd12280201c8aacb8f7be94f9a883c824/commons-compress-1.26.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.14.0/1ed471194b02f2c6cb734a0cd6f6f107c673afae/commons-lang3-3.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.13/e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada/httpclient-4.5.13.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.16/51cf043c87253c9f58b539c9f7e44c8894223850/httpcore-4.4.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.22.1/bea6fede6328fabafd7e68363161a7ea6605abd1/log4j-api-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.22.1/7183a25510a02ad00cc6a95d3b3d2a7d3c5a8dc4/log4j-core-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.22.1/d7e6693c2606cb7e7335047d7bb96dec52db5665/log4j-slf4j2-impl-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jcraft/jorbis/0.0.17/8872d22b293e8f5d7d56ff92be966e6dc28ebdc6/jorbis-0.0.17.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.5/22566d58af70ad3d72308bab63b8339906deb649/joml-1.10.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/a0db6c84a8becc8ca05f9dbfa985edc348a824c7/lwjgl-freetype-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/149070a5480900347071b7074779531f25a6e3dc/lwjgl-freetype-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/efa1eb78c5ccd840e9f329717109b5e892d72f8e/lwjgl-glfw-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/a03684c5e4b1b1dbbe0d29dbbdc27b985b6840f2/lwjgl-glfw-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/b543467b7ff3c6920539a88ee602d34098628be5/lwjgl-jemalloc-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/4f86728bf449b1dd61251c4e0ac01df1389cb51e/lwjgl-jemalloc-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/daada81ceb5fc0c291fbfdd4433cb8d9423577f2/lwjgl-openal-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/3037360cc4595079bea240af250b6d1a527e0905/lwjgl-openal-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/2f6b0147078396a58979125a4c947664e98293a/lwjgl-opengl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/62c70a4b00ca5391882b0f4b787c1588d24f1c86/lwjgl-opengl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/25dd6161988d7e65f71d5065c99902402ee32746/lwjgl-stb-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/fd1271ccd9d85eff2fa31f3fd543e02ccfaf5041/lwjgl-stb-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/82d755ca94b102e9ca77283b9e2dc46d1b15fbe5/lwjgl-tinyfd-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/d8d58daa0c3e5fd906fee96f5fddbcbc07cc308b/lwjgl-tinyfd-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/29589b5f87ed335a6c7e7ee6a5775f81f97ecb84/lwjgl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/1713758e3660ba66e1e954396fd18126038b33c0/lwjgl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lz4/lz4-java/1.8.0/4b986a99445e49ea5fbf5d149c4b63f6ed6c6780/lz4-java-1.8.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.9/7cf2726fdcfbc8610f9a71fb3ed639871f315340/slf4j-api-2.0.9.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-merged-fab101dcc6/1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2/minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-loader/0.18.4/dc4682125d5db647d6ce80a98b98945835adcd4b/fabric-loader-0.18.4.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-api-37f46004/0.116.19+1.21.1/fabric-api-37f46004-0.116.19+1.21.1.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-transfer-api-v1-37f46004/5.4.5+9eaf054019/fabric-transfer-api-v1-37f46004-5.4.5+9eaf054019.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-api-lookup-api-v1-37f46004/1.6.72+7b3d111d19/fabric-api-lookup-api-v1-37f46004-1.6.72+7b3d111d19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-blockrenderlayer-v1-37f46004/1.1.52+0af3f5a719/fabric-blockrenderlayer-v1-37f46004-1.1.52+0af3f5a719.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-client-tags-api-v1-37f46004/1.2.1+1eb36c0719/fabric-client-tags-api-v1-37f46004-1.2.1+1eb36c0719.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-command-api-v1-37f46004/1.2.49+f71b366f19/fabric-command-api-v1-37f46004-1.2.49+f71b366f19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-commands-v0-37f46004/0.2.66+df3654b319/fabric-commands-v0-37f46004-0.2.66+df3654b319.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-command-api-v2-37f46004/2.2.28+6ced4dd919/fabric-command-api-v2-37f46004-2.2.28+6ced4dd919.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-content-registries-v0-37f46004/8.0.20+b559734419/fabric-content-registries-v0-37f46004-8.0.20+b559734419.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-data-generation-api-v1-37f46004/20.3.2+7439032a19/fabric-data-generation-api-v1-37f46004-20.3.2+7439032a19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-convention-tags-v1-37f46004/2.1.7+7f945d5b19/fabric-convention-tags-v1-37f46004-2.1.7+7f945d5b19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-convention-tags-v2-37f46004/2.12.0+c3656daa19/fabric-convention-tags-v2-37f46004-2.12.0+c3656daa19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-data-attachment-api-v1-37f46004/1.4.8+5b36e0f719/fabric-data-attachment-api-v1-37f46004-1.4.8+5b36e0f719.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-entity-events-v1-37f46004/1.8.0+2b27e0a419/fabric-entity-events-v1-37f46004-1.8.0+2b27e0a419.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-events-interaction-v0-37f46004/0.7.14+ba9dae0619/fabric-events-interaction-v0-37f46004-0.7.14+ba9dae0619.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-gametest-api-v1-37f46004/2.0.6+6fc22b9919/fabric-gametest-api-v1-37f46004-2.0.6+6fc22b9919.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-item-api-v1-37f46004/11.3.1+467044f319/fabric-item-api-v1-37f46004-11.3.1+467044f319.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-item-group-api-v1-37f46004/4.1.8+def88e3a19/fabric-item-group-api-v1-37f46004-4.1.8+def88e3a19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-lifecycle-events-v1-37f46004/2.6.0+0865547519/fabric-lifecycle-events-v1-37f46004-2.6.0+0865547519.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-loot-api-v2-37f46004/3.0.16+3f89f5a519/fabric-loot-api-v2-37f46004-3.0.16+3f89f5a519.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-loot-api-v3-37f46004/1.0.4+3f89f5a519/fabric-loot-api-v3-37f46004-1.0.4+3f89f5a519.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-message-api-v1-37f46004/6.0.14+8aaf3aca19/fabric-message-api-v1-37f46004-6.0.14+8aaf3aca19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-model-loading-api-v1-37f46004/2.1.0+b4d813fc19/fabric-model-loading-api-v1-37f46004-2.1.0+b4d813fc19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-recipe-api-v1-37f46004/5.0.16+2475392c19/fabric-recipe-api-v1-37f46004-5.0.16+2475392c19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-screen-handler-api-v1-37f46004/1.3.91+b559734419/fabric-screen-handler-api-v1-37f46004-1.3.91+b559734419.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-registry-sync-v0-37f46004/5.3.2+e3eddc2119/fabric-registry-sync-v0-37f46004-5.3.2+e3eddc2119.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-networking-api-v1-37f46004/4.3.1+d30f6a7919/fabric-networking-api-v1-37f46004-4.3.1+d30f6a7919.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-object-builder-api-v1-37f46004/15.2.2+40875a9319/fabric-object-builder-api-v1-37f46004-15.2.2+40875a9319.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-particles-v1-37f46004/4.0.2+6573ed8c19/fabric-particles-v1-37f46004-4.0.2+6573ed8c19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-renderer-indigo-37f46004/1.7.1+c705a49c19/fabric-renderer-indigo-37f46004-1.7.1+c705a49c19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-renderer-api-v1-37f46004/3.4.1+b4d813fc19/fabric-renderer-api-v1-37f46004-3.4.1+b4d813fc19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-rendering-fluids-v1-37f46004/3.1.6+1daea21519/fabric-rendering-fluids-v1-37f46004-3.1.6+1daea21519.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-renderer-registries-v1-37f46004/3.2.71+df3654b319/fabric-renderer-registries-v1-37f46004-3.2.71+df3654b319.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-rendering-v0-37f46004/1.1.74+df3654b319/fabric-rendering-v0-37f46004-1.1.74+df3654b319.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-rendering-v1-37f46004/5.2.1+f44c2eea19/fabric-rendering-v1-37f46004-5.2.1+f44c2eea19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-screen-api-v1-37f46004/2.0.26+639b4c0719/fabric-screen-api-v1-37f46004-2.0.26+639b4c0719.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-tag-api-v1-37f46004/1.3.1+1eb36c0719/fabric-tag-api-v1-37f46004-1.3.1+1eb36c0719.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-api-base-37f46004/0.4.42+6573ed8c19/fabric-api-base-37f46004-0.4.42+6573ed8c19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-biome-api-v1-37f46004/13.0.31+d527f9fd19/fabric-biome-api-v1-37f46004-13.0.31+d527f9fd19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-block-api-v1-37f46004/1.1.0+0bc3503219/fabric-block-api-v1-37f46004-1.1.0+0bc3503219.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-rendering-data-attachment-v1-37f46004/0.3.49+73761d2e19/fabric-rendering-data-attachment-v1-37f46004-0.3.49+73761d2e19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-block-view-api-v2-37f46004/1.0.11+ebb2264e19/fabric-block-view-api-v2-37f46004-1.0.11+ebb2264e19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-crash-report-info-v1-37f46004/0.2.29+0af3f5a719/fabric-crash-report-info-v1-37f46004-0.2.29+0af3f5a719.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-dimensions-v1-37f46004/4.0.1+65213ef819/fabric-dimensions-v1-37f46004-4.0.1+65213ef819.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-game-rule-api-v1-37f46004/1.0.53+6ced4dd919/fabric-game-rule-api-v1-37f46004-1.0.53+6ced4dd919.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-keybindings-v0-37f46004/0.2.45+df3654b319/fabric-keybindings-v0-37f46004-0.2.45+df3654b319.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-key-binding-api-v1-37f46004/1.0.47+0af3f5a719/fabric-key-binding-api-v1-37f46004-1.0.47+0af3f5a719.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-resource-conditions-api-v1-37f46004/4.4.0+7439032a19/fabric-resource-conditions-api-v1-37f46004-4.4.0+7439032a19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-resource-loader-v0-37f46004/1.3.2+c57a902519/fabric-resource-loader-v0-37f46004-1.3.2+c57a902519.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-sound-api-v1-37f46004/1.0.23+6573ed8c19/fabric-sound-api-v1-37f46004-1.0.23+6573ed8c19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-transitive-access-wideners-v1-37f46004/6.2.0+45b9699719/fabric-transitive-access-wideners-v1-37f46004-6.2.0+45b9699719.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/build/classes/java/main:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/build/resources/main)
+	at knot/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:325) ~[jna-5.14.0.jar:?]
+	at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar:?]
+	at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar:?]
+	at knot/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar:?]
+	... 9 more
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at knot/com.sun.jna.Native.open(Native Method) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:213) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar:?]
+		at knot/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar:?]
+		at knot/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar:?]
+		at knot/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) [text2speech-1.17.9.jar:?]
+		at knot/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:19) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+		at knot/net.minecraft.client.Minecraft.<init>(Minecraft.java:675) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+		at knot/net.minecraft.client.main.Main.main(Main.java:239) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+		at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:514) [fabric-loader-0.18.4.jar:?]
+		at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72) [fabric-loader-0.18.4.jar:?]
+		at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) [fabric-loader-0.18.4.jar:?]
+		at net.fabricmc.devlaunchinjector.Main.main(Main.java:86) [dev-launch-injector-0.2.1+build.8.jar:?]
+	Suppressed: java.lang.UnsatisfiedLinkError: libflite.so: cannot open shared object file: No such file or directory
+		at knot/com.sun.jna.Native.open(Native Method) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:226) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar:?]
+		at knot/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar:?]
+		at knot/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar:?]
+		at knot/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) [text2speech-1.17.9.jar:?]
+		at knot/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:19) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+		at knot/net.minecraft.client.Minecraft.<init>(Minecraft.java:675) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+		at knot/net.minecraft.client.main.Main.main(Main.java:239) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+		at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:514) [fabric-loader-0.18.4.jar:?]
+		at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72) [fabric-loader-0.18.4.jar:?]
+		at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) [fabric-loader-0.18.4.jar:?]
+		at net.fabricmc.devlaunchinjector.Main.main(Main.java:86) [dev-launch-injector-0.2.1+build.8.jar:?]
+	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/build/classes/java/gametest:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/build/resources/gametest:/home/runner/.gradle/caches/fabric-loom/1.21.1/loom.mappings.1_21_1.layered+hash.2198-v2/mappings.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm/9.9/c29635c8a7afa03d74b33c1884df8abb2b3f3dcc/asm-9.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-analysis/9.9/bf4fa6e66638851c1cd22c2caea0c3ee5d5f437/asm-analysis-9.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-commons/9.9/db9165a3bf908ded6b08612d583a15d1d0c7bda0/asm-commons-9.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-tree/9.9/f8de6eead6d24dd0f45bd065bbe112b2cda6ea21/asm-tree-9.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.ow2.asm/asm-util/9.9/42fdfc0508b43807c8078d6e82ecff2ce2112ae8/asm-util-9.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.github.llamalad7/mixinextras-fabric/0.5.0/91a83dfb7abd320f6236bd1fcf5c0ff143d59a13/mixinextras-fabric-0.5.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/dev-launch-injector/0.2.1+build.8/da8bef7e6e2f952da707f282bdb46882a0fce5e3/dev-launch-injector-0.2.1+build.8.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-log4j-util/1.0.2/ef0b3fb613356feb75a67d54f2fad6f03a006648/fabric-log4j-util-1.0.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.github.oshi/oshi-core/6.4.10/b1d8ab82d11d92fd639b56d639f8f46f739dd5fa/oshi-core-6.4.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.code.gson/gson/2.10.1/b3add478d4382b78ea20b1671390a858002feb6c/gson-2.10.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/failureaccess/1.0.1/1dcf1de382a0bf95a3d8b0849546c88bac1292c9/failureaccess-1.0.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.google.guava/guava/32.1.2-jre/5e64ec7e056456bef3a4bc4c6fdaef71e8ab6318/guava-32.1.2-jre.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.ibm.icu/icu4j/73.2/61ad4ef7f9131fcf6d25c34b817f90d6da06c9e9/icu4j-73.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/authlib/6.0.54/de8bc95660e1b2fe8793fd427a7a10dcec5b3ea7/authlib-6.0.54.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/blocklist/1.0.10/5c685c5ffa94c4cd39496c7184c1d122e515ecef/blocklist-1.0.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/brigadier/1.3.10/d15b53a14cf20fdcaa98f731af5dda654452c010/brigadier-1.3.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/datafixerupper/8.0.16/67d4de6d7f95d89bcf5862995fb854ebaec02a34/datafixerupper-8.0.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/logging/1.2.7/24cb95ffb0e3433fd6e844c04e68009e504ca1c0/logging-1.2.7.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/patchy/2.2.10/da05971b07cbb379d002cf7eaec6a2048211fefc/patchy-2.2.10.jar:/home/runner/.gradle/caches/modules-2/files-2.1/com.mojang/text2speech/1.17.9/3cad216e3a7f0c19b4b394388bc9ffc446f13b14/text2speech-1.17.9.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-codec/commons-codec/1.16.0/4e3eb3d79888d76b54e28b350915b5dc3919c9de/commons-codec-1.16.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-io/commons-io/2.15.1/f11560da189ab563a5c8e351941415430e9304ea/commons-io-2.15.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/commons-logging/commons-logging/1.2/4bfc12adfe4842bf07b657f0369c4cb522955686/commons-logging-1.2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-buffer/4.1.97.Final/f8f3d8644afa5e6e1a40a3a6aeb9d9aa970ecb4f/netty-buffer-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-codec/4.1.97.Final/384ba4d75670befbedb45c4d3b497a93639c206d/netty-codec-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-common/4.1.97.Final/7cceacaf11df8dc63f23d0fb58e9d4640fc88404/netty-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-handler/4.1.97.Final/abb86c6906bf512bf2b797a41cd7d2e8d3cd7c36/netty-handler-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-resolver/4.1.97.Final/cec8348108dc76c47cf87c669d514be52c922144/netty-resolver-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-classes-epoll/4.1.97.Final/795da37ded759e862457a82d9d92c4d39ce8ecee/netty-transport-classes-epoll-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/5514744c588190ffda076b35a9b8c9f24946a960/netty-transport-native-epoll-4.1.97.Final-linux-aarch_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-epoll/4.1.97.Final/54188f271e388e7f313aea995e82f58ce2cdb809/netty-transport-native-epoll-4.1.97.Final-linux-x86_64.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport-native-unix-common/4.1.97.Final/d469d84265ab70095b01b40886cabdd433b6e664/netty-transport-native-unix-common-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/io.netty/netty-transport/4.1.97.Final/f37380d23c9bb079bc702910833b2fd532c9abd0/netty-transport-4.1.97.Final.jar:/home/runner/.gradle/caches/modules-2/files-2.1/it.unimi.dsi/fastutil/8.5.12/c24946d46824bd528054bface3231d2ecb7e95e8/fastutil-8.5.12.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna-platform/5.14.0/28934d48aed814f11e4c584da55c49fa7032b31b/jna-platform-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.java.dev.jna/jna/5.14.0/67bf3eaea4f0718cb376a181a629e5f88fa1c9dd/jna-5.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.sf.jopt-simple/jopt-simple/5.0.4/4fdac2fbe92dfad86aa6e9301736f6b4342a3f5c/jopt-simple-5.0.4.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-compress/1.26.0/659feffdd12280201c8aacb8f7be94f9a883c824/commons-compress-1.26.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.commons/commons-lang3/3.14.0/1ed471194b02f2c6cb734a0cd6f6f107c673afae/commons-lang3-3.14.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpclient/4.5.13/e5f6cae5ca7ecaac1ec2827a9e2d65ae2869cada/httpclient-4.5.13.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.httpcomponents/httpcore/4.4.16/51cf043c87253c9f58b539c9f7e44c8894223850/httpcore-4.4.16.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-api/2.22.1/bea6fede6328fabafd7e68363161a7ea6605abd1/log4j-api-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-core/2.22.1/7183a25510a02ad00cc6a95d3b3d2a7d3c5a8dc4/log4j-core-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.apache.logging.log4j/log4j-slf4j2-impl/2.22.1/d7e6693c2606cb7e7335047d7bb96dec52db5665/log4j-slf4j2-impl-2.22.1.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.jcraft/jorbis/0.0.17/8872d22b293e8f5d7d56ff92be966e6dc28ebdc6/jorbis-0.0.17.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.joml/joml/1.10.5/22566d58af70ad3d72308bab63b8339906deb649/joml-1.10.5.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/a0db6c84a8becc8ca05f9dbfa985edc348a824c7/lwjgl-freetype-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-freetype/3.3.3/149070a5480900347071b7074779531f25a6e3dc/lwjgl-freetype-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/efa1eb78c5ccd840e9f329717109b5e892d72f8e/lwjgl-glfw-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-glfw/3.3.3/a03684c5e4b1b1dbbe0d29dbbdc27b985b6840f2/lwjgl-glfw-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/b543467b7ff3c6920539a88ee602d34098628be5/lwjgl-jemalloc-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-jemalloc/3.3.3/4f86728bf449b1dd61251c4e0ac01df1389cb51e/lwjgl-jemalloc-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/daada81ceb5fc0c291fbfdd4433cb8d9423577f2/lwjgl-openal-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-openal/3.3.3/3037360cc4595079bea240af250b6d1a527e0905/lwjgl-openal-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/2f6b0147078396a58979125a4c947664e98293a/lwjgl-opengl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-opengl/3.3.3/62c70a4b00ca5391882b0f4b787c1588d24f1c86/lwjgl-opengl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/25dd6161988d7e65f71d5065c99902402ee32746/lwjgl-stb-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-stb/3.3.3/fd1271ccd9d85eff2fa31f3fd543e02ccfaf5041/lwjgl-stb-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/82d755ca94b102e9ca77283b9e2dc46d1b15fbe5/lwjgl-tinyfd-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl-tinyfd/3.3.3/d8d58daa0c3e5fd906fee96f5fddbcbc07cc308b/lwjgl-tinyfd-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/29589b5f87ed335a6c7e7ee6a5775f81f97ecb84/lwjgl-3.3.3.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lwjgl/lwjgl/3.3.3/1713758e3660ba66e1e954396fd18126038b33c0/lwjgl-3.3.3-natives-linux.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.lz4/lz4-java/1.8.0/4b986a99445e49ea5fbf5d149c4b63f6ed6c6780/lz4-java-1.8.0.jar:/home/runner/.gradle/caches/modules-2/files-2.1/org.slf4j/slf4j-api/2.0.9/7cf2726fdcfbc8610f9a71fb3ed639871f315340/slf4j-api-2.0.9.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/minecraftMaven/net/minecraft/minecraft-merged-fab101dcc6/1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2/minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-loader/0.18.4/dc4682125d5db647d6ce80a98b98945835adcd4b/fabric-loader-0.18.4.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-api-37f46004/0.116.19+1.21.1/fabric-api-37f46004-0.116.19+1.21.1.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-transfer-api-v1-37f46004/5.4.5+9eaf054019/fabric-transfer-api-v1-37f46004-5.4.5+9eaf054019.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-api-lookup-api-v1-37f46004/1.6.72+7b3d111d19/fabric-api-lookup-api-v1-37f46004-1.6.72+7b3d111d19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-blockrenderlayer-v1-37f46004/1.1.52+0af3f5a719/fabric-blockrenderlayer-v1-37f46004-1.1.52+0af3f5a719.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-client-tags-api-v1-37f46004/1.2.1+1eb36c0719/fabric-client-tags-api-v1-37f46004-1.2.1+1eb36c0719.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-command-api-v1-37f46004/1.2.49+f71b366f19/fabric-command-api-v1-37f46004-1.2.49+f71b366f19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-commands-v0-37f46004/0.2.66+df3654b319/fabric-commands-v0-37f46004-0.2.66+df3654b319.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-command-api-v2-37f46004/2.2.28+6ced4dd919/fabric-command-api-v2-37f46004-2.2.28+6ced4dd919.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-content-registries-v0-37f46004/8.0.20+b559734419/fabric-content-registries-v0-37f46004-8.0.20+b559734419.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-data-generation-api-v1-37f46004/20.3.2+7439032a19/fabric-data-generation-api-v1-37f46004-20.3.2+7439032a19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-convention-tags-v1-37f46004/2.1.7+7f945d5b19/fabric-convention-tags-v1-37f46004-2.1.7+7f945d5b19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-convention-tags-v2-37f46004/2.12.0+c3656daa19/fabric-convention-tags-v2-37f46004-2.12.0+c3656daa19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-data-attachment-api-v1-37f46004/1.4.8+5b36e0f719/fabric-data-attachment-api-v1-37f46004-1.4.8+5b36e0f719.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-entity-events-v1-37f46004/1.8.0+2b27e0a419/fabric-entity-events-v1-37f46004-1.8.0+2b27e0a419.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-events-interaction-v0-37f46004/0.7.14+ba9dae0619/fabric-events-interaction-v0-37f46004-0.7.14+ba9dae0619.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-gametest-api-v1-37f46004/2.0.6+6fc22b9919/fabric-gametest-api-v1-37f46004-2.0.6+6fc22b9919.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-item-api-v1-37f46004/11.3.1+467044f319/fabric-item-api-v1-37f46004-11.3.1+467044f319.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-item-group-api-v1-37f46004/4.1.8+def88e3a19/fabric-item-group-api-v1-37f46004-4.1.8+def88e3a19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-lifecycle-events-v1-37f46004/2.6.0+0865547519/fabric-lifecycle-events-v1-37f46004-2.6.0+0865547519.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-loot-api-v2-37f46004/3.0.16+3f89f5a519/fabric-loot-api-v2-37f46004-3.0.16+3f89f5a519.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-loot-api-v3-37f46004/1.0.4+3f89f5a519/fabric-loot-api-v3-37f46004-1.0.4+3f89f5a519.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-message-api-v1-37f46004/6.0.14+8aaf3aca19/fabric-message-api-v1-37f46004-6.0.14+8aaf3aca19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-model-loading-api-v1-37f46004/2.1.0+b4d813fc19/fabric-model-loading-api-v1-37f46004-2.1.0+b4d813fc19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-recipe-api-v1-37f46004/5.0.16+2475392c19/fabric-recipe-api-v1-37f46004-5.0.16+2475392c19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-screen-handler-api-v1-37f46004/1.3.91+b559734419/fabric-screen-handler-api-v1-37f46004-1.3.91+b559734419.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-registry-sync-v0-37f46004/5.3.2+e3eddc2119/fabric-registry-sync-v0-37f46004-5.3.2+e3eddc2119.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-networking-api-v1-37f46004/4.3.1+d30f6a7919/fabric-networking-api-v1-37f46004-4.3.1+d30f6a7919.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-object-builder-api-v1-37f46004/15.2.2+40875a9319/fabric-object-builder-api-v1-37f46004-15.2.2+40875a9319.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-particles-v1-37f46004/4.0.2+6573ed8c19/fabric-particles-v1-37f46004-4.0.2+6573ed8c19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-renderer-indigo-37f46004/1.7.1+c705a49c19/fabric-renderer-indigo-37f46004-1.7.1+c705a49c19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-renderer-api-v1-37f46004/3.4.1+b4d813fc19/fabric-renderer-api-v1-37f46004-3.4.1+b4d813fc19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-rendering-fluids-v1-37f46004/3.1.6+1daea21519/fabric-rendering-fluids-v1-37f46004-3.1.6+1daea21519.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-renderer-registries-v1-37f46004/3.2.71+df3654b319/fabric-renderer-registries-v1-37f46004-3.2.71+df3654b319.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-rendering-v0-37f46004/1.1.74+df3654b319/fabric-rendering-v0-37f46004-1.1.74+df3654b319.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-rendering-v1-37f46004/5.2.1+f44c2eea19/fabric-rendering-v1-37f46004-5.2.1+f44c2eea19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-screen-api-v1-37f46004/2.0.26+639b4c0719/fabric-screen-api-v1-37f46004-2.0.26+639b4c0719.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-tag-api-v1-37f46004/1.3.1+1eb36c0719/fabric-tag-api-v1-37f46004-1.3.1+1eb36c0719.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-api-base-37f46004/0.4.42+6573ed8c19/fabric-api-base-37f46004-0.4.42+6573ed8c19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-biome-api-v1-37f46004/13.0.31+d527f9fd19/fabric-biome-api-v1-37f46004-13.0.31+d527f9fd19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-block-api-v1-37f46004/1.1.0+0bc3503219/fabric-block-api-v1-37f46004-1.1.0+0bc3503219.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-rendering-data-attachment-v1-37f46004/0.3.49+73761d2e19/fabric-rendering-data-attachment-v1-37f46004-0.3.49+73761d2e19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-block-view-api-v2-37f46004/1.0.11+ebb2264e19/fabric-block-view-api-v2-37f46004-1.0.11+ebb2264e19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-crash-report-info-v1-37f46004/0.2.29+0af3f5a719/fabric-crash-report-info-v1-37f46004-0.2.29+0af3f5a719.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-dimensions-v1-37f46004/4.0.1+65213ef819/fabric-dimensions-v1-37f46004-4.0.1+65213ef819.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-game-rule-api-v1-37f46004/1.0.53+6ced4dd919/fabric-game-rule-api-v1-37f46004-1.0.53+6ced4dd919.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-keybindings-v0-37f46004/0.2.45+df3654b319/fabric-keybindings-v0-37f46004-0.2.45+df3654b319.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-key-binding-api-v1-37f46004/1.0.47+0af3f5a719/fabric-key-binding-api-v1-37f46004-1.0.47+0af3f5a719.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-resource-conditions-api-v1-37f46004/4.4.0+7439032a19/fabric-resource-conditions-api-v1-37f46004-4.4.0+7439032a19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-resource-loader-v0-37f46004/1.3.2+c57a902519/fabric-resource-loader-v0-37f46004-1.3.2+c57a902519.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-sound-api-v1-37f46004/1.0.23+6573ed8c19/fabric-sound-api-v1-37f46004-1.0.23+6573ed8c19.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/.gradle/loom-cache/remapped_mods/remapped/net/fabricmc/fabric-api/fabric-transitive-access-wideners-v1-37f46004/6.2.0+45b9699719/fabric-transitive-access-wideners-v1-37f46004-6.2.0+45b9699719.jar:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/build/classes/java/main:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/build/resources/main)
+		at knot/com.sun.jna.Native.extractFromResourcePath(Native.java:1141) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.loadLibrary(NativeLibrary.java:297) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:481) ~[jna-5.14.0.jar:?]
+		at knot/com.sun.jna.NativeLibrary.getInstance(NativeLibrary.java:423) ~[jna-5.14.0.jar:?]
+		at knot/com.mojang.text2speech.NarratorLinux$FliteLibrary.loadNative(NarratorLinux.java:67) ~[text2speech-1.17.9.jar:?]
+		at knot/com.mojang.text2speech.NarratorLinux.<init>(NarratorLinux.java:18) ~[text2speech-1.17.9.jar:?]
+		at knot/com.mojang.text2speech.Narrator.getNarrator(Narrator.java:41) [text2speech-1.17.9.jar:?]
+		at knot/net.minecraft.client.GameNarrator.<init>(GameNarrator.java:19) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+		at knot/net.minecraft.client.Minecraft.<init>(Minecraft.java:675) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+		at knot/net.minecraft.client.main.Main.main(Main.java:239) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+		at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:514) [fabric-loader-0.18.4.jar:?]
+		at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72) [fabric-loader-0.18.4.jar:?]
+		at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) [fabric-loader-0.18.4.jar:?]
+		at net.fabricmc.devlaunchinjector.Main.main(Main.java:86) [dev-launch-injector-0.2.1+build.8.jar:?]
+[13:28:21] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, fabric, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-blockrenderlayer-v1, fabric-client-tags-api-v1, fabric-command-api-v1, fabric-command-api-v2, fabric-commands-v0, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-item-group-api-v1, fabric-key-binding-api-v1, fabric-keybindings-v0, fabric-lifecycle-events-v1, fabric-loot-api-v2, fabric-loot-api-v3, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-renderer-registries-v1, fabric-rendering-data-attachment-v1, fabric-rendering-fluids-v1, fabric-rendering-v0, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-screen-api-v1, fabric-screen-handler-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, nitrogenium
+[13:28:21] [Render thread/INFO] (Nitrogenium) [Nitrogenium] GL: renderer='llvmpipe (LLVM 20.1.2, 256 bits)', vendor='Mesa', version='4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5' -> backend=OpenGL, gpu=Unknown, workarounds: desktop OpenGL
+[13:28:21] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Garbage collector: G1 Young Generation, G1 Concurrent GC (beside the game), G1 Old Generation; heap up to 3926 MB; arguments: -XX:StartFlightRecording=filename=nitrogenium.jfr,settings=profile,dumponexit=true
+[13:28:21] [Worker-Main-1/INFO] (Minecraft) Found unifont_all_no_pua-15.1.05.hex, loading
+[13:28:22] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 370.8 ms (usually 0.0): tick 4.8, world 0.0 (chunks 0.0, drawing them 0.0), swap 27.5, garbage collector 0.0, the rest 338.5
+[13:28:22] [Worker-Main-1/INFO] (Minecraft) Found unifont_jp_patch-15.1.05.hex, loading
+[13:28:23] [Render thread/WARN] (Minecraft) Missing sound for event: minecraft:item.goat_horn.play
+[13:28:23] [Render thread/WARN] (Minecraft) Missing sound for event: minecraft:entity.goat.screaming.horn_break
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+[13:28:23] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at knot/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:302) ~[minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/com.mojang.blaze3d.audio.Library.init(Library.java:154) ~[minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:116) ~[minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:106) ~[minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:128) ~[minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:42) ~[minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.packs.resources.SimplePreparableReloadListener.method_18790(SimplePreparableReloadListener.java:13) ~[minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at knot/net.minecraft.server.packs.resources.SimpleReloadInstance.method_18365(SimpleReloadInstance.java:69) ~[minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:121) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.client.Minecraft.runTick(Minecraft.java:1240) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.client.Minecraft.run(Minecraft.java:882) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.client.main.Main.main(Main.java:256) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:514) [fabric-loader-0.18.4.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72) [fabric-loader-0.18.4.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) [fabric-loader-0.18.4.jar:?]
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86) [dev-launch-injector-0.2.1+build.8.jar:?]
+[13:28:23] [Render thread/INFO] (Minecraft) Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[13:28:23] [Render thread/INFO] (Minecraft) Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[13:28:23] [Render thread/INFO] (Minecraft) Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[13:28:23] [Render thread/INFO] (Minecraft) Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[13:28:23] [Render thread/INFO] (Minecraft) Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[13:28:23] [Render thread/INFO] (Minecraft) Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[13:28:23] [Render thread/INFO] (Minecraft) Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[13:28:23] [Render thread/INFO] (Minecraft) Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[13:28:23] [Render thread/INFO] (Minecraft) Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[13:28:24] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[13:28:24] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[13:28:24] [Render thread/INFO] (Minecraft) Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[13:28:24] [Render thread/INFO] (Minecraft) Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[13:28:24] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[13:28:24] [Render thread/WARN] (Minecraft) Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[13:28:24] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 772.6 ms (usually 26.2): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 4.7, garbage collector 45.0, the rest 723.0
+[13:28:25] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 89.6 ms (usually 18.9): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 0.9, garbage collector 0.0, the rest 88.7
+[13:28:26] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 102.3 ms (usually 17.1): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.2, garbage collector 0.0, the rest 101.1
+[13:28:26] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, fabric, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-blockrenderlayer-v1, fabric-client-tags-api-v1, fabric-command-api-v1, fabric-command-api-v2, fabric-commands-v0, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-item-group-api-v1, fabric-key-binding-api-v1, fabric-keybindings-v0, fabric-lifecycle-events-v1, fabric-loot-api-v2, fabric-loot-api-v3, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-renderer-registries-v1, fabric-rendering-data-attachment-v1, fabric-rendering-fluids-v1, fabric-rendering-v0, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-screen-api-v1, fabric-screen-handler-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, nitrogenium
+[13:28:26] [Worker-Main-2/INFO] (Minecraft) Found unifont_all_no_pua-15.1.05.hex, loading
+[13:28:26] [Worker-Main-2/INFO] (Minecraft) Found unifont_jp_patch-15.1.05.hex, loading
+[13:28:27] [Render thread/WARN] (Minecraft) Missing sound for event: minecraft:item.goat_horn.play
+[13:28:27] [Render thread/WARN] (Minecraft) Missing sound for event: minecraft:entity.goat.screaming.horn_break
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+ALSA lib confmisc.c:855:(parse_card) cannot find card '0'
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_card_inum returned error: No such file or directory
+ALSA lib confmisc.c:422:(snd_func_concat) error evaluating strings
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_concat returned error: No such file or directory
+ALSA lib confmisc.c:1342:(snd_func_refer) error evaluating name
+ALSA lib conf.c:5208:(_snd_config_evaluate) function snd_func_refer returned error: No such file or directory
+ALSA lib conf.c:5731:(snd_config_expand) Evaluate error: No such file or directory
+ALSA lib pcm.c:2721:(snd_pcm_open_noupdate) Unknown PCM default
+[13:28:27] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+java.lang.IllegalStateException: Failed to open OpenAL device
+	at knot/com.mojang.blaze3d.audio.Library.openDeviceOrFallback(Library.java:302) ~[minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/com.mojang.blaze3d.audio.Library.init(Library.java:154) ~[minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.client.sounds.SoundEngine.loadLibrary(SoundEngine.java:116) ~[minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.client.sounds.SoundEngine.reload(SoundEngine.java:106) ~[minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:128) ~[minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.client.sounds.SoundManager.apply(SoundManager.java:42) ~[minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.packs.resources.SimplePreparableReloadListener.method_18790(SimplePreparableReloadListener.java:13) ~[minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at java.base/java.util.concurrent.CompletableFuture$UniAccept.tryFire(CompletableFuture.java:718) ~[?:?]
+	at java.base/java.util.concurrent.CompletableFuture$Completion.run(CompletableFuture.java:482) ~[?:?]
+	at knot/net.minecraft.server.packs.resources.SimpleReloadInstance.method_18365(SimpleReloadInstance.java:69) ~[minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:121) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.client.Minecraft.runTick(Minecraft.java:1240) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.client.Minecraft.run(Minecraft.java:882) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.client.main.Main.main(Main.java:256) [minecraft-merged-fab101dcc6-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(MinecraftGameProvider.java:514) [fabric-loader-0.18.4.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:72) [fabric-loader-0.18.4.jar:?]
+	at net.fabricmc.loader.impl.launch.knot.KnotClient.main(KnotClient.java:23) [fabric-loader-0.18.4.jar:?]
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86) [dev-launch-injector-0.2.1+build.8.jar:?]
+[13:28:27] [Render thread/INFO] (Minecraft) Created: 1024x512x4 minecraft:textures/atlas/blocks.png-atlas
+[13:28:27] [Render thread/INFO] (Minecraft) Created: 256x256x4 minecraft:textures/atlas/signs.png-atlas
+[13:28:27] [Render thread/INFO] (Minecraft) Created: 512x512x4 minecraft:textures/atlas/banner_patterns.png-atlas
+[13:28:27] [Render thread/INFO] (Minecraft) Created: 512x512x4 minecraft:textures/atlas/shield_patterns.png-atlas
+[13:28:27] [Render thread/INFO] (Minecraft) Created: 1024x1024x4 minecraft:textures/atlas/armor_trims.png-atlas
+[13:28:27] [Render thread/INFO] (Minecraft) Created: 256x256x4 minecraft:textures/atlas/chest.png-atlas
+[13:28:27] [Render thread/INFO] (Minecraft) Created: 128x64x4 minecraft:textures/atlas/decorated_pot.png-atlas
+[13:28:27] [Render thread/INFO] (Minecraft) Created: 512x256x4 minecraft:textures/atlas/beds.png-atlas
+[13:28:27] [Render thread/INFO] (Minecraft) Created: 512x256x4 minecraft:textures/atlas/shulker_boxes.png-atlas
+[13:28:27] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/particles.png-atlas
+[13:28:27] [Render thread/INFO] (Minecraft) Created: 512x256x0 minecraft:textures/atlas/paintings.png-atlas
+[13:28:27] [Render thread/INFO] (Minecraft) Created: 256x128x0 minecraft:textures/atlas/mob_effects.png-atlas
+[13:28:27] [Render thread/INFO] (Minecraft) Created: 64x64x0 minecraft:textures/atlas/map_decorations.png-atlas
+[13:28:27] [Render thread/INFO] (Minecraft) Created: 1024x512x0 minecraft:textures/atlas/gui.png-atlas
+[13:28:27] [Render thread/WARN] (Minecraft) Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[13:28:27] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 208.0 ms (usually 19.6): tick 0.4, world 0.0 (chunks 0.0, drawing them 0.0), swap 4.6, garbage collector 0.0, the rest 202.9
+[13:28:29] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 64.6 ms (usually 17.3): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.2, garbage collector 0.0, the rest 63.4
+[13:28:30] [Render thread/INFO] (Minecraft) Found new data pack fabric, loading it automatically
+[13:28:30] [Render thread/INFO] (Minecraft) Found new data pack fabric-convention-tags-v2, loading it automatically
+[13:28:30] [Render thread/INFO] (Minecraft) Found new data pack fabric-gametest-api-v1, loading it automatically
+[13:28:31] [Render thread/INFO] (Minecraft) Loaded 1290 recipes
+[13:28:31] [Render thread/INFO] (Minecraft) Loaded 1399 advancements
+[13:28:31] [Render thread/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 64 new biomes in 1.170 ms
+[13:28:31] [Server thread/INFO] (Minecraft) Starting integrated minecraft server version 1.21.1
+[13:28:31] [Server thread/INFO] (Minecraft) Generating keypair
+[13:28:31] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 176.6 ms (usually 18.2): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.0, garbage collector 0.0, the rest 175.6
+[13:28:32] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[13:28:32] [Render thread/INFO] (Minecraft) Подготовка области возрождения: 2%
+[13:28:32] [Render thread/INFO] (Minecraft) Time elapsed: 201 ms
+[13:28:32] [Server thread/INFO] (Minecraft) Changing simulation distance to 12, from 0
+[13:28:33] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 189.6 ms (usually 33.9): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 3.2, garbage collector 0.0, the rest 186.4
+[13:28:33] [Server thread/INFO] (Minecraft) Player726[local:E:8e8cd237] logged in with entity id 1 at (-4.5, -60.0, 3.5)
+[13:28:33] [Server thread/INFO] (Minecraft) Player726 присоединился к игре
+[13:28:33] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[13:28:34] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 223.9 ms (usually 68.9): tick 27.9, world 26.5 (chunks 1.1, drawing them 16.4), swap 2.1, garbage collector 0.0, the rest 167.4
+[13:28:34] [Server thread/INFO] (Minecraft) Установлено значение игрового правила doDaylightCycle: false
+[13:28:34] [Server thread/INFO] (Minecraft) Установлено значение игрового правила doWeatherCycle: false
+[13:28:34] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Установлено значение игрового правила doDaylightCycle: false]
+[13:28:34] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Установлено значение игрового правила doWeatherCycle: false]
+[13:28:34] [Server thread/INFO] (Minecraft) Установлено время: 6000
+[13:28:35] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Установлено время: 6000]
+[13:28:35] [Server thread/INFO] (Minecraft) Установлена ясная погода
+[13:28:35] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Установлена ясная погода]
+[13:28:35] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 476.9 ms (usually 45.5): tick 0.0, world 465.6 (chunks 0.4, drawing them 463.2), swap 0.9, garbage collector 33.0, the rest 0.0
+[13:28:35] [Server thread/INFO] (Minecraft) Заполнено 1025 блоков
+[13:28:35] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Заполнено 1025 блоков]
+[13:28:35] [Server thread/INFO] (Minecraft) Заполнено 780 блоков
+[13:28:35] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Заполнено 780 блоков]
+[13:28:35] [Server thread/INFO] (Minecraft) Заполнено 845 блоков
+[13:28:35] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Заполнено 845 блоков]
+[13:28:35] [Server thread/INFO] (Minecraft) Заполнено 1538 блоков
+[13:28:35] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Заполнено 1538 блоков]
+[13:28:35] [Server thread/INFO] (Minecraft) Заполнено 1980 блоков
+[13:28:35] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Заполнено 1980 блоков]
+[13:28:35] [Server thread/INFO] (Minecraft) Заполнено 867 блоков
+[13:28:35] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Заполнено 867 блоков]
+[13:28:35] [Server thread/INFO] (Minecraft) Заполнено 525 блоков
+[13:28:35] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Заполнено 525 блоков]
+[13:28:35] [Server thread/INFO] (Minecraft) Изменён блок в точке 5, -45, 5
+[13:28:35] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Изменён блок в точке 5, -45, 5]
+[13:28:35] [Server thread/INFO] (Minecraft) Изменён блок в точке 6, -45, 5
+[13:28:35] [Server thread/INFO] (Minecraft) Заполнено 21 блоков
+[13:28:35] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Изменён блок в точке 6, -45, 5]
+[13:28:35] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Заполнено 21 блоков]
+[13:28:35] [Server thread/INFO] (Minecraft) Заполнено 182 блоков
+[13:28:36] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Заполнено 182 блоков]
+[13:28:36] [Server thread/INFO] (Minecraft) Изменён блок в точке -20, -60, 31
+[13:28:36] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Изменён блок в точке -20, -60, 31]
+[13:28:36] [Server thread/INFO] (Minecraft) Сущность «Стойка для брони» создана
+[13:28:36] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Сущность «Стойка для брони» создана]
+[13:28:36] [Server thread/INFO] (Minecraft) Сущность «Стойка для брони» создана
+[13:28:36] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Сущность «Стойка для брони» создана]  ×2
+[13:28:36] [Server thread/INFO] (Minecraft) Сущность «Свинья» создана
+[13:28:36] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Сущность «Свинья» создана]
+[13:28:36] [Server thread/INFO] (Minecraft) Выдано 1 [Алмазная кирка] игроку Player726
+[13:28:36] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Выдано 1 [Алмазная кирка] игроку Player726]
+[13:28:36] [Server thread/INFO] (Minecraft) Player726 получил достижение «[Дресс-код]»
+[13:28:36] [Server thread/INFO] (Minecraft) Предмет в ячейке Player726 заменён на [Железный нагрудник]
+[13:28:36] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 Player726 получил достижение «[Дресс-код]»
+[13:28:36] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Предмет в ячейке Player726 заменён на [Железный нагрудник]]
+[13:28:36] [Render thread/INFO] (Minecraft) Loaded 10 advancements
+[13:28:36] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку -1.500000, -40.000000, -1.500000
+[13:28:36] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Player726 телепортирован в точку -1.500000, -40.000000, -1.500000]
+[13:28:39] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain spawn t=0s complete=false drawn=123 installed 503, dropped 0, making 1, waiting 0, finished 1+0, stirred false, searching false, missing 624, threads WAITING WAITING WAITING
+[13:28:44] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain spawn t=5s complete=true drawn=123 installed 587, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 624, threads WAITING WAITING WAITING
+[13:28:46] [Server thread/INFO] (Minecraft) Игровой процесс приостановлен
+[13:28:46] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Игровой процесс приостановлен]
+[13:28:46] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] companion mode false, iris false, shaders active false
+[13:28:46] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку -1.500000, -40.000000, -1.500000
+[13:28:46] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Player726 телепортирован в точку -1.500000, -40.000000, -1.500000]
+[13:28:47] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain AUTO 0 t=0s complete=true drawn=129 installed 621, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 624, threads WAITING WAITING WAITING
+[13:28:52] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain AUTO 0 t=5s complete=true drawn=123 installed 621, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 624, threads WAITING WAITING WAITING
+[13:28:53] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 50.9 ms (usually 15.4): tick 0.0, world 12.8 (chunks 0.0, drawing them 12.6), swap 0.9, garbage collector 0.0, the rest 37.2
+[13:28:53] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку 27.500000, -45.000000, 0.500000
+[13:28:53] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:28 [Server: Player726 телепортирован в точку 27.500000, -45.000000, 0.500000]
+[13:28:53] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain AUTO 1 t=0s complete=true drawn=16 installed 670, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 552, threads WAITING WAITING WAITING
+[13:28:58] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain AUTO 1 t=5s complete=true drawn=149 installed 670, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 552, threads WAITING WAITING WAITING
+[13:29:02] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] world drawn by AUTO: engine true, C: 149/9888 D: 10, 72k quads, 3+301 calls, 12/16 MB, +0, frame 8.52 ms
+[13:29:02] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку -1.500000, -40.000000, -1.500000
+[13:29:02] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 158.0 ms (usually 10.2): tick 0.3, world 144.8 (chunks 0.1, drawing them 144.5), swap 1.0, garbage collector 0.0, the rest 11.9
+[13:29:02] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:29 [Server: Player726 телепортирован в точку -1.500000, -40.000000, -1.500000]
+[13:29:03] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain REGIONS 0 t=0s complete=false drawn=123 installed 372, dropped 0, making 10, waiting 0, finished 10+0, stirred false, searching true, missing 837, threads WAITING WAITING WAITING
+[13:29:08] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain REGIONS 0 t=5s complete=true drawn=117 installed 383, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 557, threads WAITING WAITING WAITING
+[13:29:09] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 50.1 ms (usually 15.1): tick 0.0, world 12.6 (chunks 0.0, drawing them 12.4), swap 0.8, garbage collector 0.0, the rest 36.7
+[13:29:09] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку 27.500000, -45.000000, 0.500000
+[13:29:09] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:29 [Server: Player726 телепортирован в точку 27.500000, -45.000000, 0.500000]
+[13:29:09] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain REGIONS 1 t=0s complete=true drawn=16 installed 432, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 552, threads WAITING WAITING WAITING
+[13:29:14] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain REGIONS 1 t=5s complete=true drawn=145 installed 432, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 552, threads WAITING WAITING WAITING
+[13:29:18] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] world drawn by REGIONS: engine true, C: 145/9792 D: 10, 70k quads, 17+293 calls, 12/16 MB, +0, frame 8.43 ms
+[13:29:18] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 65.2 ms (usually 8.4): tick 0.0, world 63.5 (chunks 0.0, drawing them 0.4), swap 0.8, garbage collector 0.0, the rest 0.9
+[13:29:18] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку -1.500000, -40.000000, -1.500000
+[13:29:18] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:29 [Server: Player726 телепортирован в точку -1.500000, -40.000000, -1.500000]
+[13:29:19] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain VANILLA 0 t=0s complete=false drawn=30 the game's own
+[13:29:24] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain VANILLA 0 t=5s complete=true drawn=151 the game's own
+[13:29:25] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку 27.500000, -45.000000, 0.500000
+[13:29:25] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:29 [Server: Player726 телепортирован в точку 27.500000, -45.000000, 0.500000]
+[13:29:26] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain VANILLA 1 t=0s complete=false drawn=146 the game's own
+[13:29:31] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain VANILLA 1 t=5s complete=true drawn=164 the game's own
+[13:29:35] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] world drawn by VANILLA: engine false, null, frame 8.47 ms
+[13:29:35] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] place 0: difference to the game's own picture 2.5622%, region by region 2.5615%
+[13:29:35] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] place 1: difference to the game's own picture 0.0000%, region by region 0.0000%
+[13:29:35] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 100.2 ms (usually 13.9): tick 0.0, world 84.8 (chunks 1.0, drawing them 6.0), swap 0.9, garbage collector 0.0, the rest 14.5
+[13:29:35] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку -1.500000, -40.000000, -1.500000
+[13:29:35] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:29 [Server: Player726 телепортирован в точку -1.500000, -40.000000, -1.500000]
+[13:29:36] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain engine again t=0s complete=true drawn=123 installed 383, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 566, threads WAITING WAITING WAITING
+[13:29:41] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain engine again t=5s complete=true drawn=117 installed 383, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 557, threads WAITING WAITING WAITING
+[13:29:42] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 54.2 ms (usually 15.0): tick 0.0, world 15.8 (chunks 0.0, drawing them 15.6), swap 1.2, garbage collector 0.0, the rest 37.2
+[13:29:42] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] particle cap 500, 3000 adds in one tick: 648 live before, 0 created, 648 counted, 648 after the tick; animations off/on ok
+[13:29:43] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain leaves-fancy t=0s complete=true drawn=117 installed 383, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 557, threads WAITING WAITING WAITING
+[13:29:48] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain leaves-fancy t=5s complete=true drawn=117 installed 383, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 557, threads WAITING WAITING WAITING
+[13:29:49] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 52.3 ms (usually 15.0): tick 0.0, world 17.3 (chunks 0.0, drawing them 14.8), swap 3.0, garbage collector 0.0, the rest 31.9
+[13:29:49] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain leaves-off t=0s complete=false drawn=79 installed 622, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching true, missing 684, threads WAITING WAITING WAITING
+[13:29:54] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain leaves-off t=5s complete=true drawn=117 installed 766, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 672, threads WAITING WAITING WAITING
+[13:29:56] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain leaves-on t=0s complete=false drawn=100 installed 1081, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching true, missing 680, threads WAITING WAITING WAITING
+[13:30:01] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain leaves-on t=5s complete=true drawn=117 installed 1149, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 672, threads WAITING WAITING WAITING
+[13:30:02] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] leaves culling: 12565312 quads in view with, 12686912 without, image difference 0.30%
+[13:30:02] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain leaves-restore t=0s complete=true drawn=117 installed 1149, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 672, threads WAITING WAITING WAITING
+[13:30:07] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain leaves-restore t=5s complete=true drawn=117 installed 1149, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 672, threads WAITING WAITING WAITING
+[13:30:07] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку 27.500000, -45.000000, 0.500000
+[13:30:07] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:30 [Server: Player726 телепортирован в точку 27.500000, -45.000000, 0.500000]
+[13:30:10] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 101.6 ms (usually 9.9): tick 0.1, world 31.6 (chunks 0.0, drawing them 3.9), swap 0.8, garbage collector 0.0, the rest 69.0
+[13:30:10] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] render scale 50%: active 0.5, difference to native 18.82%, brightness native 112.6 / scaled 112.7
+[13:30:10] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] back to native: active 1.0, difference 0.0000%
+[13:30:13] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] zoom: held 4.0x, after scroll 4.88x, released 1.0x
+[13:30:13] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 88.7 ms (usually 8.5): tick 0.0, world 85.4 (chunks 0.1, drawing them 8.9), swap 0.8, garbage collector 0.0, the rest 2.6
+[13:30:15] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] free look: third person true, player yaw 60.0 -> 60.0, camera yaw 120.00001, first person after true
+[13:30:15] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 51.0 ms (usually 11.3): tick 0.2, world 3.9 (chunks 0.0, drawing them 3.7), swap 1.2, garbage collector 0.0, the rest 45.8
+[13:30:15] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[13:30:15] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[nitrogenium-test-1798378110091]'/minecraft:overworld
+[13:30:16] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[nitrogenium-test-1798378110091]'/minecraft:the_nether
+[13:30:16] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[nitrogenium-test-1798378110091]'/minecraft:the_end
+[13:30:23] [Render thread/INFO] (Minecraft) [System] [CHAT] ▶ 13:30 Base at 120 64 -340, ask Player726
+[13:30:23] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[13:30:23] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[nitrogenium-test-1798378110091]'/minecraft:overworld
+[13:30:23] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[nitrogenium-test-1798378110091]'/minecraft:the_nether
+[13:30:23] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[nitrogenium-test-1798378110091]'/minecraft:the_end
+[13:30:23] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 73.0 ms (usually 20.3): tick 0.0, world 47.5 (chunks 0.0, drawing them 0.6), swap 0.9, garbage collector 0.0, the rest 24.6
+[13:30:25] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 63.8 ms (usually 8.7): tick 0.0, world 1.0 (chunks 0.0, drawing them 0.5), swap 0.9, garbage collector 0.0, the rest 61.9
+[13:30:25] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] utilities: sort button true, chat copy button true
+[13:30:25] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] temperature line: Датчики температуры недоступны (sensors false)
+[13:30:25] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] custom layout: telemetry rect [149, 208, 278, 32] screen 427x240
+[13:30:26] [Server thread/INFO] (Minecraft) Игровой процесс работает в обычном режиме
+[13:30:26] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:30 [Server: Игровой процесс работает в обычном режиме]
+[13:30:26] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку -5.500000, -52.000000, -5.500000
+[13:30:26] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:30 [Server: Player726 телепортирован в точку -5.500000, -52.000000, -5.500000]
+[13:30:26] [Server thread/INFO] (Minecraft) Изменён блок в точке 4, -44, 0
+[13:30:26] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:30 [Server: Изменён блок в точке 4, -44, 0]
+[13:30:26] [Server thread/INFO] (Minecraft) Изменён блок в точке 4, -43, 0
+[13:30:26] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:30 [Server: Изменён блок в точке 4, -43, 0]
+[13:30:28] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shaders t=0s complete=false drawn=141 installed 1322, dropped 0, making 1, waiting 0, finished 1+0, stirred false, searching false, missing 552, threads WAITING WAITING WAITING
+[13:30:33] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shaders t=5s complete=false drawn=141 installed 1424, dropped 0, making 1, waiting 0, finished 0+1, stirred false, searching false, missing 552, threads WAITING WAITING WAITING
+[13:30:33] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 55.8 ms (usually 17.4): tick 0.4, world 13.7 (chunks 0.0, drawing them 13.5), swap 0.8, garbage collector 0.0, the rest 40.9
+[13:30:33] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders on
+[13:30:38] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 87.3 ms (usually 20.7): tick 1.8, world 70.2 (chunks 1.0, drawing them 26.5), swap 0.9, garbage collector 0.0, the rest 14.4
+[13:30:39] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-LOW t=0s complete=false drawn=14 installed 29, dropped 0, making 23, waiting 0, finished 18+5, stirred false, searching false, missing 660, threads WAITING WAITING WAITING
+[13:30:45] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-LOW t=5s complete=false drawn=126 installed 495, dropped 0, making 1, waiting 0, finished 1+0, stirred false, searching false, missing 672, threads WAITING WAITING WAITING
+[13:30:51] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-LOW t=10s complete=false drawn=126 installed 616, dropped 0, making 4, waiting 0, finished 2+2, stirred false, searching false, missing 672, threads WAITING WAITING WAITING
+[13:30:57] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-LOW t=15s complete=false drawn=126 installed 699, dropped 0, making 1, waiting 0, finished 1+0, stirred false, searching false, missing 672, threads WAITING WAITING WAITING
+[13:31:01] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] shader LOW: on true, failure null, obstacle null, 112 sources changed, frame 59.8 ms, difference to plain 98.89%, brightness 141.6
+[13:31:05] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders change
+[13:31:13] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-MEDIUM t=0s complete=false drawn=126 installed 781, dropped 0, making 4, waiting 0, finished 4+0, stirred false, searching false, missing 672, threads WAITING WAITING WAITING
+[13:31:14] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 282.2 ms (usually 100.9): tick 4.9, world 233.1 (chunks 0.2, drawing them 43.1), swap 1.0, garbage collector 0.0, the rest 43.1
+[13:31:26] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-MEDIUM t=5s complete=false drawn=126 installed 906, dropped 0, making 3, waiting 0, finished 2+1, stirred false, searching false, missing 672, threads WAITING WAITING WAITING
+[13:31:38] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-MEDIUM t=10s complete=true drawn=126 installed 994, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 672, threads WAITING WAITING WAITING
+[13:31:47] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] shader MEDIUM: on true, failure null, obstacle null, 224 sources changed, frame 119.2 ms, difference to plain 99.63%, brightness 147.3
+[13:31:48] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders change
+[13:32:01] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-ULTRA t=0s complete=true drawn=126 installed 1071, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 672, threads WAITING WAITING WAITING
+[13:32:26] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-ULTRA t=5s complete=false drawn=126 installed 1132, dropped 0, making 2, waiting 0, finished 1+1, stirred false, searching false, missing 672, threads WAITING WAITING WAITING
+[13:32:43] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-ULTRA t=10s complete=true drawn=125 installed 1178, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 672, threads WAITING WAITING WAITING
+[13:32:54] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] shader ULTRA: on true, failure null, obstacle null, 336 sources changed, frame 173.4 ms, difference to plain 99.77%, brightness 150.5
+[13:33:00] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders change
+[13:33:13] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-HIGH t=0s complete=true drawn=126 installed 1216, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 672, threads WAITING WAITING WAITING
+[13:33:27] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 354.8 ms (usually 137.7): tick 0.8, world 310.8 (chunks 0.1, drawing them 57.2), swap 1.0, garbage collector 0.0, the rest 42.2
+[13:33:32] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-HIGH t=5s complete=true drawn=126 installed 1235, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 672, threads WAITING WAITING WAITING
+[13:33:42] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] shader HIGH: on true, failure null, obstacle null, 448 sources changed, frame 138.1 ms, difference to plain 99.67%, brightness 146.3
+[13:33:42] [Server thread/INFO] (Minecraft) Заполнено 110 блоков
+[13:33:42] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:33 [Server: Заполнено 110 блоков]
+[13:33:42] [Server thread/INFO] (Minecraft) Заполнено 1 блоков
+[13:33:42] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:33 [Server: Заполнено 1 блоков]
+[13:33:42] [Server thread/INFO] (Minecraft) Не удалось произвести заполнение блоками
+[13:33:42] [Server thread/INFO] (Minecraft) Заполнено 49 блоков
+[13:33:42] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:33 [Server: Заполнено 49 блоков]
+[13:33:42] [Server thread/INFO] (Minecraft) Заполнено 36 блоков
+[13:33:42] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:33 [Server: Заполнено 36 блоков]
+[13:33:42] [Server thread/INFO] (Minecraft) Заполнено 63 блоков
+[13:33:43] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 976.6 ms (usually 141.0): tick 1.6, world 931.1 (chunks 6.8, drawing them 885.0), swap 1.1, garbage collector 0.0, the rest 42.8
+[13:33:43] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:33 [Server: Заполнено 63 блоков]
+[13:33:43] [Server thread/INFO] (Minecraft) Изменён блок в точке 9, -60, 6
+[13:33:44] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:33 [Server: Изменён блок в точке 9, -60, 6]
+[13:33:44] [Server thread/INFO] (Minecraft) Изменён блок в точке 11, -60, 9
+[13:33:44] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:33 [Server: Изменён блок в точке 11, -60, 9]
+[13:33:44] [Server thread/INFO] (Minecraft) Заполнено 9 блоков
+[13:33:44] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:33 [Server: Заполнено 9 блоков]
+[13:33:44] [Server thread/INFO] (Minecraft) Заполнено 9 блоков
+[13:33:44] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:33 [Server: Заполнено 9 блоков]  ×2
+[13:33:44] [Server thread/INFO] (Minecraft) Заполнено 195 блоков
+[13:33:44] [Server thread/INFO] (Minecraft) Игровой процесс работает в обычном режиме
+[13:33:44] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:33 [Server: Заполнено 195 блоков]
+[13:33:44] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:33 [Server: Игровой процесс работает в обычном режиме]
+[13:33:44] [Server thread/INFO] (Minecraft) Установлено время: 6000
+[13:33:45] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:33 [Server: Установлено время: 6000]
+[13:33:45] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку 3.500000, -58.000000, 1.500000
+[13:33:45] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 541.3 ms (usually 189.3): tick 1.8, world 501.1 (chunks 2.2, drawing them 68.8), swap 1.2, garbage collector 0.0, the rest 37.2
+[13:33:45] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:33 [Server: Player726 телепортирован в точку 3.500000, -58.000000, 1.500000]
+[13:33:48] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders change
+[13:34:07] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-wind t=0s complete=false drawn=125 installed 1333, dropped 0, making 2, waiting 0, finished 0+2, stirred false, searching false, missing 624, threads WAITING WAITING WAITING
+[13:34:25] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-wind t=5s complete=true drawn=125 installed 1343, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 624, threads WAITING WAITING WAITING
+[13:34:34] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] change between two moments: wind 9.80%, calm 0.94%
+[13:34:35] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders change
+[13:34:36] [Server thread/INFO] (Minecraft) Установлено время: 2500
+[13:34:40] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:34 [Server: Установлено время: 2500]
+[13:34:40] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку 70.500000, -48.000000, 50.500000
+[13:34:41] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 498.2 ms (usually 116.3): tick 3.0, world 440.3 (chunks 0.3, drawing them 285.8), swap 1.1, garbage collector 9.0, the rest 44.8
+[13:34:41] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:34 [Server: Player726 телепортирован в точку 70.500000, -48.000000, 50.500000]
+[13:34:45] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-shadows t=0s complete=true drawn=118 installed 1461, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 480, threads WAITING WAITING WAITING
+[13:35:04] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-shadows t=5s complete=true drawn=118 installed 1470, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 480, threads WAITING WAITING WAITING
+[13:35:06] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] shadows: 3 maps, 5 draws, 236 quads of creatures, others x -13.3..-6.5 y -1.6..0.3 z 6.6..12.9 own x -0.6..0.6 y -1.6..0.4 z -0.4..1.0
+[13:35:06] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders change
+[13:35:18] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] shadows change 25.84% of the picture
+[13:35:19] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 891.9 ms (usually 111.1): tick 13.9, world 834.0 (chunks 0.1, drawing them 60.7), swap 1.1, garbage collector 9.0, the rest 33.9
+[13:35:19] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders change
+[13:35:19] [Server thread/INFO] (Minecraft) Установлено время: 5000
+[13:35:19] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:35 [Server: Установлено время: 5000]
+[13:35:19] [Server thread/INFO] (Minecraft) Заполнено 153 блоков
+[13:35:20] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:35 [Server: Заполнено 153 блоков]
+[13:35:20] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку 60.500000, -59.000000, 42.500000
+[13:35:20] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:35 [Server: Player726 телепортирован в точку 60.500000, -59.000000, 42.500000]
+[13:35:24] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-water t=0s complete=true drawn=128 installed 1519, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 696, threads WAITING WAITING WAITING
+[13:35:41] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-water t=5s complete=true drawn=128 installed 1524, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 696, threads WAITING WAITING WAITING
+[13:35:42] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders change
+[13:35:55] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] reflections change 15.90% of the picture
+[13:35:55] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders change
+[13:35:55] [Server thread/INFO] (Minecraft) Установлено время: 1500
+[13:35:56] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 817.1 ms (usually 149.9): tick 2.6, world 461.6 (chunks 0.0, drawing them 158.1), swap 1.0, garbage collector 0.0, the rest 351.9
+[13:35:56] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:35 [Server: Установлено время: 1500]
+[13:35:56] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку 40.500000, -60.000000, 70.500000
+[13:35:56] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:35 [Server: Player726 телепортирован в точку 40.500000, -60.000000, 70.500000]
+[13:35:59] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-own-shadow t=0s complete=true drawn=14 installed 1577, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 504, threads WAITING WAITING WAITING
+[13:36:04] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 953.2 ms (usually 115.0): tick 0.7, world 910.5 (chunks 0.0, drawing them 840.8), swap 1.0, garbage collector 0.0, the rest 41.0
+[13:36:10] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-own-shadow t=5s complete=true drawn=14 installed 1582, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 504, threads WAITING WAITING WAITING
+[13:36:13] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] own shadow changes 11.96% of the picture, brightness 129.9 vs 134.1
+[13:36:13] [Server thread/INFO] (Minecraft) Заполнено 626 блоков
+[13:36:13] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:36 [Server: Заполнено 626 блоков]
+[13:36:13] [Server thread/INFO] (Minecraft) Изменён блок в точке 82, -60, 87
+[13:36:13] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:36 [Server: Изменён блок в точке 82, -60, 87]
+[13:36:13] [Server thread/INFO] (Minecraft) Изменён блок в точке 90, -60, 87
+[13:36:13] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:36 [Server: Изменён блок в точке 90, -60, 87]
+[13:36:13] [Server thread/INFO] (Minecraft) Изменён блок в точке 86, -60, 91
+[13:36:14] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:36 [Server: Изменён блок в точке 86, -60, 91]
+[13:36:14] [Server thread/INFO] (Minecraft) Изменён блок в точке 86, -60, 87
+[13:36:14] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:36 [Server: Изменён блок в точке 86, -60, 87]
+[13:36:14] [Server thread/INFO] (Minecraft) Установлено время: 18000
+[13:36:14] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:36 [Server: Установлено время: 18000]
+[13:36:14] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку 86.500000, -56.000000, 81.500000
+[13:36:14] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:36 [Server: Player726 телепортирован в точку 86.500000, -56.000000, 81.500000]
+[13:36:19] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-colours t=0s complete=true drawn=97 installed 1659, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 456, threads WAITING WAITING WAITING
+[13:36:29] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-colours t=5s complete=true drawn=81 installed 1660, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 456, threads WAITING WAITING WAITING
+[13:36:34] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-colours-off t=0s complete=true drawn=96 installed 2042, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 672, threads WAITING WAITING WAITING
+[13:36:44] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain shader-colours-off t=5s complete=true drawn=96 installed 2042, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 672, threads WAITING WAITING WAITING
+[13:36:45] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] coloured light changes 32.69% of the picture
+[13:36:45] [Server thread/INFO] (Minecraft) Объект «minecraft:oak» размещён в точке -7, -60, 14
+[13:36:45] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:36 [Server: Объект «minecraft:oak» размещён в точке -7, -60, 14]
+[13:36:45] [Server thread/INFO] (Minecraft) Объект «minecraft:birch» размещён в точке 11, -60, 18
+[13:36:45] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:36 [Server: Объект «minecraft:birch» размещён в точке 11, -60, 18]
+[13:36:45] [Server thread/INFO] (Minecraft) Объект «minecraft:oak» размещён в точке 1, -60, 20
+[13:36:45] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:36 [Server: Объект «minecraft:oak» размещён в точке 1, -60, 20]
+[13:36:45] [Server thread/INFO] (Minecraft) Объект «minecraft:fancy_oak» размещён в точке -12, -60, 24
+[13:36:45] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:36 [Server: Объект «minecraft:fancy_oak» размещён в точке -12, -60, 24]
+[13:36:45] [Server thread/INFO] (Minecraft) Заполнено 495 блоков
+[13:36:45] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:36 [Server: Заполнено 495 блоков]
+[13:36:45] [Server thread/INFO] (Minecraft) Заполнено 189 блоков
+[13:36:45] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:36 [Server: Заполнено 189 блоков]
+[13:36:45] [Server thread/INFO] (Minecraft) Заполнено 63 блоков
+[13:36:46] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:36 [Server: Заполнено 63 блоков]
+[13:36:46] [Server thread/INFO] (Minecraft) Изменён блок в точке 7, -60, 9
+[13:36:46] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:36 [Server: Изменён блок в точке 7, -60, 9]
+[13:36:46] [Server thread/INFO] (Minecraft) Заполнено 26 блоков
+[13:36:46] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:36 [Server: Заполнено 26 блоков]
+[13:36:46] [Server thread/INFO] (Minecraft) Изменён блок в точке 8, -59, 3
+[13:36:46] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку 3.500000, -55.000000, -5.500000
+[13:36:46] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:36 [Server: Изменён блок в точке 8, -59, 3]
+[13:36:46] [Server thread/INFO] (Minecraft) Установлено время: 6000
+[13:36:46] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:36 [Server: Player726 телепортирован в точку 3.500000, -55.000000, -5.500000]
+[13:36:46] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:36 [Server: Установлено время: 6000]
+[13:36:46] [Server thread/INFO] (Minecraft) Установлена ясная погода
+[13:36:47] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:36 [Server: Установлена ясная погода]
+[13:36:48] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 301.8 ms (usually 110.9): tick 0.4, world 254.2 (chunks 0.1, drawing them 25.9), swap 0.9, garbage collector 0.0, the rest 46.3
+[13:36:51] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain showcase t=0s complete=false drawn=126 installed 2431, dropped 0, making 6, waiting 0, finished 6+0, stirred false, searching false, missing 507, threads WAITING WAITING WAITING
+[13:37:05] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain showcase t=5s complete=false drawn=128 installed 2450, dropped 0, making 1, waiting 0, finished 1+0, stirred false, searching false, missing 510, threads WAITING WAITING WAITING
+[13:37:05] [Server thread/INFO] (Minecraft) Установлено время: 12250
+[13:37:06] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:37 [Server: Установлено время: 12250]
+[13:37:06] [Server thread/INFO] (Minecraft) Установлена ясная погода
+[13:37:06] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:37 [Server: Установлена ясная погода]
+[13:37:10] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain showcase t=0s complete=true drawn=128 installed 2455, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 510, threads WAITING WAITING WAITING
+[13:37:25] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain showcase t=5s complete=true drawn=128 installed 2467, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 510, threads WAITING WAITING WAITING
+[13:37:25] [Server thread/INFO] (Minecraft) Установлено время: 6000
+[13:37:25] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:37 [Server: Установлено время: 6000]
+[13:37:25] [Server thread/INFO] (Minecraft) Установлена дождливая погода
+[13:37:25] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:37 [Server: Установлена дождливая погода]
+[13:37:45] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain showcase t=0s complete=true drawn=128 installed 2482, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 510, threads WAITING WAITING WAITING
+[13:38:01] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain showcase t=5s complete=true drawn=128 installed 2488, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 510, threads WAITING WAITING WAITING
+[13:38:17] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain showcase t=10s complete=true drawn=128 installed 2501, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 510, threads WAITING WAITING WAITING
+[13:38:17] [Server thread/INFO] (Minecraft) Установлена ясная погода
+[13:38:17] [Server thread/INFO] (Minecraft) Установлено время: 6000
+[13:38:17] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:38 [Server: Установлена ясная погода]
+[13:38:17] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:38 [Server: Установлено время: 6000]
+[13:38:17] [Server thread/INFO] (Minecraft) Предмет в ячейке Player726 заменён на [Алмазный меч]
+[13:38:17] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку 3.500000, -55.000000, -5.500000
+[13:38:17] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:38 [Server: Предмет в ячейке Player726 заменён на [Алмазный меч]]
+[13:38:17] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:38 [Server: Player726 телепортирован в точку 3.500000, -55.000000, -5.500000]
+[13:38:18] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 924.7 ms (usually 159.0): tick 2.0, world 126.5 (chunks 0.1, drawing them 5.6), swap 1.1, garbage collector 0.0, the rest 795.1
+[13:38:23] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] shader failure: null
+[13:38:23] [Server thread/INFO] (Minecraft) Предмет в ячейке Player726 заменён на [Воздух]
+[13:38:23] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:38 [Server: Предмет в ячейке Player726 заменён на [Воздух]]
+[13:38:23] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку 3.500000, -55.000000, -5.500000
+[13:38:24] [Server thread/INFO] (Minecraft) Установлено время: 6000
+[13:38:24] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:38 [Server: Player726 телепортирован в точку 3.500000, -55.000000, -5.500000]
+[13:38:24] [Server thread/INFO] (Minecraft) Игровой процесс приостановлен
+[13:38:24] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:38 [Server: Установлено время: 6000]
+[13:38:24] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:38 [Server: Игровой процесс приостановлен]
+[13:38:24] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders off
+[13:38:24] [Render thread/WARN] (Minecraft) Shader rendertype_entity_translucent_emissive could not find sampler named Sampler2 in the specified shader program.
+[13:38:25] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку -29.500000, -60.000000, 34.500000
+[13:38:25] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:38 [Server: Player726 телепортирован в точку -29.500000, -60.000000, 34.500000]
+[13:38:27] [Server thread/INFO] (Minecraft) Заполнено 182 блоков
+[13:38:27] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:38 [Server: Заполнено 182 блоков]
+[13:38:29] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] entity culling: behind wall entity hidden true chest hidden true, wall removed entity hidden false chest hidden false, image difference with culling off 0.0000%
+[13:38:29] [Server thread/INFO] (Minecraft) Установлено время: 18000
+[13:38:30] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:38 [Server: Установлено время: 18000]
+[13:38:32] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 50.0 ms (usually 19.4): tick 0.1, world 20.9 (chunks 0.0, drawing them 20.5), swap 1.2, garbage collector 0.0, the rest 27.7
+[13:38:32] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] full bright: brightness 16.4 -> 40.7
+[13:38:32] [Server thread/INFO] (Minecraft) Установлено время: 6000
+[13:38:32] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:38 [Server: Установлено время: 6000]
+[13:38:32] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку -23.500000, -60.000000, 31.500000
+[13:38:32] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:38 [Server: Player726 телепортирован в точку -23.500000, -60.000000, 31.500000]
+[13:38:33] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[13:38:33] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[nitrogenium-test-1798378110091]'/minecraft:overworld
+[13:38:33] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[nitrogenium-test-1798378110091]'/minecraft:the_nether
+[13:38:33] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[nitrogenium-test-1798378110091]'/minecraft:the_end
+[13:38:33] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark started
+[13:38:33] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 73.2 ms (usually 28.7): tick 0.0, world 57.3 (chunks 0.0, drawing them 0.0), swap 3.2, garbage collector 0.0, the rest 12.7
+[13:38:42] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 79.3 ms (usually 16.3): tick 0.0, world 72.9 (chunks 0.8, drawing them 0.1), swap 1.2, garbage collector 0.0, the rest 5.2
+[13:39:00] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark: 66.5 -> 71.0 fps (+7 %, runs 64.5 70.5 71.5 68.4), 1% low 47.2 -> 49.6, FASTER
+[13:39:00] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [off] 64.5 fps, 99% within 23.8 ms, 1% low 40.6; usual 15.5 ms (tick 0.0, world 7.8, chunks 0.0, swap 0.9, cpu 8.7); slow 24.7 ms (tick 0.1, world 12.3, chunks 0.0, swap 1.1, cpu 13.5)
+[13:39:00] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on] 70.5 fps, 99% within 20.6 ms, 1% low 47.7; usual 14.2 ms (tick 0.0, world 7.5, chunks 7.2, swap 0.8, cpu 8.2); slow 21.0 ms (tick 0.1, world 10.7, chunks 10.3, swap 0.9, cpu 11.3)
+[13:39:00] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on] 71.5 fps, 99% within 18.9 ms, 1% low 51.6; usual 14.0 ms (tick 0.0, world 7.4, chunks 7.1, swap 0.8, cpu 8.0); slow 19.4 ms (tick 0.1, world 10.4, chunks 10.0, swap 0.8, cpu 11.2)
+[13:39:00] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [off] 68.4 fps, 99% within 18.1 ms, 1% low 53.8; usual 14.6 ms (tick 0.0, world 7.6, chunks 0.0, swap 0.9, cpu 8.3); slow 18.6 ms (tick 0.1, world 8.6, chunks 0.0, swap 0.9, cpu 9.3)
+[13:39:00] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 117.1 ms (usually 15.8): tick 0.1, world 77.9 (chunks 0.9, drawing them 7.8), swap 0.9, garbage collector 0.0, the rest 38.3
+[13:39:00] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[13:39:00] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[nitrogenium-test-1798378110091]'/minecraft:overworld
+[13:39:00] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[nitrogenium-test-1798378110091]'/minecraft:the_nether
+[13:39:00] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[nitrogenium-test-1798378110091]'/minecraft:the_end
+[13:39:00] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark started
+[13:39:08] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 75.1 ms (usually 15.8): tick 0.0, world 70.5 (chunks 0.8, drawing them 0.2), swap 0.8, garbage collector 0.0, the rest 3.7
+[13:39:27] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 73.0 ms (usually 15.6): tick 0.0, world 68.2 (chunks 0.8, drawing them 0.1), swap 0.9, garbage collector 0.0, the rest 3.9
+[13:39:57] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark: 68.8 -> 71.7 fps (+4 %, runs 68.7 72.0 71.4 68.8), 1% low 50.4 -> 57.0, FASTER
+[13:39:57] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [off] 68.7 fps, 99% within 19.1 ms, 1% low 45.9; usual 14.6 ms (tick 0.0, world 7.7, chunks 0.0, swap 0.8, cpu 8.3); slow 21.8 ms (tick 0.0, world 12.8, chunks 0.0, swap 0.9, cpu 13.4)
+[13:39:57] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on] 72.0 fps, 99% within 16.6 ms, 1% low 58.4; usual 13.9 ms (tick 0.0, world 7.3, chunks 7.1, swap 0.8, cpu 8.0); slow 17.1 ms (tick 0.0, world 8.4, chunks 8.2, swap 0.9, cpu 9.1)
+[13:39:57] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on, no object culling] 71.9 fps, 99% within 16.9 ms, 1% low 56.1; usual 13.9 ms (tick 0.0, world 7.3, chunks 7.1, swap 0.8, cpu 8.0); slow 17.8 ms (tick 0.1, world 9.0, chunks 8.7, swap 1.0, cpu 9.8)
+[13:39:57] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on, vanilla chunk drawing] 68.5 fps, 99% within 18.3 ms, 1% low 43.4; usual 14.6 ms (tick 0.0, world 7.8, chunks 0.0, swap 0.9, cpu 8.4); slow 23.0 ms (tick 0.1, world 11.6, chunks 0.0, swap 1.4, cpu 12.6)
+[13:39:57] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on, engine, one draw call per region] 70.6 fps, 99% within 18.5 ms, 1% low 51.7; usual 14.2 ms (tick 0.0, world 7.2, chunks 7.0, swap 0.9, cpu 8.0); slow 19.4 ms (tick 0.0, world 9.9, chunks 9.6, swap 1.6, cpu 10.9)
+[13:39:57] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on, engine, single draw calls] 70.6 fps, 99% within 19.3 ms, 1% low 44.7; usual 14.2 ms (tick 0.0, world 7.3, chunks 7.0, swap 0.9, cpu 8.0); slow 22.4 ms (tick 0.0, world 10.6, chunks 10.2, swap 1.0, cpu 11.6)
+[13:39:57] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on, all animations] 70.4 fps, 99% within 18.0 ms, 1% low 53.6; usual 14.2 ms (tick 0.0, world 7.5, chunks 7.2, swap 0.9, cpu 8.2); slow 18.7 ms (tick 0.0, world 8.7, chunks 8.4, swap 1.0, cpu 9.6)
+[13:39:57] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on] 71.4 fps, 99% within 17.7 ms, 1% low 55.7; usual 14.0 ms (tick 0.0, world 7.4, chunks 7.1, swap 0.8, cpu 8.0); slow 18.0 ms (tick 0.1, world 9.9, chunks 9.5, swap 0.9, cpu 10.8)
+[13:39:57] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [off] 68.8 fps, 99% within 17.5 ms, 1% low 54.9; usual 14.5 ms (tick 0.0, world 7.7, chunks 0.0, swap 0.8, cpu 8.3); slow 18.2 ms (tick 0.1, world 8.6, chunks 0.0, swap 1.0, cpu 9.4)
+[13:39:57] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 116.5 ms (usually 15.7): tick 0.1, world 85.6 (chunks 0.8, drawing them 7.1), swap 1.0, garbage collector 0.0, the rest 29.8
+[13:39:57] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[13:39:57] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[nitrogenium-test-1798378110091]'/minecraft:overworld
+[13:39:57] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[nitrogenium-test-1798378110091]'/minecraft:the_nether
+[13:39:57] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[nitrogenium-test-1798378110091]'/minecraft:the_end
+[13:39:57] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] detailed text: Nitrogenium 3.0.0-alpha.12, MC 1.21.1, 10 чанков, 854x480 ×100%, llvmpipe (LLVM 20.1.2, 256 bits) | Desktop, OpenGL, 27.12.2026 13:39 | Средний FPS: 68.8 -> 71.7 (+4%) | Худший 1%, FPS: 50.4 -> 57.0 (+13%) | 99% кадров быстрее, мс: 18.3 -> 17.1 (-6%) | Обычный кадр, мс: 13.9 -> 13.5 (-3%) | Работа на кадр, мс: 13.7 -> 13.1 (-4%) | FPS выше на 4%. Это больше разброса между повторами (1%). | runs: 68.7 / 72.0 / 71.4 / 68.8 | 1% low: 45.9 / 58.4 / 55.7 / 54.9 | Рывков нет | [off] 68.7 fps, 99% within 19.1 ms, 1% low 45.9; usual 14.6 ms (tick 0.0, world 7.7, chunks 0.0, swap 0.8, cpu 8.3); slow 21.8 ms (tick 0.0, world 12.8, chunks 0.0, swap 0.9, cpu 13.4) | [on] 72.0 fps, 99% within 16.6 ms, 1% low 58.4; usual 13.9 ms (tick 0.0, world 7.3, chunks 7.1, swap 0.8, cpu 8.0); slow 17.1 ms (tick 0.0, world 8.4, chunks 8.2, swap 0.9, cpu 9.1) | [on, no object culling] 71.9 fps, 99% within 16.9 ms, 1% low 56.1; usual 13.9 ms (tick 0.0, world 7.3, chunks 7.1, swap 0.8, cpu 8.0); slow 17.8 ms (tick 0.1, world 9.0, chunks 8.7, swap 1.0, cpu 9.8) | [on, vanilla chunk drawing] 68.5 fps, 99% within 18.3 ms, 1% low 43.4; usual 14.6 ms (tick 0.0, world 7.8, chunks 0.0, swap 0.9, cpu 8.4); slow 23.0 ms (tick 0.1, world 11.6, chunks 0.0, swap 1.4, cpu 12.6) | [on, engine, one draw call per region] 70.6 fps, 99% within 18.5 ms, 1% low 51.7; usual 14.2 ms (tick 0.0, world 7.2, chunks 7.0, swap 0.9, cpu 8.0); slow 19.4 ms (tick 0.0, world 9.9, chunks 9.6, swap 1.6, cpu 10.9) | [on, engine, single draw calls] 70.6 fps, 99% within 19.3 ms, 1% low 44.7; usual 14.2 ms (tick 0.0, world 7.3, chunks 7.0, swap 0.9, cpu 8.0); slow 22.4 ms (tick 0.0, world 10.6, chunks 10.2, swap 1.0, cpu 11.6) | [on, all animations] 70.4 fps, 99% within 18.0 ms, 1% low 53.6; usual 14.2 ms (tick 0.0, world 7.5, chunks 7.2, swap 0.9, cpu 8.2); slow 18.7 ms (tick 0.0, world 8.7, chunks 8.4, swap 1.0, cpu 9.6) | [on] 71.4 fps, 99% within 17.7 ms, 1% low 55.7; usual 14.0 ms (tick 0.0, world 7.4, chunks 7.1, swap 0.8, cpu 8.0); slow 18.0 ms (tick 0.1, world 9.9, chunks 9.5, swap 0.9, cpu 10.8) | [off] 68.8 fps, 99% within 17.5 ms, 1% low 54.9; usual 14.5 ms (tick 0.0, world 7.7, chunks 0.0, swap 0.8, cpu 8.3); slow 18.2 ms (tick 0.1, world 8.6, chunks 0.0, swap 1.0, cpu 9.4) | Java: NOT_SUPPORTED, 3926 MB
+[13:39:57] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] benchmark text: Nitrogenium 3.0.0-alpha.12, MC 1.21.1, 10 чанков, 854x480 ×100%, llvmpipe (LLVM 20.1.2, 256 bits) | Desktop, OpenGL, 27.12.2026 13:39 | Средний FPS: 66.5 -> 71.0 (+7%) | Худший 1%, FPS: 47.2 -> 49.6 (+5%) | 99% кадров быстрее, мс: 20.9 -> 19.7 (-6%) | Обычный кадр, мс: 14.4 -> 13.5 (-6%) | Работа на кадр, мс: 14.2 -> 13.3 (-7%) | FPS выше на 7%. Это больше разброса между повторами (6%). | runs: 64.5 / 70.5 / 71.5 / 68.4 | 1% low: 40.6 / 47.7 / 51.6 / 53.8 | Рывки: без мода 0, с модом 6. Причины: уборка памяти Java 1, ожидание видеочипа или экрана 1, чанки 1, игровой такт 1, ожидание драйвера или системы 1, прочее 1 | run 2, 0.0 s: 100 ms = memory (gc 90, swap 0, chunks 0, world 0, tick 0, cpu ?) | run 2, 0.0 s: 100 ms = gpu (gc 0, swap 90, chunks 0, world 0, tick 0, cpu ?) | run 2, 0.0 s: 100 ms = chunks (gc 0, swap 0, chunks 90, world 0, tick 0, cpu ?) | run 2, 0.0 s: 100 ms = tick (gc 0, swap 0, chunks 0, world 0, tick 90, cpu ?) | run 2, 0.0 s: 100 ms = waiting (gc 0, swap 0, chunks 0, world 0, tick 0, cpu 5) | run 2, 0.0 s: 100 ms = other (gc 0, swap 0, chunks 0, world 0, tick 0, cpu ?) | [off] 64.5 fps, 99% within 23.8 ms, 1% low 40.6; usual 15.5 ms (tick 0.0, world 7.8, chunks 0.0, swap 0.9, cpu 8.7); slow 24.7 ms (tick 0.1, world 12.3, chunks 0.0, swap 1.1, cpu 13.5) | [on] 70.5 fps, 99% within 20.6 ms, 1% low 47.7; usual 14.2 ms (tick 0.0, world 7.5, chunks 7.2, swap 0.8, cpu 8.2); slow 21.0 ms (tick 0.1, world 10.7, chunks 10.3, swap 0.9, cpu 11.3) | [on] 71.5 fps, 99% within 18.9 ms, 1% low 51.6; usual 14.0 ms (tick 0.0, world 7.4, chunks 7.1, swap 0.8, cpu 8.0); slow 19.4 ms (tick 0.1, world 10.4, chunks 10.0, swap 0.8, cpu 11.2) | [off] 68.4 fps, 99% within 18.1 ms, 1% low 53.8; usual 14.6 ms (tick 0.0, world 7.6, chunks 0.0, swap 0.9, cpu 8.3); slow 18.6 ms (tick 0.1, world 8.6, chunks 0.0, swap 0.9, cpu 9.3) | Java: NOT_SUPPORTED, 3926 MB
+[13:39:57] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] benchmark: runs [64.47360254042715, 70.51475950318472, 71.45640114236758, 68.43508513410076] fps, off 66.45434383726396 on 70.98558032277614, 1% low 47.15254016454004 -> 49.61866411601081, work 14.18889745421586 -> 13.250919121127383 ms, FASTER; settings restored
+[13:39:58] [Server thread/INFO] (Minecraft) Режим игры игрока Player726 изменён на Режим выживания
+[13:39:58] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:39 Ваш режим игры изменён на Режим выживания
+[13:39:58] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:39 [Server: Режим игры игрока Player726 изменён на Режим выживания]
+[13:39:58] [Server thread/INFO] (Minecraft) Удалено 1 предметов у игрока Player726
+[13:39:59] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:39 [Server: Удалено 1 предметов у игрока Player726]
+[13:39:59] [Server thread/INFO] (Minecraft) У цели отсутствуют эффекты; убирать нечего
+[13:39:59] [Server thread/INFO] (Minecraft) Заполнено 49 блоков
+[13:39:59] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:39 [Server: Заполнено 49 блоков]
+[13:39:59] [Server thread/INFO] (Minecraft) Заполнено 1 блоков
+[13:39:59] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:39 [Server: Заполнено 1 блоков]
+[13:39:59] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку -23.500000, -60.000000, 32.500000
+[13:39:59] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:39 [Server: Player726 телепортирован в точку -23.500000, -60.000000, 32.500000]
+[13:39:59] [Server thread/INFO] (Minecraft) Предмет в ячейке Player726 заменён на [Земля]
+[13:39:59] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:39 [Server: Предмет в ячейке Player726 заменён на [Земля]]
+[13:39:59] [Server thread/INFO] (Minecraft) Player726 получил достижение «[И кирка без дела ржавеет]»
+[13:39:59] [Server thread/INFO] (Minecraft) Предмет в ячейке Player726 заменён на [Железная кирка]
+[13:39:59] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:39 Player726 получил достижение «[И кирка без дела ржавеет]»
+[13:39:59] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:39 [Server: Предмет в ячейке Player726 заменён на [Железная кирка]]
+[13:39:59] [Render thread/INFO] (Minecraft) Loaded 14 advancements
+[13:40:00] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 60.5 ms (usually 8.5): tick 10.5, world 41.2 (chunks 0.0, drawing them 0.4), swap 1.0, garbage collector 5.0, the rest 2.8
+[13:40:02] [Server thread/INFO] (Minecraft) Сущность «Изумруд» создана
+[13:40:02] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:40 [Server: Сущность «Изумруд» создана]
+[13:40:02] [Render thread/INFO] (Minecraft) Loaded 15 advancements
+[13:40:02] [Server thread/INFO] (Minecraft) Предмет в ячейке Player726 заменён на [Алмазная кирка]
+[13:40:02] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:40 [Server: Предмет в ячейке Player726 заменён на [Алмазная кирка]]
+[13:40:02] [Server thread/INFO] (Minecraft) Предмет в ячейке Player726 заменён на [Воздух]
+[13:40:02] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:40 [Server: Предмет в ячейке Player726 заменён на [Воздух]]
+[13:40:02] [Server thread/INFO] (Minecraft) Заполнено 1 блоков
+[13:40:02] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:40 [Server: Заполнено 1 блоков]
+[13:40:02] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку -23.500000, -60.000000, 32.500000
+[13:40:02] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:40 [Server: Player726 телепортирован в точку -23.500000, -60.000000, 32.500000]
+[13:40:06] [Server thread/INFO] (Minecraft) Нанесено 15.0 урона Player726
+[13:40:06] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:40 [Server: Нанесено 15.0 урона Player726]
+[13:40:06] [Server thread/INFO] (Minecraft) Применён эффект «Исцеление» к Player726
+[13:40:06] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:40 [Server: Применён эффект «Исцеление» к Player726]
+[13:40:07] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:40 Снимок экрана сохранён как 2026-12-27_13.40.06.png
+[13:40:07] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] new utilities: auto tool slot 1 while digging, 0 after; pickup rows 1; saved pickaxe damage 1558; drop guard kept true then dropped true; danger true; screenshot heard 2
+[13:40:07] [Server thread/INFO] (Minecraft) Режим игры игрока Player726 изменён на Творческий режим
+[13:40:07] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:40 Ваш режим игры изменён на Творческий режим
+[13:40:07] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:40 [Server: Режим игры игрока Player726 изменён на Творческий режим]
+[13:40:08] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку 600.500000, -50.000000, 300.500000
+[13:40:08] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:40 [Server: Player726 телепортирован в точку 600.500000, -50.000000, 300.500000]
+[13:40:13] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] streaming step 1: avg frame 23.569305 ms, 1% low 26.31579 fps
+[13:40:13] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку 1200.500000, -50.000000, 600.500000
+[13:40:13] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:40 [Server: Player726 телепортирован в точку 1200.500000, -50.000000, 600.500000]
+[13:40:18] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] streaming step 2: avg frame 18.214111 ms, 1% low 20.449898 fps
+[13:40:18] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку 1800.500000, -50.000000, 900.500000
+[13:40:18] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:40 [Server: Player726 телепортирован в точку 1800.500000, -50.000000, 900.500000]
+[13:40:23] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] streaming step 3: avg frame 13.97886 ms, 1% low 21.818182 fps
+[13:40:23] [Server thread/INFO] (Minecraft) Player726 телепортирован в точку 2400.500000, -50.000000, 1200.500000
+[13:40:23] [Render thread/INFO] (Minecraft) [System] [CHAT] 13:40 [Server: Player726 телепортирован в точку 2400.500000, -50.000000, 1200.500000]
+[13:40:28] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] streaming step 4: avg frame 14.343011 ms, 1% low 28.955532 fps
+[13:40:31] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain streamed t=0s complete=true drawn=130 installed 1871, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 672, threads WAITING WAITING WAITING
+[13:40:36] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain streamed t=5s complete=true drawn=130 installed 1871, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 672, threads WAITING WAITING WAITING
+[13:40:36] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] all tests passed
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798378065298.json
+
+BUILD SUCCESSFUL in 12m 52s
+11 actionable tasks: 8 executed, 3 up-to-date
