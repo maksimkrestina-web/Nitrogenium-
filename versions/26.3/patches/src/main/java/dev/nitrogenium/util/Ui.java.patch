@@ -1,0 +1,10 @@
+@@ -50,7 +50,8 @@
+ 
+ 	/** How often the screen shows a new picture in a second; 60 if it does not say. */
+ 	public static int refresh(Minecraft client) {
+-		int hz = client.getWindow().getRefreshRate();
++		var screen = org.lwjgl.sdl.SDLVideo.SDL_GetCurrentDisplayMode(org.lwjgl.sdl.SDLVideo.SDL_GetDisplayForWindow(client.getWindow().handle()));
++		int hz = screen == null ? 60 : Math.round(screen.refresh_rate());
+ 		return hz > 0 ? hz : 60;
+ 	}
+ 

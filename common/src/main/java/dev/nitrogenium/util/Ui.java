@@ -39,6 +39,21 @@ public final class Ui {
 		return client.screen == null;
 	}
 
+	/** Whether the player has switched the interface off (F1). */
+	public static boolean hudHidden(Minecraft client) {
+		return client.options.hideGui;
+	}
+
+	public static void hideHud(Minecraft client, boolean hidden) {
+		client.options.hideGui = hidden;
+	}
+
+	/** How often the screen shows a new picture in a second; 60 if it does not say. */
+	public static int refresh(Minecraft client) {
+		int hz = client.getWindow().getRefreshRate();
+		return hz > 0 ? hz : 60;
+	}
+
 	/** Short message above the hotbar. */
 	public static void overlay(Minecraft client, Component text) {
 		if (client.gui != null) client.gui.setOverlayMessage(text, false);

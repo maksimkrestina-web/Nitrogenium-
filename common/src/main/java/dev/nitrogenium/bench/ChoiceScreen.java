@@ -10,24 +10,10 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 
-/** Asks a phone's player, once, whether the mod may find out who draws the world fastest there. */
+/** Finds out who draws the world fastest here, from the page of settings; {@link Tune} does it along with everything else. */
 public final class ChoiceScreen extends CryoScreen {
-	private static int quiet;
-
 	public ChoiceScreen(Screen parent) {
 		super(Component.translatable("nitrogenium.choice.title"), parent);
-	}
-
-	/** Client tick: some seconds after joining, when nothing else is going on. */
-	public static void onTick(Minecraft client) {
-		if (client.player == null || !Ui.noScreen(client) || Benchmark.running() || client.player.hurtTime > 0 || !client.player.onGround()) {
-			quiet = 0;
-			return;
-		}
-		if (++quiet < 160 || !DrawChoice.ask()) return;
-		quiet = 0;
-		DrawChoice.asked();
-		client.setScreen(new ChoiceScreen(null));
 	}
 
 	@Override

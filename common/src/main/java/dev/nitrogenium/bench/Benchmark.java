@@ -93,8 +93,9 @@ public final class Benchmark {
 		}
 	}
 
+	/** Something is being measured: this, the search for settings or a comparison. */
 	public static boolean running() {
-		return running;
+		return running || Tune.running() || Compare.running();
 	}
 
 	/** Result of the last benchmark of this session, or null. */
@@ -129,7 +130,7 @@ public final class Benchmark {
 		};
 	}
 
-	private static void draw(NitrogeniumConfig c, DrawWay w) {
+	static void draw(NitrogeniumConfig c, DrawWay w) {
 		c.drawBackend = NitrogeniumConfig.DrawBackend.AUTO;
 		c.autoWay = w;
 		c.autoWayFor = DrawChoice.device();
@@ -137,7 +138,7 @@ public final class Benchmark {
 
 	/** About a minute: the game's own world renderer against the engine, there and back so that heat hurts both alike. */
 	public static void startChoice(Minecraft client) {
-		if (running || !dev.nitrogenium.compat.Compat.ownTerrain()) return;
+		if (running() || !dev.nitrogenium.compat.Compat.ownTerrain()) return;
 		DrawWay engine = DrawChoice.engine();
 		List<DrawWay> plan = List.of(DrawWay.GAME, engine, DrawWay.REGIONS, engine, DrawWay.GAME);
 		List<Step> s = new ArrayList<>();
@@ -152,7 +153,7 @@ public final class Benchmark {
 
 	/** About two and a half minutes: what the far world costs, against more chunks of the game; there and back. */
 	public static void startFar(Minecraft client) {
-		if (running || client.player == null) return;
+		if (running() || client.player == null) return;
 		String why = dev.nitrogenium.far.FarWorld.obstacle();
 		if (why != null) {
 			Ui.chat(client, Component.translatable(why));
@@ -217,7 +218,7 @@ public final class Benchmark {
 	}
 
 	private static void start(Minecraft client, List<Step> plan, List<DrawWay> choice) {
-		if (running || client.player == null || client.level == null) return;
+		if (running() || client.player == null || client.level == null) return;
 		ways = choice;
 		reaches = null;
 		userDistance = client.options.renderDistance().get();
@@ -281,6 +282,8 @@ public final class Benchmark {
 
 	/** Start of every frame, render thread. */
 	public static void onFrame(Minecraft client) {
+		Tune.onFrame(client);
+		Compare.onFrame(client);
 		if (!running) return;
 		var p = client.player;
 		if (p == null || client.level == null || !Ui.noScreen(client)) {
@@ -521,16 +524,23 @@ public final class Benchmark {
 		return Float.isNaN(t) || t <= 0 ? -1 : Math.round(t);
 	}
 
-	private static String version(String id) {
+	static String version(String id) {
 		return FabricLoader.getInstance().getModContainer(id).map(c -> c.getMetadata().getVersion().getFriendlyString()).orElse("?");
 	}
 
 	/** Progress at the top of the screen. */
 	public static void render(GuiGraphics c, Minecraft client) {
+		Component other = Tune.progress();
+		if (other == null) other = Compare.progress();
+		if (other != null) banner(c, client, other);
 		if (!running) return;
 		double t = (System.nanoTime() - phaseStart) / 1e9;
 		double part = measuring ? (1 + Math.min(1, t / (turns() * turn)) * 2) / 3 : Math.min(1, t / turn) / 3;
 		Component text = Component.translatable(ways == null ? "nitrogenium.bench.progress" : "nitrogenium.choice.progress", (int) Math.round((run + part) / steps.size() * 100));
+		banner(c, client, text);
+	}
+
+	private static void banner(GuiGraphics c, Minecraft client, Component text) {
 		int w = client.font.width(text) + 16, x = (c.guiWidth() - w) / 2, y = c.guiHeight() / 4;
 		CryoTheme.glass(c, x, y, w, 18, 0xD80B1017, CryoTheme.BORDER_HI);
 		Ui.text(c, client.font, text, x + 8, y + 5, 0xFFFFFFFF, true);

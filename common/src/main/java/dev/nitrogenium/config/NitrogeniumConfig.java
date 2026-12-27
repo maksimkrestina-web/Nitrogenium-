@@ -55,6 +55,8 @@ public final class NitrogeniumConfig {
 	/** For AUTO: the fastest way on the device {@link #autoWayFor}, as measured there; and the device whose player was asked. */
 	public DrawWay autoWay = null;
 	public String autoWayFor = "", autoWayAsked = "";
+	/** The device whose player was asked whether the mod may set itself up. */
+	public String tuneAsked = "";
 	/** Android: keeps the render distance where the heap can hold it (32 chunks on a 2 GB heap ends in a crash). */
 	public boolean memoryGuard = true;
 
@@ -349,6 +351,11 @@ public final class NitrogeniumConfig {
 		return FabricLoader.getInstance().getConfigDir().resolve(Nitrogenium.MOD_ID + ".json");
 	}
 
+	/** As it stands in the file. */
+	public String json() {
+		return GSON.toJson(this);
+	}
+
 	public NitrogeniumConfig copy() {
 		NitrogeniumConfig copy = GSON.fromJson(GSON.toJson(this), NitrogeniumConfig.class);
 		copy.sanitize();
@@ -369,6 +376,7 @@ public final class NitrogeniumConfig {
 		if (configVersion < 4 && drawBackend == DrawBackend.REGIONS) drawBackend = DrawBackend.AUTO;
 		if (autoWayFor == null) autoWayFor = "";
 		if (autoWayAsked == null) autoWayAsked = "";
+		if (tuneAsked == null) tuneAsked = "";
 		if (upscaleFilter == null) upscaleFilter = UpscaleFilter.BILINEAR;
 		if (hudPosition == null) hudPosition = HudPosition.TOP_LEFT;
 		if (disabledModules == null) disabledModules = new java.util.ArrayList<>();

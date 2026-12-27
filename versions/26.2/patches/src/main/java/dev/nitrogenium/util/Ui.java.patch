@@ -7,7 +7,16 @@
  import net.minecraft.client.gui.GuiGraphicsExtractor;
  import net.minecraft.client.gui.components.AbstractWidget;
  import net.minecraft.client.renderer.RenderPipelines;
-@@ -139,7 +139,7 @@
+@@ -45,7 +45,7 @@
+ 	}
+ 
+ 	public static void hideHud(Minecraft client, boolean hidden) {
+-		client.options.hideGui = hidden;
++		((dev.nitrogenium.mixin.client.HudAccessor) client.gui.hud).nitrogenium$setHidden(hidden);
+ 	}
+ 
+ 	/** How often the screen shows a new picture in a second; 60 if it does not say. */
+@@ -154,7 +154,7 @@
  
  	/** The picture of an effect, 18 by 18. */
  	public static Identifier effect(Holder<MobEffect> effect) {

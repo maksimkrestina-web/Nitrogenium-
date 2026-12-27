@@ -292,8 +292,8 @@ public final class OptionPages {
 	}
 
 	/** What the short page shows, in this order; "#" starts a section. */
-	private static final String[] SIMPLE_KEYS = {"perf_profile",
-			"#simple_speed", "view_distance", "far_distance", "max_fps", "render_scale", "benchmark", "report",
+	private static final String[] SIMPLE_KEYS = {"auto_tune", "perf_profile",
+			"#simple_speed", "view_distance", "far_distance", "max_fps", "render_scale", "compare", "benchmark", "report",
 			"#simple_look", "shader_quality", "shader_shadows", "theme", "theme_palette", "brightness", "fullbright",
 			"#simple_panels", "telemetry_hud", "info_hud", "minimap", "hud_editor"};
 
@@ -597,6 +597,8 @@ public final class OptionPages {
 							Impact.of(Level.MEDIUM, Target.GPU_CPU, Level.LOW)));
 
 			case GOVERNOR -> List.of(
+					new ActionOption("auto_tune", () -> open(p -> new dev.nitrogenium.bench.TuneScreen(p)), Impact.of(Level.HIGH, Target.GPU_CPU, Level.NONE)),
+					new ActionOption("compare", () -> open(p -> new dev.nitrogenium.bench.CompareScreen(p)), Impact.of(Level.NONE, Target.NONE, Level.NONE)),
 					new ActionOption("benchmark", () -> { var mc = net.minecraft.client.Minecraft.getInstance(); mc.setScreen(new dev.nitrogenium.bench.BenchmarkScreen(mc.screen)); }, Impact.of(Level.NONE, Target.NONE, Level.NONE)),
 					new ActionOption("report", dev.nitrogenium.core.Report::copy, Impact.of(Level.NONE, Target.NONE, Level.NONE))
 							.withStatus(() -> dev.nitrogenium.core.Report.justCopied() ? Component.translatable("nitrogenium.report.copied").withStyle(net.minecraft.ChatFormatting.GREEN) : Component.empty()),

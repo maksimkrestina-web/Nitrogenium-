@@ -159,7 +159,7 @@ public final class NitrogeniumClient implements ClientModInitializer {
 		dev.nitrogenium.util.map.Waypoints.onTick(client);
 		dev.nitrogenium.util.map.WaypointKeys.onTick(client);
 		dev.nitrogenium.governor.HealthWarnings.onTick(client);
-		dev.nitrogenium.bench.ChoiceScreen.onTick(client);
+		dev.nitrogenium.bench.Tune.onTick(client);
 		dev.nitrogenium.film.Film.onTick(client);
 		dev.nitrogenium.egg.Cuprum.onTick(client);
 		while (openOptionsKey.consumeClick()) {

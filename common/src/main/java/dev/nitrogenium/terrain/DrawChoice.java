@@ -1,6 +1,5 @@
 package dev.nitrogenium.terrain;
 
-import dev.nitrogenium.compat.Compat;
 import dev.nitrogenium.config.NitrogeniumConfig;
 import dev.nitrogenium.config.NitrogeniumConfig.DrawWay;
 import dev.nitrogenium.core.detect.EnvironmentDetector;
@@ -17,7 +16,6 @@ public final class DrawChoice {
 	/** Counts up when the ways themselves change and an old measurement says nothing any more. */
 	private static final int EDITION = 1;
 	private static String device;
-	private static boolean asked;
 
 	private DrawChoice() {
 	}
@@ -56,15 +54,8 @@ public final class DrawChoice {
 		return EnvironmentDetector.get().android() ? DrawWay.SINGLE : DrawWay.ALL;
 	}
 
-	/** On phones, once: whether the player should be asked to let the mod find out. */
-	public static boolean ask() {
-		if (asked || !EnvironmentDetector.get().android() || !Compat.ownTerrain()) return false;
-		NitrogeniumConfig cfg = NitrogeniumConfig.get();
-		return cfg.drawBackend == NitrogeniumConfig.DrawBackend.AUTO && !measured() && !device().equals(cfg.autoWayAsked);
-	}
-
+	/** The player has been asked, in whatever way. */
 	public static void asked() {
-		asked = true;
 		NitrogeniumConfig.get().autoWayAsked = device();
 		NitrogeniumConfig.save();
 	}
