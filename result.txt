@@ -1,0 +1,70 @@
+commit: beb362d431bbc4e1ac8076040227c750b8dfde17
+83:[13:27:11] [main/INFO] (Nitrogenium) [Nitrogenium] Environment: launcher=Desktop, android=false, arch=amd64, cores=4 (big 4), soc=Intel(R) Xeon(R) 6973P-C, heap=3996 MB, ram=15982 MB, renderer hint=OpenGL
+84:[13:27:11] [main/INFO] (Nitrogenium) [Nitrogenium] Worker threads: at most 3 of 4 cores (4 performance cores)
+90:[13:27:18] [Nitrogenium-Thermal/INFO] (Nitrogenium) [Nitrogenium] Temperature sensors: 0 readable
+91:[13:27:18] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Initialized
+100:com.mojang.renderpearl.api.device.BackendCreationException: Vulkan is not supported: Installed Vulkan doesn't implement the VK_KHR_surface extension
+114:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+142:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Nitrogenium-/Nitrogenium-/port/26.4/build/classes/java/gametest:/home/runner/work/Nitrogenium-/Nitrogenium-/port/26.4/build/resources/gametest:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-loader/0.20.1/7c7f9831e9f27b303d5d08decb5f4258a9f03296/fabric-l
+146:[13:27:20] [Download-1/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+150:[13:27:21] [Render thread/INFO] (Nitrogenium) [Nitrogenium] GL: renderer='llvmpipe (LLVM 20.1.2, 256 bits)', vendor='Mesa', version='4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5' -> backend=OpenGL, gpu=Unknown, workarounds: desktop OpenGL
+151:[13:27:21] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Garbage collector: G1 Young Generation, G1 Concurrent GC (beside the game), G1 Old Generation; heap up to 3996 MB; arguments: -XX:StackShadowPages=32 -XX:StartFlightRecording=filename=nitrogenium.jfr,settings=profile,dumponexit=true
+152:[13:27:21] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 84.5 ms (usually 0.0): tick 42.9, world 0.0 (chunks 0.0, drawing them 0.0), swap 2.8, garbage collector 0.0, the rest 38.7
+172:java.lang.IllegalStateException: Failed to open OpenAL device
+209:[13:27:23] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 529.5 ms (usually 24.8): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 2.8, garbage collector 25.0, the rest 501.7
+210:[13:27:23] [Download-1/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+211:[13:27:24] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 97.6 ms (usually 18.5): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.0, garbage collector 0.0, the rest 96.6
+213:[13:27:25] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 55.5 ms (usually 21.3): tick 0.2, world 0.0 (chunks 0.0, drawing them 0.0), swap 3.7, garbage collector 0.0, the rest 51.6
+235:java.lang.IllegalStateException: Failed to open OpenAL device
+272:[13:27:27] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 289.5 ms (usually 17.1): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.8, garbage collector 0.0, the rest 287.7
+305:[13:27:30] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 96.6 ms (usually 19.4): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 0.8, garbage collector 0.0, the rest 95.8
+357:[13:27:32] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 201.9 ms (usually 43.9): tick 1.4, world 10.6 (chunks 0.0, drawing them 7.4), swap 0.3, garbage collector 0.0, the rest 189.7
+362:[13:27:37] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 59.3 ms (usually 19.8): tick 1.4, world 50.7 (chunks 0.2, drawing them 48.9), swap 1.2, garbage collector 34.0, the rest 0.0
+364:[13:27:42] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 58.0 ms (usually 21.9): tick 22.6, world 25.9 (chunks 0.5, drawing them 23.8), swap 1.1, garbage collector 19.0, the rest 0.0
+365:[13:27:45] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 358.7 ms (usually 23.5): tick 0.0, world 355.3 (chunks 0.0, drawing them 353.9), swap 1.0, garbage collector 0.0, the rest 2.3
+370:[13:27:48] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 163.0 ms (usually 24.7): tick 0.0, world 155.6 (chunks 0.0, drawing them 155.0), swap 0.1, garbage collector 0.0, the rest 7.4
+373:[13:27:55] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 85.6 ms (usually 22.3): tick 0.3, world 18.3 (chunks 0.0, drawing them 17.8), swap 0.9, garbage collector 0.0, the rest 66.0
+377:[13:28:01] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 55.0 ms (usually 11.8): tick 0.0, world 6.5 (chunks 0.0, drawing them 6.2), swap 0.1, garbage collector 0.0, the rest 48.4
+380:[13:28:04] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 70.4 ms (usually 12.5): tick 0.0, world 54.6 (chunks 0.3, drawing them 54.3), swap 0.1, garbage collector 0.0, the rest 15.6
+384:[13:28:11] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 86.8 ms (usually 26.1): tick 0.3, world 18.6 (chunks 0.0, drawing them 18.3), swap 0.9, garbage collector 0.0, the rest 66.9
+388:[13:28:17] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 55.3 ms (usually 14.4): tick 0.0, world 6.6 (chunks 0.0, drawing them 6.2), swap 0.1, garbage collector 0.0, the rest 48.6
+391:[13:28:21] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 143.0 ms (usually 33.3): tick 0.3, world 106.6 (chunks 0.0, drawing them 22.8), swap 2.7, garbage collector 0.0, the rest 33.4
+411:[13:28:38] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 568.9 ms (usually 33.3): tick 0.5, world 12.4 (chunks 1.2, drawing them 11.9), swap 0.2, garbage collector 16.0, the rest 539.9
+424:[13:29:09] [Render thread/INFO] (Nitrogenium) [Nitrogenium] World target 427x240 (RGBA8_UNORM)
+425:[13:29:09] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 90.8 ms (usually 34.9): tick 0.5, world 8.1 (chunks 0.0, drawing them 6.8), swap 0.1, garbage collector 0.0, the rest 82.0
+430:[13:29:13] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 64.9 ms (usually 11.3): tick 0.0, world 61.8 (chunks 0.2, drawing them 14.3), swap 1.0, garbage collector 0.0, the rest 2.1
+433:[13:29:16] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 60.1 ms (usually 13.0): tick 0.0, world 7.2 (chunks 0.0, drawing them 6.5), swap 0.9, garbage collector 0.0, the rest 52.1
+443:[13:29:23] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 175.9 ms (usually 23.9): tick 16.1, world 111.7 (chunks 0.0, drawing them 20.4), swap 1.0, garbage collector 0.0, the rest 47.1
+444:[13:29:25] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 74.5 ms (usually 14.0): tick 0.0, world 3.5 (chunks 0.0, drawing them 2.2), swap 1.1, garbage collector 0.0, the rest 69.9
+448:[13:29:26] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 55.7 ms (usually 11.1): tick 0.0, world 2.5 (chunks 0.0, drawing them 1.8), swap 1.0, garbage collector 0.0, the rest 52.2
+461:[13:30:03] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 90.8 ms (usually 27.6): tick 0.6, world 22.5 (chunks 0.0, drawing them 22.2), swap 1.0, garbage collector 0.0, the rest 66.6
+462:[13:30:03] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders on
+463:[13:30:04] [Render thread/INFO] (Nitrogenium) [Nitrogenium] World target 854x480 (RGBA8_UNORM, holds light)
+465:[13:30:07] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 780.7 ms (usually 32.9): tick 0.6, world 755.0 (chunks 1.7, drawing them 687.3), swap 1.0, garbage collector 0.0, the rest 24.0
+466:[13:30:08] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 680.9 ms (usually 98.8): tick 0.7, world 654.9 (chunks 2.0, drawing them 641.4), swap 0.9, garbage collector 0.0, the rest 24.5
+470:[13:30:24] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders change
+472:[13:30:32] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 332.7 ms (usually 102.7): tick 0.8, world 285.6 (chunks 0.1, drawing them 41.1), swap 0.9, garbage collector 0.0, the rest 45.5
+476:[13:30:54] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders change
+477:[13:30:57] [Render thread/ERROR] (Minecraft) Couldn't compile pipeline (nitrogenium:core/terrain/pipeline/terrain_solid_multi_draw): 
+479:com.mojang.renderpearl.util.ShaderCompileException: Unable to find shader defined uniform (nitroHeaven)
+517:[13:30:57] [Render thread/ERROR] (Nitrogenium) [Nitrogenium] The world's renderer stopped (drawing), the game draws the blocks itself now
+519:java.lang.IllegalStateException: the graphics driver refuses nitrogenium:core/terrain/pipeline/terrain_solid_multi_draw
+555:[13:30:57] [Render thread/ERROR] (Minecraft) Couldn't compile pipeline (minecraft:pipeline/item_cutout): 
+557:com.mojang.renderpearl.util.ShaderCompileException: Unable to find shader defined uniform (nitroHeaven)
+596:[13:30:57] [Render thread/ERROR] (Nitrogenium) [Nitrogenium] Shaders switched off (minecraft:pipeline/item_cutout)
+598:java.lang.IllegalStateException: the graphics driver refuses the shader, its reason is in the log
+635:[13:31:00] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders off
+637:[13:31:01] [Render thread/WARN] (Nitrogenium) [Nitrogenium] Switched off after an error: terrain
+640:[13:31:06] [Render thread/WARN] (Nitrogenium) [Nitrogenium] Switched off after an error: shaders
+642:[13:31:06] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 87.9 ms (usually 34.9): tick 0.7, world 27.2 (chunks 0.0, drawing them 11.7), swap 0.2, garbage collector 0.0, the rest 59.8
+653:[13:31:10] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 647.3 ms (usually 33.4): tick 0.3, world 0.0 (chunks 0.0, drawing them 0.0), swap 6.3, garbage collector 15.0, the rest 625.7
+656:java.lang.AssertionError: Built-in shaders ULTRA had no effect
+663:net.fabricmc.loader.impl.FormattedException: java.lang.AssertionError: Built-in shaders ULTRA had no effect
+664:	at net.fabricmc.loader.impl.FormattedException.ofLocalized(FormattedException.java:63)
+669:Caused by: java.lang.AssertionError: Built-in shaders ULTRA had no effect
+689:* Exception is:
+690:org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':runClientGameTest' (registered by plugin 'fabric-loom').
+749:Caused by: org.gradle.process.ProcessExecutionException: Process 'command 'xvfb-run'' finished with non-zero exit value 1
+860:BUILD FAILED in 4m 12s
+BUILD SUCCESSFUL in 45s
+8 actionable tasks: 8 executed
