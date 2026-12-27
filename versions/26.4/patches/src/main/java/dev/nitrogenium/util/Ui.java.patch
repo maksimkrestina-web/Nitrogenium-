@@ -6,7 +6,16 @@
  import net.minecraft.network.chat.Component;
  import net.minecraft.network.chat.contents.objects.PlayerSprite;
  import net.minecraft.resources.Identifier;
-@@ -225,22 +226,22 @@
+@@ -50,7 +51,7 @@
+ 
+ 	/** What tells a world from others of the same name, made from its seed; 0 if the server does not say. */
+ 	public static long number(net.minecraft.client.multiplayer.ClientLevel level) {
+-		return level.getBiomeManager().biomeZoomSeed;
++		return 0;
+ 	}
+ 
+ 	/** How often the screen shows a new picture in a second; 60 if it does not say. */
+@@ -230,22 +231,22 @@
  	}
  
  	public static void sound(Minecraft client, Holder<SoundEvent> sound, float pitch) {

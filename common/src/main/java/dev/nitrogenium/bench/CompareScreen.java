@@ -67,7 +67,7 @@ public final class CompareScreen extends CryoScreen {
 			save = done = again = null;
 			return;
 		}
-		int w = Math.min(330, width - 16), part = (w - 12) / 3, x = (width - w) / 2, y = height - 44;
+		int w = Math.min(330, width - 16), part = (w - 12) / 3, x = (width - w) / 2, y = height - 52;
 		save = addRenderableWidget(new CryoButton(x, y, part, 20, Component.translatable("nitrogenium.compare.save"), b -> clean = 0).primary());
 		again = addRenderableWidget(new CryoButton(x + part + 6, y, part, 20, Component.translatable("nitrogenium.compare.again"), b -> Compare.again(mc)));
 		done = addRenderableWidget(new CryoButton(x + 2 * (part + 6), y, w - 2 * (part + 6), 20, Component.translatable("gui.done"), b -> onClose()));
@@ -84,6 +84,11 @@ public final class CompareScreen extends CryoScreen {
 		Minecraft mc = Minecraft.getInstance();
 		Compare.forget(mc);
 		super.onClose();
+	}
+
+	@Override
+	protected boolean whole() {
+		return Compare.shown() != null;
 	}
 
 	@Override
@@ -134,14 +139,16 @@ public final class CompareScreen extends CryoScreen {
 				Ui.pop(c);
 			}
 		}
-		c.fill(0, height - 16, width, height, 0xB0000000);
-		Ui.centered(c, font, CryoTheme.fit(font, s.about(), width - 16), width / 2, height - 12, 0xFFE2E8F0);
+		var about = font.split(Component.literal(s.about()), width - 16);
+		int lines = Math.min(2, about.size()), foot = height - 6 - lines * 10;
+		c.fill(0, foot, width, height, 0xB0000000);
+		for (int i = 0; i < lines; i++) Ui.text(c, font, about.get(i), (width - font.width(about.get(i))) / 2, foot + 4 + i * 10, 0xFFE2E8F0, false);
 		if (said != null && buttons) {
 			if (System.currentTimeMillis() - saidAt > 5000) said = null;
 			else {
 				int w = font.width(said) + 16;
-				CryoTheme.glass(c, (width - w) / 2, height - 66, w, 18, 0xE00B1017, CryoTheme.BORDER_HI);
-				Ui.centered(c, font, said, width / 2, height - 61, CryoTheme.TEXT);
+				CryoTheme.glass(c, (width - w) / 2, height - 74, w, 18, 0xE00B1017, CryoTheme.BORDER_HI);
+				Ui.centered(c, font, said, width / 2, height - 69, CryoTheme.TEXT);
 			}
 		}
 	}

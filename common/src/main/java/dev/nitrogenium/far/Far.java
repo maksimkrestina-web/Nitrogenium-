@@ -35,6 +35,8 @@ public final class Far {
 		final boolean roof;
 		volatile Store store;
 		volatile Palette palette;
+		/** On a server until it is clear which of its worlds this is, else null. */
+		volatile Places places;
 
 		World(ClientLevel level, String name) {
 			this.level = level;
@@ -127,6 +129,7 @@ public final class Far {
 		}
 		if (world == null || world.level != level) enter(client, level);
 		World w = world;
+		if (w.places != null) which(client, w);
 		if (!w.ready()) return;
 		FarView.prepare();
 		Swatch.work(level, 1_000_000L, Pictures::add);
@@ -245,12 +248,27 @@ public final class Far {
 		int kept = android() ? 96 : 400;
 		world = w;
 		// after the one before has been closed: it could be the same
-		run(() -> {
+		if (!client.isLocalServer()) w.places = new Places(folder, dev.nitrogenium.util.Ui.number(level));
+		else run(() -> {
 			w.palette = new Palette(folder.resolve("blocks.txt"));
 			w.store = new Store(folder, kept);
 		});
 		int cx = client.player.getBlockX() >> 4, cz = client.player.getBlockZ() >> 4, r = client.options.getEffectiveRenderDistance() + 1;
 		for (int i = 0; i <= r; i++) for (int z = -i; z <= i; z++) for (int x = -i; x <= i; x++) if (Math.max(Math.abs(x), Math.abs(z)) == i) due(cx + x, cz + z);
+	}
+
+	/** A server can have many worlds of the same name: a moment after coming the land tells which one it is. */
+	private static void which(Minecraft client, World w) {
+		Places p = w.places;
+		int[] seen = p.ready(w.level, client.player.getBlockX() >> 4, client.player.getBlockZ() >> 4);
+		if (seen == null) return;
+		w.places = null;
+		int kept = android() ? 96 : 400;
+		run(() -> {
+			Store s = p.open(seen, kept);
+			w.palette = new Palette(p.folder.resolve("blocks.txt"));
+			w.store = s;
+		});
 	}
 
 	/** The world is left, or something else begins. */

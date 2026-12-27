@@ -15,7 +15,7 @@
  import net.minecraft.client.renderer.texture.DynamicTexture;
  import net.minecraft.client.resources.sounds.SimpleSoundInstance;
  import net.minecraft.core.Holder;
-@@ -63,23 +63,23 @@
+@@ -68,23 +68,23 @@
  	}
  
  	public static int selected(Inventory inv) {
@@ -44,7 +44,7 @@
  	}
  
  	public static void text(GuiGraphics c, Font font, Component text, int x, int y, int color) {
-@@ -110,7 +110,8 @@
+@@ -115,7 +115,8 @@
  
  	/** A picture of the interface atlas in a colour. */
  	public static void sprite(GuiGraphics c, ResourceLocation id, int x, int y, int w, int h, int color) {
@@ -54,7 +54,7 @@
  	}
  
  	/** A whole texture of its own into a place. */
-@@ -120,39 +121,45 @@
+@@ -125,39 +126,45 @@
  
  	/** A part of a texture, from (u, v) on and pw by ph large, in a colour. */
  	public static void part(GuiGraphics c, ResourceLocation id, int x, int y, float u, float v, int w, int h, int pw, int ph, int tw, int th, int color) {
@@ -108,7 +108,7 @@
  	}
  
  	/** The head of a player as a letter, null if this version of the game has no such letters. */
-@@ -183,23 +190,23 @@
+@@ -188,23 +195,23 @@
  	// ---- moving and scaling what is drawn next
  
  	public static void push(GuiGraphics c) {

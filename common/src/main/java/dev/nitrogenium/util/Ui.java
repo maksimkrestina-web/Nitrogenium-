@@ -48,6 +48,11 @@ public final class Ui {
 		client.options.hideGui = hidden;
 	}
 
+	/** What tells a world from others of the same name, made from its seed; 0 if the server does not say. */
+	public static long number(net.minecraft.client.multiplayer.ClientLevel level) {
+		return level.getBiomeManager().biomeZoomSeed;
+	}
+
 	/** How often the screen shows a new picture in a second; 60 if it does not say. */
 	public static int refresh(Minecraft client) {
 		int hz = client.getWindow().getRefreshRate();

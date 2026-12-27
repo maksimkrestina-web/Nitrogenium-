@@ -74,6 +74,12 @@ public final class MapTiles {
 		if (s != null) s.markDirty(cx, cz);
 	}
 
+	/** This name means another world now. */
+	static void forget(String dimension) {
+		STORES.remove(dimension);
+		session++;
+	}
+
 	/** Leaving the server or world: everything explored belongs to it. */
 	public static void clear() {
 		STORES.clear();

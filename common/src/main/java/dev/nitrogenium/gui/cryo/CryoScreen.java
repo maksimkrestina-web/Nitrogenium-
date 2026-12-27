@@ -29,12 +29,17 @@ public abstract class CryoScreen extends Screen {
 	public void renderBackground(GuiGraphics c, int mouseX, int mouseY, float delta) {
 		super.renderBackground(c, mouseX, mouseY, delta);
 		c.fill(0, 0, width, height, CryoTheme.OBSIDIAN);
-		drawHeader(c);
+		if (!whole()) drawHeader(c);
 		drawContent(c, mouseX, mouseY, delta);
 	}
 
 	/** The screen's own drawing, under its widgets (buttons and fields are drawn on top). */
 	protected abstract void drawContent(GuiGraphics c, int mouseX, int mouseY, float delta);
+
+	/** Whether its own drawing takes the whole screen: no header then. */
+	protected boolean whole() {
+		return false;
+	}
 
 	private void drawHeader(GuiGraphics c) {
 		c.fill(0, 0, width, HEADER, CryoTheme.PANEL);

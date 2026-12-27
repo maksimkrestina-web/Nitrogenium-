@@ -5,5 +5,5 @@
 -		super.renderBackground(c, mouseX, mouseY, delta);
 +		super.extractBackground(c, mouseX, mouseY, delta);
  		c.fill(0, 0, width, height, CryoTheme.OBSIDIAN);
- 		drawHeader(c);
+ 		if (!whole()) drawHeader(c);
  		drawContent(c, mouseX, mouseY, delta);

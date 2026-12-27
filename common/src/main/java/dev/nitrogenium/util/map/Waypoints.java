@@ -86,11 +86,17 @@ public final class Waypoints {
 	// asked several times in every frame, and making the name anew each time is work for nothing
 	private static Object level;
 	private static String dimension = "";
+	private static long number;
 
 	public static String dimension(Minecraft client) {
 		if (client.level == null) return "";
 		if (client.level != level) {
-			dimension = Ui.dimension(client.level);
+			String now = Ui.dimension(client.level);
+			long seed = Ui.number(client.level);
+			// a server can send one from a world to another of the same name
+			if (level != null && now.equals(dimension) && (seed != number || seed == 0)) MapTiles.forget(now);
+			dimension = now;
+			number = seed;
 			level = client.level;
 		}
 		return dimension;
