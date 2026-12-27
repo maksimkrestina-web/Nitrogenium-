@@ -10,7 +10,7 @@ import dev.nitrogenium.bench.BenchmarkScreen;
 import dev.nitrogenium.config.NitrogeniumConfig;
 import dev.nitrogenium.core.detect.EnvironmentDetector;
 import dev.nitrogenium.core.detect.EnvironmentInfo;
-import dev.nitrogenium.core.jvm.JvmTuner;
+import dev.nitrogenium.core.jvm.JavaArguments;
 import dev.nitrogenium.far.Far;
 import dev.nitrogenium.far.FarWorld;
 import dev.nitrogenium.terrain.DrawChoice;
@@ -65,7 +65,7 @@ public final class Report {
 		s.append(e.launcher().displayName()).append(", ").append(System.getProperty("os.name")).append(' ').append(e.arch()).append(", ").append(e.cpuCores()).append(" cores")
 				.append(e.soc() == null || e.soc().isBlank() ? "" : " " + e.soc()).append(", RAM ").append(e.deviceRamMb()).append(" MB, heap ").append(e.heapMaxMb()).append(" MB\n");
 		s.append(e.glRenderer()).append(" | ").append(e.glVersion()).append(" | ").append(e.backend().displayName()).append('\n');
-		s.append("Java ").append(System.getProperty("java.version")).append(", tuning ").append(JvmTuner.status()).append('\n');
+		s.append("Java ").append(System.getProperty("java.version")).append(", arguments ").append(JavaArguments.status()).append('\n');
 		s.append("World: ").append(DrawChoice.way()).append(DrawChoice.measured() ? " (measured)" : "").append(", ").append(Terrain.active() ? "engine " + Terrain.statistics() : "game")
 				.append(", distance ").append(client.options.getEffectiveRenderDistance()).append('\n');
 		s.append("Threads: ").append(dev.nitrogenium.cpu.threading.SmartThreads.state()).append('\n');

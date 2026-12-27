@@ -11,7 +11,6 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Locale;
-import java.util.Map;
 
 /**
  * Detects launcher, CPU/SoC, RAM, GL translation layer and GPU vendor.
@@ -21,6 +20,10 @@ import java.util.Map;
  * must run on the render thread with a current GL context.
  */
 public final class EnvironmentDetector {
+	/** Where launchers for phones name the renderer they have chosen, before the game has one. */
+	private static final String[] RENDERER = {"POJAV_RENDERER", "AMETHYST_RENDERER", "MOJO_RENDERER", "ZALITH_RENDERER", "FCL_RENDERER", "LOCAL_RENDERER", "LIBGL_NAME"};
+	/** Folders that carry the name of the launcher. */
+	private static final String[] PLACES = {"POJAV_NATIVEDIR", "FCL_NATIVEDIR", "HOME", "TMPDIR", "JAVA_HOME", "LD_LIBRARY_PATH", "POJAV_RENDERER", "MOD_ANDROID_RUNTIME"};
 	private static volatile EnvironmentInfo current;
 
 	private EnvironmentDetector() {
@@ -51,14 +54,12 @@ public final class EnvironmentDetector {
 		// fork-specific *_RENDERER variables, or the GL library name).
 		GraphicsBackend backend = GraphicsBackend.UNKNOWN;
 		try {
-			for (Map.Entry<String, String> e : System.getenv().entrySet()) {
-				String key = e.getKey().toUpperCase(Locale.ROOT);
-				if (key.contains("RENDERER") || key.equals("LIBGL_NAME")) {
-					GraphicsBackend b = GraphicsBackend.match(e.getValue());
-					if (b != GraphicsBackend.UNKNOWN) {
-						backend = b;
-						break;
-					}
+			for (String key : RENDERER) {
+				String v = System.getenv(key);
+				GraphicsBackend b = v == null ? GraphicsBackend.UNKNOWN : GraphicsBackend.match(v);
+				if (b != GraphicsBackend.UNKNOWN) {
+					backend = b;
+					break;
 				}
 			}
 		} catch (SecurityException ignored) {
@@ -117,13 +118,14 @@ public final class EnvironmentDetector {
 	private static String buildHaystack() {
 		StringBuilder sb = new StringBuilder(4096);
 		try {
-			for (Map.Entry<String, String> e : System.getenv().entrySet()) {
-				sb.append(e.getKey()).append('=').append(e.getValue()).append('\n');
+			for (String key : PLACES) {
+				String v = System.getenv(key);
+				if (v != null) sb.append(key).append('=').append(v).append('\n');
 			}
 		} catch (SecurityException ignored) {
 			// not fatal
 		}
-		for (String key : new String[]{"java.home", "user.dir", "user.home", "java.library.path",
+		for (String key : new String[]{"java.home", "user.dir", "java.library.path",
 				"sun.boot.library.path", "java.io.tmpdir", "java.vendor", "java.vm.name"}) {
 			String v = System.getProperty(key);
 			if (v != null) sb.append(key).append('=').append(v).append('\n');

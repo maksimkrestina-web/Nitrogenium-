@@ -73,7 +73,6 @@ public final class NitrogeniumClient implements ClientModInitializer {
 	/** Render thread, GL context current, first resource load finished. */
 	private static void onClientStarted(Minecraft client) {
 		EnvironmentInfo env = EnvironmentDetector.probeGl();
-		dev.nitrogenium.core.jvm.JvmTuner.applyAsync(env);
 		NitrogeniumConfig cfg = NitrogeniumConfig.get();
 		Options options = client.options;
 		boolean reloadTextures = false;
@@ -153,7 +152,7 @@ public final class NitrogeniumClient implements ClientModInitializer {
 		dev.nitrogenium.egg.Eggs.onTick(client);
 		dev.nitrogenium.gui.theme.Theme.onTick();
 		dev.nitrogenium.cpu.threading.SmartThreads.onTick(client);
-		dev.nitrogenium.cpu.threading.Nice.start(dev.nitrogenium.far.Far.android());
+		dev.nitrogenium.cpu.threading.Order.tick(NitrogeniumConfig.get().pictureFirst);
 		dev.nitrogenium.core.Faults.onTick(client);
 		dev.nitrogenium.render.post.LightOverlay.onTick(client);
 		dev.nitrogenium.util.map.Minimap.onTick(client);

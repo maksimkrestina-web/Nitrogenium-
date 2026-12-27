@@ -23,9 +23,8 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 
 /**
- * Back to the server after the connection broke. Waits a little longer after every try; meanwhile {@link Knock} asks whether the
- * server can be reached, and as soon as it answers again nobody waits for the rest: after a tunnel or a lift the game goes on by
- * itself. If the server has said why it does not want the player, only the button is there.
+ * Back to the server after the connection broke, by the game's own way in. Waits a little longer after every try. If the server
+ * has said why it does not want the player, only the button is there.
  */
 public final class AutoReconnect {
 	private static final int TRIES = 6;
@@ -66,7 +65,6 @@ public final class AutoReconnect {
 			if (NitrogeniumConfig.get().autoReconnect && tries < TRIES && !isFinal(screen)) {
 				from = now;
 				until = now + Backoff.delaySeconds(tries, Math.random()) * 1000L;
-				Knock.start(server.ip);
 			}
 			ScreenEvents.afterTick(screen).register(s -> tick(client, s));
 			ScreenEvents.remove(screen).register(s -> {
@@ -88,14 +86,11 @@ public final class AutoReconnect {
 
 	private static void stop() {
 		until = 0;
-		Knock.stop();
 	}
 
 	private static void tick(Minecraft client, Screen screen) {
 		if (on != screen || until == 0) return;
 		long now = System.currentTimeMillis();
-		// it answers again: a moment for the rest of the network, then in
-		if (Knock.answered() && now - from > 1500) until = Math.min(until, now + 1000);
 		if (now >= until) go(client);
 	}
 
@@ -103,14 +98,13 @@ public final class AutoReconnect {
 		if (until == 0) return;
 		long now = System.currentTimeMillis();
 		int left = (int) Math.max(0, (until - now + 999) / 1000), x = w / 2 - 100;
-		boolean there = Knock.answered();
 		CryoTheme.glass(c, x, y - 26, 200, 22, CryoTheme.PANEL, CryoTheme.BORDER);
-		(there ? Glyph.CHECK : Glyph.SIGNAL).draw(c, x + 7, y - 20, there ? CryoTheme.EMERALD : CryoTheme.AMBER);
-		Ui.text(c, client.font, Component.translatable(there ? "nitrogenium.reconnect.back" : "nitrogenium.reconnect.wait", left), x + 21, y - 19, CryoTheme.TEXT, false);
+		Glyph.SIGNAL.draw(c, x + 7, y - 20, CryoTheme.AMBER);
+		Ui.text(c, client.font, Component.translatable("nitrogenium.reconnect.wait", left), x + 21, y - 19, CryoTheme.TEXT, false);
 		String n = tries + 1 + " / " + TRIES;
 		Ui.text(c, client.font, n, x + 194 - client.font.width(n), y - 19, CryoTheme.TEXT_MUTED, false);
 		float part = Math.min(1f, (now - from) / (float) Math.max(1, until - from));
-		c.fill(x + 1, y - 5, x + 1 + Math.round(198 * part), y - 4, there ? CryoTheme.EMERALD : CryoTheme.CYAN);
+		c.fill(x + 1, y - 5, x + 1 + Math.round(198 * part), y - 4, CryoTheme.CYAN);
 	}
 
 	/** The server's own words say that another try is of no use. */

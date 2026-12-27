@@ -51,6 +51,18 @@ public final class OptionPages {
 	}
 
 	/** What the threads are doing right now. */
+	private static long javaLineCopied;
+
+	private static void copyJavaLine() {
+		net.minecraft.client.Minecraft.getInstance().keyboardHandler.setClipboard(dev.nitrogenium.core.jvm.JavaArguments.line());
+		javaLineCopied = System.currentTimeMillis();
+	}
+
+	private static Component javaLine() {
+		return Component.translatable("nitrogenium.java." + (System.currentTimeMillis() - javaLineCopied < 6000 ? "copied"
+				: dev.nitrogenium.core.jvm.JavaArguments.status().name().toLowerCase(Locale.ROOT)));
+	}
+
 	private static Component threads() {
 		int[] n = dev.nitrogenium.cpu.threading.SmartThreads.now();
 		return n == null ? Component.empty() : Component.translatable("nitrogenium.status.threads" + n[0], n[1], n[2]);
@@ -615,10 +627,8 @@ public final class OptionPages {
 							v -> Component.literal(Integer.toString((int) Math.round(v))),
 							() -> cfg().reservedCores, v -> cfg().reservedCores = v,
 							Impact.of(Level.LOW, Target.CPU, Level.HIGH)),
-					new BooleanOption("jvm_tuning", () -> cfg().jvmTuning,
-							v -> cfg().jvmTuning = v, Impact.of(Level.HIGH, Target.MEMORY, Level.LOW))
-							.withStatus(() -> Component.translatable("nitrogenium.jvm.status."
-									+ dev.nitrogenium.core.jvm.JvmTuner.status().name().toLowerCase(Locale.ROOT))),
+					new ActionOption("java_line", OptionPages::copyJavaLine, Impact.of(Level.HIGH, Target.MEMORY, Level.LOW))
+							.withStatus(OptionPages::javaLine),
 					new BooleanOption("replace_video_settings", () -> cfg().replaceVideoSettings,
 							v -> cfg().replaceVideoSettings = v, Impact.of(Level.NONE, Target.NONE, Level.NONE)),
 					new BooleanOption("yield_to_other_mods", () -> cfg().yieldToOtherMods,

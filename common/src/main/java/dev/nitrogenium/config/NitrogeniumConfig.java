@@ -151,10 +151,8 @@ public final class NitrogeniumConfig {
 	public boolean limitWorkerThreads = true;
 	/** Threads for making and building chunks follow what the player does. Off: on a PC with four cores it made no difference that could be measured. */
 	public boolean smartThreads = false;
-	/** Threads that can wait stand behind the one that draws (Linux, Android). */
+	/** Threads that can wait stand behind the one that draws. */
 	public boolean pictureFirst = true;
-	/** Write tuned G1 garbage-collector flags into the launcher profile (Pojav-family launchers). */
-	public boolean jvmTuning = true;
 
 	// ---- Tab 3: Mobile GPU & scaler -----------------------------------------------------------
 	public double renderScale = 1.0;

@@ -38,10 +38,10 @@ import net.minecraft.network.chat.Component;
  */
 public final class Benchmark {
 	/** One run: its name in the report and how it differs from the player's settings with the mod on. */
-	private record Step(String name, boolean fastCores, java.util.function.Consumer<NitrogeniumConfig> change) {
+	private record Step(String name, java.util.function.Consumer<NitrogeniumConfig> change) {
 	}
 
-	private static final Step OFF = new Step("off", false, Benchmark::switchOff), ON = new Step("on", false, c -> {
+	private static final Step OFF = new Step("off", Benchmark::switchOff), ON = new Step("on", c -> {
 	});
 	private static List<Step> steps = List.of(OFF, ON, ON, OFF);
 	/** Runs that only find out who draws the world fastest: the ways, each in the order of the runs. */
@@ -74,7 +74,6 @@ public final class Benchmark {
 	private static int[] count;
 	private static int lastCore;
 	/** Cores the render thread may use normally, while a run keeps it on the fast ones; else null. */
-	private static long[] coresBefore;
 	private static final int MAX_HITCHES = 40;
 	private static final java.util.ArrayList<Hitch> HITCHES = new java.util.ArrayList<>();
 	private static final java.lang.management.ThreadMXBean THREADS = threads();
@@ -110,14 +109,12 @@ public final class Benchmark {
 	/** About three minutes: also every part of the mod by itself. */
 	public static void startDetailed(Minecraft client) {
 		List<Step> s = new ArrayList<>(List.of(OFF, ON));
-		if (dev.nitrogenium.cpu.Cores.mixed()) s.add(new Step("on, fast cores only", true, c -> {
-		}));
-		s.add(new Step("on, no object culling", false, c -> c.entityCulling = c.blockEntityCulling = false));
-		s.add(new Step("on, vanilla chunk drawing", false, c -> c.drawBackend = NitrogeniumConfig.DrawBackend.VANILLA));
+		s.add(new Step("on, no object culling", c -> c.entityCulling = c.blockEntityCulling = false));
+		s.add(new Step("on, vanilla chunk drawing", c -> c.drawBackend = NitrogeniumConfig.DrawBackend.VANILLA));
 		for (DrawWay w : List.of(DrawWay.ALL, DrawWay.REGIONS, DrawWay.SINGLE)) {
-			if (w != DrawChoice.way() && (w != DrawWay.ALL || !EnvironmentDetector.get().android())) s.add(new Step("on, " + name(w), false, c -> draw(c, w)));
+			if (w != DrawChoice.way() && (w != DrawWay.ALL || !EnvironmentDetector.get().android())) s.add(new Step("on, " + name(w), c -> draw(c, w)));
 		}
-		s.add(new Step("on, all animations", false, c -> c.animateOnlyVisible = false));
+		s.add(new Step("on, all animations", c -> c.animateOnlyVisible = false));
 		s.add(ON);
 		s.add(OFF);
 		start(client, s);
@@ -144,7 +141,7 @@ public final class Benchmark {
 		DrawWay engine = DrawChoice.engine();
 		List<DrawWay> plan = List.of(DrawWay.GAME, engine, DrawWay.REGIONS, engine, DrawWay.GAME);
 		List<Step> s = new ArrayList<>();
-		for (DrawWay w : plan) s.add(new Step(name(w), false, c -> draw(c, w)));
+		for (DrawWay w : plan) s.add(new Step(name(w), c -> draw(c, w)));
 		start(client, s, plan);
 	}
 
@@ -168,7 +165,7 @@ public final class Benchmark {
 		Step last = null;
 		for (int i = 0; i < plan.length; i++) {
 			int[] p = plan[i];
-			if (i == 0 || plan[i - 1] != p) last = new Step(farName(p), false, x -> {
+			if (i == 0 || plan[i - 1] != p) last = new Step(farName(p), x -> {
 				x.farDistance = p[1];
 				client.options.renderDistance().set(p[0]);
 			});
@@ -256,7 +253,6 @@ public final class Benchmark {
 		measuring = false;
 		phaseStart = System.nanoTime();
 		Step step = steps.get(r);
-		keepOnFastCores(step.fastCores());
 		if (r > 0 && steps.get(r - 1) == step) return; // the same settings as the run before
 		NitrogeniumConfig c = userConfig.copy();
 		c.shaders.enabled = false;
@@ -267,14 +263,6 @@ public final class Benchmark {
 		step.change().accept(c);
 		NitrogeniumConfig.set(c);
 		dev.nitrogenium.terrain.Terrain.requestReload();
-	}
-
-	private static void keepOnFastCores(boolean on) {
-		if (on && coresBefore == null) coresBefore = dev.nitrogenium.cpu.Cores.stayOnFast();
-		else if (!on && coresBefore != null) {
-			dev.nitrogenium.cpu.Cores.setAffinity(coresBefore);
-			coresBefore = null;
-		}
 	}
 
 	/** Everything that can be switched off while the game runs, back to what vanilla does. */
@@ -515,7 +503,6 @@ public final class Benchmark {
 	/** The player's own settings again. */
 	private static void restore(Minecraft client) {
 		running = false;
-		keepOnFastCores(false);
 		table = null;
 		NitrogeniumConfig.set(userConfig);
 		NitrogeniumConfig.holdSaving(false);

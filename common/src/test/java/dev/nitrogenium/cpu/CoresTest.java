@@ -1,8 +1,6 @@
 package dev.nitrogenium.cpu;
 
-import static org.junit.jupiter.api.Assertions.assertArrayEquals;
 import static org.junit.jupiter.api.Assertions.assertEquals;
-import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertTrue;
 
 import org.junit.jupiter.api.Assumptions;
@@ -19,16 +17,16 @@ class CoresTest {
 	}
 
 	@Test
-	void theThreadStaysWhereItIsPut() {
+	void coreOfAThreadWhoseNameHasBrackets() {
+		StringBuilder s = new StringBuilder("123 (Render (x) thread) R");
+		for (int field = 4; field <= 52; field++) s.append(' ').append(field == 39 ? 5 : 1000 + field);
+		assertEquals(5, Cores.core(s.append('\n').toString()));
+	}
+
+	@Test
+	void thisThreadIsSomewhere() {
 		Assumptions.assumeTrue(System.getProperty("os.name").contains("Linux"));
-		long[] before = Cores.affinity();
-		assertNotNull(before);
 		int core = Cores.current();
-		assertTrue(core >= 0 && core < 64);
-		assertTrue(Cores.setAffinity(new long[] {1L << core}));
-		assertEquals(core, Cores.current());
-		assertEquals(1L << core, Cores.affinity()[0]);
-		assertTrue(Cores.setAffinity(before));
-		assertArrayEquals(before, Cores.affinity());
+		assertTrue(core >= 0 && core < 1024, "core " + core);
 	}
 }

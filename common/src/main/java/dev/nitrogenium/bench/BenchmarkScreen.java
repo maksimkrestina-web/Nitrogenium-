@@ -211,7 +211,7 @@ public final class BenchmarkScreen extends CryoScreen {
 			s.append("\n").append(hitches(r).getString());
 			for (int i = 0; i < r.hitches.size() && i < 12; i++) s.append("\n").append(r.hitches.get(i));
 			if (r.steps != null) for (BenchResult.Run run : r.steps) s.append("\n").append(run);
-			s.append("\nJava: ").append(dev.nitrogenium.core.jvm.JvmTuner.status()).append(", ").append(Runtime.getRuntime().maxMemory() >> 20).append(" MB");
+			s.append("\nJava: ").append(dev.nitrogenium.core.jvm.JavaArguments.status()).append(", ").append(Runtime.getRuntime().maxMemory() >> 20).append(" MB");
 		}
 		if (r.faults != null && !r.faults.isEmpty()) s.append("\nfaults: ").append(r.faults);
 		return s.toString();
