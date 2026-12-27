@@ -9,6 +9,8 @@ uniform vec3 MoonPower;
 uniform float Overcast;
 uniform vec4 PaintTop;   // colour of a painted sky above and at the horizon, w: how much of it
 uniform vec4 PaintLow;
+uniform vec4 PaintNear;  // the same at dusk: round the sun, and on the other side of the sky
+uniform vec4 PaintBack;
 in vec2 uv;
 out vec4 result;
 
@@ -56,5 +58,9 @@ void main() {
     // a style may paint the sky: its brightness stays that of the hour and the weather
     vec4 paint = mix(PaintLow, PaintTop, smoothstep(0.0, 0.6, dir.y));
     light = mix(light, paint.rgb * luma(light), paint.a);
+    // at dusk the two ends of the sky are different: the glow over the sun, and opposite it a band above the shadow of the earth
+    float toward = 0.5 + 0.5 * cos(az), up = max(lat, 0.0);
+    light = mix(light, PaintNear.rgb * luma(light), PaintNear.a * pow(toward, 3.0) * exp(-up * 3.4));
+    light = mix(light, PaintBack.rgb * luma(light), PaintBack.a * sq(1.0 - toward) * exp(-sq((up - 0.17) / 0.20)));
     result = vec4(light, 1.0);
 }

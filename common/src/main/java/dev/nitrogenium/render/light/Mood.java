@@ -13,33 +13,62 @@ final class Mood {
 
 	/** Sky: above rgb, at the horizon rgb, brightness, how much of it. */
 	private float[] day = PLAIN, dusk = PLAIN, night = PLAIN;
-	private float[] sun = {1, 1, 1}, moon = {1, 1, 1}, shade = {1, 1, 1}, darkShade = {1, 1, 1}, mono = {1, 1, 1, 0};
+	/** At dusk, round the sun and on the other side of the sky: rgb, how much of it. */
+	private float[] near = {1, 1, 1, 0}, back = {1, 1, 1, 0};
+	/** Light of the sun by day and of a low one; the shade by day, at dusk and by night. */
+	private float[] sun = {1, 1, 1}, low, moon = {1, 1, 1}, shade = {1, 1, 1}, dim, dark, mono = {1, 1, 1, 0};
+	/** Clouds by day and at dusk. */
+	private float[] clouds = {1, 1, 1, 1, 1, 1};
 	/** Factors for haze, glow and lamps; more clouds; wet ground at night; lines of a screen; how much brighter the dark is made. */
 	private float haze = 1, glow = 1, lamps = 1, cover, wet, scan, gain;
 
 	private static final EnumMap<Look, Mood> ALL = new EnumMap<>(Look.class);
 
 	static {
-		style(Look.NOON).day(1.00f, 0.61f, 0.03f, 1.00f, 0.84f, 0.38f, 3.10f, 0.98f).dusk(0.80f, 0.36f, 0.52f, 1.00f, 0.60f, 0.28f, 1.15f, 0.80f)
-				.night(0.26f, 0.14f, 0.55f, 0.55f, 0.26f, 0.60f, 1.30f, 0.60f).sun(1.05f, 1.00f, 0.88f).shade(1.02f, 0.86f, 1.16f).rest(0.9f, 1.1f, 1.0f, 0.02f, 0f, 0f, 0f);
-		style(Look.SUMMER).day(0.03f, 0.22f, 1.00f, 0.36f, 0.68f, 1.00f, 1.10f, 0.80f).dusk(0.36f, 0.24f, 0.80f, 1.00f, 0.48f, 0.42f, 1.10f, 0.65f)
-				.night(0.05f, 0.12f, 0.55f, 0.12f, 0.32f, 0.75f, 1.60f, 0.65f).sun(1.06f, 1.02f, 0.94f).shade(0.90f, 0.99f, 1.12f).rest(0.6f, 1.15f, 1.05f, 0.09f, 0f, 0f, 0f);
-		style(Look.NEON).day(0.34f, 0.44f, 0.85f, 0.78f, 0.60f, 0.88f, 0.90f, 0.50f).dusk(0.24f, 0.10f, 0.75f, 1.00f, 0.20f, 0.65f, 1.20f, 0.88f)
-				.night(0.05f, 0.06f, 0.55f, 0.95f, 0.12f, 0.78f, 1.50f, 0.95f).moon(0.75f, 0.85f, 1.35f).shade(0.95f, 0.95f, 1.12f).dark(0.95f, 0.75f, 1.40f).rest(1.2f, 1.7f, 1.5f, 0.06f, 0.85f, 0f, 0f);
-		style(Look.CODE).day(0.22f, 0.52f, 0.34f, 0.52f, 0.85f, 0.56f, 0.90f, 0.62f).dusk(0.20f, 0.45f, 0.28f, 0.70f, 0.80f, 0.40f, 0.95f, 0.65f)
-				.night(0.05f, 0.45f, 0.18f, 0.10f, 0.70f, 0.28f, 1.50f, 0.80f).moon(0.6f, 1.25f, 0.75f).shade(0.88f, 1.08f, 0.94f).mono(0.40f, 1.18f, 0.55f, 0.34f).rest(1.2f, 1.1f, 1.0f, 0.05f, 0f, 0f, 0f);
-		style(Look.DUNE).day(0.95f, 0.46f, 0.15f, 1.00f, 0.66f, 0.30f, 1.55f, 0.95f).dusk(0.62f, 0.28f, 0.18f, 1.00f, 0.42f, 0.14f, 1.10f, 0.92f)
-				.night(0.10f, 0.14f, 0.34f, 0.34f, 0.27f, 0.34f, 1.20f, 0.60f).sun(1.08f, 0.98f, 0.82f).shade(1.06f, 0.98f, 0.92f).rest(2.4f, 1.15f, 1.0f, -0.35f, 0f, 0f, 0f);
-		style(Look.BLOOD).day(0.60f, 0.62f, 0.85f, 1.00f, 0.74f, 0.70f, 0.90f, 0.40f).dusk(0.55f, 0.12f, 0.16f, 1.00f, 0.20f, 0.08f, 1.10f, 0.90f)
-				.night(0.75f, 0.02f, 0.02f, 1.00f, 0.07f, 0.03f, 1.35f, 1.00f).moon(1.90f, 0.20f, 0.10f).dark(1.60f, 0.50f, 0.42f).rest(1.3f, 1.35f, 1.0f, -0.05f, 0f, 0f, 0f);
-		style(Look.DEEP).shade(1.00f, 1.00f, 1.00f).rest(1.0f, 1.2f, 1.1f, 0f, 0f, 0f, 0f);
-		style(Look.STONE).day(0.08f, 0.32f, 0.95f, 0.50f, 0.84f, 0.98f, 1.10f, 0.60f).dusk(0.42f, 0.36f, 0.72f, 1.00f, 0.66f, 0.36f, 1.10f, 0.50f)
-				.night(0.05f, 0.18f, 0.40f, 0.14f, 0.45f, 0.42f, 1.50f, 0.55f).sun(1.06f, 1.02f, 0.90f).shade(0.94f, 1.06f, 0.94f).rest(0.75f, 1.05f, 1.0f, -0.02f, 0f, 0f, 0f);
-		style(Look.OTHER).day(0.24f, 0.48f, 1.00f, 1.00f, 0.74f, 0.66f, 1.40f, 0.85f).dusk(0.62f, 0.48f, 0.82f, 1.00f, 0.70f, 0.38f, 1.25f, 0.80f)
-				.night(0.18f, 0.18f, 0.58f, 0.44f, 0.36f, 0.70f, 1.70f, 0.60f).sun(1.05f, 1.00f, 0.90f).shade(1.02f, 0.98f, 1.06f).rest(1.35f, 1.55f, 1.1f, 0.05f, 0f, 0f, 0f);
-		style(Look.FILM).mono(1.32f, 0.97f, 0.48f, 0.58f).rest(1.2f, 1.2f, 1.0f, 0f, 0f, 0f, 0f);
-		style(Look.CUPRUM).day(0.10f, 0.46f, 0.44f, 1.00f, 0.66f, 0.42f, 1.05f, 0.82f).dusk(0.10f, 0.40f, 0.40f, 1.00f, 0.40f, 0.18f, 1.15f, 0.92f)
-				.night(0.02f, 0.26f, 0.24f, 0.62f, 0.30f, 0.16f, 1.60f, 0.88f).sun(1.12f, 0.96f, 0.80f).moon(0.70f, 1.15f, 1.02f).shade(0.90f, 1.05f, 1.02f).rest(1.3f, 1.3f, 1.15f, 0.02f, 0f, 0f, 0f);
+		style(Look.NEUTRAL).dusk(0.20f, 0.30f, 0.66f, 1.00f, 0.62f, 0.38f, 1.05f, 0.45f).near(1.00f, 0.36f, 0.09f, 0.75f).back(0.86f, 0.44f, 0.58f, 0.50f)
+				.low(1.06f, 0.95f, 0.88f).dim(1.00f, 0.98f, 1.03f).clouds(1f, 1f, 1f, 1.06f, 0.94f, 0.90f);
+		style(Look.WARM).day(0.28f, 0.48f, 0.86f, 1.00f, 0.87f, 0.66f, 1.08f, 0.50f).dusk(0.62f, 0.36f, 0.30f, 1.00f, 0.60f, 0.18f, 1.25f, 0.80f)
+				.near(1.00f, 0.44f, 0.04f, 0.85f).back(0.95f, 0.55f, 0.36f, 0.55f).sun(1.05f, 1.00f, 0.92f).low(1.18f, 0.95f, 0.66f).shade(1.02f, 1.00f, 0.97f).dim(1.08f, 0.98f, 0.90f)
+				.clouds(1.03f, 1.00f, 0.94f, 1.16f, 0.94f, 0.68f);
+		style(Look.COLD).day(0.12f, 0.38f, 0.95f, 0.72f, 0.89f, 1.00f, 1.12f, 0.55f).dusk(0.16f, 0.34f, 0.76f, 0.84f, 0.74f, 0.94f, 1.05f, 0.80f)
+				.near(1.00f, 0.66f, 0.62f, 0.60f).back(0.40f, 0.56f, 0.96f, 0.55f).sun(0.98f, 1.00f, 1.04f).low(1.03f, 0.92f, 0.96f).shade(0.96f, 1.00f, 1.06f).dim(0.92f, 0.98f, 1.12f)
+				.clouds(0.96f, 1.00f, 1.06f, 1.00f, 0.90f, 1.02f);
+		style(Look.CINEMATIC).day(0.08f, 0.42f, 0.66f, 0.80f, 0.91f, 0.84f, 1.02f, 0.55f).dusk(0.04f, 0.34f, 0.44f, 1.00f, 0.52f, 0.20f, 1.05f, 0.85f)
+				.near(1.00f, 0.33f, 0.04f, 0.90f).back(0.12f, 0.48f, 0.55f, 0.65f).low(1.18f, 0.86f, 0.58f).shade(0.96f, 1.01f, 1.03f).dim(0.86f, 1.02f, 1.10f).clouds(1.02f, 1.00f, 0.97f, 1.14f, 0.90f, 0.74f);
+		style(Look.VIVID).day(0.04f, 0.25f, 1.00f, 0.38f, 0.78f, 1.00f, 1.18f, 0.65f).dusk(0.34f, 0.12f, 0.74f, 1.00f, 0.38f, 0.40f, 1.25f, 0.85f)
+				.near(1.00f, 0.55f, 0.04f, 0.85f).back(0.96f, 0.28f, 0.66f, 0.65f).low(1.18f, 0.88f, 0.68f).dim(1.00f, 0.90f, 1.14f).clouds(1.00f, 1.00f, 1.02f, 1.18f, 0.84f, 0.84f);
+		style(Look.NOON).day(1.00f, 0.61f, 0.03f, 1.00f, 0.84f, 0.38f, 3.10f, 0.98f).dusk(0.92f, 0.20f, 0.46f, 1.00f, 0.62f, 0.18f, 1.45f, 0.92f)
+				.night(0.26f, 0.14f, 0.55f, 0.55f, 0.26f, 0.60f, 1.30f, 0.60f).near(1.00f, 0.72f, 0.10f, 0.70f).back(0.62f, 0.20f, 0.66f, 0.65f).sun(1.05f, 1.00f, 0.88f).low(1.18f, 0.88f, 0.76f)
+				.shade(1.02f, 0.86f, 1.16f).dim(1.06f, 0.80f, 1.20f).clouds(1.06f, 0.98f, 0.80f, 1.20f, 0.78f, 0.88f).rest(0.9f, 1.1f, 1.0f, 0.02f, 0f, 0f, 0f);
+		style(Look.SUMMER).day(0.03f, 0.22f, 1.00f, 0.36f, 0.68f, 1.00f, 1.10f, 0.80f).dusk(0.24f, 0.19f, 0.88f, 1.00f, 0.48f, 0.42f, 1.20f, 0.85f)
+				.night(0.05f, 0.12f, 0.55f, 0.12f, 0.32f, 0.75f, 1.60f, 0.65f).near(1.00f, 0.50f, 0.14f, 0.85f).back(0.88f, 0.40f, 0.86f, 0.65f).sun(1.06f, 1.02f, 0.94f).low(1.16f, 0.90f, 0.78f)
+				.shade(0.90f, 0.99f, 1.12f).dim(0.98f, 0.90f, 1.18f).clouds(1.00f, 1.01f, 1.04f, 1.18f, 0.82f, 0.84f).rest(0.6f, 1.15f, 1.05f, 0.09f, 0f, 0f, 0f);
+		style(Look.NEON).day(0.34f, 0.44f, 0.85f, 0.78f, 0.60f, 0.88f, 0.90f, 0.50f).dusk(0.20f, 0.07f, 0.78f, 1.00f, 0.18f, 0.64f, 1.25f, 0.92f)
+				.night(0.05f, 0.06f, 0.55f, 0.95f, 0.12f, 0.78f, 1.50f, 0.95f).near(1.00f, 0.40f, 0.24f, 0.65f).back(0.22f, 0.24f, 1.00f, 0.75f).low(1.16f, 0.74f, 1.06f).moon(0.75f, 0.85f, 1.35f)
+				.shade(0.95f, 0.95f, 1.12f).dim(0.92f, 0.78f, 1.34f).dark(0.95f, 0.75f, 1.40f).clouds(1.03f, 0.96f, 1.08f, 1.16f, 0.66f, 1.18f).rest(1.2f, 1.7f, 1.5f, 0.06f, 0.85f, 0f, 0f);
+		style(Look.CODE).day(0.22f, 0.52f, 0.34f, 0.52f, 0.85f, 0.56f, 0.90f, 0.62f).dusk(0.12f, 0.42f, 0.24f, 0.72f, 0.88f, 0.30f, 1.00f, 0.80f)
+				.night(0.05f, 0.45f, 0.18f, 0.10f, 0.70f, 0.28f, 1.50f, 0.80f).near(0.86f, 1.00f, 0.22f, 0.70f).back(0.06f, 0.48f, 0.34f, 0.65f).low(0.96f, 1.06f, 0.68f).moon(0.6f, 1.25f, 0.75f)
+				.shade(0.88f, 1.08f, 0.94f).clouds(0.94f, 1.03f, 0.95f, 0.94f, 1.06f, 0.76f).mono(0.40f, 1.18f, 0.55f, 0.34f).rest(1.2f, 1.1f, 1.0f, 0.05f, 0f, 0f, 0f);
+		// the air is full of rust: brown all day, and blue only where the sun goes down
+		style(Look.DUNE).day(0.95f, 0.46f, 0.15f, 1.00f, 0.66f, 0.30f, 1.55f, 0.95f).dusk(0.56f, 0.30f, 0.17f, 0.88f, 0.54f, 0.34f, 1.05f, 0.92f)
+				.night(0.10f, 0.14f, 0.34f, 0.34f, 0.27f, 0.34f, 1.20f, 0.60f).near(0.22f, 0.50f, 1.00f, 0.92f).back(0.72f, 0.32f, 0.18f, 0.65f).sun(1.08f, 0.98f, 0.82f).low(0.84f, 0.98f, 1.24f)
+				.shade(1.06f, 0.98f, 0.92f).dim(1.14f, 0.95f, 0.82f).clouds(1.08f, 0.94f, 0.76f, 0.96f, 0.95f, 1.02f).rest(2.4f, 1.15f, 1.0f, -0.35f, 0f, 0f, 0f);
+		style(Look.BLOOD).day(0.62f, 0.46f, 0.56f, 1.00f, 0.68f, 0.60f, 0.84f, 0.60f).dusk(0.50f, 0.07f, 0.11f, 1.00f, 0.17f, 0.07f, 1.10f, 0.95f)
+				.night(0.75f, 0.02f, 0.02f, 1.00f, 0.07f, 0.03f, 1.35f, 1.00f).near(1.00f, 0.09f, 0.02f, 0.90f).back(0.32f, 0.04f, 0.10f, 0.80f).sun(1.05f, 0.97f, 0.94f).low(1.32f, 0.58f, 0.42f)
+				.moon(1.90f, 0.20f, 0.10f).shade(1.04f, 0.97f, 0.98f).dim(1.22f, 0.82f, 0.84f).dark(1.60f, 0.50f, 0.42f).clouds(1.05f, 0.95f, 0.93f, 1.30f, 0.60f, 0.52f).rest(1.3f, 1.35f, 1.0f, -0.05f, 0f, 0f, 0f);
+		style(Look.DEEP).day(0.10f, 0.56f, 0.82f, 0.60f, 0.96f, 0.88f, 1.15f, 0.60f).dusk(0.05f, 0.34f, 0.60f, 0.98f, 0.76f, 0.40f, 1.15f, 0.80f)
+				.near(1.00f, 0.68f, 0.24f, 0.65f).back(0.14f, 0.60f, 0.66f, 0.60f).low(1.12f, 0.98f, 0.74f).dim(0.92f, 1.02f, 1.10f).clouds(0.97f, 1.02f, 1.02f, 1.10f, 0.96f, 0.80f).rest(1.0f, 1.2f, 1.1f, 0f, 0f, 0f, 0f);
+		style(Look.STONE).day(0.08f, 0.32f, 0.95f, 0.50f, 0.84f, 0.98f, 1.10f, 0.60f).dusk(0.22f, 0.44f, 0.62f, 0.98f, 0.80f, 0.34f, 1.15f, 0.78f)
+				.night(0.05f, 0.18f, 0.40f, 0.14f, 0.45f, 0.42f, 1.50f, 0.55f).near(1.00f, 0.78f, 0.18f, 0.65f).back(0.34f, 0.70f, 0.62f, 0.60f).sun(1.06f, 1.02f, 0.90f).low(1.12f, 1.00f, 0.72f)
+				.shade(0.94f, 1.06f, 0.94f).clouds(1.01f, 1.01f, 0.97f, 1.10f, 1.00f, 0.74f).rest(0.75f, 1.05f, 1.0f, -0.02f, 0f, 0f, 0f);
+		style(Look.OTHER).day(0.24f, 0.48f, 1.00f, 1.00f, 0.74f, 0.66f, 1.40f, 0.85f).dusk(0.52f, 0.40f, 0.90f, 1.00f, 0.62f, 0.46f, 1.30f, 0.88f)
+				.night(0.18f, 0.18f, 0.58f, 0.44f, 0.36f, 0.70f, 1.70f, 0.60f).near(1.00f, 0.56f, 0.26f, 0.65f).back(0.62f, 0.56f, 1.00f, 0.65f).sun(1.05f, 1.00f, 0.90f).low(1.14f, 0.92f, 0.86f)
+				.shade(1.02f, 0.98f, 1.06f).dim(1.02f, 0.92f, 1.16f).clouds(1.05f, 0.98f, 0.98f, 1.14f, 0.88f, 0.98f).rest(1.35f, 1.55f, 1.1f, 0.05f, 0f, 0f, 0f);
+		style(Look.FILM).dusk(0.42f, 0.40f, 0.46f, 1.00f, 0.66f, 0.36f, 1.15f, 0.60f).near(1.00f, 0.34f, 0.08f, 0.70f).back(0.70f, 0.52f, 0.46f, 0.40f).low(1.14f, 0.92f, 0.72f)
+				.clouds(1f, 1f, 1f, 1.10f, 0.94f, 0.80f).mono(1.32f, 0.97f, 0.48f, 0.58f).rest(1.2f, 1.2f, 1.0f, 0f, 0f, 0f, 0f);
+		style(Look.CUPRUM).day(0.10f, 0.46f, 0.44f, 1.00f, 0.66f, 0.42f, 1.05f, 0.82f).dusk(0.08f, 0.42f, 0.40f, 1.00f, 0.42f, 0.17f, 1.20f, 0.94f)
+				.night(0.02f, 0.26f, 0.24f, 0.62f, 0.30f, 0.16f, 1.60f, 0.88f).near(1.00f, 0.44f, 0.10f, 0.85f).back(0.08f, 0.62f, 0.50f, 0.75f).sun(1.12f, 0.96f, 0.80f).low(1.26f, 0.84f, 0.56f)
+				.moon(0.70f, 1.15f, 1.02f).shade(0.90f, 1.05f, 1.02f).clouds(1.06f, 0.98f, 0.90f, 1.22f, 0.84f, 0.62f).rest(1.3f, 1.3f, 1.15f, 0.02f, 0f, 0f, 0f);
 		style(Look.NIGHTCAM).mono(0.30f, 1.20f, 0.42f, 1.00f).rest(1.0f, 1.3f, 0.8f, 0f, 0f, 0.30f, 1.70f);
 	}
 
@@ -64,8 +93,24 @@ final class Mood {
 		return this;
 	}
 
+	private Mood near(float... v) {
+		near = v;
+		return this;
+	}
+
+	private Mood back(float... v) {
+		back = v;
+		return this;
+	}
+
+	/** By day; at dusk as well if nothing else is said. */
 	private Mood sun(float... v) {
 		sun = v;
+		return this;
+	}
+
+	private Mood low(float... v) {
+		low = v;
 		return this;
 	}
 
@@ -74,14 +119,24 @@ final class Mood {
 		return this;
 	}
 
-	/** By day; by night as well if nothing else is said. */
+	/** By day; at dusk and by night as well if nothing else is said. */
 	private Mood shade(float... v) {
-		shade = darkShade = v;
+		shade = v;
+		return this;
+	}
+
+	private Mood dim(float... v) {
+		dim = v;
 		return this;
 	}
 
 	private Mood dark(float... v) {
-		darkShade = v;
+		dark = v;
+		return this;
+	}
+
+	private Mood clouds(float... v) {
+		clouds = v;
 		return this;
 	}
 
@@ -104,7 +159,7 @@ final class Mood {
 
 	/** What the shaders get. */
 	static final class Now {
-		final float[] top = new float[4], low = new float[4], sun = {1, 1, 1}, moon = {1, 1, 1}, shade = {1, 1, 1}, mono = {1, 1, 1, 0}, water = {1, 1, 1, 0}, clouds = {1, 1, 1, 0};
+		final float[] top = new float[4], low = new float[4], near = {1, 1, 1, 0}, back = {1, 1, 1, 0}, sun = {1, 1, 1}, moon = {1, 1, 1}, shade = {1, 1, 1}, mono = {1, 1, 1, 0}, water = {1, 1, 1, 0}, clouds = {1, 1, 1, 0};
 		float haze = 1, glow = 1, lamps = 1, cover, wet, scan, exposure = 1;
 	}
 
@@ -135,19 +190,25 @@ final class Mood {
 		float much = a[7] * (1f - 0.45f * rain);
 		paint(n.top, a[0], a[1], a[2], a[6], much);
 		paint(n.low, a[3], a[4], a[5], a[6], much);
+		// colours the player has chosen for the dusk are not painted over
+		float free = mine && (own.all[2] >= 0 || own.all[3] >= 0) ? 1f - (float) own.strength : 1f;
+		paint(n.near, m.near[0], m.near[1], m.near[2], 1.1f, m.near[3] * w1 * free * (1f - 0.75f * rain));
+		paint(n.back, m.back[0], m.back[1], m.back[2], 1.05f, m.back[3] * w1 * free * (1f - 0.75f * rain));
+		float[] lowSun = m.low != null ? m.low : m.sun, dim = m.dim != null ? m.dim : m.shade, black = m.dark != null ? m.dark : m.shade;
 		for (int i = 0; i < 3; i++) {
-			n.sun[i] = m.sun[i];
+			n.sun[i] = m.sun[i] + (lowSun[i] - m.sun[i]) * low;
 			n.moon[i] = m.moon[i];
-			n.shade[i] = m.shade[i] + (m.darkShade[i] - m.shade[i]) * dark;
+			n.shade[i] = w0 * m.shade[i] + w1 * dim[i] + w2 * black[i];
+			n.clouds[i] = w0 * m.clouds[i] + w1 * m.clouds[i + 3] + w2;
 		}
+		n.clouds[3] = 0f;
 		tint(n.water, -1);
-		tint(n.clouds, -1);
 		if (mine) {
 			if (own.all[LightSettings.Colors.SUN] >= 0) tint(n.sun, own.all[LightSettings.Colors.SUN]);
 			if (own.all[LightSettings.Colors.MOON] >= 0) tint(n.moon, own.all[LightSettings.Colors.MOON]);
 			if (own.all[LightSettings.Colors.SHADE] >= 0) tint(n.shade, own.all[LightSettings.Colors.SHADE]);
 			tint(n.water, own.all[LightSettings.Colors.WATER]);
-			tint(n.clouds, own.all[LightSettings.Colors.CLOUDS]);
+			if (own.all[LightSettings.Colors.CLOUDS] >= 0) tint(n.clouds, own.all[LightSettings.Colors.CLOUDS]);
 		}
 		System.arraycopy(m.mono, 0, n.mono, 0, 4);
 		if (look == Look.DEEP) deep(n.mono, dimension == 0 ? y : dimension == 2 ? 10f : -40f);

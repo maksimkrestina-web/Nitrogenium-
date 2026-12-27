@@ -1,4 +1,4 @@
-@@ -196,6 +196,12 @@
+@@ -208,6 +208,12 @@
  				+ "." + e.name().toLowerCase(Locale.ROOT));
  	}
  
@@ -11,7 +11,7 @@
  	/** Why the shaders are not running although they are switched on. */
  	private static Component shaderStatus() {
  		String fail = Lighting.failure();
-@@ -218,6 +224,7 @@
+@@ -230,6 +236,7 @@
  							sh().apply(v);
  							if (sh().enabled) Lighting.retry();
  						}, FREE, () -> Component.translatable("nitrogenium.shader.preset.custom")).withStatus(OptionPages::shaderStatus),
@@ -19,7 +19,7 @@
  				new CycleOption<>("shader_look", Arrays.stream(LightSettings.Look.values()).filter(l -> l != LightSettings.Look.CUPRUM || cfg().cuprumFound).toList(), OptionPages::shaderEnum,
  						() -> sh().look, v -> sh().applyLook(v), FREE),
  				new ActionOption("shader_palette", () -> open(p -> new dev.nitrogenium.util.preset.PaletteScreen(p)), FREE),
-@@ -349,7 +356,7 @@
+@@ -361,7 +368,7 @@
  							Impact.of(Level.HIGH, Target.GPU, Level.HIGH))
  							.withStatus(() -> dev.nitrogenium.compat.Compat.IRIS
  									? Component.translatable("nitrogenium.status.iris_scale").withStyle(net.minecraft.ChatFormatting.GOLD)

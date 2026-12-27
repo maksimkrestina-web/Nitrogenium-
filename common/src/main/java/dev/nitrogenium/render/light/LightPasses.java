@@ -39,7 +39,7 @@ public final class LightPasses {
 		return all;
 	}
 
-	private static final String[] VIEW = {"clouds", "depth", "corners", "corners_blur", "solid", "shafts", "shafts_add", "moved", "taau", "final"};
+	private static final String[] VIEW = {"clouds", "depth", "corners", "corners_blur", "shafts", "shafts_add", "moved", "taau", "final"};
 	private static final String[] SCREEN = {"sky_transmittance", "sky_multi", "sky_view", "light_table", "noise3d", "cloud_shadow",
 			"bloom_down", "bloom_up", "exposure", "heaven_map"};
 
@@ -128,11 +128,13 @@ public final class LightPasses {
 	private int width, height;
 
 	/** Compiles everything and fills the tables that never change. Throws with the driver's words if something fails. */
-	void create(String defines) throws IOException {
+	void create(String defines, int scene) throws IOException {
 		delete();
+		this.defines = defines;
 		String view = ShaderFiles.source("view.vsh"), screen = ShaderFiles.source("screen.vsh");
 		try {
 			// all at once: drivers that compile in the background then work on all of them
+			beginSolid(scene);
 			for (String n : VIEW) programs.put(n, GlProgram.begin(n, view, ShaderFiles.withDefines(ShaderFiles.source(n + ".fsh"), defines)));
 			for (String n : SCREEN) programs.put(n, GlProgram.begin(n, screen, ShaderFiles.withDefines(ShaderFiles.source(n + ".fsh"), defines)));
 			map = GlProgram.begin("shadow_map", ShaderFiles.withDefines(ShaderFiles.source("shadow_map.vsh"), defines), ShaderFiles.source("shadow_map.fsh"));
@@ -146,6 +148,7 @@ public final class LightPasses {
 				p.finish();
 				connect(p.id, false);
 			}
+			solid(scene);
 			targetFbo = GL30.glGenFramebuffers();
 			atlasSampler = sampler(GL11.GL_NEAREST, false);
 			testSampler = sampler(GL11.GL_LINEAR, true);
@@ -155,6 +158,39 @@ public final class LightPasses {
 			delete();
 			throw t;
 		}
+	}
+
+	/** The program that finishes the solid world, made for one style and one world (see {@link #scene}); and the one that takes its place soon. */
+	private GlProgram solid, nextSolid;
+	private int solidFor = -1, nextFor = -1;
+	private String defines = "";
+
+	/** What the sky has to know before it is compiled: a program that does not have to ask is far smaller, and the card draws more points at once with it. */
+	static int scene(LightSettings.Look look, boolean heaven, int dimension) {
+		return (heaven ? look.ordinal() : 31) | dimension << 5;
+	}
+
+	private void beginSolid(int scene) throws IOException {
+		if (nextSolid != null) nextSolid.delete();
+		nextSolid = null;
+		int look = scene & 31;
+		String known = "#define NITRO_PLACE " + (scene >> 5) + ".0\n" + (look < 31 ? "#define NITRO_LOOK " + look + "\n" : "");
+		nextSolid = GlProgram.begin("solid", ShaderFiles.source("view.vsh"), ShaderFiles.withDefines(ShaderFiles.source("solid.fsh"), defines + known));
+		nextFor = scene;
+	}
+
+	/** After a change of the style the last one stays for the moment the driver needs. */
+	private GlProgram solid(int scene) throws IOException {
+		if (scene != (nextSolid != null ? nextFor : solidFor)) beginSolid(scene);
+		if (nextSolid != null && (solid == null || nextSolid.ready())) {
+			nextSolid.finish();
+			connect(nextSolid.id, false);
+			if (solid != null) solid.delete();
+			solid = nextSolid;
+			solidFor = nextFor;
+			nextSolid = null;
+		}
+		return solid;
 	}
 
 	private static int sampler(int filter, boolean compare) {
@@ -319,17 +355,23 @@ public final class LightPasses {
 	// ---------------------------------------------------------------- before the world
 
 	/** The sky in every direction. {@code sun}, {@code moon}: their light above the air. */
-	void sky(float[] sun, float[] moon, float overcast, float[] top, float[] low) {
+	void sky(float[] sun, float[] moon, float overcast, Mood.Now mood) {
 		GlProgram p = use("sky_view");
 		input(p, "Transmittance", 0, transmittance.id);
 		input(p, "Multi", 1, multi.id);
 		p.set("SunPower", sun[0], sun[1], sun[2]);
 		p.set("MoonPower", moon[0], moon[1], moon[2]);
 		p.set("Overcast", overcast);
-		p.set("PaintTop", top[0], top[1], top[2], top[3]);
-		p.set("PaintLow", low[0], low[1], low[2], low[3]);
+		paint(p, "PaintTop", mood.top);
+		paint(p, "PaintLow", mood.low);
+		paint(p, "PaintNear", mood.near);
+		paint(p, "PaintBack", mood.back);
 		sky.output();
 		GlState.draw();
+	}
+
+	private static void paint(GlProgram p, String name, float[] c) {
+		p.set(name, c[0], c[1], c[2], c[3]);
 	}
 
 	/** What the sky and the sun give a face, for each direction. */
@@ -432,7 +474,7 @@ public final class LightPasses {
 	// ---------------------------------------------------------------- between solid and see-through things
 
 	/** Finishes the solid world in {@code color}: corners, sky, clouds, air. Water then reads the result. */
-	void finishSolid(int color, int depthBuffer, boolean withCorners, boolean withClouds) {
+	void finishSolid(int color, int depthBuffer, boolean withCorners, boolean withClouds, int which) throws IOException {
 		readDepth(depthBuffer, depth);
 		GlProgram p;
 		if (withCorners) {
@@ -453,7 +495,8 @@ public final class LightPasses {
 			clouds.output();
 			GlState.draw();
 		}
-		p = use("solid");
+		p = solid(which);
+		GL20.glUseProgram(p.id);
 		input(p, "Color", 0, color);
 		input(p, "Depth", 1, depth.id);
 		input(p, "Corners", 2, withCorners ? corners.id : white.id);
@@ -611,6 +654,10 @@ public final class LightPasses {
 		for (GlProgram p : programs.values()) p.delete();
 		programs.clear();
 		map = null;
+		if (solid != null) solid.delete();
+		if (nextSolid != null) nextSolid.delete();
+		solid = nextSolid = null;
+		solidFor = nextFor = -1;
 		for (Image i : new Image[]{transmittance, multi, sky, table, cloudShadow, depth, lastDepth, rawCorners, corners, clouds, beams, scene,
 				history[0], history[1], moved[0], moved[1], exposure[0], exposure[1], white, noClouds, small, heaven}) i.delete();
 		for (Image i : down) i.delete();

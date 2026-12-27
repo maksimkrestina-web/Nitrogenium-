@@ -1,6 +1,7 @@
 // Sun, moon and stars.
 #ifdef NITRO_HEAVEN
 #include "night.glsl"
+#include "day.glsl"
 #endif
 
 /** Square of the sun or the moon around a direction: position in it, -1..1 inside. */
@@ -36,7 +37,7 @@ vec3 moon(vec3 dir) {
     if (dot(dir, m) < 0.9) return vec3(0.0);
     vec2 p = onSquare(dir, m, 0.062);
 #ifdef NITRO_HEAVEN
-    int style = int(nfNight.x + 0.5);
+    int style = NITRO_LOOK;
     if (style == BLOOD) { // it stands before something brighter: a black disc in a burning wreath
         vec2 q = (floor(p * 6.0) + 0.5) / 6.0;
         float r = length(q);
@@ -67,8 +68,8 @@ vec3 moon(vec3 dir) {
 
 /** Everything behind the clouds. {@code noise}: another number for every pixel. */
 vec3 heaven(vec3 dir, float noise) {
-    if (nfState.y > 0.5) {
-        if (nfState.y > 1.5 && nfState.y < 2.5) { // the End
+    if (NITRO_PLACE > 0.5) {
+        if (NITRO_PLACE > 1.5 && NITRO_PLACE < 2.5) { // the End
 #ifdef NITRO_HEAVEN
             return endSky(dir, noise);
 #else
@@ -85,6 +86,9 @@ vec3 heaven(vec3 dir, float noise) {
 #endif
     float above = smoothstep(-0.012, 0.012, dir.y), clear = 1.0 - nfState.z;
     if (above <= 0.0) return c;
+#ifdef NITRO_HEAVEN
+    c = daySky(c, dir, noise);
+#endif
     vec3 air = texelFetch(nitroLightTable, ivec2(6, 0), 0).rgb;
     vec3 far = vec3(0.0);
     float night = smoothstep(0.02, -0.16, nfSun.y);
@@ -93,7 +97,7 @@ vec3 heaven(vec3 dir, float noise) {
         vec4 body = nightBodies(dir);
         vec2 m = onSquare(dir, -nfSun.xyz, 0.062);
         // nothing shines through the dark side of the moon
-        float hidden = dot(dir, -nfSun.xyz) > 0.9 && (int(nfNight.x + 0.5) == NEON ? length(m) : max(abs(m.x), abs(m.y))) < 1.0 ? 1.0 : 0.0;
+        float hidden = dot(dir, -nfSun.xyz) > 0.9 && (NITRO_LOOK == NEON ? length(m) : max(abs(m.x), abs(m.y))) < 1.0 ? 1.0 : 0.0;
         vec4 q = nfInvViewProj * vec4(0.0, 0.0, 1.0, 1.0);
         if (body.a < 1.0 && hidden < 0.5) far += nightSky(dir, normalize(q.xyz / q.w), noise) * nfNight.y * night * (1.0 - body.a) * smoothstep(-0.02, 0.22, dir.y);
         far += body.rgb * night * smoothstep(0.0, 0.10, dir.y);
@@ -104,9 +108,13 @@ vec3 heaven(vec3 dir, float noise) {
     }
     float toSun = dot(dir, nfSun.xyz);
     if (toSun > 0.95 && nfSun.w > 0.5) {
-        vec2 p = abs(onSquare(dir, nfSun.xyz, 0.05));
-        float m = max(p.x, p.y), soft = max(fwidth(m), 0.02);
-        far += air / max(luma(air), 0.02) * mix(2.0, 42.0, smoothstep(0.0, 0.25, nfSun.y)) * (1.0 - smoothstep(1.0 - soft, 1.0 + soft, m));
+        vec2 p = onSquare(dir, nfSun.xyz, 0.05);
+#ifdef NITRO_HEAVEN
+        float disc = sunDisc(p, seenFrom(dir), NITRO_LOOK);
+#else
+        float m = max(abs(p.x), abs(p.y)), soft = max(fwidth(m), 0.02), disc = 1.0 - smoothstep(1.0 - soft, 1.0 + soft, m);
+#endif
+        far += air / max(luma(air), 0.02) * mix(2.0, 42.0, smoothstep(0.0, 0.25, nfSun.y)) * disc;
     }
     return c + far * above * clear;
 }

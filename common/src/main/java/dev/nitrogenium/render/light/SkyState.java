@@ -49,6 +49,12 @@ final class SkyState {
 	private Level world;
 	private final BlockPos.MutableBlockPos eye = new BlockPos.MutableBlockPos();
 
+	/** 0 a world with a sky, 1 the Nether, 2 the End, and so on, as in {@code nfState.y}. */
+	static int dimension(net.minecraft.world.level.Level level) {
+		return level.dimension() == Level.END ? 2 : level.dimensionType().hasSkyLight() ? 0
+				: level.dimensionType().hasCeiling() ? 1 : 3;
+	}
+
 	/** {@code dt}: seconds since the last frame. */
 	void update(Minecraft client, LightSettings settings, float partial, float dt) {
 		ClientLevel level = client.level;
@@ -57,8 +63,7 @@ final class SkyState {
 		world = level;
 		seconds = (float) ((level.getGameTime() % 1_200_000L + (double) partial) / 20.0);
 
-		dimension = level.dimension() == Level.END ? 2 : level.dimensionType().hasSkyLight() ? 0
-				: level.dimensionType().hasCeiling() ? 1 : 3;
+		dimension = dimension(level);
 		rain = level.getRainLevel(partial);
 		thunder = level.getThunderLevel(partial);
 		long time = level.getDayTime();

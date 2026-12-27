@@ -30,3 +30,6 @@ layout(std140) uniform NitroFrame {
     vec4 nfCloudTint;     // the same for clouds
     vec4 nfNight;         // x: number of the style, y: how much of the far lights is there yet, z: 1 fine 0 plain, w: beat of the star of the End
 };
+#ifndef NITRO_PLACE
+#define NITRO_PLACE nfState.y // a program made for one world knows it already
+#endif

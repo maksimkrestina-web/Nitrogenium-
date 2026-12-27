@@ -21,7 +21,7 @@
  		mood = Mood.at(s.mood, s.own, SKY.sun.y, SKY.rain, (float) at.y, SKY.eyeSky, SKY.dimension);
  		color = ((GlTexture) target.getColorTexture()).glId();
  		depth = ((GlTexture) target.getDepthTexture()).glId();
-@@ -471,8 +470,7 @@
+@@ -476,8 +475,7 @@
  	}
  
  	private static int atlas(Minecraft client) {

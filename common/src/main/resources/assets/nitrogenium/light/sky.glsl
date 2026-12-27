@@ -68,6 +68,6 @@ vec3 deepNight(vec3 c, vec3 dir) { return c * mix(1.0, 0.42, nightShare() * smoo
 /** Only the wide lights, for water, haze and for the light they give. {@code points}: how fine, across the whole picture. */
 vec3 heavenGlow(vec3 dir, float points) {
     float lod = max(log2(float(textureSize(nitroHeaven, 0).x) / points), 0.0);
-    return textureLod(nitroHeaven, heavenUv(nfState.y > 1.5 ? dir : amongStars(dir)), lod).rgb * nfNight.y;
+    return textureLod(nitroHeaven, heavenUv(NITRO_PLACE > 1.5 ? dir : amongStars(dir)), lod).rgb * nfNight.y;
 }
 #endif

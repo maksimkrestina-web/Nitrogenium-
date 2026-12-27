@@ -4,6 +4,10 @@ uniform sampler2D nitroStars; // bright stars by place: xy in the cell, z: brigh
 /** Size of a point of the picture on the sky. Set before anything here is called. */
 float skyPoint = 0.001;
 
+// number of the style; a program made for one style knows it already
+#ifndef NITRO_LOOK
+#define NITRO_LOOK int(nfNight.x + 0.5)
+#endif
 const int NEUTRAL = 0, WARM = 1, COLD = 2, CINEMATIC = 3, VIVID = 4, NOIR = 5, NOON = 6, SUMMER = 7, NEON = 8, CODE = 9, DUNE = 10, BLOOD = 11,
           DEEP = 12, STONE = 13, OTHER = 14, FILM = 15, NIGHTCAM = 16, CUPRUM = 17;
 
@@ -299,7 +303,7 @@ vec3 satellites(vec3 dir) {
  * @param middle where the picture looks: there the figures show their lines
  */
 vec3 nightSky(vec3 dir, vec3 middle, float noise) {
-    int style = int(nfNight.x + 0.5), face;
+    int style = NITRO_LOOK, face;
     vec3 d = amongStars(dir);
     vec4 far = heavenMap(d);
     vec2 p = onFace(d, face);
@@ -347,7 +351,7 @@ vec3 nightSky(vec3 dir, vec3 middle, float noise) {
 
 /** Bodies that hide the stars behind them: moons and worlds of a style. */
 vec4 nightBodies(vec3 dir) {
-    int style = int(nfNight.x + 0.5);
+    int style = NITRO_LOOK;
     if (style == OTHER) {
         vec4 a = ball(dir, normalize(vec3(0.42, 0.46, -0.78)), 0.115, 26.0, vec3(0.95, 0.74, 0.80), vec3(0.42, 0.36, 0.72), normalize(vec3(-0.55, 0.50, 0.62)), 1.0, 1.0);
         vec4 b = ball(dir, normalize(vec3(0.72, 0.62, -0.55)), 0.022, 7.0, vec3(0.72, 0.92, 0.95), vec3(0.36, 0.55, 0.66), normalize(vec3(-0.55, 0.50, 0.62)), 0.0, 0.0);

@@ -257,7 +257,7 @@ public final class Lighting {
 		if (!defines.equals(created)) {
 			GlState.save(GlState.UNITS);
 			try {
-				PASSES.create(defines);
+				PASSES.create(defines, LightPasses.scene(look(settings()), settings().heaven(), SkyState.dimension(client.level)));
 				created = defines;
 				fresh = true;
 			} catch (Throwable t) {
@@ -375,7 +375,7 @@ public final class Lighting {
 				SunShadows.release();
 			}
 			if (s.heaven() && (SKY.dimension == 0 || SKY.dimension == 2)) {
-				boolean whole1 = PASSES.heaven(SKY.dimension == 2 ? 0 : s.mood.ordinal(), SKY.dimension == 2, s.detail == LightSettings.Detail.ULTRA ? 2048 : 1024);
+				boolean whole1 = PASSES.heaven(SKY.dimension == 2 ? 0 : look(s).ordinal(), SKY.dimension == 2, s.detail == LightSettings.Detail.ULTRA ? 2048 : 1024);
 				farLights = whole1 ? Math.min(1f, farLights + dt * 0.8f) : 0f;
 			}
 			PASSES.share();
@@ -388,7 +388,7 @@ public final class Lighting {
 				GLEAM[i] = MOON[i] * mood.moon[i];
 			}
 			if (fresh || Math.abs(SKY.angle - skyAngle) > 2e-4f || Math.abs(SKY.rain - skyRain) > 2e-3f || skyMoon != moon + SKY.thunder || skyMood != s.mood || skyOwn != s.own.hash()) {
-				PASSES.sky(SUN, MOON, SKY.rain, mood.top, mood.low);
+				PASSES.sky(SUN, MOON, SKY.rain, mood);
 				skyMood = s.mood;
 				skyOwn = s.own.hash();
 				skyAngle = SKY.angle;
@@ -452,7 +452,12 @@ public final class Lighting {
 		FrameBlock.put(fine, fine < 1f ? fullWidth : width, fine < 1f ? fullHeight : height, 0f);
 		FrameBlock.put(mood.water[0], mood.water[1], mood.water[2], mood.water[3]);
 		FrameBlock.put(mood.clouds[0], mood.clouds[1], mood.clouds[2], mood.clouds[3]);
-		FrameBlock.put(s.mood.ordinal(), farLights, s.detail == LightSettings.Detail.ULTRA ? 1f : 0f, k.dimension == 2 ? k.beat() : 0f);
+		FrameBlock.put(look(s).ordinal(), farLights, s.detail == LightSettings.Detail.ULTRA ? 1f : 0f, k.dimension == 2 ? k.beat() : 0f);
+	}
+
+	/** The style whose sky is drawn. */
+	private static LightSettings.Look look(LightSettings s) {
+		return s.mood == LightSettings.Look.CUSTOM ? LightSettings.Look.NEUTRAL : s.mood;
 	}
 
 	private static boolean rainsHere(Minecraft client) {
@@ -482,7 +487,8 @@ public final class Lighting {
 		GlState.save(GlState.UNITS, GamePrograms.ONE_PASS);
 		try {
 			LightSettings s = settings();
-			PASSES.finishSolid(color, depth, s.corners > 0 && !reduced(), s.clouds && SKY.dimension == 0 && SKY.medium == SkyState.AIR);
+			PASSES.finishSolid(color, depth, s.corners > 0 && !reduced(), s.clouds && SKY.dimension == 0 && SKY.medium == SkyState.AIR,
+					LightPasses.scene(look(s), s.heaven(), SKY.dimension));
 			FrameBlock.stage(FrameBlock.AFTER_AIR);
 		} catch (Throwable t) {
 			fail("solid world", t);
