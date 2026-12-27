@@ -160,7 +160,7 @@ final class Mood {
 	/** What the shaders get. */
 	static final class Now {
 		final float[] top = new float[4], low = new float[4], near = {1, 1, 1, 0}, back = {1, 1, 1, 0}, sun = {1, 1, 1}, moon = {1, 1, 1}, shade = {1, 1, 1}, mono = {1, 1, 1, 0}, water = {1, 1, 1, 0}, clouds = {1, 1, 1, 0};
-		float haze = 1, glow = 1, lamps = 1, cover, wet, scan, exposure = 1;
+		float haze = 1, glow = 1, lamps = 1, cover, wet, scan, exposure = 1, colour = 1;
 	}
 
 	private static final Now NOW = new Now();
@@ -219,7 +219,10 @@ final class Mood {
 		n.wet = m.wet * dark * (dimension == 0 ? 1f : 0f);
 		n.scan = m.scan;
 		float hidden = dimension == 0 ? Math.max(dark, 1f - eyeSky) : 0.7f;
-		n.exposure = 1f + m.gain * hidden;
+		// dark land in front of a low sun must not make its sky pale
+		float dusky = dimension == 0 ? w1 * eyeSky * (1f - rain) : 0f;
+		n.exposure = (1f + m.gain * hidden) * (1f - 0.30f * dusky);
+		n.colour = 1f + 0.20f * dusky;
 		return n;
 	}
 
