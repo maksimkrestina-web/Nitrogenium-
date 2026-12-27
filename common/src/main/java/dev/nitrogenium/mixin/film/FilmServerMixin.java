@@ -1,4 +1,4 @@
-package dev.nitrogenium.mixin.world;
+package dev.nitrogenium.mixin.film;
 
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;

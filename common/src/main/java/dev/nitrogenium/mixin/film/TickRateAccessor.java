@@ -1,4 +1,4 @@
-package dev.nitrogenium.mixin.world;
+package dev.nitrogenium.mixin.film;
 
 import net.minecraft.world.TickRateManager;
 import org.spongepowered.asm.mixin.Mixin;
