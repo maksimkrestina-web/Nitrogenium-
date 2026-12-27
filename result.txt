@@ -1,0 +1,35 @@
+commit: 32b14dbf61b36c44779b104abee818db0fb7e99d
+83:[07:39:50] [main/INFO] (Nitrogenium) [Nitrogenium] Environment: launcher=Desktop, android=false, arch=amd64, cores=4 (big 4), soc=AMD EPYC 7763 64-Core Processor, heap=3996 MB, ram=15983 MB, renderer hint=OpenGL
+84:[07:39:50] [main/INFO] (Nitrogenium) [Nitrogenium] Worker threads: 3 of 4 cores (4 performance cores)
+85:[07:39:50] [main/INFO] (Nitrogenium) [Nitrogenium] 'entityculling' detected: disabling Nitrogenium mixins in 'cull.Entity'
+86:[07:39:50] [main/INFO] (Nitrogenium) [Nitrogenium] 'entityculling' detected: disabling Nitrogenium mixins in 'cull.BlockEntity'
+92:[07:39:59] [Nitrogenium-Thermal/INFO] (Nitrogenium) [Nitrogenium] Temperature sensors: 0 readable
+93:[07:39:59] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Initialized
+97:[07:40:01] [Download-1/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+100:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+128:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/build/classes/java/gametest:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/build/resources/gametest:/home/runner/.gradle/caches/fabric-loom/1.21.11/loom.mappings.1_21_11.layered+hash.2198-v2/mappings.jar:/home/runner/.gradle/
+133:[07:40:02] [Render thread/INFO] (Nitrogenium) [Nitrogenium] GL: renderer='llvmpipe (LLVM 20.1.2, 256 bits)', vendor='Mesa', version='4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5' -> backend=OpenGL, gpu=Unknown, workarounds: desktop OpenGL
+134:[07:40:02] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Garbage collector: G1 Young Generation, G1 Concurrent GC (beside the game), G1 Old Generation; heap up to 3996 MB; arguments: -XX:StartFlightRecording=filename=nitrogenium.jfr,settings=profile,dumponexit=true
+138:[07:40:03] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 886.5 ms (usually 0.0): tick 85.3, world 0.0 (chunks 0.0, drawing them 0.0), swap 2.2, garbage collector 0.0, the rest 799.0
+157:java.lang.IllegalStateException: Failed to open OpenAL device
+197:[07:40:06] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 396.4 ms (usually 22.1): tick 16.2, world 0.0 (chunks 0.0, drawing them 0.0), swap 3.2, garbage collector 0.0, the rest 377.0
+198:[07:40:06] [IO-Worker-1/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+199:[07:40:07] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 188.1 ms (usually 17.9): tick 0.1, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.4, garbage collector 0.0, the rest 186.6
+200:[07:40:08] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] entityculling there: true
+201:[07:40:08] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] mark on block entities: false
+205:[07:40:10] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 69.1 ms (usually 20.7): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.3, garbage collector 0.0, the rest 67.8
+214:[07:40:16] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 308.7 ms (usually 30.6): tick 2.1, world 0.0 (chunks 0.0, drawing them 0.0), swap 2.6, garbage collector 0.0, the rest 304.0
+299:[07:40:23] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 372.6 ms (usually 129.0): tick 0.1, world 0.0 (chunks 0.0, drawing them 0.0), swap 2.1, garbage collector 0.0, the rest 370.4
+306:[07:40:25] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 378.0 ms (usually 141.2): tick 10.0, world 191.8 (chunks 3.9, drawing them 0.1), swap 3.6, garbage collector 16.0, the rest 156.6
+310:[07:40:26] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 725.3 ms (usually 155.1): tick 4.2, world 589.0 (chunks 0.4, drawing them 584.7), swap 1.6, garbage collector 15.0, the rest 115.6
+340:[07:40:31] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 99.2 ms (usually 19.8): tick 0.9, world 3.3 (chunks 0.2, drawing them 0.0), swap 7.3, garbage collector 0.0, the rest 87.8
+363:java.lang.ClassCastException: class net.minecraft.world.level.block.entity.SignBlockEntity cannot be cast to class dev.nitrogenium.cull.Hideable (net.minecraft.world.level.block.entity.SignBlockEntity and dev.nitrogenium.cull.Hideable are in unnamed module of loader 'knot' @52af26ee)
+402:java.lang.ClassCastException: class net.minecraft.world.level.block.entity.SignBlockEntity cannot be cast to class dev.nitrogenium.cull.Hideable (net.minecraft.world.level.block.entity.SignBlockEntity and dev.nitrogenium.cull.Hideable are in unnamed module of loader 'knot' @52af26ee)
+593:	Suppressed Exceptions: ~~NONE~~
+610:* Exception is:
+611:org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':runClientGameTest'.
+621:	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+645:Caused by: org.gradle.process.ProcessExecutionException: Process 'command '/usr/bin/xvfb-run'' finished with non-zero exit value 255
+745:BUILD FAILED in 58s
+BUILD SUCCESSFUL in 1m 28s
+10 actionable tasks: 10 executed
