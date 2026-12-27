@@ -1,0 +1,57 @@
+commit: b673d06811b4a49f6b70028dfc182d9fbd6d8b4c
+83:[13:23:21] [main/INFO] (Nitrogenium) [Nitrogenium] Environment: launcher=Desktop, android=false, arch=amd64, cores=4 (big 4), soc=AMD EPYC 9V45 96-Core Processor, heap=3996 MB, ram=15983 MB, renderer hint=OpenGL
+84:[13:23:21] [main/INFO] (Nitrogenium) [Nitrogenium] Worker threads: at most 3 of 4 cores (4 performance cores)
+89:[13:23:28] [Nitrogenium-Thermal/INFO] (Nitrogenium) [Nitrogenium] Temperature sensors: 0 readable
+90:[13:23:28] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Initialized
+100:com.mojang.renderpearl.api.device.BackendCreationException: Vulkan is not supported: Installed Vulkan doesn't implement the VK_KHR_surface extension
+112:[13:23:31] [Download-1/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+115:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+143:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Nitrogenium-/Nitrogenium-/port/26.4/build/classes/java/gametest:/home/runner/work/Nitrogenium-/Nitrogenium-/port/26.4/build/resources/gametest:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-loader/0.20.1/7c7f9831e9f27b303d5d08decb5f4258a9f03296/fabric-l
+151:[13:23:32] [Render thread/INFO] (Nitrogenium) [Nitrogenium] GL: renderer='llvmpipe (LLVM 20.1.2, 256 bits)', vendor='Mesa', version='4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5' -> backend=OpenGL, gpu=Unknown, workarounds: desktop OpenGL
+152:[13:23:32] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Garbage collector: G1 Young Generation, G1 Concurrent GC (beside the game), G1 Old Generation; heap up to 3996 MB; arguments: -XX:StackShadowPages=32 -XX:StartFlightRecording=filename=nitrogenium.jfr,settings=profile,dumponexit=true
+153:[13:23:32] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 150.3 ms (usually 0.0): tick 70.1, world 0.0 (chunks 0.0, drawing them 0.0), swap 5.0, garbage collector 0.0, the rest 75.2
+172:java.lang.IllegalStateException: Failed to open OpenAL device
+209:[13:23:33] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 496.5 ms (usually 61.2): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 0.9, garbage collector 15.0, the rest 480.6
+210:[13:23:34] [Download-1/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+211:[13:23:35] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 138.6 ms (usually 19.7): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 0.8, garbage collector 0.0, the rest 137.8
+213:[13:23:36] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 62.7 ms (usually 20.3): tick 0.2, world 0.0 (chunks 0.0, drawing them 0.0), swap 5.9, garbage collector 49.0, the rest 7.5
+235:java.lang.IllegalStateException: Failed to open OpenAL device
+272:[13:23:37] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 351.3 ms (usually 17.6): tick 0.3, world 0.0 (chunks 0.0, drawing them 0.0), swap 2.6, garbage collector 0.0, the rest 348.4
+286:[13:23:45] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 93.0 ms (usually 16.8): tick 0.2, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.5, garbage collector 0.0, the rest 91.3
+301:[13:23:46] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 135.1 ms (usually 53.3): tick 1.9, world 0.0 (chunks 0.0, drawing them 0.0), swap 6.0, garbage collector 0.0, the rest 127.3
+348:[13:23:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] World target 512x288 (RGBA8_UNORM)
+350:[13:23:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 774.9 ms (usually 108.4): tick 20.7, world 184.3 (chunks 1.6, drawing them 0.2), swap 0.2, garbage collector 34.0, the rest 535.6
+360:[13:23:51] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders on
+375:[13:23:52] [Render thread/INFO] (Nitrogenium) [Nitrogenium] World target 768x432 (RGBA8_UNORM, holds light)
+376:[13:23:56] [Render thread/ERROR] (Minecraft) Couldn't compile pipeline (minecraft:pipeline/entity_translucent): 
+378:com.mojang.renderpearl.util.ShaderCompileException: Unable to find shader defined uniform (nitroHeaven)
+412:[13:23:56] [Render thread/ERROR] (Nitrogenium) [Nitrogenium] Shaders switched off (minecraft:pipeline/entity_translucent)
+414:java.lang.IllegalStateException: the graphics driver refuses the shader, its reason is in the log
+446:[13:23:56] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders off
+456:[13:23:56] [Render thread/WARN] (Nitrogenium) [Nitrogenium] Switched off after an error: shaders
+457:[13:23:56] [Render thread/INFO] (Nitrogenium) [Nitrogenium] World target 768x432 (RGBA8_UNORM)
+458:[13:23:57] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 401.0 ms (usually 157.6): tick 6.1, world 8.3 (chunks 0.0, drawing them 0.0), swap 1.9, garbage collector 0.0, the rest 384.6
+459:[13:23:59] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 237.9 ms (usually 67.2): tick 1.8, world 194.9 (chunks 0.5, drawing them 192.3), swap 2.0, garbage collector 0.0, the rest 39.0
+460:[13:24:02] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] fail minecraft:pipeline/entity_translucent: the graphics driver refuses the shader, its reason is in the log
+461:[13:24:04] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] neutral: off, gl error 0
+465:[13:24:48] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] neutral: off, gl error 0
+468:[13:25:32] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] cold: off, gl error 0
+471:[13:26:15] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] stone: off, gl error 0
+474:[13:26:59] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] other: off, gl error 0
+480:[13:27:00] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 316.0 ms (usually 48.5): tick 6.7, world 8.3 (chunks 0.2, drawing them 0.1), swap 5.2, garbage collector 0.0, the rest 295.7
+483:[13:27:01] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 410.8 ms (usually 84.3): tick 1.2, world 12.2 (chunks 0.5, drawing them 11.8), swap 1.1, garbage collector 23.0, the rest 373.3
+484:[13:27:05] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 92.4 ms (usually 33.5): tick 0.7, world 76.0 (chunks 0.0, drawing them 2.5), swap 1.4, garbage collector 0.0, the rest 14.4
+485:[13:27:11] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] end-arrive: off, gl error 0
+486:[13:27:11] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 138.2 ms (usually 33.5): tick 0.6, world 3.3 (chunks 0.0, drawing them 2.5), swap 1.3, garbage collector 0.0, the rest 133.0
+489:[13:27:18] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] end-island: off, gl error 0
+490:[13:27:18] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 99.8 ms (usually 34.5): tick 0.8, world 9.0 (chunks 0.0, drawing them 7.4), swap 1.0, garbage collector 0.0, the rest 88.9
+493:[13:27:24] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] end-back: off, gl error 0
+496:[13:27:38] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] end-ultra: off, gl error 0
+497:[13:27:38] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 100.5 ms (usually 35.2): tick 0.6, world 8.7 (chunks 0.0, drawing them 3.5), swap 0.2, garbage collector 0.0, the rest 91.0
+501:[13:27:49] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] end-outer: off, gl error 0
+502:[13:27:49] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 154.9 ms (usually 33.3): tick 0.4, world 1.1 (chunks 0.0, drawing them 0.0), swap 0.9, garbage collector 0.0, the rest 152.4
+503:[13:27:49] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] fail minecraft:pipeline/entity_translucent: the graphics driver refuses the shader, its reason is in the log
+513:[13:27:50] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] end
+517:BUILD SUCCESSFUL in 4m 39s
+BUILD SUCCESSFUL in 49s
+8 actionable tasks: 8 executed
