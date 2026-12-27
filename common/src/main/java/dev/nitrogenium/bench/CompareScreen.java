@@ -27,6 +27,7 @@ import java.time.format.DateTimeFormatter;
  * between them can be moved. What is saved is the screen itself without its buttons.
  */
 public final class CompareScreen extends CryoScreen {
+	private static final int ROW = 38;
 	private static CompareScreen open;
 	private float line = 0.5f;
 	/** Frames since the buttons were taken away for the picture; -1: they are there. */
@@ -39,21 +40,36 @@ public final class CompareScreen extends CryoScreen {
 		super(Component.translatable("nitrogenium.compare.title"), parent);
 	}
 
+	private int wide() {
+		return Math.min(340, width - 16);
+	}
+
+	private static Component about() {
+		return Component.translatable(Minecraft.getInstance().level == null ? "nitrogenium.tune.no_world" : "nitrogenium.compare.about");
+	}
+
+	private int top() {
+		return HEADER + 10 + font.split(about(), wide() - 16).size() * 10 + 10;
+	}
+
 	@Override
 	protected void init() {
 		open = this;
 		Minecraft mc = Minecraft.getInstance();
 		if (Compare.shown() == null) {
-			int w = Math.min(320, width - 16), x = (width - w) / 2, half = (w - 6) / 2;
-			CryoButton go = addRenderableWidget(new CryoButton(x, height - 30, half, 20, Component.translatable("nitrogenium.bench.start"), b -> Compare.start(mc)).primary());
-			go.active = mc.level != null;
-			addRenderableWidget(new CryoButton(x + half + 6, height - 30, half, 20, Component.translatable("gui.cancel"), b -> onClose()));
+			int w = wide(), x = (width - w) / 2, at = top();
+			for (boolean speed : new boolean[] {true, false}) {
+				CryoButton go = addRenderableWidget(new CryoButton(x + 8, at + 8, 104, 20, Component.translatable(speed ? "nitrogenium.compare.speed" : "nitrogenium.compare.look"), b -> Compare.start(mc, speed)).primary());
+				go.active = mc.level != null;
+				at += ROW;
+			}
+			addRenderableWidget(new CryoButton(x, height - 28, w, 20, Component.translatable("gui.cancel"), b -> onClose()));
 			save = done = again = null;
 			return;
 		}
 		int w = Math.min(330, width - 16), part = (w - 12) / 3, x = (width - w) / 2, y = height - 44;
 		save = addRenderableWidget(new CryoButton(x, y, part, 20, Component.translatable("nitrogenium.compare.save"), b -> clean = 0).primary());
-		again = addRenderableWidget(new CryoButton(x + part + 6, y, part, 20, Component.translatable("nitrogenium.compare.again"), b -> Compare.start(mc)));
+		again = addRenderableWidget(new CryoButton(x + part + 6, y, part, 20, Component.translatable("nitrogenium.compare.again"), b -> Compare.again(mc)));
 		done = addRenderableWidget(new CryoButton(x + 2 * (part + 6), y, w - 2 * (part + 6), 20, Component.translatable("gui.done"), b -> onClose()));
 	}
 
@@ -74,10 +90,16 @@ public final class CompareScreen extends CryoScreen {
 	protected void drawContent(GuiGraphics c, int mouseX, int mouseY, float delta) {
 		Compare.Shown s = Compare.shown();
 		if (s == null) {
-			int w = Math.min(320, width - 16), x = (width - w) / 2;
-			var text = font.split(Component.translatable("nitrogenium.compare.about"), w - 16);
-			panel(c, x, HEADER + 8, w, text.size() * 10 + 16);
-			for (int i = 0; i < text.size(); i++) Ui.text(c, font, text.get(i), x + 8, HEADER + 16 + i * 10, CryoTheme.TEXT, false);
+			int w = wide(), x = (width - w) / 2, at = top();
+			var text = font.split(about(), w - 16);
+			for (int i = 0; i < text.size(); i++) Ui.text(c, font, text.get(i), x + 8, HEADER + 10 + i * 10, CryoTheme.TEXT, false);
+			for (boolean speed : new boolean[] {true, false}) {
+				panel(c, x, at, w, ROW - 4);
+				var lines = font.split(Component.translatable(speed ? "nitrogenium.compare.speed.desc" : "nitrogenium.compare.look.desc"), w - 128);
+				int n = Math.min(3, lines.size());
+				for (int i = 0; i < n; i++) Ui.text(c, font, lines.get(i), x + 120, at + (ROW - 4 - n * 10) / 2 + 1 + i * 10, CryoTheme.TEXT_DIM, false);
+				at += ROW;
+			}
 			return;
 		}
 		if (clean >= 0) clean++;
@@ -98,8 +120,8 @@ public final class CompareScreen extends CryoScreen {
 		}
 		card(c, 8, false, s.fpsOff(), Component.translatable("nitrogenium.compare.off"), 0xFFCBD5E1);
 		card(c, width - 8, true, s.fpsOn(), Component.translatable("nitrogenium.compare.on"), CryoTheme.ICE);
-		// with shaders on one side only, a percentage would compare two different things
-		if (!s.shaders()) {
+		// where the sides show different things, a percentage would say nothing
+		if (s.same()) {
 			double by = (s.fpsOn() / Math.max(1, s.fpsOff()) - 1) * 100;
 			if (Math.abs(by) >= 1) {
 				String t = String.format(java.util.Locale.ROOT, "%+.0f%%", by);

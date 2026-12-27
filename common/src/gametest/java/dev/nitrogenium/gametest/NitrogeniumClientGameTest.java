@@ -633,6 +633,7 @@ public class NitrogeniumClientGameTest implements FabricClientGameTest {
 			context.runOnClient(client -> NitrogeniumConfig.get().infoHud = false);
 
 			testBenchmark(context, companion);
+			testTuning(context);
 			// digging needs ground: with a shader pack on a software GPU 1.21.8 to 1.21.11 load too few chunks in time
 			int chunks = context.computeOnClient(client -> client.level.getChunkSource().getLoadedChunksCount());
 			if (companion && chunks < 100) Nitrogenium.LOGGER.info("[Nitrogenium-Test] utilities not tested: only {} chunks", chunks);
@@ -650,6 +651,52 @@ public class NitrogeniumClientGameTest implements FabricClientGameTest {
 			waitForTerrain(context, "streamed");
 			context.takeScreenshot("nitrogenium-terrain-streamed");
 		}
+	}
+
+	private static String tuned(net.minecraft.client.Minecraft client) {
+		NitrogeniumConfig n = NitrogeniumConfig.get();
+		return n.shaders.enabled + " " + n.shaders.preset + " " + n.renderScale + " " + n.farDistance + " " + n.drawBackend + " " + n.maxParticles + " " + n.governorEnabled + " " + client.options.renderDistance().get() + " " + client.options.framerateLimit().get();
+	}
+
+	private static void untilMeasured(ClientGameTestContext context, String what) {
+		context.waitTicks(10);
+		for (int i = 0; i < 500 && context.computeOnClient(client -> dev.nitrogenium.bench.Benchmark.running()); i++) context.waitTicks(10);
+		if (context.computeOnClient(client -> dev.nitrogenium.bench.Benchmark.running())) throw new AssertionError(what + " does not end");
+		context.waitTicks(5);
+	}
+
+	/** Settings found by measuring, the way back, and the picture with and without the mod. */
+	private static void testTuning(ClientGameTestContext context) {
+		String before = context.computeOnClient(client -> tuned(client));
+		context.setScreen(() -> new dev.nitrogenium.bench.TuneScreen(null));
+		context.waitTicks(5);
+		context.takeScreenshot("nitrogenium-tune-ask");
+		context.runOnClient(client -> dev.nitrogenium.bench.Tune.start(client, dev.nitrogenium.bench.Tuning.Goal.BALANCED));
+		untilMeasured(context, "The search for settings");
+		context.takeScreenshot("nitrogenium-tune-found");
+		var found = context.computeOnClient(client -> dev.nitrogenium.bench.Tune.found());
+		if (found == null || !(found.fps() > 0)) throw new AssertionError("No settings found");
+		String set = context.computeOnClient(client -> tuned(client));
+		context.runOnClient(client -> {
+			dev.nitrogenium.bench.Tune.goBack(client);
+			client.setScreen(null);
+		});
+		context.waitTicks(20);
+		String back = context.computeOnClient(client -> tuned(client));
+		if (!back.equals(before)) throw new AssertionError("Not the settings from before: " + back + " instead of " + before);
+		for (boolean speed : new boolean[] {true, false}) {
+			context.runOnClient(client -> dev.nitrogenium.bench.Compare.start(client, speed));
+			untilMeasured(context, "The comparison");
+			context.takeScreenshot(speed ? "nitrogenium-compare-speed" : "nitrogenium-compare-look");
+			var shown = context.computeOnClient(client -> dev.nitrogenium.bench.Compare.shown());
+			if (shown == null || !(shown.fpsOff() > 0) || !(shown.fpsOn() > 0) || shown.same() != speed) throw new AssertionError("The comparison is not complete: " + shown);
+			Nitrogenium.LOGGER.info("[Nitrogenium-Test] comparison: {}", shown);
+			context.runOnClient(client -> client.screen.onClose());
+			context.waitTicks(10);
+		}
+		back = context.computeOnClient(client -> tuned(client));
+		if (!back.equals(before)) throw new AssertionError("The comparison has left something: " + back + " instead of " + before);
+		Nitrogenium.LOGGER.info("[Nitrogenium-Test] tuning: {}, set {}, back {}", found, set, back);
 	}
 
 	/** The benchmark with short turns: it ends by itself, has four runs and gives the settings back. */

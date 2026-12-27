@@ -105,6 +105,7 @@ public final class TuneScreen extends CryoScreen {
 		rows.add(new String[] {"nitrogenium.option.shader_quality", f.setup().shaders() == Preset.OFF ? I18n.get("options.off") : Tune.quality(f.setup().shaders()).getString()});
 		rows.add(new String[] {"nitrogenium.option.render_scale", f.setup().scale() + " %"});
 		rows.add(new String[] {"options.renderDistance", I18n.get("nitrogenium.tune.chunks", f.distance())});
+		if (f.land()) rows.add(new String[] {"nitrogenium.option.far_distance", f.setup().far() == 0 ? I18n.get("options.off") : I18n.get("nitrogenium.tune.chunks", f.setup().far())});
 		if (f.setup().way() != null) rows.add(new String[] {"nitrogenium.tune.drawn_by", I18n.get(f.setup().way() == DrawWay.GAME ? "nitrogenium.tune.by_game" : "nitrogenium.tune.by_mod")});
 		panel(c, x, y, w, rows.size() * 14 + 8);
 		for (int i = 0; i < rows.size(); i++) {

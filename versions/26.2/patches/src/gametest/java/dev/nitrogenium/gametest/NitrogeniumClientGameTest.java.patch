@@ -102,7 +102,7 @@
  			});
  			world.getServer().runCommand("time set 6000");
  			world.getServer().runCommand("tp @a -24 -60 31 -90 30");
-@@ -652,6 +670,40 @@
+@@ -653,6 +671,40 @@
  			waitForTerrain(context, "streamed");
  			context.takeScreenshot("nitrogenium-terrain-streamed");
  		}
@@ -142,8 +142,8 @@
 +		context.waitTicks(20);
  	}
  
- 	/** The benchmark with short turns: it ends by itself, has four runs and gives the settings back. */
-@@ -829,11 +881,11 @@
+ 	private static String tuned(net.minecraft.client.Minecraft client) {
+@@ -876,11 +928,11 @@
  		}
  		int before = -1;
  		for (int second = 0; second <= 90; second += 5) {

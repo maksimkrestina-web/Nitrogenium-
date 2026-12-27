@@ -9,6 +9,7 @@ import dev.nitrogenium.compat.Compat;
 import dev.nitrogenium.config.NitrogeniumConfig;
 import dev.nitrogenium.config.NitrogeniumConfig.DrawWay;
 import dev.nitrogenium.core.detect.EnvironmentDetector;
+import dev.nitrogenium.far.FarWorld;
 import dev.nitrogenium.render.light.LightSettings;
 import dev.nitrogenium.render.light.LightSettings.Preset;
 import dev.nitrogenium.render.light.Lighting;
@@ -36,7 +37,7 @@ public final class Tune {
 	private static final int CAPACITY = 8192;
 
 	/** What was found last. */
-	public record Found(Goal goal, Setup setup, int fps, int distance, int tries) {
+	public record Found(Goal goal, Setup setup, int fps, int distance, boolean land, int tries) {
 	}
 
 	private static Tuning tuning;
@@ -96,7 +97,8 @@ public final class Tune {
 		goal = wish;
 		found = null;
 		if (Lighting.failure() != null) Lighting.retry();
-		tuning = new Tuning(wish, Ui.refresh(client), phone, Lighting.obstacle() == null, Compat.renderScaleAllowed(), ways);
+		land = FarWorld.wanted() ? FarWorld.distance() : 0;
+		tuning = new Tuning(wish, Ui.refresh(client), phone, Lighting.obstacle() == null, Compat.renderScaleAllowed(), ways, land);
 		held = new Held(client);
 		setup = null;
 		last = 0;
@@ -105,6 +107,9 @@ public final class Tune {
 		Nitrogenium.LOGGER.info("[Nitrogenium] Looking for settings: {}", wish);
 		begin(client, true);
 	}
+
+	/** Chunks of the far world as the player has it. */
+	private static int land;
 
 	private static void begin(Minecraft client, boolean first) {
 		Setup to = tuning.next(), from = setup;
@@ -127,6 +132,7 @@ public final class Tune {
 		else c.shaders.apply(s.shaders());
 		c.renderScale = s.scale() / 100.0;
 		if (s.way() != null) Benchmark.draw(c, s.way());
+		if (s.far() != land) c.farDistance = s.far();
 		if (s.light()) {
 			c.particleDistance = Math.min(c.particleDistance, 32);
 			c.maxParticles = Math.min(c.maxParticles, 1500);
@@ -156,7 +162,8 @@ public final class Tune {
 			return;
 		}
 		int there = client.level.getChunkSource().getLoadedChunksCount();
-		boolean ready = (Compat.SODIUM || client.levelRenderer.hasRenderedAllSections()) && (!shaded || Lighting.finished() && (!NitrogeniumConfig.get().shaders.heaven() || Lighting.farLights() >= 1f || t > 6));
+		boolean ready = (Compat.SODIUM || client.levelRenderer.hasRenderedAllSections()) && (!shaded || Lighting.finished() && (!NitrogeniumConfig.get().shaders.heaven() || Lighting.farLights() >= 1f || t > 6))
+				&& (setup.far() == 0 || FarWorld.settled() || t > 6);
 		if (there != chunks || !ready || ms > 250) quiet = now;
 		chunks = there;
 		boolean first = tuning.tries() == 0;
@@ -211,7 +218,7 @@ public final class Tune {
 		int far = distance(s, before.distance);
 		client.options.renderDistance().set(far);
 		client.options.save();
-		found = new Found(goal, s, (int) Math.round(t.expected()), far, t.tries());
+		found = new Found(goal, s, (int) Math.round(t.expected()), far, land > 0, t.tries());
 		Nitrogenium.LOGGER.info(String.format(Locale.ROOT, "[Nitrogenium] Settings found: %s, about %.0f fps, %d tries", s, t.expected(), t.tries()));
 		client.setScreen(new TuneScreen(null));
 	}
@@ -219,7 +226,7 @@ public final class Tune {
 	/** What stands on the screen meanwhile, or null. */
 	static Component progress() {
 		if (tuning == null || setup == null) return null;
-		Component what = setup.shaders() == Preset.OFF ? Component.translatable("nitrogenium.tune.plain") : Component.translatable("nitrogenium.tune.shaders", quality(setup.shaders()));
+		Component what = setup.shaders() == Preset.OFF ? Component.translatable(setup.far() < land ? setup.far() == 0 ? "nitrogenium.tune.no_far" : "nitrogenium.tune.less_far" : "nitrogenium.tune.plain") : Component.translatable("nitrogenium.tune.shaders", quality(setup.shaders()));
 		return Component.translatable("nitrogenium.tune.progress", tuning.tries() + 1, what, setup.scale());
 	}
 
@@ -267,6 +274,7 @@ public final class Tune {
 				c.shaders.own = now.own;
 			}
 			c.renderScale = was.renderScale;
+			c.farDistance = was.farDistance;
 			c.drawBackend = was.drawBackend;
 			c.autoWay = was.autoWay;
 			c.autoWayFor = was.autoWayFor;

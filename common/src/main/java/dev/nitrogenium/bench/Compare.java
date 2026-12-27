@@ -15,8 +15,9 @@ import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 
 /**
- * The same view with everything of the mod switched off and with the player's own settings: two pictures and two frame rates, put on
- * one picture to show around. The view stands still. Both ways are measured twice, there and back, as in the benchmark, so that a
+ * The same view with everything of the mod switched off and with the mod: two pictures and two frame rates, put on one picture to show
+ * around. Either for the speed, then both draw the same (no shaders, no far world, full resolution), or for the look, then the mod
+ * runs with all the player has set. The view stands still. Both ways are measured twice, there and back, as in the benchmark, so that a
  * device that gets warm does not favour one of them.
  */
 public final class Compare {
@@ -24,11 +25,11 @@ public final class Compare {
 	private static final boolean[] PLAN = {false, true, true, false};
 	private static final int CAPACITY = 8192;
 
-	/** What the screen shows. Textures of the pictures, their size, frames per second. */
-	public record Shown(Identifier off, Identifier on, int width, int height, double fpsOff, double fpsOn, boolean shaders, String about) {
+	/** What the screen shows. Textures of the pictures, their size, frames per second; {@code same}: both show the same picture. */
+	public record Shown(Identifier off, Identifier on, int width, int height, double fpsOff, double fpsOn, boolean same, String about) {
 	}
 
-	private static boolean running, measuring;
+	private static boolean running, measuring, speed;
 	private static int run, count, hidden, pictures;
 	private static boolean hud;
 	private static long phase, quiet, last;
@@ -50,10 +51,16 @@ public final class Compare {
 		return shown;
 	}
 
-	public static void start(Minecraft client) {
+	static void again(Minecraft client) {
+		start(client, speed);
+	}
+
+	/** @param same the speed is what matters: the mod draws what the game draws */
+	public static void start(Minecraft client, boolean same) {
 		if (Benchmark.running() || client.player == null || client.level == null) return;
 		held = new Held(client);
 		running = true;
+		speed = same;
 		shown = null;
 		last = 0;
 		hidden = -1;
@@ -72,6 +79,8 @@ public final class Compare {
 		NitrogeniumConfig c = held.steady();
 		if (!PLAN[r]) {
 			Benchmark.switchOff(c);
+		}
+		if (!PLAN[r] || speed) {
 			c.shaders.enabled = false;
 			c.renderScale = 1;
 			c.farDistance = 0;
@@ -119,7 +128,7 @@ public final class Compare {
 			return;
 		}
 		boolean shaded = NitrogeniumConfig.get().shaders.enabled && Lighting.failure() == null && Lighting.obstacle() == null;
-		boolean ready = (Compat.SODIUM || client.levelRenderer.hasRenderedAllSections()) && (!shaded || Lighting.finished()) && (NitrogeniumConfig.get().farDistance == 0 || FarWorld.settled() || t > 6);
+		boolean ready = (Compat.SODIUM || client.levelRenderer.hasRenderedAllSections()) && (!shaded || Lighting.finished()) && (!FarWorld.wanted() || FarWorld.settled() || t > 6);
 		if (!ready || ms > 250) quiet = now;
 		if (now - quiet >= (run == 0 ? 1.5 : 1.0) * 1e9 || t >= WAIT) {
 			measuring = true;
@@ -155,17 +164,18 @@ public final class Compare {
 	}
 
 	private static void finish(Minecraft client) {
-		NitrogeniumConfig c = held.config;
-		boolean shaders = c.shaders.enabled && Lighting.failure() == null && Lighting.obstacle() == null;
 		stop(client);
+		NitrogeniumConfig c = NitrogeniumConfig.get();
+		boolean shaders = !speed && c.shaders.enabled && Lighting.failure() == null;
 		if (pictures != 3) return;
 		var env = dev.nitrogenium.core.detect.EnvironmentDetector.get();
 		StringBuilder s = new StringBuilder(env.gpuLabel()).append("  \u00b7  Minecraft ").append(Benchmark.version("minecraft")).append("  \u00b7  ")
 				.append(client.getWindow().getWidth()).append('\u00d7').append(client.getWindow().getHeight()).append("  \u00b7  ")
 				.append(Component.translatable("nitrogenium.tune.chunks", client.options.getEffectiveRenderDistance()).getString());
+		if (!speed && FarWorld.wanted()) s.append(" + ").append(Component.translatable("nitrogenium.compare.far", FarWorld.distance()).getString());
 		if (shaders) s.append("  \u00b7  ").append(Component.translatable("nitrogenium.tune.shaders", Tune.quality(c.shaders.preset)).getString());
-		if (c.renderScale < 0.995) s.append("  \u00b7  ").append(Math.round(c.renderScale * 100)).append(" %");
-		shown = new Shown(IDS[0], IDS[1], width, height, (FPS[0] + FPS[3]) / 2, (FPS[1] + FPS[2]) / 2, shaders, s.toString());
+		if (!speed && c.renderScale < 0.995) s.append("  \u00b7  ").append(Math.round(c.renderScale * 100)).append(" %");
+		shown = new Shown(IDS[0], IDS[1], width, height, (FPS[0] + FPS[3]) / 2, (FPS[1] + FPS[2]) / 2, speed, s.toString());
 		Nitrogenium.LOGGER.info(String.format(java.util.Locale.ROOT, "[Nitrogenium] Comparison: off %.1f (%.1f, %.1f), on %.1f (%.1f, %.1f)", shown.fpsOff, FPS[0], FPS[3], shown.fpsOn, FPS[1], FPS[2]));
 		client.setScreen(new CompareScreen(null));
 	}
