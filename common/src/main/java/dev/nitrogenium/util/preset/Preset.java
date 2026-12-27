@@ -148,6 +148,7 @@ public final class Preset {
 		s.look = Look.CUSTOM;
 		s.own.on = !s.own.empty();
 		s.enabled = true;
+		s.version = LightSettings.VERSION;
 		s.sanitize();
 		return true;
 	}

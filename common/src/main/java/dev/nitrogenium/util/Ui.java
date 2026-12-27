@@ -189,6 +189,15 @@ public final class Ui {
 		c.pose().popMatrix();
 	}
 
+	/** Where the camera looks, degrees. */
+	public static float yaw(net.minecraft.client.Camera c) {
+		return c.yRot();
+	}
+
+	public static float pitch(net.minecraft.client.Camera c) {
+		return c.xRot();
+	}
+
 	/** Name of the dimension somebody is in, such as {@code minecraft:the_nether}. */
 	public static String dimension(Level level) {
 		return level.dimension().identifier().toString();

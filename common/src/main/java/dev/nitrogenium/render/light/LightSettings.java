@@ -74,7 +74,7 @@ public final class LightSettings {
 
 	public Colors own = new Colors();
 
-	private static final int VERSION = 3;
+	public static final int VERSION = 3;
 	/** Bumped when stored values lose their meaning: the quality level and the look are then applied again. */
 	public int version = 0;
 

@@ -50,11 +50,11 @@ public abstract class GameRendererUtilMixin {
 	@WrapMethod(method = "render")
 	private void nitrogenium$film(DeltaTracker counter, boolean world, Operation<Void> original) {
 		dev.nitrogenium.film.Film.before(minecraft);
-		if (dev.nitrogenium.film.Film.faceBegins(minecraft)) {
+		if (dev.nitrogenium.film.Film.wholeBegins(minecraft)) {
 			try {
 				original.call(counter, world);
 			} finally {
-				dev.nitrogenium.film.Film.faceEnds(minecraft);
+				dev.nitrogenium.film.Film.wholeEnds(minecraft);
 			}
 		}
 		original.call(counter, world);

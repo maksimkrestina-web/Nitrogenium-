@@ -166,7 +166,7 @@ public final class Film {
 		here(client);
 		var c = client.gameRenderer.getMainCamera();
 		Vec3 p = c.position();
-		TRACK.set(p.x, p.y, p.z, c.yRot(), c.xRot());
+		TRACK.set(p.x, p.y, p.z, Ui.yaw(c), Ui.pitch(c));
 	}
 
 	public static void record(Minecraft client) {
@@ -190,7 +190,7 @@ public final class Film {
 		if (!recording || !Ui.noScreen(client)) return;
 		var c = client.gameRenderer.getMainCamera();
 		Vec3 p = c.position();
-		if (!where(client).equals(place) || !TRACK.fly(p.x, p.y, p.z, c.yRot(), c.xRot())) {
+		if (!where(client).equals(place) || !TRACK.fly(p.x, p.y, p.z, Ui.yaw(c), Ui.pitch(c))) {
 			stopRecording();
 			return;
 		}
@@ -465,27 +465,27 @@ public final class Film {
 	}
 
 	private static Screen screen;
-	private static boolean faced;
+	private static boolean whole;
 
-	/** This frame is one of the film and shows the interface: the whole frame of the game goes into the picture. */
-	public static boolean faceBegins(Minecraft client) {
-		if (!drawing || WISH.face == 0) return false;
-		faced = true;
+	/** This frame is one of the film: the whole frame of the game goes into the picture, with or without its interface. */
+	public static boolean wholeBegins(Minecraft client) {
+		if (!drawing) return false;
+		whole = true;
 		canvas.gui(client);
 		screen = client.screen;
 		client.screen = null;
-		client.options.hideGui = false;
-		((GameModeAccessor) client.gameMode).nitrogenium$mode(mode);
+		client.options.hideGui = WISH.face == 0;
+		if (WISH.face > 0) ((GameModeAccessor) client.gameMode).nitrogenium$mode(mode);
 		return true;
 	}
 
 	/** That frame is drawn; one with the screen that shows how far the film is comes next. */
-	public static void faceEnds(Minecraft client) {
+	public static void wholeEnds(Minecraft client) {
 		client.screen = screen;
 		screen = null;
 		client.options.hideGui = true;
-		if (client.gameMode != null) ((GameModeAccessor) client.gameMode).nitrogenium$mode(GameType.SPECTATOR);
-		faced = false;
+		if (client.gameMode != null && WISH.face > 0) ((GameModeAccessor) client.gameMode).nitrogenium$mode(GameType.SPECTATOR);
+		whole = false;
 		Canvas c = canvas;
 		after(client);
 		if (c != null) c.noGui(client);
@@ -493,7 +493,7 @@ public final class Film {
 
 	/** The hand stays out of the picture. */
 	public static boolean hidesHand() {
-		return faced && WISH.face < 2;
+		return whole && WISH.face < 2;
 	}
 
 	// ---- one picture may differ
@@ -503,7 +503,7 @@ public final class Film {
 
 	/** The world has been drawn. */
 	public static void after(Minecraft client) {
-		if (!drawing || faced) return;
+		if (!drawing || whole) return;
 		boolean two = picture >= 0 && Cuprum.filmed() && canvas.free(2) && sheets.size() > 1;
 		boolean ready = false;
 		if (two) {
