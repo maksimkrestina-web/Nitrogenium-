@@ -6,28 +6,37 @@
 #include "heaven.glsl"
 uniform sampler2D Color;   // the lit solid world; a: how much of its light is direct
 uniform sampler2D Depth;
-uniform sampler2D Corners; // half size
+uniform sampler2D Corners; // half size; g: distance
 uniform sampler2D Clouds;  // half size
 uniform vec2 HalfTexel;
 in vec2 uv;
 in vec3 ray;
 out vec4 result;
 
-/** A half-size texture read for this pixel: neighbours at another depth do not count. */
-vec4 halfSize(sampler2D t, float z) {
+ivec2 round4[4]; // the half-size points round this pixel
+vec4 part4;      // and how much of each it takes: neighbours at another depth do not count
+float open1 = 1.0;
+
+void lookRound(float z) {
     vec2 p = uv / HalfTexel - 0.5, f = fract(p);
-    vec2 base = (floor(p) + 0.5) * HalfTexel;
-    vec4 sum = vec4(0.0);
-    float weight = 0.0;
-    for (int i = 0; i < 4; i++) {
-        vec2 o = vec2(i & 1, i >> 1), at = base + o * HalfTexel;
-        vec2 w2 = mix(1.0 - f, f, o);
-        float dz = abs(texture(Depth, at).r - z) / (0.05 * z + 0.1);
-        float w = w2.x * w2.y / (1.0 + dz * dz * 30.0) + 1e-5;
-        sum += textureLod(t, at, 0.0) * w;
-        weight += w;
-    }
-    return sum / weight;
+    ivec2 base = ivec2(floor(p)), top = ivec2(1.0 / HalfTexel + 0.5) - 1;
+    for (int i = 0; i < 4; i++) round4[i] = clamp(base + ivec2(i & 1, i >> 1), ivec2(0), top);
+    vec4 far, open = vec4(1.0);
+#ifdef NITRO_CORNERS
+    if (nfLook.w > 0.0) { // they know how far away they are
+        for (int i = 0; i < 4; i++) {
+            vec2 c = texelFetch(Corners, round4[i], 0).rg;
+            open[i] = c.r;
+            far[i] = c.g;
+        }
+    } else
+#endif
+    for (int i = 0; i < 4; i++) far[i] = min(texture(Depth, (vec2(round4[i]) + 0.5) * HalfTexel).r, FAR_POINT);
+    z = min(z, FAR_POINT);
+    vec4 dz = abs(far - z) / (0.05 * z + 0.1);
+    part4 = vec4((1.0 - f.x) * (1.0 - f.y), f.x * (1.0 - f.y), (1.0 - f.x) * f.y, f.x * f.y) / (1.0 + dz * dz * 30.0) + 1e-5;
+    part4 /= part4.x + part4.y + part4.z + part4.w;
+    open1 = dot(open, part4);
 }
 
 // The solid world is finished here: corners, sky, clouds and the air in between.
@@ -36,6 +45,9 @@ void main() {
     vec4 c = texelFetch(Color, px, 0);
     float z = texelFetch(Depth, px, 0).r;
     vec3 rel = ray * z, light;
+#if defined(NITRO_CORNERS) || defined(NITRO_CLOUDS)
+    lookRound(z);
+#endif
 #ifdef NITRO_HEAVEN
     skyPoint = max(length(fwidth(normalize(ray))) * 0.7, 1e-5);
 #endif
@@ -49,15 +61,15 @@ void main() {
     } else {
         light = max(c.rgb, 0.0);
 #ifdef NITRO_CORNERS
-        float open = halfSize(Corners, z).r;
-        light *= mix(mix(1.0, open, nfLook.w), 1.0, sat(c.a) * 0.8);
+        light *= mix(mix(1.0, open1, nfLook.w), 1.0, sat(c.a) * 0.8);
 #endif
         vec4 h = haze(rel);
         light = light * h.a + h.rgb;
     }
 #ifdef NITRO_CLOUDS
     if (nfMedium.x < 0.5) {
-        vec4 cl = halfSize(Clouds, z);
+        vec4 cl = texelFetch(Clouds, round4[0], 0) * part4.x + texelFetch(Clouds, round4[1], 0) * part4.y
+                + texelFetch(Clouds, round4[2], 0) * part4.z + texelFetch(Clouds, round4[3], 0) * part4.w;
         light = light * cl.a + cl.rgb;
     }
 #endif

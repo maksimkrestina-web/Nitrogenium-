@@ -44,6 +44,8 @@ public final class Grid {
 	final long[] content;
 	/** Has block entities. */
 	final long[] entities;
+	/** Sections no light from the sky gets into. */
+	final long[] dark;
 	/** Any bit of {@link #dirty} in this region since it was looked at. */
 	final boolean[] regionDirty;
 
@@ -81,6 +83,7 @@ public final class Grid {
 		working = new long[words];
 		content = new long[words];
 		entities = new long[words];
+		dark = new long[words];
 		regionDirty = new boolean[regions];
 		for (int r = 0; r < regions; r++) {
 			regionX[r] = regionZ[r] = Integer.MIN_VALUE / 2;
@@ -194,6 +197,7 @@ public final class Grid {
 		working[w] &= keep;
 		content[w] &= keep;
 		entities[w] &= keep;
+		dark[w] &= keep;
 	}
 
 	/** Every section must be made again (and none may be shown until then if {@code drop}). */

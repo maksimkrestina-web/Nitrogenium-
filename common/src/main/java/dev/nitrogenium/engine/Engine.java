@@ -329,6 +329,8 @@ public final class Engine implements AutoCloseable {
 		}
 		if (any || m.payload != null) Grid.set(grid.content, s);
 		if (m.payload != null) Grid.set(grid.entities, s);
+		if (m.dark) Grid.set(grid.dark, s);
+		else Grid.clear(grid.dark, s);
 		scene.sectionAnimations[s] = m.animations;
 		Grid.set(grid.built, s);
 		if (grid.links[s] != m.links || !was) {
@@ -592,9 +594,10 @@ public final class Engine implements AutoCloseable {
 	 * @param map    number of the map: each keeps its commands in a buffer of its own
 	 * @param clip   positions relative to (x, y, z) to clip space, without perspective
 	 * @param light  direction to the light
+	 * @param caves  also the sections no light from the sky gets into
 	 */
-	public int cast(int map, int layer, float[] clip, double x, double y, double z, float lightX, float lightY, float lightZ) {
-		return shadows.cast(map, layers[layer], clip, x, y, z, lightX, lightY, lightZ);
+	public int cast(int map, int layer, float[] clip, double x, double y, double z, float lightX, float lightY, float lightZ, boolean caves) {
+		return shadows.cast(map, layers[layer], clip, x, y, z, lightX, lightY, lightZ, caves);
 	}
 
 	/** Counts changes of meshes near a place: a shadow map drawn before is old. */

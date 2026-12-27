@@ -33,13 +33,16 @@ float sunShadow(vec3 rel, vec3 n, float noise, float thickness) {
         // maps blend into each other over a noisy border
         if (max(e.x, e.y) > 0.485 - 0.05 * noise || abs(s.z - 0.5) > 0.5) continue;
         float turn = noise * 2.0 * PI, layer = float(c);
+        vec2 way = vec2(cos(turn), sin(turn));
         float spread = 0.012 + 0.05 * nfSunLook.z;
         float radius = 1.1 * texel;
 #if NITRO_SHADOW_SEARCH > 0
         if (c < 2) {
             float reach = min(0.25 + 26.0 * spread, 24.0 * texel), sum = 0.0, count = 0.0;
+            vec2 at = way * (reach / wide);
             for (int i = 0; i < NITRO_SHADOW_SEARCH; i++) {
-                float z = textureLod(nitroShadowMap, vec3(s.xy + diskPoint(i, NITRO_SHADOW_SEARCH, turn) * reach / wide, layer), 0.0).r;
+                float z = textureLod(nitroShadowMap, vec3(s.xy + at * diskFar(i, NITRO_SHADOW_SEARCH), layer), 0.0).r;
+                at = DISK_STEP * at;
                 if (z < s.z - 0.02 / nfCascade[c].y) {
                     sum += z;
                     count += 1.0;
@@ -50,9 +53,10 @@ float sunShadow(vec3 rel, vec3 n, float noise, float thickness) {
         }
 #endif
         float lit = 0.0;
+        way = mat2(0.5403023, 0.8414710, -0.8414710, 0.5403023) * way * (radius / wide); // other places than the search has looked at
         for (int i = 0; i < NITRO_SHADOW_TAPS; i++) {
-            vec2 o = diskPoint(i, NITRO_SHADOW_TAPS, turn + 1.0) * radius / wide;
-            lit += texture(nitroShadowTest, vec4(s.xy + o, layer, s.z));
+            lit += texture(nitroShadowTest, vec4(s.xy + way * diskFar(i, NITRO_SHADOW_TAPS), layer, s.z));
+            way = DISK_STEP * way;
         }
         return lit / float(NITRO_SHADOW_TAPS);
     }

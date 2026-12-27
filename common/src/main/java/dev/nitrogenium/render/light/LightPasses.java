@@ -24,12 +24,12 @@ import org.lwjgl.opengl.GL33;
  */
 public final class LightPasses {
 	/** Texture units for what the world's own shaders read; far above the units the game uses. */
-	static final int SKY = 20, SHADOW_TEST = 22, SHADOW_MAP = 23, CLOUD_SHADOW = 24, NOISE = 25, SCENE = 26, DEPTH = 27, CLOUDS = 28, HEAVEN = 29, STARS = 30;
+	static final int SKY = 20, SHADOW_TEST = 22, SHADOW_MAP = 23, CLOUD_SHADOW = 24, NOISE = 25, SCENE = 26, DEPTH = 27, CLOUDS = 28, HEAVEN = 29, STARS = 30, CLOUD_FIELD = 31;
 	/** The light table; its last entry is the exposure of the last frame. */
 	public static final int TABLE = 21;
 	private static final Object[][] SHARED = {{"nitroSkyView", SKY}, {"nitroLightTable", TABLE}, {"nitroShadowTest", SHADOW_TEST},
 			{"nitroShadowMap", SHADOW_MAP}, {"nitroCloudShadow", CLOUD_SHADOW}, {"nitroNoise", NOISE}, {"nitroScene", SCENE}, {"nitroDepth", DEPTH}, {"nitroClouds", CLOUDS},
-			{"nitroHeaven", HEAVEN}, {"nitroStars", STARS}};
+			{"nitroHeaven", HEAVEN}, {"nitroStars", STARS}, {"nitroCloudField", CLOUD_FIELD}};
 
 	/** Every uniform our code brings into the game's own shaders. Versions that sort those by hand take the names from here. */
 	public static String[] uniforms() {
@@ -39,9 +39,9 @@ public final class LightPasses {
 		return all;
 	}
 
-	private static final String[] VIEW = {"clouds", "depth", "corners", "corners_blur", "shafts", "shafts_add", "moved", "taau", "final"};
+	private static final String[] VIEW = {"clouds", "depth", "corners", "corners_blur", "shafts", "shafts_blur", "shafts_add", "moved", "taau", "final"};
 	private static final String[] SCREEN = {"sky_transmittance", "sky_multi", "sky_view", "light_table", "noise3d", "cloud_shadow",
-			"bloom_down", "bloom_up", "exposure", "heaven_map"};
+			"bloom_down", "bloom_up", "exposure", "heaven_map", "cloud_field"};
 
 	/** A texture with a framebuffer of its own. */
 	static final class Image {
@@ -50,7 +50,7 @@ public final class LightPasses {
 
 		Image(int format, boolean smooth) {
 			this.format = format;
-			this.base = format == GL30.GL_R8 || format == GL30.GL_R32F ? GL11.GL_RED : format == GL30.GL_RG16F ? GL30.GL_RG : GL11.GL_RGBA;
+			this.base = format == GL30.GL_R8 || format == GL30.GL_R32F || format == GL30.GL_R16F ? GL11.GL_RED : format == GL30.GL_RG16F ? GL30.GL_RG : GL11.GL_RGBA;
 			this.type = format == GL30.GL_R8 || format == GL11.GL_RGBA8 ? GL11.GL_UNSIGNED_BYTE : GL11.GL_FLOAT;
 			this.filter = smooth ? GL11.GL_LINEAR : GL11.GL_NEAREST;
 		}
@@ -102,8 +102,10 @@ public final class LightPasses {
 	private final Image cloudShadow = new Image(GL30.GL_R8, true);
 	/** Distance along the view: of the solid world, and of everything. */
 	private final Image depth = new Image(GL30.GL_R32F, false), lastDepth = new Image(GL30.GL_R32F, false);
-	private final Image rawCorners = new Image(GL30.GL_R8, true), corners = new Image(GL30.GL_R8, true);
-	private final Image clouds = new Image(GL30.GL_RGBA16F, true), beams = new Image(GL30.GL_RGBA16F, true);
+	private final Image rawCorners = new Image(GL30.GL_RG16F, true), corners = new Image(GL30.GL_RG16F, true);
+	private final Image clouds = new Image(GL30.GL_RGBA16F, true), beams = new Image(GL30.GL_RGBA16F, false), calmBeams = new Image(GL30.GL_RGBA16F, false);
+	/** Where clouds can be. */
+	private final Image cloudField = new Image(GL30.GL_R16F, true);
 	/** The solid world with sky and air: what water and glass show. */
 	private final Image scene = new Image(GL30.GL_RGBA16F, true);
 	private final Image[] history = {new Image(GL30.GL_RGBA16F, true), new Image(GL30.GL_RGBA16F, true)};
@@ -264,6 +266,11 @@ public final class LightPasses {
 			GL12.glCopyTexSubImage3D(GL12.GL_TEXTURE_3D, 0, 0, 0, z, 0, 0, 64, 64);
 		}
 		slice.delete();
+		cloudField.ensure(512, 512);
+		run("cloud_field", cloudField);
+		GlState.bindTex(0, cloudField.id);
+		GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_WRAP_S, GL11.GL_REPEAT);
+		GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_WRAP_T, GL11.GL_REPEAT);
 
 		// stands in for the shadow maps while there are none
 		noDepth = GL11.glGenTextures();
@@ -290,6 +297,7 @@ public final class LightPasses {
 		scene.ensure(w, h);
 		int hw = Math.max(1, w / 2), hh = Math.max(1, h / 2);
 		beams.ensure(hw, hh);
+		calmBeams.ensure(hw, hh);
 		clouds.ensure(hw, hh);
 		rawCorners.ensure(hw, hh);
 		corners.ensure(hw, hh);
@@ -325,6 +333,7 @@ public final class LightPasses {
 		put(DEPTH, GL11.GL_TEXTURE_2D, depth.id, 0);
 		put(CLOUDS, GL11.GL_TEXTURE_2D, noClouds.id, 0);
 		put(HEAVEN, GL11.GL_TEXTURE_2D, heaven.id != 0 ? heaven.id : noClouds.id, 0);
+		put(CLOUD_FIELD, GL11.GL_TEXTURE_2D, cloudField.id, 0);
 		put(STARS, GL11.GL_TEXTURE_2D, stars != 0 ? stars : noClouds.id, 0);
 		GL13.glActiveTexture(GL13.GL_TEXTURE0);
 	}
@@ -484,7 +493,6 @@ public final class LightPasses {
 			GlState.draw();
 			p = use("corners_blur");
 			input(p, "Corners", 0, rawCorners.id);
-			input(p, "Depth", 1, depth.id);
 			p.set("Texel", 1f / corners.w, 1f / corners.h);
 			corners.output();
 			GlState.draw();
@@ -534,8 +542,12 @@ public final class LightPasses {
 		p.set("Strength", strength);
 		beams.output();
 		GlState.draw();
-		p = use("shafts_add");
+		p = use("shafts_blur");
 		input(p, "Shafts", 0, beams.id);
+		calmBeams.output();
+		GlState.draw();
+		p = use("shafts_add");
+		input(p, "Shafts", 0, calmBeams.id);
 		input(p, "Depth", 1, lastDepth.id);
 		p.set("HalfTexel", 1f / beams.w, 1f / beams.h);
 		target(GL30.GL_FRAMEBUFFER, color);
@@ -658,7 +670,7 @@ public final class LightPasses {
 		if (nextSolid != null) nextSolid.delete();
 		solid = nextSolid = null;
 		solidFor = nextFor = -1;
-		for (Image i : new Image[]{transmittance, multi, sky, table, cloudShadow, depth, lastDepth, rawCorners, corners, clouds, beams, scene,
+		for (Image i : new Image[]{transmittance, multi, sky, table, cloudShadow, cloudField, depth, lastDepth, rawCorners, corners, clouds, beams, calmBeams, scene,
 				history[0], history[1], moved[0], moved[1], exposure[0], exposure[1], white, noClouds, small, heaven}) i.delete();
 		for (Image i : down) i.delete();
 		for (Image i : up) i.delete();

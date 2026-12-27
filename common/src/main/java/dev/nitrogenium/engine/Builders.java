@@ -142,6 +142,7 @@ final class Builders implements AutoCloseable {
 			try {
 				m.started = System.nanoTime();
 				worker.build(m, j.prepared, camera);
+				m.finish();
 			} catch (Throwable t) {
 				m.free();
 				m.error = t;

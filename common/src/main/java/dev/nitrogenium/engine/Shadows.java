@@ -11,6 +11,8 @@ final class Shadows {
 	private long[] runs = new long[1024];
 	private int[] regions = new int[1024];
 	private int count;
+	/** Drawn by the last call. */
+	int quads;
 
 	/** The last changed columns: x, z and the number of the change. */
 	private final int[] changedX = new int[64], changedZ = new int[64];
@@ -39,9 +41,10 @@ final class Shadows {
 		return near ? ++answer : answer;
 	}
 
-	int cast(int map, Layer layer, float[] m, double x, double y, double z, float lx, float ly, float lz) {
+	int cast(int map, Layer layer, float[] m, double x, double y, double z, float lx, float ly, float lz, boolean caves) {
 		int sides = 1 << Layer.NONE | 1 << (lx > 0 ? Layer.EAST : Layer.WEST) | 1 << (ly > 0 ? Layer.UP : Layer.DOWN) | 1 << (lz > 0 ? Layer.SOUTH : Layer.NORTH);
 		count = 0;
+		quads = 0;
 		// half extents of a region and of a section in clip space (x and y rows of the matrix)
 		float ax = Math.abs(m[0]), ay = Math.abs(m[4]), az = Math.abs(m[8]), bx = Math.abs(m[1]), by = Math.abs(m[5]), bz = Math.abs(m[9]);
 		float regionX = ax * 65f + ay * 33f + az * 65f, regionY = bx * 65f + by * 33f + bz * 65f, sectionX = (ax + ay + az) * 9f, sectionY = (bx + by + bz) * 9f;
@@ -51,7 +54,7 @@ final class Shadows {
 			float ox = (float) ((grid.regionX[r] << 7) - x), oy = (float) (((grid.regionY[r] << 2) + grid.minY << 4) - y), oz = (float) ((grid.regionZ[r] << 7) - z);
 			if (outside(m, ox + 64f, oy + 32f, oz + 64f, regionX, regionY)) continue;
 			for (int i = 0; i < Grid.WORDS; i++) {
-				for (long b = layer.has[w + i]; b != 0; b &= b - 1) {
+				for (long b = caves ? layer.has[w + i] : layer.has[w + i] & ~grid.dark[w + i]; b != 0; b &= b - 1) {
 					int s = Long.numberOfTrailingZeros(b);
 					if (outside(m, ox + ((s & 7) << 4) + 8f, oy + (i << 4) + 8f, oz + ((s >> 3) << 4) + 8f, sectionX, sectionY)) continue;
 					parts(layer, r, (w + i << 6) + s, sides);
@@ -102,6 +105,7 @@ final class Shadows {
 	}
 
 	private void run(int region, int from, int n, long where) {
+		quads += n;
 		for (int m; n > 0; n -= m, from += m) {
 			m = Math.min(n, Layer.MOST);
 			run(region, (from & 0xFFFFFFFFL) | where | (long) m << 40);

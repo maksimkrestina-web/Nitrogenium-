@@ -1,5 +1,9 @@
 // Clouds: a layer of real volume between two heights.
+#ifndef NITRO_CLOUD_NOISE
+#define NITRO_CLOUD_NOISE
 uniform sampler3D nitroNoise;
+#endif
+uniform sampler2D nitroCloudField; // see cloud_field.fsh
 
 const float CLOUD_REACH = 4200.0; // blocks
 
@@ -7,8 +11,7 @@ vec2 cloudDrift() { return vec2(1.7, 0.6) * nfCamera.w; }
 
 /** Where clouds can be at all, 0..1; p in blocks. */
 float cloudField(vec2 p) {
-    float a = textureLod(nitroNoise, vec3(p / 4096.0, 0.31), 0.0).r, b = textureLod(nitroNoise, vec3(p.yx / 1365.3333, 0.77), 0.0).r;
-    return sat((a * 0.5 + b * 0.5 - 0.50) / 0.34);
+    return sat(textureLod(nitroCloudField, p / 4096.0, 0.0).r);
 }
 
 /** Water in the air at p (block coordinates), h: 0 bottom .. 1 top of the layer. */

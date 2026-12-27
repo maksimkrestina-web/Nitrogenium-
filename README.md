@@ -50,7 +50,7 @@ The **Main** page opens first: profile, render distance, FPS, world resolution, 
 - Less needless work in every frame: the picture is not written out and read back between passes, which matters to the graphics cores of phones.
 - The world can be rendered at a lower resolution while the interface stays sharp.
 - A governor holds the frame rate you ask for: it finds the resolution that fits at once, thins out particles, and gives everything back as soon as there is room. It never touches your game settings.
-- On Pojav-family launchers the mod writes Java memory settings into the profile (can be switched off).
+- A line of good Java arguments to copy into your launcher. The mod starts no other programs and does not touch the files of the launcher.
 
 **Shaders without Iris:** a real sun with shadows of blocks and creatures, sky and air, volumetric clouds, water with waves and reflections, coloured light, moving leaves and grass, beams of light, soft edges. The same on every version. Made for PCs with a graphics card. Off by default, and not tuned for phones.
 

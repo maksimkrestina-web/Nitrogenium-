@@ -33,6 +33,8 @@ public final class Mesh {
 	float sortX, sortY, sortZ;
 	/** When the work began ({@link System#nanoTime}). */
 	long started;
+	/** No side of it is reached by light from the sky: a cave. The sun does not have to look at it. */
+	boolean dark;
 	Throwable error;
 
 	Mesh(int slot, int stamp, int x, int y, int z, boolean urgent, int layers) {
@@ -48,6 +50,17 @@ public final class Mesh {
 	/** Place of this section in its region, as the vertices carry it. */
 	public int local() {
 		return slot & 255;
+	}
+
+	/** On the worker, when everything is there. */
+	void finish() {
+		int light = 0;
+		for (Part p : parts) {
+			if (p == null || p.quads == 0) continue;
+			long step = p.size / (p.quads * 4L);
+			for (long v = p.address + 4, end = p.address + p.size; v < end; v += step) light |= MemoryUtil.memGetInt(v);
+		}
+		dark = (light & Packer.SKY) == 0;
 	}
 
 	/** What has to go to the GPU. */

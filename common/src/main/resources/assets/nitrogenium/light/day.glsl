@@ -196,9 +196,9 @@ vec3 daySky(vec3 c, vec3 dir, float noise) {
     } else if (style == COLD) { // ice in the air: rings and false suns by day, a pillar and diamonds at dusk
         float ring = s.r - 0.384, w = 0.012;
         vec3 halo = vec3(1.0, 0.46, 0.36) * exp(-sq((ring + 0.004) / w)) + vec3(0.72, 0.90, 1.0) * exp(-max(ring, 0.0) * 16.0) * smoothstep(-0.012, 0.012, ring) * 0.75;
-        float level = exp(-sq((dir.y - sun.y) / 0.030)), flat1 = length(s.p) > 0.0 ? abs(s.turn.x) : 0.0;
+        float level = exp(-sq((dir.y - sun.y) / (0.026 + 0.05 * exp(-abs(ring) * 22.0)))), flat1 = length(s.p) > 0.0 ? abs(s.turn.x) : 0.0;
         c += halo * s.power * 0.55 * (0.55 + 0.45 * s.turn.y) * day;
-        c += (vec3(1.0, 0.62, 0.42) * exp(-sq((ring - 0.012) / 0.013)) + vec3(0.80, 0.94, 1.0) * exp(-max(ring - 0.02, 0.0) * 13.0) * smoothstep(0.0, 0.03, ring)) * level * step(0.8, flat1) * s.power * 2.2 * smoothstep(0.80, 0.45, sun.y);
+        c += (vec3(1.0, 0.62, 0.42) * exp(-sq((ring - 0.012) / 0.013)) + vec3(0.80, 0.94, 1.0) * exp(-max(ring - 0.03, 0.0) * 13.0) * smoothstep(-0.015, 0.05, ring)) * level * step(0.8, flat1) * s.power * 2.2 * smoothstep(0.80, 0.45, sun.y);
         c += halo * exp(-sq((s.p.x) / 0.16)) * step(0.0, s.p.y) * s.power * 1.1 * day;
         float pillar = exp(-abs(s.p.x) * mix(38.0, 18.0, sat(s.p.y * 2.5))) * exp(-abs(s.p.y) * 3.0);
         c += mix(s.beam, vec3(1.0, 0.80, 0.78), 0.4) * pillar * s.power * 3.4 * dusk * step(0.0, s.c);
@@ -215,7 +215,7 @@ vec3 daySky(vec3 c, vec3 dir, float noise) {
         c *= 1.0 - 0.16 * smoothstep(0.75, 0.80, o) * smoothstep(0.89, 0.86, o) * high;
         c += arc * luma(was) * 1.15 * high + luma(was) * 0.10 * smoothstep(0.73, 0.40, o) * high;
         vec3 pearl = 0.5 + 0.5 * cos(6.2832 * (vec3(0.0, 0.33, 0.67) + s.r * 5.5 + ice * 1.7 + textureLod(nitroNoise, dir * 0.55, 0.0).r * 1.8));
-        c = mix(c, c * (0.35 + 1.45 * pearl), sat(ice * 1.8) * exp(-s.r * mix(1.8, 0.9, dusk)) * 0.75);
+        c = mix(c, c * (0.58 + 0.92 * pearl), sat(ice * 1.8) * exp(-s.r * mix(1.8, 1.1, dusk)) * 0.62);
     } else if (style == NOIR) { // a red filter: black sky, hard light through a blind
         c *= mix(mix(0.22, 1.0, exp(-s.up * 4.5)), 1.0, sat(ice) * 0.85);
         c += s.power * fan(s, 4.2, 0.004) * exp(-s.r * 1.5) * mix(0.55, 1.15, dusk) * high;
@@ -244,9 +244,10 @@ vec3 daySky(vec3 c, vec3 dir, float noise) {
         float q = length(dir - star), x = abs(dot(dir - star, u)), y = abs(dot(dir - star, cross(u, star)));
         c += vec3(1.0, 0.96, 0.90) * s.power * dusk * (exp(-sq(q / max(0.0022, skyPoint))) * 5.0 + (exp(-x / 0.0009) * exp(-y * 90.0) + exp(-y / 0.0009) * exp(-x * 90.0)) * 1.6 + 0.00006 / (q * q + 0.00004) * 0.30);
     } else if (style == NEON) { // films of oil by day, at dusk lines of light under a large sun
-        float wave = noiseSlope(vec2(dir.x * 2.1 + t * 0.012, dir.z * 2.1 - dir.y * 1.7)).x, film = noiseSlope(vec2(wave * 4.0 + dir.x, dir.z * 1.3 - t * 0.010) * 1.7).x;
-        vec3 oil = 0.5 + 0.5 * cos(6.2832 * (vec3(0.0, 0.36, 0.62) + film * 2.6 + s.up));
-        c = mix(c, c * (0.45 + 1.25 * oil), smoothstep(0.46, 0.80, film) * 0.65 * day);
+        vec2 way1 = dir.xz / (dir.y + 0.55);
+        vec4 film = textureLod(nitroNoise, vec3(way1 * vec2(0.13, 0.19) + vec2(t * 0.0009, 0.0), 0.21), 0.0);
+        vec3 oil = 0.5 + 0.5 * cos(6.2832 * (vec3(0.0, 0.36, 0.62) + film.r * 2.2 + film.g * 0.7 + s.up));
+        c = mix(c, c * (0.62 + 0.86 * oil), smoothstep(0.52, 0.78, film.r) * smoothstep(0.03, 0.40, dir.y) * 0.60 * day);
         float rows = 1.0 / (s.up + 0.035), k = abs(fract(rows * 0.75 - t * 0.05) - 0.5), w = max(skyPoint * rows * rows * 0.5, 0.02);
         c += mix(vec3(1.0, 0.18, 0.72), vec3(0.15, 0.80, 1.0), sat(s.up * 5.0)) * s.power * smoothstep(w * 2.2, 0.0, k) * min(1.0, 0.03 / w) * exp(-s.up * 9.0) * 0.9 * dusk * smoothstep(0.35, 0.05, w);
         c += vec3(1.0, 0.25, 0.60) * s.power * exp(-s.r * 3.4) * dusk * 0.5;
@@ -314,7 +315,7 @@ vec3 daySky(vec3 c, vec3 dir, float noise) {
         c = mix(c, was * 0.62 + moon2.rgb * s.power * 0.6, moon2.a * 0.6);
         float a = noiseSlope(vec2(dir.x * 1.8 + t * 0.010, dir.z * 1.8 + dir.y)).x, path = abs(fract(a * 3.0 + dir.y * 1.5) - 0.5);
         float flow = exp(-path * 34.0) * smoothstep(0.35, 0.75, noiseSlope(vec2(dir.x * 5.0 - t * 0.09, dir.z * 5.0)).x);
-        c += mix(vec3(0.45, 0.90, 1.0), vec3(1.0, 0.66, 0.92), noiseSlope(dir.xz * 2.0 + 9.0).x) * luma(was) * flow * mix(1.1, 2.2, dusk) * smoothstep(0.03, 0.25, dir.y);
+        c += mix(vec3(0.45, 0.90, 1.0), vec3(1.0, 0.66, 0.92), noiseSlope(dir.xz * 2.0 + 9.0).x) * luma(was) * flow * mix(0.65, 1.5, dusk) * smoothstep(0.03, 0.25, dir.y);
     } else if (style == FILM) { // light eats into the film; the frame was used twice
         c += vec3(1.0, 0.26, 0.07) * s.power * (exp(-s.r * 4.2) * 0.9 + exp(-sq((s.r - 0.19) / 0.05)) * 0.35) * mix(0.8, 1.4, dusk) * high;
         vec3 again = normalize(sun + u * 0.42 + v * 0.10);

@@ -4,6 +4,8 @@ float sat(float x) { return clamp(x, 0.0, 1.0); }
 vec2 sat(vec2 x) { return clamp(x, 0.0, 1.0); }
 vec3 sat(vec3 x) { return clamp(x, 0.0, 1.0); }
 float sq(float x) { return x * x; }
+/** Largest distance the half-size pictures keep beside their own numbers; everything farther is the sky. */
+const float FAR_POINT = 6e4;
 float luma(vec3 c) { return dot(c, vec3(0.2126, 0.7152, 0.0722)); }
 
 vec3 toLinear(vec3 c) {
@@ -55,11 +57,9 @@ vec3 noiseSlope(vec2 p) {
                 du * (vec2(b - a, d - a) + k * u.yx));
 }
 
-/** Point i of n, evenly spread over a disk. */
-vec2 diskPoint(int i, int n, float turn) {
-    float r = sqrt((float(i) + 0.5) / float(n)), a = float(i) * 2.39996323 + turn;
-    return r * vec2(cos(a), sin(a));
-}
+/** Points evenly spread over a disk: point i of n is way * diskFar(i, n), and the next way is DISK_STEP * way, a golden angle on. */
+const mat2 DISK_STEP = mat2(-0.7373688, 0.6754903, -0.6754903, -0.7373688);
+float diskFar(int i, int n) { return sqrt((float(i) + 0.5) / float(n)); }
 
 // ---- positions
 

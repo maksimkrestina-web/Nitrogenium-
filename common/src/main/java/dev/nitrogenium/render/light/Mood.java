@@ -192,7 +192,7 @@ final class Mood {
 		paint(n.low, a[3], a[4], a[5], a[6], much);
 		// colours the player has chosen for the dusk are not painted over
 		float free = mine && (own.all[2] >= 0 || own.all[3] >= 0) ? 1f - (float) own.strength : 1f;
-		paint(n.near, m.near[0], m.near[1], m.near[2], 1.1f, m.near[3] * w1 * free * (1f - 0.75f * rain));
+		paint(n.near, m.near[0], m.near[1], m.near[2], 0.86f, m.near[3] * w1 * free * (1f - 0.75f * rain));
 		paint(n.back, m.back[0], m.back[1], m.back[2], 1.05f, m.back[3] * w1 * free * (1f - 0.75f * rain));
 		float[] lowSun = m.low != null ? m.low : m.sun, dim = m.dim != null ? m.dim : m.shade, black = m.dark != null ? m.dark : m.shade;
 		for (int i = 0; i < 3; i++) {

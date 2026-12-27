@@ -131,9 +131,12 @@ public final class Packer {
 		MemoryUtil.memPutInt(out + 12, texture(u) | texture(v) << 16);
 	}
 
+	/** The part of the second word that is light from the sky. */
+	static final int SKY = 0x3F800000;
+
 	/** The light of a vertex in the word it shares with z. */
 	public static int light(int light) {
-		return (light & 0xFF) << 15 & 0x7F0000 | (light & 0xFF0000) << 6 & 0x3F800000;
+		return (light & 0xFF) << 15 & 0x7F0000 | (light & 0xFF0000) << 6 & SKY;
 	}
 
 	/** A coordinate relative to the section. */

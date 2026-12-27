@@ -28,9 +28,9 @@ public final class SunShadows {
 	/** How far a map may be from the camera before it is drawn again, as a share of its half width. */
 	private static final double[] KEEP = {0.0, 0.03, 0.05};
 	/** Frames a map is kept at most / at least while blocks around it change. */
-	private static final int[] MOST = {1, 3, 12}, LEAST = {1, 2, 6};
-	/** The light may turn by this much before a kept map is drawn again (cosine). */
-	private static final float TURN = (float) Math.cos(Math.toRadians(0.12));
+	private static final int[] MOST = {1, 3, 48}, LEAST = {1, 2, 6};
+	/** The light may turn by this much before a kept map is drawn again (cosine): less than a point of the map for a tall tree. */
+	private static final float[] TURN = {(float) Math.cos(Math.toRadians(0.12)), (float) Math.cos(Math.toRadians(0.12)), (float) Math.cos(Math.toRadians(0.22))};
 
 	private static final class Map {
 		/** World position to clip space, relative to (x, y, z). */
@@ -49,6 +49,8 @@ public final class SunShadows {
 	private static int vao, entityVao, entityVbo, quadIndices, quadIndexCapacity;
 	private static int world;
 	private static int draws, drawCalls, entityQuads;
+	/** Whether caves are drawn into the maps too: only where the light does not come from the sky (the End). */
+	private static boolean caves;
 	private static final float[] M = new float[16];
 	private static final Matrix4f SCALE = new Matrix4f();
 	private static final Vector3f R = new Vector3f(), U = new Vector3f();
@@ -121,7 +123,8 @@ public final class SunShadows {
 	 * Decides which maps are drawn this frame and where they look, and updates the matrices of all.
 	 * {@code axis}: the axis the sky turns around.
 	 */
-	public static void aim(int worldId, double cx, double cy, double cz, Vector3f light, Vector3f axis, int resolution, int maps, float distance) {
+	public static void aim(int worldId, double cx, double cy, double cz, Vector3f light, Vector3f axis, int resolution, int maps, float distance, boolean caves) {
+		SunShadows.caves = caves;
 		for (Map m : MAP) m.due = false;
 		if (!possible()) {
 			used = 0;
@@ -140,7 +143,7 @@ public final class SunShadows {
 			double dx = cx - m.x, dy = cy - m.y, dz = cz - m.z, keep = half * KEEP[i];
 			m.age++;
 			m.due = !m.valid || m.half != half || m.age >= MOST[i] || dx * dx + dy * dy + dz * dz > keep * keep
-					|| light.dot(m.light) < TURN || revision != m.revision && m.age >= LEAST[i];
+					|| light.dot(m.light) < TURN[i] || revision != m.revision && m.age >= LEAST[i];
 			if (m.due) {
 				aim(m, cx, cy, cz, light, axis, half);
 				m.revision = revision;
@@ -285,7 +288,7 @@ public final class SunShadows {
 			boolean holes = i > 0;
 			program.set("Holes", holes ? 1 : 0);
 			program.set("Sway", holes ? 1 : 0);
-			draws += engine.cast(layer * solid.length + i, solid[i], M, map.x, map.y, map.z, map.light.x, map.light.y, map.light.z);
+			draws += engine.cast(layer * solid.length + i, solid[i], M, map.x, map.y, map.z, map.light.x, map.light.y, map.light.z, caves);
 		}
 	}
 

@@ -357,7 +357,7 @@ public final class Lighting {
 			else LAST_FROM_HERE.set(LAST).translate((float) mx, (float) my, (float) mz);
 			boolean shadows = s.shadows != LightSettings.Shadows.OFF && SKY.fade > 0f && SunShadows.possible();
 			if (shadows) {
-				SunShadows.aim(worldId, at.x, at.y, at.z, SKY.light, SkyState.AXIS, s.shadows.size, s.shadows.maps, (float) s.shadowDistance);
+				SunShadows.aim(worldId, at.x, at.y, at.z, SKY.light, SkyState.AXIS, s.shadows.size, s.shadows.maps, (float) s.shadowDistance, SKY.dimension != 0);
 			}
 			int maps = shadows ? SunShadows.maps() : 0;
 			writeFrame(client, s, at.x, at.y, at.z, fog, maps, smooth);
@@ -387,7 +387,7 @@ public final class Lighting {
 				SHINE[i] = SUN[i] * mood.sun[i];
 				GLEAM[i] = MOON[i] * mood.moon[i];
 			}
-			if (fresh || Math.abs(SKY.angle - skyAngle) > 2e-4f || Math.abs(SKY.rain - skyRain) > 2e-3f || skyMoon != moon + SKY.thunder || skyMood != s.mood || skyOwn != s.own.hash()) {
+			if (fresh || Math.abs(SKY.angle - skyAngle) > 7e-4f || Math.abs(SKY.rain - skyRain) > 2e-3f || skyMoon != moon + SKY.thunder || skyMood != s.mood || skyOwn != s.own.hash()) {
 				PASSES.sky(SUN, MOON, SKY.rain, mood);
 				skyMood = s.mood;
 				skyOwn = s.own.hash();
@@ -434,7 +434,7 @@ public final class Lighting {
 		FrameBlock.putState(k.dimension, rain, k.moonPhase);
 		float far = dev.nitrogenium.far.FarWorld.reach(Math.max(32f, client.options.getEffectiveRenderDistance() * 16f));
 		// haze is thicker at a low sun and in rain; a wide view gets less of it, or it would hide what it shows
-		float haze = 0.0011f * (float) s.haze * mood.haze * (1f + 0.9f * (1f - SkyState.smooth(0f, 0.45f, Math.abs(k.sun.y)))) * (1f + 3f * rain)
+		float haze = 0.0011f * (float) s.haze * mood.haze * (1f + 0.5f * (1f - SkyState.smooth(0f, 0.45f, Math.abs(k.sun.y)))) * (1f + 3f * rain)
 				* Math.max(0.5f, Math.min(1.2f, 224f / far));
 		FrameBlock.put(far, maps > 0 ? SunShadows.half(maps - 1) * 0.97f : 1f, haze, 1f);
 		FrameBlock.put(k.medium, fogStart, fogEnd, k.eyeSky);
