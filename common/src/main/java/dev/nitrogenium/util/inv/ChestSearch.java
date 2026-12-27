@@ -37,7 +37,7 @@ public final class ChestSearch {
 		if (!NitrogeniumConfig.get().chestSearch) return;
 		boolean again = window == w && field != null && Ui.shown(field);
 		String before = again ? words : "";
-		HandledScreenAccessor at = (HandledScreenAccessor) w;
+		if (!(w instanceof HandledScreenAccessor at)) return;
 		window = w;
 		field = new EditBox(client.font, at.nitrogenium$x() + 4, at.nitrogenium$y() - 13, at.nitrogenium$backgroundWidth() - 8, 10, Component.translatable("nitrogenium.inv.search"));
 		field.setBordered(false);

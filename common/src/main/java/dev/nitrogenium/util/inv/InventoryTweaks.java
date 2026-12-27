@@ -57,7 +57,7 @@ public final class InventoryTweaks {
 		if (chest) ChestSearch.opened(client, window);
 		List<Slot> own = own(window.getMenu(), client.player);
 		if (!NitrogeniumConfig.get().sortButton || own.isEmpty() && !chest) return;
-		HandledScreenAccessor at = (HandledScreenAccessor) window;
+		if (!(window instanceof HandledScreenAccessor at)) return;
 		int right = at.nitrogenium$x() + at.nitrogenium$backgroundWidth() - 3, top = at.nitrogenium$y() + 3;
 		List<AbstractWidget> all = Screens.getButtons(screen);
 		if (chest) {
