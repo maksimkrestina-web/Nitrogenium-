@@ -81,19 +81,24 @@ final class Walls {
 		if (frame[i] == now && x[i] == sx && y[i] == sy && z[i] == sz) return bits[i];
 		LevelChunkSection s = find(sx, sy, sz);
 		boolean same = x[i] == sx && y[i] == sy && z[i] == sz && section[i] == s;
-		if (!same || s != null && changes[i] != ((Changes) s).nitrogenium$changes()) {
+		if (!same || s != null && changes[i] != changes(s)) {
 			if (budget-- <= 0) return null;
 			x[i] = sx;
 			y[i] = sy;
 			z[i] = sz;
 			section[i] = s;
-			changes[i] = s == null ? 0 : ((Changes) s).nitrogenium$changes();
+			changes[i] = s == null ? 0 : changes(s);
 			long[] b = read(s);
 			if (same && !Arrays.equals(b, bits[i])) changed = true;
 			bits[i] = b;
 		}
 		frame[i] = now;
 		return bits[i];
+	}
+
+	/** How often its blocks have changed; always 0 if that part of the mod is switched off. */
+	private static int changes(LevelChunkSection s) {
+		return s instanceof Changes c ? c.nitrogenium$changes() : 0;
 	}
 
 	private LevelChunkSection find(int sx, int sy, int sz) {

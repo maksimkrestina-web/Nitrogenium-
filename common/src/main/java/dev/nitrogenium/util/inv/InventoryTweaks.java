@@ -47,7 +47,7 @@ public final class InventoryTweaks {
 		if (!NitrogeniumConfig.get().sortButton) return;
 		AbstractContainerMenu handler = hs.getMenu();
 		if (!sortable(handler) && playerMain(handler, client.player).isEmpty()) return;
-		HandledScreenAccessor a = (HandledScreenAccessor) hs;
+		if (!(hs instanceof HandledScreenAccessor a)) return;
 		int x = a.nitrogenium$x() + a.nitrogenium$backgroundWidth() - 15;
 		int y = a.nitrogenium$y() + 3;
 		Screens.getButtons(screen).add(new CryoButton(x, y, 12, 12, Component.literal("\u21c5"), b -> sort(client, hs))
