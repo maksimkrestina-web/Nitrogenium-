@@ -2,9 +2,7 @@ package dev.nitrogenium.film;
 
 import dev.nitrogenium.Nitrogenium;
 import net.minecraft.client.Minecraft;
-import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.client.server.IntegratedServer;
-import net.minecraft.network.protocol.game.ServerboundMovePlayerPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.level.GameType;
 import net.minecraft.world.level.storage.LevelResource;
@@ -83,8 +81,16 @@ public final class Stay {
 		looked = null;
 	}
 
-	/** Tells the server at once where the player is; usually the game does it with its next tick. */
-	static void tell(LocalPlayer p) {
-		p.connection.send(new ServerboundMovePlayerPacket.PosRot(p.position(), p.getYRot(), p.getXRot(), false, false));
+	/** Puts the player of the server where the camera is, so that it brings the land around it. */
+	static void tell(Minecraft client, double x, double y, double z, float yaw, float pitch) {
+		IntegratedServer server = client.getSingleplayerServer();
+		if (server == null || client.player == null) return;
+		var id = client.player.getUUID();
+		server.execute(() -> {
+			ServerPlayer p = server.getPlayerList().getPlayer(id);
+			if (p == null || !p.isSpectator()) return;
+			p.absSnapTo(x, y, z, yaw, pitch);
+			p.level().getChunkSource().move(p);
+		});
 	}
 }

@@ -605,7 +605,7 @@ public final class Film {
 		p.setDeltaMovement(Vec3.ZERO);
 		if (told == null || told.distanceToSqr(x, y, z) > 4) {
 			told = new Vec3(x, y, z);
-			Stay.tell(p);
+			Stay.tell(Minecraft.getInstance(), x, y, z, (float) now[3], (float) now[4]);
 		}
 	}
 }

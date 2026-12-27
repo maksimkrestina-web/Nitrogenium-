@@ -1,0 +1,9 @@
+@@ -37,7 +37,7 @@
+ 		this.name = name;
+ 		this.width = width;
+ 		this.height = height;
+-		target = new TextureTarget("Nitrogenium film", width, height, true, GpuFormat.RGBA8_UNORM);
++		target = new TextureTarget("Nitrogenium film", width, height, GpuFormat.RGBA8_UNORM, Minecraft.getInstance().gameRenderer.mainRenderTarget().getDepthTexture().getFormat());
+ 		GpuTexture color = target.getColorTexture();
+ 		for (int i = 0; i < WAYS; i++) {
+ 			back[i] = RenderSystem.getDevice().createBuffer(() -> "nitrogenium film", GpuBuffer.USAGE_MAP_READ | GpuBuffer.USAGE_COPY_DST, (long) width * height * color.getFormat().blockSize());

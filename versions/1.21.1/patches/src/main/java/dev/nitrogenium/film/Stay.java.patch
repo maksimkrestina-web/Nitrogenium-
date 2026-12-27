@@ -1,4 +1,4 @@
-@@ -59,7 +59,7 @@
+@@ -57,7 +57,7 @@
  			if (p == null || !Files.exists(f)) return;
  			try {
  				List<String> l = Files.readAllLines(f);
@@ -7,12 +7,14 @@
  				p.setGameMode(GameType.byName(l.get(5), GameType.SURVIVAL));
  				p.getAbilities().flying = p.getAbilities().mayfly && Boolean.parseBoolean(l.get(6));
  				p.onUpdateAbilities();
-@@ -85,7 +85,7 @@
- 
- 	/** Tells the server at once where the player is; usually the game does it with its next tick. */
- 	static void tell(LocalPlayer p) {
--		p.connection.send(new ServerboundMovePlayerPacket.PosRot(p.position(), p.getYRot(), p.getXRot(), false, false));
-+		p.connection.send(new ServerboundMovePlayerPacket.PosRot(p.getX(), p.getY(), p.getZ(), p.getYRot(), p.getXRot(), false));
+@@ -89,8 +89,8 @@
+ 		server.execute(() -> {
+ 			ServerPlayer p = server.getPlayerList().getPlayer(id);
+ 			if (p == null || !p.isSpectator()) return;
+-			p.absSnapTo(x, y, z, yaw, pitch);
+-			p.level().getChunkSource().move(p);
++			p.absMoveTo(x, y, z, yaw, pitch);
++			p.serverLevel().getChunkSource().move(p);
+ 		});
  	}
  }
- 
