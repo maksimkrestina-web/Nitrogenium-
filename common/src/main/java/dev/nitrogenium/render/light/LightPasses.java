@@ -31,6 +31,14 @@ public final class LightPasses {
 			{"nitroShadowMap", SHADOW_MAP}, {"nitroCloudShadow", CLOUD_SHADOW}, {"nitroNoise", NOISE}, {"nitroScene", SCENE}, {"nitroDepth", DEPTH}, {"nitroClouds", CLOUDS},
 			{"nitroHeaven", HEAVEN}, {"nitroStars", STARS}};
 
+	/** Every uniform our code brings into the game's own shaders. Versions that sort those by hand take the names from here. */
+	public static String[] uniforms() {
+		String[] all = new String[SHARED.length + 1];
+		all[0] = "NitroFrame";
+		for (int i = 0; i < SHARED.length; i++) all[i + 1] = (String) SHARED[i][0];
+		return all;
+	}
+
 	private static final String[] VIEW = {"clouds", "depth", "corners", "corners_blur", "solid", "shafts", "shafts_add", "moved", "taau", "final"};
 	private static final String[] SCREEN = {"sky_transmittance", "sky_multi", "sky_view", "light_table", "noise3d", "cloud_shadow",
 			"bloom_down", "bloom_up", "exposure", "heaven_map"};

@@ -5,8 +5,8 @@
 -import com.mojang.renderpearl.backend.api.SpvModule;
 +import com.mojang.renderpearl.api.pipeline.SpvModule;
  import dev.nitrogenium.gfx.Paint;
+ import dev.nitrogenium.render.light.LightPasses;
  import dev.nitrogenium.render.post.GlStateCache;
- import dev.nitrogenium.terrain.Terrain;
 @@ -28,7 +28,7 @@
  	private static final int FIRST = 80;
  
