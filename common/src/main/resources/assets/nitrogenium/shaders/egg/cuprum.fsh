@@ -6,7 +6,8 @@ layout(std140) uniform Cuprum {
     vec4 Way;   // how much of him is there, whether one sees his face, seconds, how far he has come apart
     vec4 Size;  // of the picture; from a depth to its place between -1 and 1: times z, plus w
     vec4 Spot;  // a light far away: its place on the screen, its strength, its size in points
-    vec4 More;  // depth where no hand is
+    vec4 More;  // depth where no hand is; how much of his shadow and of his picture in the water there is; height of the water
+    vec4 Sun;   // where it is
 };
 
 uniform sampler2D World; // depth of the world
@@ -37,6 +38,20 @@ float snow(vec2 p, float w) {
     return 1.0 - smoothstep(0.07, 0.07 + max(w, 0.05), d);
 }
 
+/** His outline: thinner than a player, and his arms are too long. */
+float figure(vec2 q, vec2 w) {
+    float body = max(max(box(q, vec2(-3.6, 0.0), vec2(-0.2, 13.0), w), box(q, vec2(0.2, 0.0), vec2(3.6, 13.0), w)), max(box(q, vec2(-3.6, 12.0), vec2(3.6, 24.0), w), box(q, vec2(-3.6, 23.0), vec2(3.6, 31.6), w)));
+    return max(body, max(box(q, vec2(-6.4, 8.0), vec2(-3.0, 23.6), w), box(q, vec2(3.0, 8.0), vec2(6.4, 23.6), w)));
+}
+
+/** Where a ray from p meets the sheet he is drawn on, in his squares; z: how far that is, below 0 if never. */
+vec3 meets(vec3 p, vec3 dir) {
+    vec2 n = normalize(dir.xz);
+    float t = dot(Feet.xz - p.xz, n) / max(dot(dir.xz, n), 1e-4);
+    vec3 h = p + dir * t - Feet.xyz;
+    return vec3(vec2(dot(h.xz, vec2(-n.y, n.x)), h.y) * 32.0 / Feet.w, t);
+}
+
 void main() {
     vec4 sum = vec4(0.0);
     if (Way.x > 0.0) {
@@ -53,9 +68,7 @@ void main() {
             vec4 s = Back * vec4(vec3(at * 2.0 - 1.0, d * Size.z + Size.w), 1.0);
             float behind = s.w == 0.0 ? 1e9 : length(s.xyz / s.w), seen = smoothstep(-0.9, -0.3, behind - t);
             float gone = Way.w;
-            // thinner than a player, and his arms are too long
-            float body = max(max(box(q, vec2(-3.6, 0.0), vec2(-0.2, 13.0), w), box(q, vec2(0.2, 0.0), vec2(3.6, 13.0), w)), max(box(q, vec2(-3.6, 12.0), vec2(3.6, 24.0), w), box(q, vec2(-3.6, 23.0), vec2(3.6, 31.6), w)));
-            body = max(body, max(box(q, vec2(-6.4, 8.0), vec2(-3.0, 23.6), w), box(q, vec2(3.0, 8.0), vec2(6.4, 23.6), w)));
+            float body = figure(q, w);
             vec2 cell = floor(q);
             if (gone > 0.0) body *= step(gone * 1.35, hash(cell) * 0.6 + (32.0 - q.y) / 32.0 * 0.7 + 0.05);
             vec3 c = vec3(0.022, 0.019, 0.022);
@@ -74,6 +87,24 @@ void main() {
                 sum = mix(sum, vec4(mix(vec3(0.92, 0.97, 1.0), vec3(0.95, 0.60, 0.38), step(0.72, e)), 1.0), k);
             }
             sum *= seen * Way.x;
+        }
+    }
+    if (More.y + More.z > 0.0) {
+        vec4 s = Back * vec4(vec3(at * 2.0 - 1.0, textureLod(World, at, 0.0).r * Size.z + Size.w), 1.0);
+        vec3 p = s.xyz / (abs(s.w) < 1e-9 ? 1e-9 : s.w);
+        if (dot(p, p) < 1e4) {
+            if (More.y > 0.0) {
+                vec3 m = meets(p, Sun.xyz);
+                if (m.z > 0.05) sum = vec4(vec3(0.0), 0.56 * More.y * figure(m.xy, vec2(0.7 + m.z * 0.35)) * (1.0 - smoothstep(10.0, 16.0, m.z)));
+            }
+            if (More.z > 0.0 && abs(p.y - More.w) < 0.09) {
+                vec3 d = normalize(p);
+                vec3 m = meets(p, vec3(d.x, abs(d.y), d.z));
+                m.x += (sin(p.x * 2.3 + Way.z * 1.9) + sin(p.z * 3.1 - Way.z * 2.3)) * 0.35;
+                m.y += sin((p.x + p.z) * 4.0 + Way.z * 3.0) * 0.5;
+                if (m.z > 0.0) sum = vec4(vec3(0.012, 0.012, 0.016), 0.86 * More.z * figure(m.xy, vec2(1.2)) * (1.0 - 0.45 * abs(d.y)));
+            }
+            sum.rgb *= sum.a;
         }
     }
     if (Spot.z > 0.0) {

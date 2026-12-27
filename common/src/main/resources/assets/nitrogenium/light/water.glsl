@@ -157,6 +157,7 @@ vec3 waterSurface(vec3 rel, vec3 face, vec3 tint, float sky, float lamp, vec3 la
     vec3 scene = textureLod(nitroScene, at, 0.0).rgb;
 
     vec3 body = mix(tint / max(max(tint.r, max(tint.g, tint.b)), 1e-3), vec3(0.22, 0.60, 0.72), 0.55);
+    body = mix(body, nfWaterTint.rgb / max(max(nfWaterTint.r, max(nfWaterTint.g, nfWaterTint.b)), 1e-3), nfWaterTint.w * 0.85);
     float shaded = 1.0;
     if (nfLight.w > 0.0 && nfState.y < 0.5) {
         shaded = sunShadow(rel, n, noise, 0.02);

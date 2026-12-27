@@ -204,6 +204,11 @@ public final class OptionPages {
 		return obstacle == null ? Component.empty() : Component.translatable(obstacle).withStyle(net.minecraft.ChatFormatting.GOLD);
 	}
 
+	private static void open(java.util.function.UnaryOperator<net.minecraft.client.gui.screens.Screen> what) {
+		var mc = net.minecraft.client.Minecraft.getInstance();
+		mc.setScreen(what.apply(mc.screen));
+	}
+
 	private static List<OptionControl> shaderEntries() {
 		return List.of(
 				new ChoiceOption<>("shader_quality", Arrays.asList(LightSettings.Preset.OFF, LightSettings.Preset.LOW, LightSettings.Preset.MEDIUM,
@@ -215,6 +220,8 @@ public final class OptionPages {
 						}, FREE, () -> Component.translatable("nitrogenium.shader.preset.custom")).withStatus(OptionPages::shaderStatus),
 				new CycleOption<>("shader_look", Arrays.stream(LightSettings.Look.values()).filter(l -> l != LightSettings.Look.CUPRUM || cfg().cuprumFound).toList(), OptionPages::shaderEnum,
 						() -> sh().look, v -> sh().applyLook(v), FREE),
+				new ActionOption("shader_palette", () -> open(p -> new dev.nitrogenium.util.preset.PaletteScreen(p)), FREE),
+				new ActionOption("shader_presets", () -> open(p -> new dev.nitrogenium.util.preset.PresetScreen(p)), FREE),
 				new BooleanOption("shader_auto_reduce", () -> sh().autoReduce, v -> sh().autoReduce = v, FREE),
 
 				new SectionOption("shader_light", true),

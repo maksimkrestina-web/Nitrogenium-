@@ -56,5 +56,6 @@ vec4 cloudSketch(vec3 dir) {
     float cover = (1.0 - exp(-d * 5.0)) * (1.0 - smoothstep(0.45, 1.0, t / CLOUD_REACH));
     float edge = 1.0 - sat(d * 1.3);
     vec3 light = cloudSun(mix(3.2, 0.6, edge), dot(dir, nfLight.xyz)) + texelFetch(nitroLightTable, ivec2(7, 0), 0).rgb * 0.8;
+    light *= nfCloudTint.rgb;
     return vec4(mix(skyColor(dir), light, exp(-t / 2600.0)) * cover, cover);
 }

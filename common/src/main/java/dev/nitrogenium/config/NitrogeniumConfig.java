@@ -125,7 +125,7 @@ public final class NitrogeniumConfig {
 	/** Seconds played in worlds of one's own, and how far a certain story has come. */
 	public long cuprumTime;
 	public int cuprumStep;
-	public boolean cuprumFound;
+	public boolean cuprumFound, cuprumFilmed;
 	/** The minimap as a model seen from above at a slant, and how steeply, in degrees. */
 	public boolean minimap3d = false;
 	public int minimapTilt = 46;

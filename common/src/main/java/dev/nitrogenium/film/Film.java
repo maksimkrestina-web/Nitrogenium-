@@ -4,15 +4,19 @@ import com.mojang.blaze3d.pipeline.RenderTarget;
 import dev.nitrogenium.Nitrogenium;
 import dev.nitrogenium.config.NitrogeniumConfig;
 import dev.nitrogenium.core.detect.EnvironmentDetector;
+import dev.nitrogenium.egg.Cuprum;
 import dev.nitrogenium.far.FarWorld;
 import dev.nitrogenium.gfx.Canvas;
+import dev.nitrogenium.mixin.client.GameModeAccessor;
 import dev.nitrogenium.render.light.LightSettings;
 import dev.nitrogenium.util.Ui;
 import net.minecraft.client.CameraType;
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
+import net.minecraft.world.level.GameType;
 import net.minecraft.world.phys.Vec3;
 
 import java.io.IOException;
@@ -21,6 +25,7 @@ import java.nio.file.Path;
 import java.nio.file.StandardCopyOption;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
+import java.util.List;
 import java.util.concurrent.ArrayBlockingQueue;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
@@ -40,6 +45,8 @@ public final class Film {
 	public static final class Wish {
 		public int lines = 1080, rate = 30, shape, seconds = 10;
 		public boolean ultra = true;
+		/** The interface: 0 not in the film, 1 its panels, 2 the hand too. */
+		public int face;
 
 		public int width() {
 			return switch (shape) {
@@ -84,6 +91,7 @@ public final class Film {
 	private static NitrogeniumConfig config;
 	private static boolean gui, vsync;
 	private static CameraType view;
+	private static GameType mode;
 	private static double[] now;
 	private static Vec3 told;
 	private static String waits = "";
@@ -206,6 +214,8 @@ public final class Film {
 	}
 
 	private static void begin(Minecraft client) {
+		mode = client.gameMode.getPlayerMode();
+		Ui.overlay(client, Component.empty());
 		if (client.player.isPassenger()) client.player.stopRiding();
 		Stay.leave(client);
 		view = client.options.getCameraType();
@@ -244,6 +254,7 @@ public final class Film {
 		c.backgroundFpsLimit = 0;
 		c.lightOverlay = false;
 		c.chunkBorders = false;
+		c.telemetryHud = false; // how fast it is made says nothing about the film
 		if (WISH.ultra && c.shaders.enabled) c.shaders.apply(LightSettings.Preset.ULTRA);
 		NitrogeniumConfig.set(c);
 		vsync = client.options.enableVsync().get();
@@ -253,6 +264,8 @@ public final class Film {
 		paid = 0;
 		OWED.set(0);
 		dropped = false;
+		odd = Cuprum.wantsFilm() && WISH.face == 0 && WISH.pictures() >= 60 ? WISH.pictures() * (30 + (int) (System.nanoTime() % 30)) / 100 : -1;
+		oddAt = -1;
 		started = since = System.nanoTime();
 		Clock.hold();
 		state = State.SHOOTS;
@@ -333,11 +346,19 @@ public final class Film {
 		Mp4 f = file;
 		Path p = path;
 		boolean drop = dropped;
+		int which = oddAt;
+		if (which >= 0 && !drop && broken == null) Cuprum.filmShown();
 		ExecutorService bands = threads;
 		file = null;
 		result = drop && broken == null ? Component.translatable("nitrogenium.film.dropped") : null;
 		writer.submit(() -> {
 			try {
+				if (which >= 0 && !drop && broken == null && plain != null) {
+					Path clean = p.resolveSibling(p.getFileName().toString().replace(".mp4", "-clean.mp4"));
+					f.twin(clean, which, plain, plainFirst);
+					if (EnvironmentDetector.get().android()) copy(clean);
+				}
+				plain = null;
 				f.close();
 				if (drop || broken != null) {
 					Files.deleteIfExists(p);
@@ -428,7 +449,8 @@ public final class Film {
 			}
 			now = TRACK.at(Math.max(0, picture) / (double) Math.max(1, WISH.pictures() - 1));
 			stand(p);
-			boolean room = canvas.free() && (sheets.size() > 0 || picture < 0);
+			boolean room = canvas.free(1) && (sheets.size() > 0 || picture < 0);
+			if (room && odd >= 0 && picture >= odd && picture < odd + 40 && canvas.free(2) && sheets.size() > 1 && drawn == 0) Cuprum.inFilm(client);
 			drawing = room;
 			if (room) canvas.begin(client);
 			else waits = "writing";
@@ -442,14 +464,75 @@ public final class Film {
 		return state == State.SHOOTS && !drawing;
 	}
 
+	private static Screen screen;
+	private static boolean faced;
+
+	/** This frame is one of the film and shows the interface: the whole frame of the game goes into the picture. */
+	public static boolean faceBegins(Minecraft client) {
+		if (!drawing || WISH.face == 0) return false;
+		faced = true;
+		canvas.gui(client);
+		screen = client.screen;
+		client.screen = null;
+		client.options.hideGui = false;
+		((GameModeAccessor) client.gameMode).nitrogenium$mode(mode);
+		return true;
+	}
+
+	/** That frame is drawn; one with the screen that shows how far the film is comes next. */
+	public static void faceEnds(Minecraft client) {
+		client.screen = screen;
+		screen = null;
+		client.options.hideGui = true;
+		if (client.gameMode != null) ((GameModeAccessor) client.gameMode).nitrogenium$mode(GameType.SPECTATOR);
+		faced = false;
+		Canvas c = canvas;
+		after(client);
+		if (c != null) c.noGui(client);
+	}
+
+	/** The hand stays out of the picture. */
+	public static boolean hidesHand() {
+		return faced && WISH.face < 2;
+	}
+
+	// ---- one picture may differ
+	private static int odd = -1, oddAt = -1;
+	private static volatile List<byte[]> plain;
+	private static volatile boolean plainFirst;
+
 	/** The world has been drawn. */
 	public static void after(Minecraft client) {
-		if (!drawing) return;
+		if (!drawing || faced) return;
+		boolean two = picture >= 0 && Cuprum.filmed() && canvas.free(2) && sheets.size() > 1;
+		boolean ready = false;
+		if (two) {
+			drawn++;
+			ready = ready(client);
+			if (ready) {
+				keep(1);
+				Cuprum.drawFilmed();
+				keep(2);
+				odd = -1;
+				oddAt = picture;
+			}
+		}
 		drawing = false;
 		canvas.end(client);
-		drawn++;
-		if (!ready(client)) return;
-		if (picture >= 0) keep();
+		if (!two) {
+			drawn++;
+			ready = ready(client);
+		}
+		if (two && ready) {
+			next(client);
+			return;
+		}
+		if (!ready) return;
+		if (picture >= 0) keep(0);
+		next(client);
+	}
+
+	private static void next(Minecraft client) {
 		picture++;
 		drawn = 0;
 		since = System.nanoTime();
@@ -486,7 +569,8 @@ public final class Film {
 		return true;
 	}
 
-	private static void keep() {
+	/** 0: as all others; 1: goes into the second film only; 2: into the first one instead of that. */
+	private static void keep(int which) {
 		ArrayBlockingQueue<byte[]> free = sheets;
 		byte[] sheet = free.poll();
 		Encoder encoder = coder;
@@ -497,8 +581,13 @@ public final class Film {
 			by.submit(() -> {
 				try {
 					if (broken == null) {
+						if (which == 2) encoder.fresh();
 						Encoder.Written w = encoder.add(sheet, true);
-						to.add(w.units(), w.first());
+						if (which == 1) {
+							plain = w.units();
+							plainFirst = w.first();
+						} else to.add(w.units(), w.first());
+						if (which == 2) encoder.fresh();
 					}
 				} catch (Throwable t) {
 					broken = t;

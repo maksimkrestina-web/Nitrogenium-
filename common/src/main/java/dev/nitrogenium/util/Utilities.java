@@ -75,6 +75,7 @@ public final class Utilities {
 		dev.nitrogenium.bench.Benchmark.onFrame(client);
 		ViewKeys.onFrame(client);
 		dev.nitrogenium.egg.Cuprum.onFrame(client);
+		dev.nitrogenium.util.preset.Presets.onFrame(client);
 	}
 
 	/** Leaving the world: nothing of it is kept. */

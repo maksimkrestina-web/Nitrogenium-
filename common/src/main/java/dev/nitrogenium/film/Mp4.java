@@ -57,6 +57,11 @@ final class Mp4 implements Closeable {
 			System.arraycopy(u, 0, all, n, u.length);
 			n += u.length;
 		}
+		put(all, isFirst);
+	}
+
+	private void put(byte[] all, boolean isFirst) throws IOException {
+		int size = all.length;
 		file.write(all);
 		if (count == sizes.length) {
 			places = Arrays.copyOf(places, count * 2);
@@ -67,6 +72,29 @@ final class Mp4 implements Closeable {
 		sizes[count] = size;
 		first[count++] = isFirst;
 		at += size;
+	}
+
+	/** Another file with the same film, but one picture of it is another one, given as {@link #add} takes it. Before {@link #close}. */
+	void twin(Path path, int which, List<byte[]> units, boolean isFirst) throws IOException {
+		long back = file.getFilePointer();
+		try (Mp4 other = new Mp4(path, width, height, rate, sequence, picture)) {
+			for (int i = 0; i < count; i++) {
+				if (i == which) {
+					other.add(units, isFirst);
+					continue;
+				}
+				byte[] all = new byte[sizes[i]];
+				file.seek(places[i]);
+				file.readFully(all);
+				other.put(all, first[i]);
+			}
+		} finally {
+			file.seek(back);
+		}
+	}
+
+	int count() {
+		return count;
 	}
 
 	/** Bytes so far. */

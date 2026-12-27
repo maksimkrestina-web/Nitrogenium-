@@ -28,7 +28,7 @@ public final class Canvas implements AutoCloseable {
 	private final GpuBuffer[] back = new GpuBuffer[WAYS];
 	private final boolean[] busy = new boolean[WAYS];
 	private final Identifier name;
-	private int windowWidth, windowHeight;
+	private int windowWidth, windowHeight, windowScale;
 	private boolean closed;
 
 	public Canvas(Identifier name, int width, int height) {
@@ -62,10 +62,23 @@ public final class Canvas implements AutoCloseable {
 		client.getWindow().setHeight(windowHeight);
 	}
 
-	/** Whether another picture can be read back now. */
-	public boolean free() {
-		for (boolean b : busy) if (!b) return true;
-		return false;
+	/** The interface is made for this picture too: as large on it as it is on the window. After {@link #begin}. */
+	public void gui(Minecraft client) {
+		var w = client.getWindow();
+		windowScale = w.getGuiScale();
+		int scale = Math.round((float) windowScale * Math.min((float) height / windowHeight, (float) width / Math.min(windowWidth, windowHeight * 4 / 3)));
+		w.setGuiScale(Math.max(1, Math.min(scale, width / 200)));
+	}
+
+	/** After {@link #end}. */
+	public void noGui(Minecraft client) {
+		client.getWindow().setGuiScale(windowScale);
+	}
+
+	/** Whether so many more pictures can be read back now. */
+	public boolean free(int many) {
+		for (boolean b : busy) if (!b) many--;
+		return many <= 0;
 	}
 
 	/** Nothing is on its way back. */

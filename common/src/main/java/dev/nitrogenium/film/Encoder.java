@@ -157,6 +157,13 @@ public final class Encoder {
 	// ---------------------------------------------------------------- a picture
 
 	/** What a picture became: its units, and whether a player can begin with it. */
+	private boolean fresh;
+
+	/** The next picture will need none before it. */
+	public void fresh() {
+		fresh = true;
+	}
+
 	public record Written(List<byte[]> units, boolean first) {
 	}
 
@@ -166,7 +173,8 @@ public final class Encoder {
 	 */
 	public Written add(byte[] rgb, boolean bottom) {
 		each(b -> b.colours(rgb, bottom));
-		boolean first = number % every == 0;
+		boolean first = fresh || number % every == 0;
+		fresh = false;
 		if (first) number = 0;
 		int q = qp;
 		each(b -> b.write(first, q));

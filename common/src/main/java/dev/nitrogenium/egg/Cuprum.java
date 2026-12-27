@@ -3,6 +3,7 @@ package dev.nitrogenium.egg;
 import dev.nitrogenium.bench.Benchmark;
 import dev.nitrogenium.config.NitrogeniumConfig;
 import dev.nitrogenium.film.Film;
+import dev.nitrogenium.render.light.LightSettings;
 import dev.nitrogenium.util.Ui;
 import dev.nitrogenium.util.map.Waypoints;
 import com.mojang.blaze3d.pipeline.RenderTarget;
@@ -13,6 +14,7 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.tags.BlockTags;
+import net.minecraft.tags.FluidTags;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.animal.Animal;
 import net.minecraft.world.level.ClipContext;
@@ -21,6 +23,7 @@ import net.minecraft.world.level.levelgen.Heightmap;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import org.joml.Matrix4f;
+import org.joml.Vector3f;
 
 import java.io.File;
 import java.time.LocalDateTime;
@@ -38,16 +41,20 @@ import java.util.function.Consumer;
  * A waypoint with his name calls the next chapter at once.
  */
 public final class Cuprum {
-	private static final int LIGHT = 1, HERD = 2, FIGURE = 3, PHOTO = 4, FACE = 5;
-	private static final int[] STORY = {LIGHT, HERD, FIGURE, LIGHT, FIGURE, PHOTO, FACE};
+	private static final int LIGHT = 1, HERD = 2, FIGURE = 3, PHOTO = 4, FACE = 5, SHADE = 6, WATER = 7;
+	private static final int[] STORY = {LIGHT, HERD, FIGURE, SHADE, LIGHT, WATER, FIGURE, PHOTO, FACE};
 	/** Hours of play before each of them. */
-	private static final double[] HOURS = {3, 4, 5, 7, 8, 10, 12};
+	private static final double[] HOURS = {3, 4, 5, 6, 7, 8, 9, 10, 12};
 	/** Afterwards he is seen once in so many hours. */
 	private static final double LATER = 15;
 	private static final DateTimeFormatter NAME = DateTimeFormatter.ofPattern("yyyy-MM-dd_HH.mm.ss");
 	private static final Random LUCK = new Random();
 
 	static double x, y, z;
+	/** What one looks at to see him: his shadow, his picture in the water, usually himself; height of that water. */
+	private static double atX, atY, atZ;
+	static double water;
+	static final Vector3f SUN = new Vector3f();
 	private static int what, age, seen, far, ticks;
 	private static float shown, wanted, light, gone;
 	private static long rest;
@@ -64,11 +71,19 @@ public final class Cuprum {
 	// ---------------------------------------------------------------- for the picture
 
 	static boolean visible() {
-		return photo == 1 || what != 0 && what != HERD && (shown > 0f || light > 0f);
+		return photo == 1 || film || what != 0 && what != HERD && (shown > 0f || light > 0f);
 	}
 
 	static float shown() {
-		return photo == 1 ? 0.9f : what == LIGHT ? 0f : shown;
+		return photo == 1 || film ? 0.9f : what == LIGHT || what == SHADE || what == WATER ? 0f : shown;
+	}
+
+	static float shade() {
+		return what == SHADE && !film ? shown : 0f;
+	}
+
+	static float mirror() {
+		return what == WATER && !film ? shown : 0f;
 	}
 
 	static float face() {
@@ -92,12 +107,17 @@ public final class Cuprum {
 	}
 
 	public static void draw() {
-		CuprumView.draw();
+		if (!film) CuprumView.draw();
 	}
 
 	/** What is going on, for tests. */
 	public static String state() {
 		return "chapter " + NitrogeniumConfig.get().cuprumStep + ", now " + what + ", age " + age + ", seen " + seen + ", shown " + shown + ", light " + light + ", gone " + gone + String.format(java.util.Locale.ROOT, ", at %.1f %.1f %.1f", x, y, z);
+	}
+
+	/** What one has to look at to see him, for tests. */
+	public static double[] point() {
+		return new double[]{atX, atY, atZ};
 	}
 
 	// ---------------------------------------------------------------- the story
@@ -144,6 +164,7 @@ public final class Cuprum {
 	public static void leave() {
 		end();
 		photo = 0;
+		film = false;
 		consumer = null;
 		called = false;
 	}
@@ -165,12 +186,16 @@ public final class Cuprum {
 			for (Waypoints.Waypoint p : List.copyOf(Waypoints.all())) {
 				if (!"cuprum".equalsIgnoreCase(p.name.strip()) || client.screen != null) continue;
 				Waypoints.remove(p);
-				if (cfg.cuprumStep >= STORY.length) cfg.cuprumStep = 0; // from the beginning
+				if (cfg.cuprumStep >= STORY.length) { // from the beginning
+					cfg.cuprumStep = 0;
+					cfg.cuprumFilmed = false;
+				}
 				if (what != 0) end();
 				called = true;
 			}
 		}
 		if (what == 0) {
+			skip(client);
 			if (ticks % (called ? 20 : 100) == 0 && due()) begin(client, next());
 			return;
 		}
@@ -178,6 +203,17 @@ public final class Cuprum {
 		LocalPlayer p = client.player;
 		if (what == HERD) herd(p);
 		else watch(client, p);
+	}
+
+	/** What this player will hardly meet does not hold up the rest. */
+	private static void skip(Minecraft client) {
+		NitrogeniumConfig cfg = NitrogeniumConfig.get();
+		int step = cfg.cuprumStep, n = next();
+		if (step >= STORY.length || ticks % 20 != 0 || !due()) return;
+		boolean light = cfg.shaders.enabled && dev.nitrogenium.render.light.Lighting.failure() == null;
+		boolean never = n == SHADE && (!light || cfg.shaders.shadows == LightSettings.Shadows.OFF) || n == WATER && !light;
+		boolean late = !called && (n == HERD || n == SHADE || n == WATER) && cfg.cuprumTime > (HOURS[step] + 1.5) * 3600;
+		if (never || late) cfg.cuprumStep++;
 	}
 
 	private static boolean weather(Minecraft client, boolean night) {
@@ -195,6 +231,12 @@ public final class Cuprum {
 			case PHOTO -> {
 				return; // waits for a screenshot
 			}
+			case SHADE -> {
+				if (!shade(client)) return;
+			}
+			case WATER -> {
+				if (!weather(client, false) || !shore(client)) return;
+			}
 			case LIGHT -> {
 				if (!weather(client, true) || !place(client, 60, 150, called ? 0 : 80, called ? 30 : 180, false)) return;
 			}
@@ -207,9 +249,77 @@ public final class Cuprum {
 				if (!weather(client, false) || !place(client, 24, 42, called ? 0 : 60, called ? 30 : 180, true) && !place(client, 18, 60, 0, 180, false)) return;
 			}
 		}
+		if (which != SHADE && which != WATER) {
+			atX = x;
+			atY = y + 1.2;
+			atZ = z;
+		}
 		what = which;
 		age = seen = 0;
 		wanted = 1f;
+	}
+
+	/** The sun is low and behind the player: somebody stands a step behind him, and his shadow lies beside the player's own. */
+	private static boolean shade(Minecraft client) {
+		LocalPlayer p = client.player;
+		Vector3f sun = dev.nitrogenium.render.light.Lighting.sun();
+		if (sun == null || sun.y < 0.1f || sun.y > 0.42f || !p.onGround() || client.screen != null || !client.level.canSeeSky(p.blockPosition().above())) return false;
+		double flat = Math.hypot(sun.x, sun.z), sx = sun.x / flat, sz = sun.z / flat;
+		Vec3 look = p.getViewVector(1f);
+		if (look.x * sx + look.z * sz > -0.6 * Math.hypot(look.x, look.z)) return false;
+		double side = LUCK.nextBoolean() ? 1.7 : -1.7, long1 = 2.15 * flat / sun.y;
+		for (int turn = 0; turn < 2; turn++, side = -side) {
+			x = p.getX() + sx * 1.1 - sz * side;
+			z = p.getZ() + sz * 1.1 + sx * side;
+			y = p.getY();
+			boolean even = true;
+			for (double d = 0; d < Math.min(9, long1) && even; d += 1.0) {
+				int bx = Mth.floor(x - sx * d), bz = Mth.floor(z - sz * d);
+				even = client.level.getHeight(Heightmap.Types.MOTION_BLOCKING, bx, bz) == Mth.floor(y + 0.01);
+			}
+			if (!even) continue;
+			double mid = Math.min(6, long1 * 0.7);
+			atX = x - sx * mid;
+			atY = y;
+			atZ = z - sz * mid;
+			SUN.set(sun);
+			return true;
+		}
+		return false;
+	}
+
+	/** A place at the other side of water, and the point on the water where one would see him in it. */
+	private static boolean shore(Minecraft client) {
+		var level = client.level;
+		LocalPlayer p = client.player;
+		Vec3 eye = p.getEyePosition();
+		BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
+		int top = level.getSeaLevel() - 1;
+		double sea = top + 0.8889, up = eye.y - sea;
+		if (up < 0.8 || up > 14) return false;
+		for (int i = 0; i < 200; i++) {
+			double way = Math.toRadians(p.getYRot() + (LUCK.nextDouble() - 0.5) * 70), d = 11 + LUCK.nextDouble() * 24;
+			int bx = Mth.floor(eye.x - Math.sin(way) * d), bz = Mth.floor(eye.z + Math.cos(way) * d);
+			if (!level.getChunkSource().hasChunk(bx >> 4, bz >> 4)) continue;
+			int by = level.getHeight(Heightmap.Types.MOTION_BLOCKING, bx, bz);
+			if (by < sea || by > sea + 3 || !level.getBlockState(pos.set(bx, by - 1, bz)).getFluidState().isEmpty()) continue;
+			double k = up / (up + by + 1.4 - sea), mx = eye.x + (bx + 0.5 - eye.x) * k, mz = eye.z + (bz + 0.5 - eye.z) * k;
+			boolean wet = true;
+			for (int c = 0; c < 5 && wet; c++) {
+				pos.set(Mth.floor(mx + (c == 1 ? 1 : c == 2 ? -1 : 0)), top, Mth.floor(mz + (c == 3 ? 1 : c == 4 ? -1 : 0)));
+				wet = level.getBlockState(pos).getFluidState().is(FluidTags.WATER) && level.getBlockState(pos.move(0, 1, 0)).isAir();
+			}
+			if (!wet || !open(client, eye, mx, sea + 0.1, mz)) continue;
+			x = bx + 0.5;
+			y = by;
+			z = bz + 0.5;
+			atX = mx;
+			atY = sea;
+			atZ = mz;
+			water = sea;
+			return true;
+		}
+		return false;
 	}
 
 	/** A place on the ground that can be seen from here, so many degrees beside where one looks; {@code high}: rather on a hill. */
@@ -245,14 +355,19 @@ public final class Cuprum {
 
 	/** Degrees between where one looks and that place. */
 	private static double beside(LocalPlayer p) {
-		Vec3 to = new Vec3(x, y + 1.2, z).subtract(p.getEyePosition()).normalize();
+		Vec3 to = new Vec3(atX, atY, atZ).subtract(p.getEyePosition()).normalize();
+		return Math.toDegrees(Math.acos(Mth.clamp(to.dot(p.getViewVector(1f)), -1, 1)));
+	}
+
+	private static double beside(LocalPlayer p, double x, double y, double z) {
+		Vec3 to = new Vec3(x, y, z).subtract(p.getEyePosition()).normalize();
 		return Math.toDegrees(Math.acos(Mth.clamp(to.dot(p.getViewVector(1f)), -1, 1)));
 	}
 
 	private static void watch(Minecraft client, LocalPlayer p) {
 		double dx = x - p.getX(), dz = z - p.getZ(), d = Math.sqrt(dx * dx + dz * dz), side = beside(p);
 		if (age == 1) far = (int) d;
-		if (age % 4 == 1) free = open(client, p.getEyePosition(), x, y + 1.6, z);
+		if (age % 4 == 1) free = what == SHADE || what == WATER ? open(client, p.getEyePosition(), atX, atY + 0.15, atZ) : open(client, p.getEyePosition(), x, y + 1.6, z);
 		if (free && side < 30 && client.screen == null) seen++;
 
 		if (what == FACE) {
@@ -267,7 +382,8 @@ public final class Cuprum {
 			return;
 		}
 		// he is gone when one comes nearer, and when one looks away after having looked at him
-		if (d < Math.max(24, far * 0.6) || seen > 30 && side > 75 || age > 20 * 480 || d > far * 1.8) wanted = 0f;
+		boolean near = what == SHADE ? d > 6 || seen > 90 || beside(p, x, y + 1, z) < 65 : what == WATER ? d < Math.min(9, far * 0.6) : d < Math.max(24, far * 0.6);
+		if (near || seen > 30 && side > 75 || age > 20 * 480 || d > Math.max(12, far * 1.8)) wanted = 0f;
 		if (what == LIGHT) {
 			light += ((free ? wanted : 0f) - light) * 0.3f;
 			if (light < 0.02f && wanted == 0f) light = 0f;
@@ -320,6 +436,37 @@ public final class Cuprum {
 			a.setXRot(a.getXRot() * (1f - k));
 		}
 		if (age >= length) told();
+	}
+
+	// ---------------------------------------------------------------- one picture of a film
+
+	private static boolean film;
+
+	/** Once, and only for somebody who has seen him already. */
+	public static boolean wantsFilm() {
+		NitrogeniumConfig cfg = NitrogeniumConfig.get();
+		return Eggs.on() && !cfg.cuprumFilmed && cfg.cuprumStep >= 3;
+	}
+
+	/** Before the world is drawn for a film, the player stands where the camera is: may he be in this picture? */
+	public static void inFilm(Minecraft client) {
+		if (what != 0) end();
+		film = weather(client, false) && place(client, 16, 34, 0, 16, false);
+	}
+
+	public static boolean filmed() {
+		return film;
+	}
+
+	/** Into the picture that is being drawn. */
+	public static void drawFilmed() {
+		CuprumView.draw();
+		film = false;
+	}
+
+	public static void filmShown() {
+		NitrogeniumConfig.get().cuprumFilmed = true;
+		NitrogeniumConfig.save();
 	}
 
 	// ---------------------------------------------------------------- the photo

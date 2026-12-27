@@ -18,7 +18,7 @@ import java.nio.ByteBuffer;
  * depth of the world and of the hand, which are kept aside when each of them is drawn. Nothing is kept or drawn while there is nothing.
  */
 final class CuprumView {
-	private static final int NUMBERS = 64 + 5 * 16;
+	private static final int NUMBERS = 64 + 6 * 16;
 	private static final Matrix4f SEEN = new Matrix4f(), BACK = new Matrix4f();
 	private static double camX, camY, camZ;
 	private static boolean ready, held, failed;
@@ -97,7 +97,8 @@ final class CuprumView {
 			Vector4f p = SEEN.transform(new Vector4f((float) (Cuprum.x - camX), (float) (Cuprum.y - camY) + 1.3f, (float) (Cuprum.z - camZ), 1f));
 			float light = p.w <= 0 ? 0f : Cuprum.light();
 			b.putFloat(p.x / p.w * 0.5f + 0.5f).putFloat(p.y / p.w * 0.5f + 0.5f).putFloat(light).putFloat(Math.max(1.1f, h / 1080f * 2.5f));
-			b.putFloat(1f).putFloat(0f).putFloat(0f).putFloat(0f).flip();
+			b.putFloat(1f).putFloat(Cuprum.shade()).putFloat(Cuprum.mirror()).putFloat((float) (Cuprum.water - camY));
+			b.putFloat(Cuprum.SUN.x).putFloat(Cuprum.SUN.y).putFloat(Cuprum.SUN.z).putFloat(0f).flip();
 			numbers.write(b);
 			try (Pass pass = Pass.into("cuprum", screen, false, null, false)) {
 				pass.paint(paint);

@@ -59,6 +59,10 @@ final class SkyState {
 		rain = level.getRainLevel(partial);
 		thunder = level.getThunderLevel(partial);
 		long time = level.getDayTime();
+		if (Lighting.hour >= 0) {
+			time = Math.floorDiv(time, 24000L) * 24000L + Lighting.hour;
+			partial = 0f;
+		}
 		moonPhase = Math.floorMod(time / 24000L, 8L);
 		double f = ((Math.floorMod(time, 24000L) + (double) partial) / 24000.0) - 0.25;
 		f -= Math.floor(f);

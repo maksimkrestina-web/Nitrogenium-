@@ -41,6 +41,39 @@ public final class LightSettings {
 		}
 	}
 
+	/** Colours of the player's own over those of the style: 0xRRGGBB, or -1 where the style decides. */
+	public static final class Colors {
+		public static final int SUN = 6, MOON = 7, SHADE = 8, WATER = 9, CLOUDS = 10, COUNT = 11;
+		public boolean on = false;
+		/** Sky above and at the horizon by day, at dusk and by night; sun, moon, shade, water, clouds. */
+		public int[] all = none();
+		/** 0..1: how much of them there is in the sky. */
+		public double strength = 0.8;
+
+		public static int[] none() {
+			int[] a = new int[COUNT];
+			java.util.Arrays.fill(a, -1);
+			return a;
+		}
+
+		public boolean empty() {
+			for (int c : all) if (c >= 0) return false;
+			return true;
+		}
+
+		void sanitize() {
+			if (all == null || all.length != COUNT) all = none();
+			for (int i = 0; i < COUNT; i++) if (all[i] < 0 || all[i] > 0xFFFFFF) all[i] = -1;
+			strength = clamp(strength, 0, 1);
+		}
+
+		int hash() {
+			return on ? java.util.Arrays.hashCode(all) * 31 + (int) (strength * 1000) : 0;
+		}
+	}
+
+	public Colors own = new Colors();
+
 	private static final int VERSION = 3;
 	/** Bumped when stored values lose their meaning: the quality level and the look are then applied again. */
 	public int version = 0;
@@ -105,6 +138,8 @@ public final class LightSettings {
 		if (preset == null || preset == Preset.OFF) preset = Preset.HIGH;
 		if (look == null) look = Look.NEUTRAL;
 		if (mood == null) mood = Look.NEUTRAL;
+		if (own == null) own = new Colors();
+		own.sanitize();
 		if (shadows == null) shadows = Shadows.HIGH;
 		if (detail == null) detail = Detail.HIGH;
 		if (version < VERSION) {
@@ -179,6 +214,7 @@ public final class LightSettings {
 		look = l;
 		if (l == Look.CUSTOM) return;
 		mood = l;
+		own.on = false;
 		exposure = 0;
 		contrast = 1.0;
 		saturation = 1.04;

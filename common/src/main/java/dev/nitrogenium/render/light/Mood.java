@@ -104,7 +104,7 @@ final class Mood {
 
 	/** What the shaders get. */
 	static final class Now {
-		final float[] top = new float[4], low = new float[4], sun = {1, 1, 1}, moon = {1, 1, 1}, shade = {1, 1, 1}, mono = {1, 1, 1, 0};
+		final float[] top = new float[4], low = new float[4], sun = {1, 1, 1}, moon = {1, 1, 1}, shade = {1, 1, 1}, mono = {1, 1, 1, 0}, water = {1, 1, 1, 0}, clouds = {1, 1, 1, 0};
 		float haze = 1, glow = 1, lamps = 1, cover, wet, scan, exposure = 1;
 	}
 
@@ -116,15 +116,22 @@ final class Mood {
 	/**
 	 * @param up height of the sun, -1 to 1; @param y of the camera; @param eyeSky light of the sky at the eye, 0 to 1; @param dimension as in {@link SkyState}
 	 */
-	static Now at(Look look, float up, float rain, float y, float eyeSky, int dimension) {
+	static Now at(Look look, LightSettings.Colors own, float up, float rain, float y, float eyeSky, int dimension) {
 		Mood m = look == null ? NONE : ALL.getOrDefault(look, NONE);
 		Now n = NOW;
 		float dark = 1f - SkyState.smooth(-0.16f, 0.05f, up), low = 1f - SkyState.smooth(0.06f, 0.40f, Math.abs(up));
-		float[] a = new float[8];
-		for (int i = 0; i < 8; i++) {
-			float light = m.day[i] + (m.dusk[i] - m.day[i]) * low;
-			a[i] = light + (m.night[i] - light) * dark;
+		boolean mine = own != null && own.on;
+		float[] day = m.day, dusk = m.dusk, night = m.night;
+		if (mine) {
+			day = sky(day, own.all[0], own.all[1], (float) own.strength);
+			dusk = sky(dusk, own.all[2], own.all[3], (float) own.strength);
+			night = sky(night, own.all[4], own.all[5], (float) own.strength);
 		}
+		// a style without colours of its own must not lend its white to one that has them
+		float[] a = new float[8];
+		float w0 = (1f - low) * (1f - dark), w1 = low * (1f - dark), w2 = dark, all = w0 * day[7] + w1 * dusk[7] + w2 * night[7];
+		for (int i = 0; i < 7; i++) a[i] = all < 1e-4f ? 1f : (w0 * day[7] * day[i] + w1 * dusk[7] * dusk[i] + w2 * night[7] * night[i]) / all;
+		a[7] = all;
 		float much = a[7] * (1f - 0.45f * rain);
 		paint(n.top, a[0], a[1], a[2], a[6], much);
 		paint(n.low, a[3], a[4], a[5], a[6], much);
@@ -132,6 +139,15 @@ final class Mood {
 			n.sun[i] = m.sun[i];
 			n.moon[i] = m.moon[i];
 			n.shade[i] = m.shade[i] + (m.darkShade[i] - m.shade[i]) * dark;
+		}
+		tint(n.water, -1);
+		tint(n.clouds, -1);
+		if (mine) {
+			if (own.all[LightSettings.Colors.SUN] >= 0) tint(n.sun, own.all[LightSettings.Colors.SUN]);
+			if (own.all[LightSettings.Colors.MOON] >= 0) tint(n.moon, own.all[LightSettings.Colors.MOON]);
+			if (own.all[LightSettings.Colors.SHADE] >= 0) tint(n.shade, own.all[LightSettings.Colors.SHADE]);
+			tint(n.water, own.all[LightSettings.Colors.WATER]);
+			tint(n.clouds, own.all[LightSettings.Colors.CLOUDS]);
 		}
 		System.arraycopy(m.mono, 0, n.mono, 0, 4);
 		if (look == Look.DEEP) deep(n.mono, dimension == 0 ? y : dimension == 2 ? 10f : -40f);
@@ -144,6 +160,41 @@ final class Mood {
 		float hidden = dimension == 0 ? Math.max(dark, 1f - eyeSky) : 0.7f;
 		n.exposure = 1f + m.gain * hidden;
 		return n;
+	}
+
+	/** The player's colours for one part of the day over those of the style. One that is missing follows the other. */
+	private static float[] sky(float[] style, int top, int low, float strength) {
+		if (top < 0 && low < 0) return style;
+		float[] a = new float[8], h = linear(top >= 0 ? top : low), l = linear(low >= 0 ? low : top);
+		boolean has = style[7] > 0.05f;
+		for (int i = 0; i < 3; i++) {
+			a[i] = top < 0 && has ? style[i] : h[i];
+			// nearer to white at the horizon, as air is
+			a[i + 3] = low >= 0 ? l[i] : has ? style[i + 3] : l[i] + (Math.max(l[0], Math.max(l[1], l[2])) - l[i]) * 0.45f;
+		}
+		int c = top >= 0 ? top : low;
+		float value = Math.max(c >> 16 & 255, Math.max(c >> 8 & 255, c & 255)) / 255f;
+		a[6] = 0.35f + 0.95f * value;
+		a[7] = strength;
+		return a;
+	}
+
+	private static float[] linear(int rgb) {
+		float[] a = new float[3];
+		for (int i = 0; i < 3; i++) a[i] = (float) Math.pow((rgb >> 16 - i * 8 & 255) / 255.0, 2.2);
+		return a;
+	}
+
+	/** A factor for light that makes it that colour and leaves it about as bright. */
+	private static void tint(float[] to, int rgb) {
+		if (to.length > 3) to[3] = rgb < 0 ? 0f : 1f;
+		if (rgb < 0) {
+			to[0] = to[1] = to[2] = 1f;
+			return;
+		}
+		float[] c = linear(rgb);
+		float k = 1f / Math.max(0.03f, 0.2126f * c[0] + 0.7152f * c[1] + 0.0722f * c[2]);
+		for (int i = 0; i < 3; i++) to[i] = Math.min(3.2f, 0.12f + 0.88f * c[i] * k);
 	}
 
 	/** A colour that changes no brightness by itself. */

@@ -1,6 +1,7 @@
 package dev.nitrogenium.mixin.util;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import com.mojang.blaze3d.buffers.GpuBufferSlice;
@@ -42,13 +43,21 @@ public abstract class GameRendererUtilMixin {
 
 	@Inject(method = "renderItemInHand", at = @At("HEAD"), cancellable = true, require = 0)
 	private void nitrogenium$hideHandWhileZoomed(float tickProgress, boolean sleeping, Matrix4f positionMatrix, CallbackInfo ci) {
-		if (Zoom.hideHand()) ci.cancel();
+		if (Zoom.hideHand() || dev.nitrogenium.film.Film.hidesHand()) ci.cancel();
 	}
 
 	/** A film: the camera takes its place, and the world goes into another picture than the window. */
-	@Inject(method = "render", at = @At("HEAD"))
-	private void nitrogenium$film(DeltaTracker counter, boolean world, CallbackInfo ci) {
+	@WrapMethod(method = "render")
+	private void nitrogenium$film(DeltaTracker counter, boolean world, Operation<Void> original) {
 		dev.nitrogenium.film.Film.before(minecraft);
+		if (dev.nitrogenium.film.Film.faceBegins(minecraft)) {
+			try {
+				original.call(counter, world);
+			} finally {
+				dev.nitrogenium.film.Film.faceEnds(minecraft);
+			}
+		}
+		original.call(counter, world);
 	}
 
 	/** Behind the open 3D map nothing of the world can be seen. What the game does besides drawing there goes on. */

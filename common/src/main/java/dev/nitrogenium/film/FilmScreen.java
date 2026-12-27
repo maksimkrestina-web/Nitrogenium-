@@ -86,11 +86,15 @@ public final class FilmScreen extends CryoScreen {
 			rebuildWidgets();
 		});
 		y += ROW;
-		button(0, 2, y, word("rate", w.rate), () -> {
+		button(0, 3, y, word("rate", w.rate), () -> {
 			w.rate = w.rate == 30 ? 60 : 30;
 			rebuildWidgets();
 		});
-		button(1, 2, y, word(w.ultra ? "ultra_on" : "ultra_off"), () -> {
+		button(1, 3, y, word("face" + w.face), () -> {
+			w.face = (w.face + 1) % 3;
+			rebuildWidgets();
+		}).tooltip(word("face_desc"));
+		button(2, 3, y, word(w.ultra ? "ultra_on" : "ultra_off"), () -> {
 			w.ultra = !w.ultra;
 			rebuildWidgets();
 		}).tooltip(word("ultra_desc"));

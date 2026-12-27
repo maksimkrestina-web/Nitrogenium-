@@ -49,7 +49,7 @@ void main() {
         float powder = 1.0 - 0.55 * exp(-d * 5.0 - depth * 1.5) * sat(0.7 - c);
         vec3 gain = cloudSun(depth, c) * powder + (above * (0.35 + 0.5 * h) + below * 0.35 * (1.0 - h)) * 0.75;
         float step = exp(-d * dt * 0.085);
-        light += gain * through * (1.0 - step);
+        light += gain * nfCloudTint.rgb * through * (1.0 - step);
         weight += through * (1.0 - step);
         seen += t * through * (1.0 - step);
         through *= step;

@@ -74,6 +74,9 @@ public final class Lighting {
 	private static double lastX, lastY, lastZ;
 	private static final float[] SUN = new float[3], MOON = new float[3], SHINE = new float[3], GLEAM = new float[3];
 	private static Mood.Now mood = new Mood.Now();
+	private static int skyOwn;
+	/** An hour of the day the shaders show instead of the real one, while colours are chosen; -1: the real one. */
+	public static int hour = -1;
 	private static LightSettings.Look skyMood;
 	private static final float[] GRADE = new float[4], LENS = new float[4], TONES = new float[4], LIGHTS = new float[4];
 
@@ -322,7 +325,7 @@ public final class Lighting {
 		var camera = client.gameRenderer.getMainCamera();
 		var at = camera.position();
 		SKY.update(client, s, camera.getPartialTickTime(), dt);
-		mood = Mood.at(s.mood, SKY.sun.y, SKY.rain, (float) at.y, SKY.eyeSky, SKY.dimension);
+		mood = Mood.at(s.mood, s.own, SKY.sun.y, SKY.rain, (float) at.y, SKY.eyeSky, SKY.dimension);
 		color = ((GlTexture) target.getColorTexture()).glId();
 		depth = ((GlTexture) target.getDepthTexture()).glId();
 		width = target.width;
@@ -378,9 +381,10 @@ public final class Lighting {
 				SHINE[i] = SUN[i] * mood.sun[i];
 				GLEAM[i] = MOON[i] * mood.moon[i];
 			}
-			if (fresh || Math.abs(SKY.angle - skyAngle) > 2e-4f || Math.abs(SKY.rain - skyRain) > 2e-3f || skyMoon != moon + SKY.thunder || skyMood != s.mood) {
+			if (fresh || Math.abs(SKY.angle - skyAngle) > 2e-4f || Math.abs(SKY.rain - skyRain) > 2e-3f || skyMoon != moon + SKY.thunder || skyMood != s.mood || skyOwn != s.own.hash()) {
 				PASSES.sky(SUN, MOON, SKY.rain, mood.top, mood.low);
 				skyMood = s.mood;
+				skyOwn = s.own.hash();
 				skyAngle = SKY.angle;
 				skyRain = SKY.rain;
 				skyMoon = moon + SKY.thunder;
@@ -440,6 +444,8 @@ public final class Lighting {
 		FrameBlock.put((float) s.cloudCover + mood.cover + rain * 0.5f, (float) s.cloudHeight, 110f, s.clouds ? 1f : 0f);
 		FrameBlock.put(smooth ? jitterX / width : 0f, smooth ? jitterY / height : 0f, frame, smooth ? 1f : 0f);
 		FrameBlock.put(fine, fine < 1f ? fullWidth : width, fine < 1f ? fullHeight : height, 0f);
+		FrameBlock.put(mood.water[0], mood.water[1], mood.water[2], mood.water[3]);
+		FrameBlock.put(mood.clouds[0], mood.clouds[1], mood.clouds[2], mood.clouds[3]);
 	}
 
 	private static boolean rainsHere(Minecraft client) {
@@ -539,6 +545,11 @@ public final class Lighting {
 		}
 		finished = ok;
 		return ok && (same || Upscaler.upscale(picture, width, height, window, out.width, out.height));
+	}
+
+	/** Where the sun is, as a direction, if it throws shadows at the moment; else null. */
+	public static org.joml.Vector3f sun() {
+		return finished && SKY.day && SKY.fade > 0.5f && SKY.rain < 0.1f && settings().shadows != LightSettings.Shadows.OFF ? SKY.light : null;
 	}
 
 	/** The style on the screen, or null without the shaders. */
