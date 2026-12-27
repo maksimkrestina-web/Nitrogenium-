@@ -1,11 +1,12 @@
-@@ -1,5 +1,6 @@
- package dev.nitrogenium.util.preset;
- 
+@@ -6,6 +6,7 @@
+ import dev.nitrogenium.util.Ui;
+ import dev.nitrogenium.render.light.Lighting;
+ import dev.nitrogenium.gui.cryo.CryoTheme;
 +import dev.nitrogenium.mixin.client.HudAccessor;
  import com.google.gson.JsonObject;
  import com.google.gson.JsonParser;
  import com.mojang.blaze3d.platform.NativeImage;
-@@ -96,7 +97,7 @@
+@@ -102,7 +103,7 @@
  		name = line(title);
  		back = then;
  		gui = client.gui.hud.isHidden();
@@ -14,7 +15,7 @@
  		client.gui.setScreen(null);
  		frames = 0;
  	}
-@@ -105,7 +106,7 @@
+@@ -111,7 +112,7 @@
  	public static void onFrame(Minecraft client) {
  		if (frames < 0 || ++frames < 5) return;
  		frames = -1;

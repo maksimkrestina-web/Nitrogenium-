@@ -1,5 +1,11 @@
 package dev.nitrogenium.util.preset;
 
+import net.minecraft.network.chat.Component;
+import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.Font;
+import dev.nitrogenium.util.Ui;
+import dev.nitrogenium.render.light.Lighting;
+import dev.nitrogenium.gui.cryo.CryoTheme;
 import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import com.mojang.blaze3d.platform.NativeImage;
@@ -155,5 +161,15 @@ public final class Presets {
 	/** The settings of the shaders before a preset is tried. */
 	public static LightSettings copy() {
 		return NitrogeniumConfig.get().copy().shaders;
+	}
+
+	/** The shaders do not run: says so and why, because nothing of what is chosen can be seen. */
+	static void dark(GuiGraphics c, Font font, int middle, int width) {
+		if (Lighting.running()) return;
+		String fail = Lighting.failure(), obstacle = Lighting.obstacle();
+		Component why = fail != null ? Component.translatable("nitrogenium.status.shader_failed", fail) : Component.translatable(obstacle != null ? obstacle : "nitrogenium.status.shaders_off");
+		var lines = font.split(why, width - 16);
+		CryoTheme.glass(c, middle - width / 2, 4, width, 10 + lines.size() * 10, CryoTheme.PANEL, CryoTheme.BORDER);
+		for (int i = 0; i < lines.size(); i++) Ui.text(c, font, lines.get(i), middle - width / 2 + 8, 10 + i * 10, CryoTheme.YELLOW, false);
 	}
 }

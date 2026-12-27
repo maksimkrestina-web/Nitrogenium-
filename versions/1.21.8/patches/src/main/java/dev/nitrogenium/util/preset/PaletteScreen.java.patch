@@ -6,7 +6,7 @@
  import net.minecraft.network.chat.Component;
  
  import java.util.Random;
-@@ -154,9 +153,8 @@
+@@ -155,9 +154,8 @@
  	}
  
  	@Override
@@ -18,7 +18,7 @@
  		if (x < 8 + wide() && y >= 6 && y < 6 + row() * NAMES.length) {
  			chosen = (int) (y - 6) / row();
  			Lighting.hour = HOUR[chosen];
-@@ -171,16 +169,16 @@
+@@ -172,16 +170,16 @@
  	}
  
  	@Override

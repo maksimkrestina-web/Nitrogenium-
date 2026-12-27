@@ -68,6 +68,7 @@ public final class TryScreen extends Screen {
 		int w = font.width(s) + 16;
 		CryoTheme.glass(c, (width - w) / 2, height - 50, w, 18, CryoTheme.PANEL, CryoTheme.BORDER);
 		Ui.centered(c, font, s, width / 2, height - 45, CryoTheme.TEXT);
+		Presets.dark(c, font, width / 2, Math.min(300, width - 20));
 	}
 
 	@Override

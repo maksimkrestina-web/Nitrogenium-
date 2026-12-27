@@ -106,6 +106,7 @@ public final class PaletteScreen extends Screen {
 		}
 		int x = right();
 		CryoTheme.glass(c, x - 2, 4, w + 4, bar(4) - 2, CryoTheme.PANEL, CryoTheme.BORDER);
+		Presets.dark(c, font, width / 2, Math.max(90, Math.min(300, width - 2 * w - 28)));
 		float[] now = hsb();
 		for (int i = 0; i < 4; i++) {
 			int y = bar(i), n = Math.min(w - 6, 64);
