@@ -39,7 +39,7 @@ import org.lwjgl.opengl.GL30;
  */
 public final class Lighting {
 	private static final LightPasses PASSES = new LightPasses();
-	static final SkyState SKY = new SkyState();
+	private static final SkyState SKY = new SkyState();
 	private static final Matrix4f IDENTITY = new Matrix4f();
 	private static final float[] SUN_POWER = {1.0f, 0.985f, 0.95f}, MOON_POWER = {0.50f, 0.68f, 1.0f};
 
@@ -422,6 +422,7 @@ public final class Lighting {
 		SkyState k = SKY;
 		float rain = k.rain;
 		FrameBlock.begin();
+		Nature nature = Nature.at(look(s));
 		FrameBlock.put(VIEW_PROJ);
 		FrameBlock.put(INVERSE);
 		FrameBlock.put(LAST_FROM_HERE);
@@ -445,18 +446,20 @@ public final class Lighting {
 		FrameBlock.put(linear(fog == null ? 0.7f : fog.x), linear(fog == null ? 0.8f : fog.y), linear(fog == null ? 1f : fog.z), k.nightVision);
 		FrameBlock.put(k.heldColor[0], k.heldColor[1], k.heldColor[2], k.held);
 		float gamma = client.options.gamma().get().floatValue();
-		FrameBlock.put(1.25f * (float) s.lampLight * mood.lamps, 0.012f * (float) s.caveLight * (0.4f + 1.2f * gamma), 0.8f, reduced() ? 0f : (float) s.corners);
-		FrameBlock.put((float) s.sunLight, (float) s.skyLight, (float) s.shadowSoftness, s.clouds ? 0.55f : 0f);
-		FrameBlock.put((float) s.waves, (float) s.clarity, 1f, 1f);
+		FrameBlock.put(1.25f * (float) s.lampLight * mood.lamps, 0.012f * (float) s.caveLight * (0.4f + 1.2f * gamma), 0.8f * nature.leaves(), reduced() ? 0f : (float) s.corners * nature.corners());
+		FrameBlock.put((float) s.sunLight * nature.sun(), (float) s.skyLight * nature.sky(), Math.min(1.4f, (float) s.shadowSoftness * nature.softness()), s.clouds ? 0.55f : 0f);
+		FrameBlock.put((float) s.waves * nature.waves(), Math.max(0f, Math.min(1f, (float) s.clarity + nature.clearer())), 1f, 1f);
 		float wetNow = !s.wetGround ? 0f : Math.max(mood.wet, rain > 0f && rainsHere(client) ? rain : 0f);
 		wet += (wetNow - wet) * (fresh ? 1f : 1f - (float) Math.exp(-dt * 0.4f));
 		FrameBlock.put((float) s.windLeaves, (float) s.windPlants, 1f, wet < 0.004f ? 0f : wet);
-		FrameBlock.put((float) s.cloudCover + mood.cover + rain * 0.5f, (float) s.cloudHeight, 110f, s.clouds ? 1f : 0f);
+		FrameBlock.put((float) s.cloudCover + mood.cover + nature.cover() + rain * 0.5f, (float) s.cloudHeight + nature.lift(), nature.thick(), s.clouds ? 1f : 0f);
 		FrameBlock.put(smooth ? jitterX / width : 0f, smooth ? jitterY / height : 0f, frame, smooth ? 1f : 0f);
-		FrameBlock.put(fine, fine < 1f ? fullWidth : width, fine < 1f ? fullHeight : height, 0f);
-		FrameBlock.put(mood.water[0], mood.water[1], mood.water[2], mood.water[3]);
+		FrameBlock.put(fine, fine < 1f ? fullWidth : width, fine < 1f ? fullHeight : height, nature.ink());
+		float[] waterTint = mood.water[3] > 0f ? mood.water : nature.tint();
+		FrameBlock.put(waterTint[0], waterTint[1], waterTint[2], waterTint[3]);
 		FrameBlock.put(mood.clouds[0], mood.clouds[1], mood.clouds[2], mood.clouds[3]);
 		FrameBlock.put(look(s).ordinal(), farLights, s.detail == LightSettings.Detail.ULTRA ? 1f : 0f, k.dimension == 2 ? k.beat() : 0f);
+		nature.put(rain, k.sun.y);
 	}
 
 	/** The style whose sky is drawn. */
@@ -512,7 +515,7 @@ public final class Lighting {
 			float strength = 0f;
 			if (s.beams > 0 && !reduced() && SKY.fade > 0f && SunShadows.maps() > 0
 					&& (SKY.medium == SkyState.AIR || SKY.medium == SkyState.WATER)) {
-				strength = (float) s.beams * (0.35f + 0.5f * (1f - SkyState.smooth(0.05f, 0.6f, SKY.light.y)));
+				strength = (float) s.beams * Nature.at(look(s)).beams() * (0.35f + 0.5f * (1f - SkyState.smooth(0.05f, 0.6f, SKY.light.y)));
 			}
 			PASSES.beams(color, depth, strength);
 			FrameBlock.stage(FrameBlock.HAND);
@@ -548,12 +551,12 @@ public final class Lighting {
 				averaged = 0;
 			}
 			int glow = PASSES.glow(light, fresh ? 1f : 1f - (float) Math.exp(-dt * 1.7f), (float) s.adaptation * (SKY.dimension == 0 ? 1f : 0.45f));
-			set(GRADE, (float) Math.pow(2, s.exposure) * mood.exposure, (float) s.contrast, (float) s.saturation * mood.colour, (float) s.warmth);
+			set(GRADE, (float) Math.pow(2, s.exposure) * mood.exposure * Nature.at(look(s)).exposure(), (float) s.contrast, (float) s.saturation * mood.colour, (float) s.warmth);
 			set(LENS, (float) s.glow * mood.glow, (float) s.vignette, (float) s.sharpness, (float) s.grain);
 			tint(TONES, s.shadowHue, s.shadowTone);
 			tint(LIGHTS, s.highlightHue, s.highlightTone);
 			if (!same) picture = PASSES.small();
-			PASSES.picture(light, glow, picture, w, h, GRADE, LENS, TONES, LIGHTS, mood.mono, mood.scan);
+			PASSES.picture(light, glow, picture, w, h, GRADE, LENS, TONES, LIGHTS, mood.mono, mood.scan, Nature.at(look(s)).film());
 			PASSES.letGo();
 			fresh = false;
 			ok = true;

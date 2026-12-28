@@ -41,6 +41,12 @@ vec3 surfaceLight(Surface s, float noise, out float directShare) {
         shaded = shaded < 0.0 ? outdoors : mix(shaded, outdoors * shaded + outdoors * (1.0 - shaded) * 0.35, smoothstep(0.85, 1.0, range));
         if (!end) shaded *= smoothstep(0.02, 0.3, s.sky) * cloudShadow(s.rel);
         float lambert = max(facing, 0.0);
+        lambert = mix(lambert, pow(lambert, 0.45), nfBody.y); // light in thick air goes round edges
+        if (nfBody.x > 0.0) { // drawn: a few tones with an edge between them
+            float tone = lambert * 3.0, step1 = (floor(tone) + smoothstep(0.42, 0.58, fract(tone))) / 3.0;
+            lambert = mix(lambert, max(step1, 0.18 * step(0.02, lambert)), nfBody.x);
+            shaded = mix(shaded, smoothstep(0.35, 0.65, shaded), nfBody.x);
+        }
         if (s.leaf > 0.5) {
             // a leaf is thin: the side away from the sun glows with the light that passes through
             float wrap = sat(facing * 0.55 + 0.45);

@@ -40,6 +40,24 @@ void lookRound(float z) {
     open1 = dot(open, part4);
 }
 
+/** The clouds over this point, from the points of their picture that lie as far away. */
+vec4 cloudsHere(float z) {
+    ivec2 size = textureSize(Clouds, 0);
+    vec2 p = uv * vec2(size) - 0.5, f = fract(p);
+    ivec2 base = ivec2(floor(p));
+    vec4 sum = vec4(0.0);
+    float all = 0.0;
+    for (int i = 0; i < 4; i++) {
+        ivec2 o = ivec2(i & 1, i >> 1), q = clamp(base + o, ivec2(0), size - 1);
+        float dz = abs(min(texture(Depth, (vec2(q) + 0.5) / vec2(size)).r, FAR_POINT) - z) / (0.05 * z + 0.1);
+        vec2 w2 = mix(1.0 - f, f, vec2(o));
+        float w = w2.x * w2.y / (1.0 + dz * dz * 30.0) + 1e-5;
+        sum += texelFetch(Clouds, q, 0) * w;
+        all += w;
+    }
+    return sum / all;
+}
+
 // The solid world is finished here: corners, sky, clouds and the air in between.
 void main() {
     ivec2 px = ivec2(gl_FragCoord.xy);
@@ -57,7 +75,10 @@ void main() {
 #endif
     if (z > 5e5) {
         // things without depth (a glowing beam) lie on the sky already
-        light = heaven(normalize(ray), pixelNoise(gl_FragCoord.xy)) * (1.0 - sat(c.a)) + max(c.rgb, 0.0);
+        vec3 dir = normalize(ray);
+        light = heaven(dir, pixelNoise(gl_FragCoord.xy));
+        if (NITRO_PLACE < 0.5 && nfMedium.x < 0.5) light += sunCourt(dir) * smoothstep(-0.25, 0.05, dir.y);
+        light = light * (1.0 - sat(c.a)) + max(c.rgb, 0.0);
         if (nfMedium.x > 0.5) {
             vec4 h = haze(normalize(ray) * nfRange.x);
             light = light * h.a + h.rgb;
@@ -72,12 +93,21 @@ void main() {
     }
 #if defined(NITRO_CLOUDS) || defined(NITRO_HEAVEN)
     if (nfMedium.x < 0.5 && textureSize(Clouds, 0).x > 1) { // a single point: no clouds here
-        vec4 cl;
-        if (textureSize(Clouds, 0) == textureSize(Color, 0)) cl = texelFetch(Clouds, px, 0); // blocks of clouds are drawn sharp
-        else cl = texelFetch(Clouds, round4[0], 0) * part4.x + texelFetch(Clouds, round4[1], 0) * part4.y
-                + texelFetch(Clouds, round4[2], 0) * part4.z + texelFetch(Clouds, round4[3], 0) * part4.w;
+        vec4 cl = textureSize(Clouds, 0) == textureSize(Corners, 0) ? texelFetch(Clouds, round4[0], 0) * part4.x + texelFetch(Clouds, round4[1], 0) * part4.y
+                + texelFetch(Clouds, round4[2], 0) * part4.z + texelFetch(Clouds, round4[3], 0) * part4.w : cloudsHere(min(z, FAR_POINT));
         light = light * cl.a + cl.rgb;
     }
 #endif
+    // the mist stands before the sky and the clouds, but not twice before the land
+    if (z > 5e5 && nfMedium.x < 0.5) {
+        vec4 m = groundMist(normalize(ray), 700.0);
+        light = light * m.a + m.rgb;
+    }
+    // ink where one thing ends and another begins: planes have no bend in 1 / distance
+    if (nfPicture.w > 0.0 && z < 180.0) {
+        float a = 1.0 / z, x = texelFetch(Depth, px + ivec2(1, 0), 0).r, y = texelFetch(Depth, px - ivec2(1, 0), 0).r, u = texelFetch(Depth, px + ivec2(0, 1), 0).r, v = texelFetch(Depth, px - ivec2(0, 1), 0).r;
+        float bend = max(abs(1.0 / x + 1.0 / y - 2.0 * a), abs(1.0 / u + 1.0 / v - 2.0 * a)) * z;
+        light *= 1.0 - 0.86 * smoothstep(0.035, 0.12, bend) * smoothstep(180.0, 60.0, z) * nfPicture.w;
+    }
     result = vec4(min(light, vec3(6e4)), 1.0);
 }

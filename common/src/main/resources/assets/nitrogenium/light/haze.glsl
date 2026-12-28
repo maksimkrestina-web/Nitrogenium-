@@ -9,6 +9,27 @@ vec3 waterGlow(vec3 tint, float sky) {
     return tint * (skyLight(vec3(0.0, 1.0, 0.0)) * 0.2 + directLight() * 0.09 * max(nfLight.y, 0.0)) * sky * sky + vec3(0.0006, 0.0012, 0.0016);
 }
 
+/** How much of the mist on the ground lies on this way: rgb its light, a what gets through. */
+vec4 groundMist(vec3 dir, float dist) {
+    if (nfBody.z <= 0.0 || NITRO_PLACE > 0.5) return vec4(0.0, 0.0, 0.0, 1.0);
+    float high = nfBody.w, up = max(nfCamera.y - 61.0, 0.0) / high, rise = dir.y / high;
+    float path = abs(rise * dist) < 1e-3 ? dist : (1.0 - exp(-rise * dist)) / rise;
+    float thick = nfBody.z * exp(-up) * max(path, 0.0);
+    if (nfStream.w > 0.0) { // it drifts in banks
+        vec2 p = nfCamera.xz + dir.xz * min(dist, 260.0) * 0.8 + nfCamera.w * vec2(0.55, 0.2);
+        thick *= mix(1.0, 0.25 + 1.6 * noiseSlope(p * 0.021).x, nfStream.w);
+    }
+    float left = exp(-min(thick, 6.0)) , c = dot(dir, nfLight.xyz);
+    vec3 light = texelFetch(nitroLightTable, ivec2(7, 0), 0).rgb * 0.95 + directLight() * (0.045 + 0.05 * phaseHg(c, 0.6)) * max(nfLight.y + 0.15, 0.0);
+    return vec4(light * (1.0 - left) * mix(0.03, 1.0, sat(nfMedium.w * 1.4)), left);
+}
+
+/** Dust in the air shines round the sun. */
+vec3 sunCourt(vec3 dir) {
+    float c = dot(dir, nfLight.xyz);
+    return directLight() * nfCloudLook.w * (0.030 * phaseHg(c, 0.72) + 0.012 * phaseHg(c, 0.90)) * (nfSun.w > 0.5 ? 1.0 : 0.10) * (1.0 - nfState.z);
+}
+
 vec4 haze(vec3 rel) {
     float dist = length(rel);
     vec3 dir = rel / max(dist, 1e-4);
@@ -48,5 +69,7 @@ vec4 haze(vec3 rel) {
 #else
     vec3 far = farColor(dir) * mix(0.03, 1.0, sat(nfMedium.w * 1.4));
 #endif
-    return vec4(mix(color * (1.0 - left), far, edge), left * (1.0 - edge));
+    if (nfCloudLook.w > 0.0) color += sunCourt(dir) * mix(0.03, 1.0, sat(nfMedium.w * 1.4));
+    vec4 air = vec4(mix(color * (1.0 - left), far, edge), left * (1.0 - edge)), mist = groundMist(dir, dist);
+    return vec4(air.rgb * mix(1.0, mist.a, 0.7) + mist.rgb * (1.0 - edge), air.a * mist.a);
 }

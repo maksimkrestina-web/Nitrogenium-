@@ -16,7 +16,7 @@ vec2 waterSlope(vec2 p, float pixel, out float lost) {
     float t = nfCamera.w * nfWater.z;
     vec2 slope = vec2(0.0);
     lost = 0.0;
-    float freq = 0.27, height = 0.17;
+    float freq = 0.27 * nfStream.x, height = 0.17 / nfStream.x;
     vec2 dir = vec2(0.8, 0.6);
     for (int i = 0; i < 5; i++) {
         float keep = 1.0 - smoothstep(0.22, 0.75, pixel * freq);
@@ -165,6 +165,7 @@ vec3 waterSurface(vec3 rel, vec3 face, vec3 tint, float sky, float lamp, vec3 la
 
     vec3 body = mix(tint / max(max(tint.r, max(tint.g, tint.b)), 1e-3), vec3(0.22, 0.60, 0.72), 0.55);
     body = mix(body, nfWaterTint.rgb / max(max(nfWaterTint.r, max(nfWaterTint.g, nfWaterTint.b)), 1e-3), nfWaterTint.w * 0.85);
+    body *= mix(1.0, sat(1.35 * max(nfWaterTint.r, max(nfWaterTint.g, nfWaterTint.b))), sat(nfWaterTint.w));
     float shaded = 1.0;
     if (nfLight.w > 0.0 && nfState.y < 0.5) {
         shaded = sunShadow(rel, n, noise, 0.02);
@@ -179,7 +180,7 @@ vec3 waterSurface(vec3 rel, vec3 face, vec3 tint, float sky, float lamp, vec3 la
 #ifdef NITRO_FAR_WATER
         if (behind < 1e5) scene *= farBottom(depth, length(bottom - nfCamera.xyz) / nfRange.y);
 #endif
-        if (behind < 1e5 && nfLight.w > 0.0) scene *= mix(1.0, caustics(bottom, depth), shaded * sat(nfLight.y * 3.0) * 0.8);
+        if (behind < 1e5 && nfLight.w > 0.0) scene *= max(mix(1.0, caustics(bottom, depth), shaded * sat(nfLight.y * 3.0) * 0.8 * nfStream.z), 0.0);
         vec3 left = exp(-thick * waterDim(body));
         vec3 glow = waterGlow(body, sky) * (0.35 + 0.65 * shaded) + body * lampColor * lampFalloff(lamp) * 0.04 * nfLook.x;
         deep = scene * left + glow * (1.0 - left);
@@ -214,6 +215,14 @@ vec3 waterSurface(vec3 rel, vec3 face, vec3 tint, float sky, float lamp, vec3 la
         light += directLight() * highlight(n, v, nfLight.xyz, max(rough, 0.035)) * shaded * nfWater.w * 1.4;
     // falling and flowing water shows its own pattern
     float flat1 = smoothstep(0.75, 0.99, abs(face.y));
+    if (nfStream.y > 0.0 && !below && flat1 > 0.5) { // lines of light, as one draws them
+        float t = nfCamera.w * 0.22, wide = max(fwidth(block.x), fwidth(block.z));
+        vec2 q = block.xz * 0.62, bend = noiseSlope(q * 0.5 + t * 0.4).yz * 0.55;
+        vec3 a1 = noiseSlope(q + bend + vec2(t, -t * 0.6)), b1 = noiseSlope(q * 1.18 - bend + vec2(-t * 0.7, t) + 31.0);
+        float line = abs(a1.x - b1.x) / max(length(a1.yz - b1.yz * 1.18), 0.35);
+        float on = smoothstep(0.036 + wide * 0.36, 0.018, line) * smoothstep(0.34, 0.50, max(a1.x, b1.x)) * (1.0 - smoothstep(0.35, 1.2, wide));
+        light = mix(light, (skyLight(vec3(0.0, 1.0, 0.0)) * sky * sky + directLight() * shaded * 0.45) * 0.62, on * nfStream.y * 0.85);
+    }
     light += (skyLight(vec3(0.0, 1.0, 0.0)) * sky * sky + directLight() * shaded * 0.4) * ripple * (1.0 - flat1) * 0.28;
     return light;
 }

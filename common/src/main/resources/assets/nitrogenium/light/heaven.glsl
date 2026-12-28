@@ -54,46 +54,23 @@ vec3 stars(vec3 dir) {
     return light;
 }
 
-/** The moon: a square of 16 by 16 points with its craters, and the shadow line of this night. */
+uniform sampler2D Moon; // the game's own picture of it, or that of a resource pack: eight phases, four in a row
+
+/** The moon as everybody knows it, but it shines: the air round it is lit. */
 vec3 moon(vec3 dir) {
     vec3 m = -nfSun.xyz;
-    if (dot(dir, m) < 0.8) return vec3(0.0);
-    vec2 p = onSquare(dir, m, 0.066);
-#ifdef NITRO_HEAVEN
-    int style = NITRO_LOOK;
-    if (style == BLOOD) { // it stands before something brighter: a black square in a burning wreath
-        vec2 q = (floor(p * 6.0) + 0.5) / 6.0;
-        float r = max(abs(q.x), abs(q.y));
-        if (r < 1.0) return vec3(0.0);
-        float l = mix(r, length(q), 0.75), beat = floor(nfCamera.w * 2.0) * 0.21;
-        float flame = 0.45 + 1.1 * noiseSlope(q * 0.9 + vec2(9.0 - beat, beat * 0.6)).x;
-        return vec3(1.0, 0.16, 0.05) * nfNight.y * (0.95 * exp(-(l - 1.0) * 4.0) + 0.42 * exp(-(l - 1.0) * 1.3)) * flame * smoothstep(4.6, 2.4, l) + vec3(1.0, 0.55, 0.30) * step(r, 1.17) * 0.9;
+    if (dot(dir, m) < 0.7) return vec3(0.0);
+    vec2 p = onSquare(dir, m, 0.2);
+    float phase = nfState.w, full = 0.12 + 0.88 * abs(4.0 - phase) / 4.0;
+    vec3 tint = vec3(0.74, 0.94, 1.10) * (1.0 + vec3(nfCascade[0].w, nfCascade[1].w, nfCascade[2].w)), light = vec3(0.0);
+    if (max(abs(p.x), abs(p.y)) < 1.0) {
+        vec2 q = vec2(0.5 - 0.5 * p.x, 0.5 + 0.5 * p.y);
+        ivec2 size = textureSize(Moon, 0) / ivec2(4, 2), at = clamp(ivec2(q * vec2(size)), ivec2(0), size - 1);
+        vec4 t = texelFetch(Moon, at + size * ivec2(int(mod(phase, 4.0)), int(phase / 4.0)), 0);
+        light = toLinear(t.rgb) * t.a * 0.46;
     }
-#endif
-    if (max(abs(p.x), abs(p.y)) > 1.0) return vec3(0.0);
-    ivec2 cell = ivec2(floor((p * 0.5 + 0.5) * 16.0));
-    vec2 q = (vec2(cell) + 0.5) / 8.0 - 1.0;
-#ifdef NITRO_HEAVEN
-    if (style == NEON) { // cut into bars, violet above and warm below
-        float y = q.x * 0.5 + 0.5;
-        if (length(q) > 1.02 || y < 0.55 && fract(y * 8.0) < 0.62 - y) return vec3(0.0);
-        return mix(vec3(1.0, 0.62, 0.20), vec3(1.0, 0.16, 0.78), smoothstep(0.15, 0.85, y)) * 0.95;
-    }
-#endif
-    // the shadow line of this night
-    float phase = nfState.w * 2.0 * PI / 8.0, turn = cos(phase), side = phase < PI ? q.x : -q.x;
-    float lit = nfState.w < 0.5 ? 1.0 : (nfState.w == 4.0 ? 0.0 : step(-turn * sqrt(max(0.0, 1.0 - q.y * q.y * 0.6)), side));
-    // seas in two tones, craters with a bright rim towards the light
-    float sea = noiseSlope(vec2(cell) * 0.27 + 3.7).x, tone = sea > 0.58 ? 0.60 : sea > 0.50 ? 0.76 : 0.96;
-    const vec3 HOLES[5] = vec3[5](vec3(4.0, 11.0, 2.0), vec3(11.0, 4.0, 1.5), vec3(12.0, 12.0, 1.0), vec3(3.0, 4.0, 1.0), vec3(8.0, 8.0, 1.0));
-    for (int i = 0; i < 5; i++) {
-        vec2 o = vec2(cell) + 0.5 - HOLES[i].xy;
-        float r = max(abs(o.x), abs(o.y)) + 0.35 * min(abs(o.x), abs(o.y));
-        if (r < HOLES[i].z) tone = o.x + o.y > 0.0 ? 0.70 : 0.52;
-        else if (r < HOLES[i].z + 0.9 && o.x + o.y > 0.0) tone = 1.10;
-    }
-    tone *= 0.96 + 0.08 * hash13(ivec3(cell, 5));
-    return vec3(1.0, 0.98, 0.92) * (1.0 + vec3(nfCascade[0].w, nfCascade[1].w, nfCascade[2].w)) * tone * tone * (0.035 + lit) * 0.27;
+    float far = length(p) * 5.0; // in half widths of the moon itself
+    return (light + full * (0.060 * exp(-max(far - 1.0, 0.0) * 1.35) + 0.016 * exp(-far * 0.33)) * smoothstep(5.0, 3.0, length(p)) * smoothstep(0.23, 0.27, max(abs(p.x), abs(p.y)))) * tint; // its dark side stays dark
 }
 
 /** Everything behind the clouds. {@code noise}: another number for every pixel. */
@@ -117,7 +94,7 @@ vec3 heaven(vec3 dir, float noise) {
     float above = smoothstep(-0.012, 0.012, dir.y), clear = 1.0 - nfState.z;
     if (above <= 0.0) return c;
 #ifdef NITRO_HEAVEN
-    c = daySky(c, dir, noise);
+    c = daySky(c, dir);
 #endif
     vec3 air = texelFetch(nitroLightTable, ivec2(6, 0), 0).rgb;
     vec3 far = vec3(0.0);
@@ -125,7 +102,7 @@ vec3 heaven(vec3 dir, float noise) {
     if (night > 0.0) {
 #ifdef NITRO_HEAVEN
         vec4 body = nightBodies(dir);
-        vec2 m = onSquare(dir, -nfSun.xyz, 0.066);
+        vec2 m = onSquare(dir, -nfSun.xyz, 0.05);
         // nothing shines through the dark side of the moon
         float hidden = dot(dir, -nfSun.xyz) > 0.8 && max(abs(m.x), abs(m.y)) < 1.0 ? 1.0 : 0.0;
         if (body.a < 1.0 && hidden < 0.5) far += nightSky(dir, noise) * night * (1.0 - body.a) * smoothstep(-0.02, 0.22, dir.y);
@@ -138,11 +115,7 @@ vec3 heaven(vec3 dir, float noise) {
     float toSun = dot(dir, nfSun.xyz);
     if (toSun > 0.8 && nfSun.w > 0.5) {
         vec2 p = onSquare(dir, nfSun.xyz, 0.05);
-#ifdef NITRO_HEAVEN
-        float disc = sunDisc(p, seenFrom(dir), NITRO_LOOK);
-#else
-        float m = max(abs(p.x), abs(p.y)), soft = 0.03, disc = 1.0 - smoothstep(1.0 - soft, 1.0 + soft, m);
-#endif
+        float m = max(abs(p.x), abs(p.y)), disc = 1.0 - smoothstep(0.97, 1.03, m);
         far += air / max(luma(air), 0.02) * mix(2.0, 42.0, smoothstep(0.0, 0.25, nfSun.y)) * disc;
     }
     return c + far * above * clear;

@@ -104,8 +104,6 @@ public final class LightSettings {
 
 	// sky and air
 	public boolean clouds = true;
-	/** Soft clouds instead of blocks. */
-	public boolean softClouds = false;
 	public double cloudCover = 0.42;    // 0..1
 	public double cloudHeight = 240;    // 160..400
 	/** Galaxies, figures and what each style has of its own by night; the star of the End. Null: as the quality level has it. */
@@ -353,7 +351,7 @@ public final class LightSettings {
 
 	/** Changes whenever {@link #defines} does. */
 	int compileKey() {
-		return shadows.ordinal() | detail.ordinal() << 3 | (mirror ? 32 : 0) | (clouds ? 64 : 0) | (corners > 0 ? 128 : 0) | (wetGround ? 256 : 0) | (heaven() ? 512 : 0) | (softClouds ? 1024 : 0);
+		return shadows.ordinal() | detail.ordinal() << 3 | (mirror ? 32 : 0) | (clouds ? 64 : 0) | (corners > 0 ? 128 : 0) | (wetGround ? 256 : 0) | (heaven() ? 512 : 0);
 	}
 
 	/** Everything that is fixed when a shader is compiled; other values can change from frame to frame. */
@@ -362,12 +360,11 @@ public final class LightSettings {
 		define(b, "NITRO_SHADOW_TAPS", shadows.taps);
 		define(b, "NITRO_SHADOW_SEARCH", shadows.search);
 		define(b, "NITRO_CLOUD_STEPS", detail.clouds);
-		define(b, "NITRO_VOID_STEPS", detail == Detail.ULTRA ? 14 : 8);
+		define(b, "NITRO_VOID_STEPS", detail == Detail.ULTRA ? 22 : 14);
 		define(b, "NITRO_MIRROR_STEPS", mirror ? detail.mirror : 0);
 		define(b, "NITRO_SHAFT_STEPS", detail.beams);
 		define(b, "NITRO_CORNER_TAPS", detail.corners);
 		if (clouds) b.append("#define NITRO_CLOUDS\n");
-		if (softClouds) b.append("#define NITRO_SOFT_CLOUDS\n");
 		if (corners > 0) b.append("#define NITRO_CORNERS\n");
 		if (wetGround) b.append("#define NITRO_WET\n");
 		if (heaven()) b.append("#define NITRO_HEAVEN\n");

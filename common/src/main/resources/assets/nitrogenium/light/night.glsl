@@ -113,46 +113,7 @@ vec3 brightStars(vec3 d, vec2 p, int face, float up, int style) {
         float twinkle = 1.0 + mix(0.38, 0.10, up) * sin(nfCamera.w * (5.0 + fract(beat) * 6.0) + beat * 7.0) * sin(nfCamera.w * 2.3 + beat);
         float core = onStar(off, 0.0021 + 0.0022 * s.z) * 1.1;
         float halo = 0.0000042 / (far * far + 0.0000120) * near;
-        vec3 side = normalize(cross(star, vec3(0.0, 1.0, 0.13)));
-        vec2 q = abs(vec2(dot(off, side), dot(off, cross(side, star))));
-        float rays = 0.0;
-        if (style == CINEMATIC) { // drawn out sideways, as by a wide lens
-            rays = exp(-q.y / max(0.00045, skyPoint * 0.45)) * exp(-q.x * 95.0) * 0.9;
-        } else if (style == NOON) { // four points, drawn
-            float r = s.z * 0.010 + 0.0028, e = sqrt(q.x / r) + sqrt(q.y / r);
-            float w = skyPoint / r * 1.6;
-            core = 0.0;
-            halo *= 0.6;
-            rays = (1.0 - smoothstep(1.0 - w, 1.0 + w, e)) * 1.6 / max(s.z, 0.25);
-        } else if (style == FILM) { // light creeps through the film: a ring around every star
-            rays = exp(-sq((far - 0.0085) / 0.0018)) * 0.10;
-            halo *= 2.2;
-        } else if (style == SUMMER || style == OTHER) {
-            float r = 0.0022 + 0.010 * s.z, w = max(0.0004, skyPoint * 0.5);
-            q = abs(vec2(dot(off, skyRight), dot(off, skyUp)));
-            rays = (step(q.x, w) * exp(-q.y / r * 2.4) + step(q.y, w) * exp(-q.x / r * 2.4)) * 0.45;
-        } else if (style == NEON) {
-            float ring = 0.004 + 0.003 * s.z;
-            rays = exp(-sq((far - ring) / max(0.0005, skyPoint * 0.6))) * 0.5;
-        }
-        light += mix(starColor(s.w, style), vec3(1.0), core * 0.5) * (core * 1.5 + halo * 0.34 + rays) * s.z * twinkle;
-    }
-    return light;
-}
-
-/** The film stayed open for a night: every star has drawn a piece of its circle. */
-vec3 trails(vec3 dir) {
-    vec3 k = nfAxis.xyz, u = normalize(cross(k, vec3(1.0, 0.0, 0.0))), v = cross(k, u);
-    float away = acos(clamp(dot(dir, k), -1.0, 1.0)), turn = atan(dot(dir, v), dot(dir, u)) / (2.0 * PI) + nfAxis.w / (2.0 * PI);
-    vec3 light = vec3(0.0);
-    for (int layer = 0; layer < 2; layer++) {
-        float rings = layer == 0 ? 190.0 : 430.0, r = away * rings, ring = floor(r);
-        float parts = max(1.0, floor(sin(away) * (layer == 0 ? 9.0 : 14.0))), t = fract(turn + hash13(ivec3(int(ring), layer, 3))) * parts;
-        vec3 h = hash33(ivec3(int(ring), int(floor(t)), 40 + layer));
-        float a = fract(t), len = 0.35 + 0.5 * h.x;
-        float on = smoothstep(0.0, 0.02, a) * smoothstep(len, len - 0.03, a) * step(h.z, layer == 0 ? 0.55 : 0.38);
-        float wide = max(0.0009, skyPoint * 0.7) * rings, line = exp(-sq((r - ring - 0.5) / wide)) * min(1.0, 0.0013 * rings / wide);
-        light += vec3(1.0, 0.98, 0.94) * on * line * (0.05 + pow(h.y, 5.0) * 0.9) * (layer == 0 ? 0.55 : 0.22) * (0.55 + 0.45 * a / len);
+        light += mix(starColor(s.w, style), vec3(1.0), core * 0.5) * (core * 1.5 + halo * 0.34) * s.z * twinkle;
     }
     return light;
 }
@@ -174,31 +135,6 @@ vec3 farGalaxy(vec3 d, vec3 centre, float size, float spin, float slant, vec3 mi
     c *= 1.0 - 0.65 * lane * smoothstep(0.06, 0.2, r) * (0.4 + n);
     float knots = smoothstep(0.74, 0.92, noiseSlope(p * 26.0).x) * arm * fall;
     return c + vec3(1.0, 0.35, 0.5) * knots * 1.4;
-}
-
-/** A line of light that crosses the sky now and then. {@code every}: seconds between two. */
-vec3 meteors(vec3 dir, float every, int most) {
-    vec3 light = vec3(0.0);
-    for (int i = 0; i < most; i++) {
-        float t = nfCamera.w / every + float(i) * 0.37, n = floor(t), age = fract(t) * every;
-        vec3 h = hash33(ivec3(int(n), i, 77)), g = hash33(ivec3(int(n), i, 78));
-        float lasts = 0.5 + 0.7 * h.z;
-        if (age > lasts) continue;
-        float az = h.x * 2.0 * PI, y = 0.35 + 0.55 * h.y;
-        vec3 from = vec3(cos(az) * sqrt(1.0 - y * y), y, sin(az) * sqrt(1.0 - y * y));
-        float way = g.x * 2.0 * PI;
-        vec3 u = normalize(cross(from, vec3(0.0, 1.0, 0.0))), go = normalize(u * cos(way) - abs(cross(u, from)) * vec3(0.0, 0.7, 0.0) + cross(u, from) * sin(way) * 0.5);
-        go = normalize(go - from * dot(go, from));
-        float run = age / lasts * (0.25 + 0.30 * g.y), trail = 0.05 + 0.16 * g.z;
-        vec3 side = cross(from, go);
-        float along = atan(dot(dir, go), dot(dir, from)), off = abs(dot(dir, side)), back = run - along;
-        if (back < -0.01 || back > trail || off > 0.02) continue;
-        float thin = max(0.0009, skyPoint * 0.8) * (1.0 - 0.6 * back / trail);
-        float on = exp(-sq(off / thin)) * smoothstep(-0.003, 0.0, back) * pow(1.0 - max(back, 0.0) / trail, 2.0);
-        float life = smoothstep(0.0, 0.12, age / lasts) * smoothstep(1.0, 0.7, age / lasts);
-        light += mix(vec3(1.0, 0.95, 0.85), vec3(0.45, 1.0, 0.85), sat(back / trail * 1.6)) * on * life * (0.9 + 1.6 * g.y);
-    }
-    return light;
 }
 
 // ---- what single styles have
@@ -231,60 +167,6 @@ vec3 aurora(vec3 dir, float noise) {
     return light * (4.6 / float(steps)) * smoothstep(0.03, 0.20, dir.y);
 }
 
-/** Signs that fall down the sky in columns. */
-vec3 fallingCode(vec3 dir) {
-    const float COLUMNS = 210.0;
-    float lat = asin(clamp(dir.y, -1.0, 1.0)), az = atan(dir.z, dir.x) / (2.0 * PI) + 0.5;
-    vec2 p = vec2(az * COLUMNS, lat / (0.5 * PI) * 78.0);
-    int column = int(floor(p.x));
-    vec3 h = hash33(ivec3(column, 5, 11));
-    if (h.x > 0.62) return vec3(0.0);
-    float speed = 3.0 + 7.0 * h.y, length1 = 14.0 + 26.0 * h.z, span = length1 + 30.0 + 60.0 * h.x;
-    float row = floor(p.y), head = mod(row + nfCamera.w * speed + h.y * 311.0, span);
-    if (head > length1) return vec3(0.0);
-    vec2 f = fract(p);
-    ivec2 dot1 = ivec2(floor(f * vec2(5.0, 7.0)));
-    if (dot1.x > 3 || dot1.y > 5) return vec3(0.0);
-    int sign1 = int(floor(nfCamera.w * (0.6 + 2.0 * hash13(ivec3(column, int(row), 9)))));
-    int mirrored = dot1.x > 1 && (column & 1) == 0 ? 3 - dot1.x : dot1.x;
-    float on = step(0.52, hash13(ivec3(column * 64 + mirrored, int(row) * 16 + dot1.y, sign1)));
-    float fresh = exp(-head * 0.16), first = step(head, 1.0);
-    return mix(vec3(0.08, 0.85, 0.28), vec3(0.75, 1.0, 0.82), first) * on * (fresh * 0.55 + first * 0.6) * smoothstep(0.06, 0.35, dir.y) * smoothstep(1.35, 1.0, lat);
-}
-
-/** A traveller with two tails that part. */
-vec3 comet(vec3 d, vec3 head, vec3 to) {
-    vec3 side = normalize(cross(head, to));
-    float along = atan(dot(d, to), dot(d, head)), off = dot(d, side);
-    if (along < -0.06 || along > 0.85) return vec3(0.0);
-    float x = max(along, 0.0), n = noiseSlope(vec2(x * 9.0 - nfCamera.w * 0.05, off * 40.0)).x;
-    float w1 = 0.0035 + x * 0.045, a1 = off - x * x * 0.10, w2 = 0.004 + x * 0.10, a2 = off + x * x * 0.42;
-    float t1 = exp(-sq(a1 / w1)) * exp(-x * 4.2) * 0.0035 / (w1 * 0.7 + 0.0015), t2 = exp(-sq(a2 / w2)) * exp(-x * 4.8) * 0.004 / (w2 * 0.6 + 0.002);
-    float r = length(vec2(along, off)), start = smoothstep(-0.004, 0.012, along);
-    float threads = 0.6 + 0.8 * noiseSlope(vec2(a1 / w1 * 3.0, x * 3.0 + 5.0)).x;
-    vec3 c = vec3(0.30, 0.62, 1.0) * t1 * threads * start * 1.5 + vec3(1.0, 0.72, 0.66) * t2 * (0.5 + n) * start * 1.4;
-    c += vec3(0.85, 1.0, 0.98) * (0.00005 / (r * r + 0.00003) * 0.42 + exp(-r * 95.0) * 0.45);
-    return c;
-}
-
-/** Lights that are not stars. */
-vec3 satellites(vec3 dir) {
-    vec3 light = vec3(0.0);
-    for (int i = 0; i < 4; i++) {
-        vec3 h = hash33(ivec3(i, 21, 4));
-        float t = nfCamera.w * (0.010 + 0.008 * h.x) + h.y * 6.0;
-        vec3 n = normalize(vec3(h.x - 0.5, 0.35 * h.z, h.y - 0.5)), u = normalize(cross(n, vec3(0.0, 1.0, 0.0))), at = u * cos(t) + cross(n, u) * sin(t);
-        if (i == 3) { // this one has no path
-            float w = nfCamera.w * 0.11;
-            at = normalize(vec3(sin(w) * 0.8 + sin(w * 2.7) * 0.25, 0.95 + 0.25 * sin(w * 1.7), cos(w * 0.8) * 0.8 + cos(w * 3.1) * 0.2));
-        }
-        float far = length(dir - at) / max(0.0011, skyPoint * 0.8);
-        float blink = i == 3 ? step(0.12, fract(nfCamera.w * 0.23)) : 0.75;
-        light += vec3(1.0) * exp(-far * far) * blink;
-    }
-    return light;
-}
-
 /** All of the night behind the clouds, as light of its own. */
 vec3 nightSky(vec3 dir, float noise) {
     int style = NITRO_LOOK, face;
@@ -295,32 +177,18 @@ vec3 nightSky(vec3 dir, float noise) {
     vec2 p = onFace(d, face);
     vec3 far = heavenDots(p, face, 6.0), light = far * 0.26;
     float up = smoothstep(0.0, 0.5, dir.y);
-    if (style == NOIR) {
-        light += trails(dir);
-    } else {
-        float more = style == STONE ? 1.6 : style == NIGHTCAM ? 2.2 : style == NEON || style == CODE || style == NOON ? 0.6 : 1.0;
-        float crowd = sat(luma(far) * 22.0);
-        light += starLayer(d, p, face, 30.0, 1, 0.26 * more, 1.0, style);
-        // the band of the galaxy is a crowd of small stars first of all
-        light += starLayer(d, p, face, 74.0, 2, (0.05 + 0.55 * crowd) * more, 0.66, style);
-        if (nfNight.z > 0.5) light += starLayer(d, p, face, 128.0, 3, (0.02 + 0.62 * crowd) * more, 0.46, style);
-        light += brightStars(d, p, face, up, style);
-        vec3 e = fromFace((floor(p * 300.0) + 0.5) / 300.0, face); // islands of stars, far away: finer points
-        light += farGalaxy(e, normalize(vec3(0.939, -0.218, -0.265)), style == CINEMATIC ? 0.20 : 0.085, 0.6, 0.38, vec3(1.0, 0.82, 0.60), vec3(0.52, 0.66, 1.0)) * 0.10;
-        if (style == WARM) light += farGalaxy(e, normalize(vec3(-0.347, -0.402, -0.847)), 0.045, 0.0, 1.0, vec3(1.0, 0.70, 0.36), vec3(1.0, 0.6, 0.3)) * 0.2;
-    }
+    float more = style == STONE ? 1.5 : style == NIGHTCAM ? 1.8 : style == NEON || style == CODE || style == NOIR ? 0.55 : 1.0;
+    float crowd = sat(luma(far) * 22.0);
+    light += starLayer(d, p, face, 30.0, 1, 0.26 * more, 1.0, style);
+    // the band of the galaxy is a crowd of small stars first of all
+    light += starLayer(d, p, face, 74.0, 2, (0.05 + 0.55 * crowd) * more, 0.66, style);
+    if (nfNight.z > 0.5) light += starLayer(d, p, face, 128.0, 3, (0.02 + 0.62 * crowd) * more, 0.46, style);
+    light += brightStars(d, p, face, up, style);
+    vec3 e = fromFace((floor(p * 300.0) + 0.5) / 300.0, face); // an island of stars, far away: finer points
+    light += farGalaxy(e, normalize(vec3(0.939, -0.218, -0.265)), 0.075, 0.6, 0.38, vec3(1.0, 0.82, 0.60), vec3(0.52, 0.66, 1.0)) * 0.08;
     if (style == CUPRUM) light += starColor(0.62, style) * textureLod(nitroHeaven, heavenUv(d), 0.0).a * nfNight.y * smoothstep(0.965, 0.992, dot(dir, worldAhead)) * 0.042; // somebody stands there
 
-    // and what belongs to one style only
-    if (style == COLD) light += aurora(amongStars1(fromFace((floor(p * 256.0) + 0.5) / 256.0, face)), noise) * 0.105;
-    if (style == SUMMER) {
-        light += comet(fromFace((floor(p * 256.0) + 0.5) / 256.0, face), vec3(-0.8475, -0.5113, -0.1461), normalize(vec3(-0.181, -0.887, -0.425) - vec3(-0.8475, -0.5113, -0.1461) * 0.669)) * 0.55;
-        light += meteors(dir, 4.6, 3);
-    } else {
-        light += meteors(dir, 23.0, 1);
-    }
-    if (style == CODE) light += fallingCode(dir) * 0.16;
-    if (style == NIGHTCAM) light += satellites(dir) * 0.9;
+    if (style == COLD) light += aurora(dir, noise) * 0.105;
     return light;
 }
 

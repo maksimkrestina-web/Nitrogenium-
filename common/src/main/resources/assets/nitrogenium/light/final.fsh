@@ -10,6 +10,7 @@ uniform vec4 Tones;   // tint of the shadows rgb, its strength
 uniform vec4 Lights;  // tint of the highlights rgb, its strength
 uniform vec4 Mono;    // everything in one colour rgb, how much of it
 uniform vec2 Size;    // of the picture
+uniform float Film;   // light that creeps into the film round what is bright: red
 uniform float Scan;   // lines of an old screen
 in vec2 uv;
 out vec4 result;
@@ -40,6 +41,7 @@ void main() {
     }
     vec3 glow = textureLod(Glow, uv, 0.0).rgb;
     c = mix(c, glow, 0.13 * Lens.x);
+    c += max(glow - c * 0.6, 0.0) * vec3(1.0, 0.24, 0.08) * 0.16 * Film;
     c *= texelFetch(Exposure, ivec2(0), 0).r * Grade.x;
     vec2 v = (uv - 0.5) * vec2(1.0, Size.y / Size.x * 1.25);
     c *= 1.0 - Lens.y * smoothstep(0.12, 0.75, dot(v, v) * 1.9);

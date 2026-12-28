@@ -102,10 +102,10 @@ public final class LightPasses {
 	private final Image cloudShadow = new Image(GL30.GL_R8, true);
 	/** Distance along the view: of the solid world, and of everything. */
 	private final Image depth = new Image(GL30.GL_R32F, false), lastDepth = new Image(GL30.GL_R32F, false);
-	private final Image rawCorners = new Image(GL30.GL_RG16F, true), corners = new Image(GL30.GL_RG16F, true);
+	private final Image rawCorners = new Image(GL30.GL_R16F, true), corners = new Image(GL30.GL_R16F, true);
 	private final Image clouds = new Image(GL30.GL_RGBA16F, true), beams = new Image(GL30.GL_RGBA16F, false), calmBeams = new Image(GL30.GL_RGBA16F, false);
 	/** Where clouds can be. */
-	private final Image cloudField = new Image(GL30.GL_RG16F, true);
+	private final Image cloudField = new Image(GL30.GL_R16F, true);
 	/** The solid world with sky and air: what water and glass show. */
 	private final Image scene = new Image(GL30.GL_RGBA16F, true);
 	private final Image[] history = {new Image(GL30.GL_RGBA16F, true), new Image(GL30.GL_RGBA16F, true)};
@@ -301,9 +301,9 @@ public final class LightPasses {
 		int hw = Math.max(1, w / 2), hh = Math.max(1, h / 2);
 		beams.ensure(hw, hh);
 		calmBeams.ensure(hw, hh);
-		// blocks of clouds and the points of the gas in the End have sharp edges, soft clouds do not
-		if (Lighting.settings().softClouds && Lighting.SKY.dimension != 2) clouds.ensure(hw, hh);
-		else clouds.ensure(w, h);
+		// where few points are drawn half of them are too few for the edge of a cloud
+		int cw = Math.min(w, Math.max(hw, 480));
+		clouds.ensure(cw, Math.max(1, h * cw / w));
 		rawCorners.ensure(hw, hh);
 		corners.ensure(hw, hh);
 		int levels = 0;
@@ -517,6 +517,7 @@ public final class LightPasses {
 		input(p, "Corners", 2, withCorners ? corners.id : white.id);
 		input(p, "Clouds", 3, withClouds || gas ? clouds.id : noClouds.id);
 		p.set("HalfTexel", 1f / corners.w, 1f / corners.h);
+		input(p, "Moon", 4, MoonPicture.texture(net.minecraft.client.Minecraft.getInstance()));
 		scene.output();
 		GlState.draw();
 		put(CLOUDS, GL11.GL_TEXTURE_2D, withClouds ? clouds.id : noClouds.id, 0);
@@ -648,7 +649,7 @@ public final class LightPasses {
 	}
 
 	/** Light becomes a picture: exposure, colours, sharpening, written into {@code out}. Both have w by h points. */
-	void picture(int picture, int glow, int out, int w, int h, float[] grade, float[] lens, float[] shadows, float[] highlights, float[] mono, float scan) {
+	void picture(int picture, int glow, int out, int w, int h, float[] grade, float[] lens, float[] shadows, float[] highlights, float[] mono, float scan, float film) {
 		GlProgram p = use("final");
 		input(p, "Picture", 0, picture);
 		input(p, "Glow", 1, glow);
@@ -659,6 +660,7 @@ public final class LightPasses {
 		p.set("Lights", highlights[0], highlights[1], highlights[2], highlights[3]);
 		p.set("Mono", mono[0], mono[1], mono[2], mono[3]);
 		p.set("Scan", scan);
+		p.set("Film", film);
 		p.set("Size", (float) w, (float) h);
 		target(GL30.GL_FRAMEBUFFER, out);
 		GL11.glViewport(0, 0, w, h);
@@ -672,6 +674,7 @@ public final class LightPasses {
 
 	/** Frees everything; {@link #create} starts again. */
 	void delete() {
+		MoonPicture.delete();
 		for (GlProgram p : programs.values()) p.delete();
 		programs.clear();
 		map = null;

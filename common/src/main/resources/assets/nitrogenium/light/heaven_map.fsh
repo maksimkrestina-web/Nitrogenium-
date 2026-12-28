@@ -115,28 +115,12 @@ vec3 gasCloud(vec3 d, vec3 from, vec3 one, vec3 two, float much) {
     return light;
 }
 
-/** Seen from above, as from the bottom of a whirl: the arms run down around the zenith. */
-vec3 whirl(vec3 d, Manner m) {
-    vec3 u = normalize(cross(Zenith, vec3(0.31, 0.2, 0.93))), v = cross(Zenith, u);
-    float r = acos(clamp(dot(d, Zenith), -1.0, 1.0)), t = atan(dot(d, v), dot(d, u));
-    float bend = fbm(d * 2.3 + 5.0, 5), fine = fbm(d * 8.0, 5);
-    float turn = t * 2.0 + log(r + 0.05) * 5.2 + bend * 1.6;
-    float arm = pow(0.5 + 0.5 * cos(turn), 2.2), lane = pow(0.5 + 0.5 * cos(turn + 1.25), 5.0);
-    float fall = exp(-r * 1.9) * smoothstep(1.9, 1.0, r);
-    vec3 c = m.arm * arm * fall * (1.7 + 2.6 * fine) + m.core * (exp(-r * 7.0) * 2.4 + exp(-r * r * 60.0) * 2.0);
-    c *= exp(-lane * smoothstep(0.05, 0.3, r) * (1.0 + 1.5 * max(ridges(d * 6.0, 4), 0.0)) * vec3(1.2, 1.0, 0.8));
-    float g = smoothstep(0.15, 0.6, fbm(d * 5.0 + 31.0, 5) + 0.12);
-    c += mix(m.near, m.other, 0.5 + 0.5 * sin(t * 2.0 + r * 5.0)) * g * arm * fall * 2.2;
-    float crowd = max(noise3(d * 105.0), 0.0);
-    return max(c * (1.0 + crowd * 1.6), 0.0) * m.light * 0.9;
-}
-
 /** Clouds of gas away from the band. */
 vec3 nebulae(vec3 d, Manner m) { return gasCloud(d, vec3(2.0, -1.0, 4.0), m.near, m.other, 0.10) * 2.2; }
 
 vec3 night(vec3 d) {
     Manner m = manner();
-    vec3 c = Style == 12 ? whirl(d, m) : galaxyBand(d, m);
+    vec3 c = galaxyBand(d, m);
     if (Style == 4) c += nebulae(d, m) * 0.22;
     if (Style == 8) c += nebulae(d, m) * 0.20;
     if (Style == 14) c += nebulae(d, m) * 0.20;
@@ -144,17 +128,7 @@ vec3 night(vec3 d) {
         float lat = asin(clamp(dot(d, Pole), -1.0, 1.0));
         c += m.arm * exp(-abs(lat) * 2.6) * 0.10;
     }
-    if (Style == 11) { // the sky is cracked
-        float bend = fbm(d * 2.6, 5);
-        float vein = pow(max(ridges(d * 1.9 + bend * 0.5, 6), 0.0), 9.0);
-        c += vec3(1.0, 0.07, 0.03) * vein * (0.9 + bend) * 2.6;
-    }
     if (Style == 13) c += vec3(0.10, 0.30, 0.16) * (0.35 + 0.8 * max(fbm(d * 1.3, 4), 0.0)) * 0.10;
-    if (Style == 6) { // drawn with a few flat colours
-        float l = max(luma(c), 1e-4), n = 5.0, k = pow(l / 1.2, 0.5) * n;
-        k = floor(k) + smoothstep(0.35, 0.65, fract(k));
-        c *= pow(k / n, 2.0) * 1.2 / l;
-    }
     return max(c, 0.0);
 }
 
