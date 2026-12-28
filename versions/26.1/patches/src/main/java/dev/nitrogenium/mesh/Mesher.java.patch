@@ -71,7 +71,7 @@
  		return a + b + c + own >> 2 & 0xFF00FF;
  	}
  
-@@ -537,7 +546,7 @@
+@@ -536,7 +545,7 @@
  		int n = asked.size();
  		if (list.length < n) list = new Part[n * 2];
  		for (int i = 0; i < n; i++) {
@@ -80,7 +80,7 @@
  			Part p = parts.get(from);
  			if (p == null) parts.put(from, p = looks.part(from));
  			list[i] = p;
-@@ -587,10 +596,10 @@
+@@ -586,10 +595,10 @@
  		int t = q.tint < 0 ? -1 : tint(q.tint), l = Packer.light(glow(light, q.emission));
  		int[] own = q.colors;
  		if (own != null) {
@@ -93,7 +93,7 @@
  		put(q, c, c, c, c, l, l, l, l);
  	}
  
-@@ -673,7 +682,7 @@
+@@ -672,7 +681,7 @@
  			t2 = both(t, own[2]);
  			t3 = both(t, own[3]);
  		}
@@ -102,7 +102,7 @@
  	}
  
  	private float share(float[] w, int v) {
-@@ -696,9 +705,15 @@
+@@ -695,9 +704,15 @@
  	private int tint(int index) {
  		if (index != tintIndex) {
  			tintIndex = index;
@@ -119,7 +119,7 @@
  	}
  
  	/** A tint and the colour that a vertex has of its own, red above. */
-@@ -708,14 +723,14 @@
+@@ -707,14 +722,14 @@
  	}
  
  	/** Red in the lowest byte. */
@@ -138,7 +138,7 @@
  	}
  
  	/** A colour with red in the lowest byte instead of blue. */
-@@ -793,7 +808,7 @@
+@@ -792,7 +807,7 @@
  		int g = Packer.side(xyz[0], xyz[1], xyz[2], xyz[3], xyz[4], xyz[5], xyz[6], xyz[7], xyz[8], xyz[9], xyz[10], xyz[11]);
  		long p = quads.next(k.liquidLayer, g);
  		if (!wide) {

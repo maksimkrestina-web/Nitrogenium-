@@ -1,4 +1,4 @@
-@@ -112,7 +112,7 @@
+@@ -113,7 +113,7 @@
  		int light = q.emissive() ? 0xF000F0 : Math.max(Math.max(q.lightmap(0), q.lightmap(1)), Math.max(q.lightmap(2), q.lightmap(3)));
  		key[n++] = q.tintIndex();
  		key[n++] = light;
@@ -7,7 +7,7 @@
  		int hash = 0;
  		for (int i = 0; i < n; i++) hash = (hash ^ key[i]) * 0x9E3779B1 + (hash >>> 15);
  		int place = (hash ^ hash >>> 16) & PLACES - 1;
-@@ -123,6 +123,12 @@
+@@ -124,6 +124,12 @@
  		}
  		if (count == quads.length) quads = Arrays.copyOf(quads, count * 2);
  		quads[count++] = found;
@@ -20,7 +20,7 @@
  	}
  
  	private Side side(QuadView q, int layer, int light) {
-@@ -141,7 +147,7 @@
+@@ -142,7 +148,7 @@
  			}
  		}
  		TextureAtlasSprite sprite = sprites == null ? null : sprites.find(q);

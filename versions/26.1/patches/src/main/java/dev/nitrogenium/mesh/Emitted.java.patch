@@ -24,16 +24,16 @@
  
  import java.util.Arrays;
  import java.util.function.Predicate;
-@@ -107,7 +107,7 @@
+@@ -108,7 +108,7 @@
+ 			key[n++] = Packer.texture(q.u(v)) | Packer.texture(q.v(v)) << 16;
  			key[n++] = q.color(v);
  		}
- 		Direction behind = q.cullFace();
 -		ChunkSectionLayer layer = q.renderLayer();
 +		ChunkSectionLayer layer = q.chunkLayer();
  		TriState smooth = q.ambientOcclusion();
  		int light = q.emissive() ? 0xF000F0 : Math.max(Math.max(q.lightmap(0), q.lightmap(1)), Math.max(q.lightmap(2), q.lightmap(3)));
  		key[n++] = q.tintIndex();
-@@ -118,7 +118,7 @@
+@@ -119,7 +119,7 @@
  		int place = (hash ^ hash >>> 16) & PLACES - 1;
  		Quad found = known[place];
  		if (found == null || found.hash != hash || !Arrays.equals(found.key, key)) {
