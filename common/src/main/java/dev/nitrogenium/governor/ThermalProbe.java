@@ -4,6 +4,7 @@ import dev.nitrogenium.Nitrogenium;
 
 import java.io.BufferedReader;
 import java.io.IOException;
+import java.io.InputStreamReader;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.DirectoryStream;
 import java.nio.file.Files;
@@ -11,6 +12,7 @@ import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Temperature monitor for phones and PCs, read on a low-priority daemon thread every two seconds.
@@ -19,12 +21,13 @@ import java.util.Locale;
  * battery's own sensor. Many Android 10+ phones hide some or all of these from apps.</li>
  * <li>Linux PCs: {@code /sys/class/hwmon} (k10temp, coretemp, zenpower for the CPU; amdgpu,
  * nouveau, radeon for the GPU).</li>
+ * <li>NVIDIA graphics cards on Windows and Linux: {@code nvidia-smi}, which ships with the driver.</li>
  * </ul>
  * Windows and macOS do not expose CPU temperature to a normal (non-admin) process, so it stays
- * unavailable there, like the graphics card on Windows. Every value is NaN when unknown.
+ * unavailable there. Every value is NaN when unknown.
  * <p>
  * Nothing here runs on the render thread: the getters only read volatile fields. The worker never
- * waits for anything without a limit, drops sensors that are slow to read (some Android zones
+ * waits on a process without a timeout, drops sensors that are slow to read (some Android zones
  * sit behind a sleeping I2C bus), and if it stops producing readings (a read hangs in the kernel)
  * the values go back to NaN after {@link #STALE_MS}, so a stale "hot" never holds the governor.
  * On systems without readable sensors the thread logs one line and ends.
@@ -51,6 +54,7 @@ public final class ThermalProbe {
 	private static final long STALE_MS = 10_000L;
 	/** A sensor whose read takes longer than this twice in a row is dropped. */
 	private static final long SLOW_READ_NANOS = 250_000_000L;
+	private static final long NVIDIA_TIMEOUT_MS = 2000L;
 	/** Degrees below the hot limit from which the governor stops raising quality. */
 	private static final float WARM_MARGIN = 5f;
 
@@ -160,9 +164,11 @@ public final class ThermalProbe {
 
 	private static void run() {
 		List<Source> sources;
+		boolean nvidia;
 		Path capacity = null;
 		try {
 			sources = discover();
+			nvidia = !ANDROID && nvidiaSmi() != null;
 			for (Path p : BATTERY_CAPACITY) {
 				if (readPercent(p) >= 0) {
 					capacity = p;
@@ -174,9 +180,12 @@ public final class ThermalProbe {
 			Nitrogenium.LOGGER.info("[Nitrogenium] Temperature sensors unavailable ({})", t.toString());
 			return;
 		}
-		Nitrogenium.LOGGER.info("[Nitrogenium] Temperature sensors: {} readable", sources.size());
-		if (sources.isEmpty() && capacity == null) return;
+		Nitrogenium.LOGGER.info("[Nitrogenium] Temperature sensors: {} readable{}", sources.size(),
+				nvidia ? " + nvidia-smi" : "");
+		if (sources.isEmpty() && !nvidia && capacity == null) return;
+		long lastNvidia = 0;
 		long lastBattery = 0;
+		int nvidiaFailures = 0;
 		while (true) {
 			float cpu = Float.NaN, gpu = Float.NaN, skin = Float.NaN, battery = Float.NaN;
 			for (int i = sources.size() - 1; i >= 0; i--) {
@@ -200,6 +209,19 @@ public final class ThermalProbe {
 					case BATTERY -> battery = max(battery, c);
 				}
 			}
+			if (nvidia && System.currentTimeMillis() - lastNvidia >= 4000) {
+				lastNvidia = System.currentTimeMillis();
+				Float g = nvidiaSmi();
+				if (g == null) {
+					// one failed query (driver busy) is retried; three in a row and the tool is left alone
+					if (++nvidiaFailures >= 3) nvidia = false;
+				} else {
+					nvidiaFailures = 0;
+					gpu = max(gpu, g);
+				}
+			} else if (nvidia && !Float.isNaN(gpuC)) {
+				gpu = max(gpu, gpuC);
+			}
 			cpuC = cpu;
 			gpuC = gpu;
 			deviceIsBattery = !Float.isNaN(battery);
@@ -211,7 +233,7 @@ public final class ThermalProbe {
 				if (pct < 0) capacity = null; // went away (unplugged laptop battery): stop asking
 			}
 			updatedMs = System.currentTimeMillis();
-			if (sources.isEmpty() && capacity == null) return;
+			if (sources.isEmpty() && !nvidia && capacity == null) return;
 			try {
 				Thread.sleep(POLL_MS);
 			} catch (InterruptedException e) {
@@ -320,6 +342,42 @@ public final class ThermalProbe {
 			return (v > -40f && v < 150f) ? v : null;
 		} catch (NumberFormatException e) {
 			return null;
+		}
+	}
+
+	/**
+	 * GPU temperature from nvidia-smi, or null. Waits for the process with a timeout first and only
+	 * then reads its output: the answer is a few bytes, far below the pipe buffer, so the process
+	 * never blocks on a full pipe, and a hung driver can no longer stall the worker inside
+	 * {@code readLine()} (the old order read first and only then applied the timeout).
+	 */
+	private static Float nvidiaSmi() {
+		Process p = null;
+		try {
+			p = new ProcessBuilder("nvidia-smi", "--query-gpu=temperature.gpu", "--format=csv,noheader,nounits")
+					.redirectErrorStream(true).start();
+			p.getOutputStream().close();
+			if (!p.waitFor(NVIDIA_TIMEOUT_MS, TimeUnit.MILLISECONDS)) return null;
+			if (p.exitValue() != 0) return null;
+			String line;
+			try (BufferedReader r = new BufferedReader(new InputStreamReader(p.getInputStream(), StandardCharsets.US_ASCII))) {
+				line = r.readLine();
+			}
+			if (line == null) return null;
+			// several GPUs: one line each, the first is enough for the HUD
+			float v = Float.parseFloat(line.trim());
+			return v > 0 && v < 150 ? v : null;
+		} catch (IOException | NumberFormatException | SecurityException e) {
+			return null;
+		} catch (InterruptedException e) {
+			Thread.currentThread().interrupt();
+			return null;
+		} finally {
+			if (p != null && p.isAlive()) {
+				// wrapper scripts (some distributions) leave children behind otherwise
+				p.descendants().forEach(ProcessHandle::destroyForcibly);
+				p.destroyForcibly();
+			}
 		}
 	}
 
