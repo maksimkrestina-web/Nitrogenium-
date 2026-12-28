@@ -1,0 +1,36 @@
+#
+# A fatal error has been detected by the Java Runtime Environment:
+#
+#  SIGSEGV (0xb) at pc=0x00007f06ec6ab4e8, pid=3029, tid=3030
+#
+# JRE version: OpenJDK Runtime Environment Temurin-21.0.13.1+2 (21.0.13.1+2) (build 21.0.13.1+2-LTS)
+# Java VM: OpenJDK 64-Bit Server VM Temurin-21.0.13.1+2 (21.0.13.1+2-LTS, mixed mode, sharing, tiered, compressed oops, compressed class ptrs, g1 gc, linux-amd64)
+# Problematic frame:
+# C  [libc.so.6+0xab4e8]
+#
+# Core dump will be written. Default location: Determined by the following: "/usr/lib/systemd/systemd-coredump %P %u %g %s %t 9223372036854775808 %h %d" (alternatively, falling back to /home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/build/run/clientGameTest/core.3029)
+#
+# JFR recording file will be written. Location: /home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/build/run/clientGameTest/hs_err_pid3029.jfr
+#
+# If you would like to submit a bug report, please visit:
+#   https://github.com/adoptium/adoptium-support/issues
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Dfabric.client.gametest.disableNetworkSynchronizer=true -Dfabric.dli.config=/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/.gradle/loom-cache/launch.cfg -Dfabric.dli.env=client -Dfabric.client.gametest -Dfabric.client.gametest.testModResourcesPath=/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/src/gametest/resources -Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotClient -XX:StartFlightRecording=filename=nitrogenium.jfr,settings=profile,dumponexit=true -Dnitrogenium.allocMonitor=true -Dnitrogenium.benchTurn=2 net.fabricmc.devlaunchinjector.Main
+
+Host: AMD EPYC 9V45 96-Core Processor, 4 cores, 15G, Ubuntu 24.04.5 LTS
+Time: Mon Dec 28 18:44:15 2026 UTC elapsed time: 192.688092 seconds (0d 0h 3m 12s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00007f06e4030f40):  JavaThread "Render thread"        [_thread_in_native, id=3030, stack(0x00007f06eae17000,0x00007f06eaf17000) (1024K)]
+
+Stack: [0x00007f06eae17000,0x00007f06eaf17000],  sp=0x00007f06eaf14590,  free space=1013k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+C  [libc.so.6+0xab4e8]
+C  [libc.so.6+0xade8e]  __libc_free+0x7e
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x8739d3]
