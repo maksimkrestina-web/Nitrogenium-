@@ -1,4 +1,4 @@
-// Bodies in space: a moon with its craters, a world of gas with rings. Every ray that meets one is followed to its surface, so it has
+// Bodies in space: a world of gas with rings. Every ray that meets one is followed to its surface, so it has
 // a relief, a side in the light and one in the dark, and is sharp however closely one looks.
 
 /** Direction in which the picture looks, in the space of the stars that are counted. Set before anything here is called. */
@@ -25,60 +25,12 @@ float grains(vec3 p, int octaves) {
     return sum / all;
 }
 
-/** Craters of one size: xyz the slope they give the ground, w how bright their dust is. */
-vec4 craters(vec3 n, float many, float deep, int seed) {
-    vec3 p = n * many, base = floor(p - 0.5);
-    vec4 all = vec4(0.0);
-    for (int i = 0; i < 8; i++) {
-        vec3 cell = base + vec3(i & 1, i >> 1 & 1, i >> 2);
-        vec3 h = hash33(ivec3(cell) + seed), g = hash33(ivec3(cell) + seed + 57);
-        if (g.x < 0.35) continue;
-        vec3 mid = normalize(cell + 0.2 + 0.6 * h) * many, off = p - mid;
-        float size = 0.14 + 0.34 * g.y * g.y, r = length(off) / size;
-        if (r > 2.2) continue;
-        // a bowl, a rim round it, and what was thrown out
-        float slope = r < 1.0 ? smoothstep(0.15, 0.85, r) * smoothstep(1.02, 0.86, r) * 1.6 : -0.9 * smoothstep(0.98, 1.08, r) * exp(-(r - 1.0) * 3.4);
-        all.xyz += off / max(length(off), 1e-4) * slope * deep * (0.5 + 0.5 * g.z);
-        all.w += (r < 1.0 ? -0.05 : 0.16 * exp(-(r - 1.0) * 2.6)) * step(0.55, g.z) + 0.045 * smoothstep(0.98, 0.9, r) * smoothstep(0.80, 0.9, r);
-    }
-    return all;
-}
-
 /** Where a ray meets a ball: xyz its place on it (length 1), w: how near the ray comes to the middle, in radii. */
 vec4 onBall(vec3 dir, vec3 at, float size) {
     float c = dot(dir, at);
     vec3 side = (dir - at * c) / max(size, 1e-4);
     float r = length(side);
     return vec4(side - at * sqrt(max(1.0 - r * r, 0.0)), c > 0.0 ? r : 9.0);
-}
-
-/** A moon of stone. {@code sun}: where its light comes from. a: what it hides. */
-vec4 stoneMoon(vec3 dir, vec3 at, float size, vec3 sun, vec3 tint, float seed) {
-    vec4 b = onBall(dir, at, size);
-    float soft = clamp(skyPoint / size, 0.002, 0.2);
-    if (b.w > 1.0 + soft) return vec4(0.0);
-    // its axes, always the same side towards us
-    vec3 u = normalize(cross(at, nfAxis.xyz + vec3(0.0013, 0.0, 0.0))), v = cross(u, at), n = b.xyz, q = vec3(dot(n, u), dot(n, v), dot(n, at)) + seed;
-    vec3 m = q - seed;
-    float seas = grains(q * 1.55 + 3.0, 4) + 0.16 * (grains(q * 6.0, 3) - 0.5), dark = smoothstep(0.50, 0.58, seas);
-    vec4 k = craters(m, 3.2, 0.42 * (1.0 - 0.6 * dark), int(seed) + 11) + craters(m, 8.0, 0.40 * (1.0 - 0.5 * dark), int(seed) + 23);
-    if (skyPoint < size * 0.03) k += craters(m, 21.0, 0.34, int(seed) + 41);
-    if (skyPoint < size * 0.010) k += craters(m, 55.0, 0.28, int(seed) + 67);
-    // two young ones whose dust has flown over half of it
-    float young = 0.0;
-    for (int i = 0; i < 2; i++) {
-        vec3 c = normalize(i == 0 ? vec3(0.22, -0.72, -0.66) : vec3(-0.52, 0.18, -0.84)), o = m - c * dot(m, c);
-        float far = acos(clamp(dot(m, c), -1.0, 1.0)), a = atan(dot(o, cross(c, vec3(0.0, 1.0, 0.0))), o.y);
-        float ray = pow(noiseSlope(vec2(a * (i == 0 ? 5.5 : 4.0) + 20.0, float(i) * 7.0)).x, 2.2) * (0.6 + 0.8 * noiseSlope(vec2(a * 19.0 + 60.0, far * 9.0)).x);
-        young += (exp(-far * 3.0) * ray * 0.55 + exp(-far * far * 420.0) * 0.45) * (i == 0 ? 1.0 : 0.7);
-    }
-    vec3 up = normalize(n + (u * k.x + v * k.y + at * k.z));
-    float rough = 0.90 + 0.20 * grains(q * 17.0, 3);
-    float ground = mix(0.62, 0.22, dark) * rough + k.w + young * 0.42;
-    // dust throws light back to where it comes from: a full moon is a flat disc
-    float in1 = dot(up, sun), out1 = max(dot(up, -dir), 0.05), low = smoothstep(-0.03, 0.09, dot(n, sun));
-    float lit = low * max(in1, 0.0) / (max(in1, 0.0) + out1) * 1.7;
-    return vec4(tint * ground * (lit + 0.010), 1.0 - smoothstep(1.0 - soft, 1.0 + soft, b.w));
 }
 
 /** How much of the ring lies at this distance from the middle, in radii of the world. */
@@ -96,7 +48,7 @@ float ringAt(float r, float fine) {
 vec4 ringedWorld(vec3 dir, vec3 at, float size, vec3 pole, vec3 sun) {
     vec4 b = onBall(dir, at, size);
     if (b.w > 2.5) return vec4(0.0);
-    float soft = clamp(skyPoint / size, 0.002, 0.2);
+    const float soft = 0.004; // made of points: no smooth edge
     vec4 seen = vec4(0.0);
     vec3 u = normalize(cross(pole, at)), w = cross(u, pole);
     if (b.w < 1.0 + soft) {

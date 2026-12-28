@@ -1,17 +1,39 @@
-// Clouds: a layer of real volume between two heights.
+// Clouds: blocks of the sky that drift, lit like the land; or, if one wishes, soft ones (NITRO_SOFT_CLOUDS).
 #ifndef NITRO_CLOUD_NOISE
 #define NITRO_CLOUD_NOISE
 uniform sampler3D nitroNoise;
 #endif
 uniform sampler2D nitroCloudField; // see cloud_field.fsh
 
+#ifdef NITRO_SOFT_CLOUDS
 const float CLOUD_REACH = 4200.0; // blocks
+#else
+const float CLOUD_REACH = 2700.0;
+#endif
+const float CLOUD_CELL = 16.0, CLOUD_STEP = 7.0, CLOUD_TALL = 4.0 * CLOUD_STEP; // a block of a cloud, how its heights go, the highest
 
 vec2 cloudDrift() { return vec2(1.7, 0.6) * nfCamera.w; }
 
 /** Where clouds can be at all, 0..1; p in blocks. */
 float cloudField(vec2 p) {
     return sat(textureLod(nitroCloudField, p / 4096.0, 0.0).r);
+}
+
+/** How high the cloud stands in the block of the sky that holds p, in blocks; 0: none there. {@code p}: place among the clouds, moved by the wind. */
+float cloudBlock(vec2 p, float cell) {
+    float much = mix(0.70 * nfClouds.x, 1.1, smoothstep(0.55, 0.95, nfClouds.x)); // part of the sky they cover
+    float a = textureLod(nitroCloudField, (floor(p / cell) + 0.5) * cell / 4096.0, 0.0).g - 1.0 + much;
+    return a <= 0.0 ? 0.0 : min(1.0 + floor(a * 11.0), 4.0) * CLOUD_STEP;
+}
+
+/** Light on a face of a cloud. {@code h}: height of the place over the bottom, {@code tall}: that of the cloud there, {@code open}: how much sun finds it. */
+vec3 cloudFace(vec3 n, float h, float tall, float open, vec3 dir) {
+    float on = max(dot(n, nfLight.xyz), 0.0), c = max(dot(dir, nfLight.xyz), 0.0);
+    // what the sun leaves inside comes out everywhere, most where the cloud is thin
+    float inside = 0.16 + 0.20 * exp(-(tall - h) * 0.055) + 0.55 * pow(c, 6.0) * exp(-tall * 0.05);
+    vec3 sky = mix(skyLight(vec3(0.0, -1.0, 0.0)) * 0.55, skyLight(vec3(0.0, 1.0, 0.0)), 0.5 + 0.5 * n.y);
+    float night = smoothstep(0.04, -0.14, nfSun.y);
+    return (directLight() * (on * 0.30 * open + inside * mix(0.40, 0.22, night)) + sky * (0.54 + 0.34 * h / CLOUD_TALL) * mix(1.0, 0.55, night)) * nfCloudTint.rgb;
 }
 
 /** Water in the air at p (block coordinates), h: 0 bottom .. 1 top of the layer. */
@@ -51,14 +73,24 @@ vec3 cloudSun(float depth, float c) {
 /** One flat look at the layer, for the sky a lake mirrors: rgb and cover in a. */
 vec4 cloudSketch(vec3 dir) {
     if (dir.y < 0.03 || nfClouds.w <= 0.0) return vec4(0.0);
+#ifdef NITRO_SOFT_CLOUDS
     float mid = nfClouds.y + nfClouds.z * 0.32 - nfCamera.y;
+#else
+    float mid = nfClouds.y - nfCamera.y;
+#endif
     if (mid < 4.0) return vec4(0.0);
     float t = mid / dir.y;
     vec3 p = vec3(nfCamera.x, nfCamera.y, nfCamera.z) + dir * t;
+#ifdef NITRO_SOFT_CLOUDS
     float d = cloudDensity(p, 0.32, false);
     float cover = (1.0 - exp(-d * 5.0)) * (1.0 - smoothstep(0.45, 1.0, t / CLOUD_REACH));
     float edge = 1.0 - sat(d * 1.3);
     vec3 light = cloudSun(mix(3.2, 0.6, edge), dot(dir, nfLight.xyz)) + texelFetch(nitroLightTable, ivec2(7, 0), 0).rgb * 0.8;
     light *= nfCloudTint.rgb;
+#else
+    float tall = t < CLOUD_REACH ? cloudBlock(p.xz + cloudDrift(), CLOUD_CELL) : 0.0;
+    float cover = tall > 0.0 ? 0.92 * (1.0 - smoothstep(0.35, 0.95, t / CLOUD_REACH)) : 0.0;
+    vec3 light = cover > 0.0 ? cloudFace(vec3(0.0, -1.0, 0.0), 0.0, tall, 0.0, dir) : vec3(0.0);
+#endif
     return vec4(mix(skyColor(dir), light, exp(-t / 2600.0)) * cover, cover);
 }

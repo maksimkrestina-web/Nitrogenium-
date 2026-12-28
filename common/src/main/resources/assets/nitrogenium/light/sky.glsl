@@ -20,6 +20,20 @@ vec3 skyColor(vec3 dir) {
     return texture(nitroSkyView, skyViewUv(normalize(dir))).rgb;
 }
 
+/**
+ * What stands where nothing is drawn any more: over the horizon the sky, under it land and sea too far away to tell apart. They are darker
+ * than the air over them and get darker the steeper one looks, so there is no line and the edge of the world does not stand before a wall.
+ */
+vec3 farColor(vec3 dir) {
+    if (dir.y >= 0.004) return skyColor(dir);
+    float down = -dir.y;
+    vec3 rim = skyColor(dir), all = texelFetch(nitroLightTable, ivec2(7, 0), 0).rgb;
+    // the light over the setting sun does not go on below
+    rim = mix(rim, min(rim, all * 1.3), smoothstep(0.0, 0.16, down));
+    vec3 deep = mix(rim, all, 0.65) * vec3(0.33, 0.42, 0.50);
+    return mix(rim, deep, 1.0 - exp(-down * 5.5));
+}
+
 /** Light from the whole sky on a surface with normal n, as the brightness of a white one. */
 vec3 skyLight(vec3 n) {
     vec3 q = n * n;
@@ -59,11 +73,18 @@ vec3 amongStars(vec3 dir) {
     return dir * c + cross(k, dir) * s + k * dot(k, dir) * (1.0 - c);
 }
 
+/** And back. */
+vec3 amongStars1(vec3 d) {
+    float s = -sin(nfAxis.w), c = cos(nfAxis.w);
+    vec3 k = nfAxis.xyz;
+    return d * c + cross(k, d) * s + k * dot(k, d) * (1.0 - c);
+}
+
 /** How much of the night is there. */
 float nightShare() { return smoothstep(0.02, -0.16, nfSun.y) * (1.0 - nfState.z); }
 
 /** High up the night is deeper than the light it gives. */
-vec3 deepNight(vec3 c, vec3 dir) { return c * mix(1.0, 0.42, nightShare() * smoothstep(0.0, 0.55, dir.y)); }
+vec3 deepNight(vec3 c, vec3 dir) { return c * mix(1.0, mix(0.56, 0.36, smoothstep(0.0, 0.55, dir.y)), nightShare()); }
 
 /** Only the wide lights, for water, haze and for the light they give. {@code points}: how fine, across the whole picture. */
 vec3 heavenGlow(vec3 dir, float points) {

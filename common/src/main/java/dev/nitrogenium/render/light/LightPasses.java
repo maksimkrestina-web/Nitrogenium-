@@ -105,7 +105,7 @@ public final class LightPasses {
 	private final Image rawCorners = new Image(GL30.GL_RG16F, true), corners = new Image(GL30.GL_RG16F, true);
 	private final Image clouds = new Image(GL30.GL_RGBA16F, true), beams = new Image(GL30.GL_RGBA16F, false), calmBeams = new Image(GL30.GL_RGBA16F, false);
 	/** Where clouds can be. */
-	private final Image cloudField = new Image(GL30.GL_R16F, true);
+	private final Image cloudField = new Image(GL30.GL_RG16F, true);
 	/** The solid world with sky and air: what water and glass show. */
 	private final Image scene = new Image(GL30.GL_RGBA16F, true);
 	private final Image[] history = {new Image(GL30.GL_RGBA16F, true), new Image(GL30.GL_RGBA16F, true)};
@@ -122,7 +122,7 @@ public final class LightPasses {
 
 	/** The far lights of the sky in every direction, with smaller copies of itself. */
 	private final Image heaven = new Image(GL30.GL_RGBA16F, true);
-	private static final int TILES = 16;
+	private static final int TILES = 4;
 	private int heavenKey = -1, heavenTile, stars, starLines;
 
 	private int noise, noDepth, targetFbo, atlasSampler, testSampler, plainSampler;
@@ -301,7 +301,9 @@ public final class LightPasses {
 		int hw = Math.max(1, w / 2), hh = Math.max(1, h / 2);
 		beams.ensure(hw, hh);
 		calmBeams.ensure(hw, hh);
-		clouds.ensure(hw, hh);
+		// blocks of clouds and the points of the gas in the End have sharp edges, soft clouds do not
+		if (Lighting.settings().softClouds && Lighting.SKY.dimension != 2) clouds.ensure(hw, hh);
+		else clouds.ensure(w, h);
 		rawCorners.ensure(hw, hh);
 		corners.ensure(hw, hh);
 		int levels = 0;
@@ -514,7 +516,7 @@ public final class LightPasses {
 		input(p, "Depth", 1, depth.id);
 		input(p, "Corners", 2, withCorners ? corners.id : white.id);
 		input(p, "Clouds", 3, withClouds || gas ? clouds.id : noClouds.id);
-		p.set("HalfTexel", 1f / clouds.w, 1f / clouds.h);
+		p.set("HalfTexel", 1f / corners.w, 1f / corners.h);
 		scene.output();
 		GlState.draw();
 		put(CLOUDS, GL11.GL_TEXTURE_2D, withClouds ? clouds.id : noClouds.id, 0);

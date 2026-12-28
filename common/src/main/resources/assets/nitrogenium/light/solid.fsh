@@ -49,9 +49,10 @@ void main() {
 #if defined(NITRO_CORNERS) || defined(NITRO_CLOUDS) || defined(NITRO_HEAVEN)
     lookRound(z);
 #endif
-#ifdef NITRO_HEAVEN
     vec4 mid = nfInvViewProj * vec4(0.0, 0.0, 1.0, 1.0);
-    skyAhead = normalize(mid.xyz / mid.w);
+    worldAhead = normalize(mid.xyz / mid.w);
+    worldRight = normalize(rayX);
+#ifdef NITRO_HEAVEN
     skyPoint = max(length(rayY) * nfScreen.w, 1e-5);
 #endif
     if (z > 5e5) {
@@ -71,7 +72,9 @@ void main() {
     }
 #if defined(NITRO_CLOUDS) || defined(NITRO_HEAVEN)
     if (nfMedium.x < 0.5 && textureSize(Clouds, 0).x > 1) { // a single point: no clouds here
-        vec4 cl = texelFetch(Clouds, round4[0], 0) * part4.x + texelFetch(Clouds, round4[1], 0) * part4.y
+        vec4 cl;
+        if (textureSize(Clouds, 0) == textureSize(Color, 0)) cl = texelFetch(Clouds, px, 0); // blocks of clouds are drawn sharp
+        else cl = texelFetch(Clouds, round4[0], 0) * part4.x + texelFetch(Clouds, round4[1], 0) * part4.y
                 + texelFetch(Clouds, round4[2], 0) * part4.z + texelFetch(Clouds, round4[3], 0) * part4.w;
         light = light * cl.a + cl.rgb;
     }

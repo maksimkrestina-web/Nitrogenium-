@@ -37,11 +37,16 @@ vec4 haze(vec3 rel) {
     float rise = dir.y * scale;
     float path = abs(rise * dist) < 1e-3 ? dist : (1.0 - exp(-rise * dist)) / rise;
     float left = exp(-nfRange.z * exp(-height * scale) * max(path, 0.0));
-    vec3 color = skyColor(vec3(dir.x, max(dir.y, 0.0) * 0.6 + 0.015, dir.z));
+    vec3 color = dir.y < 0.0 ? farColor(vec3(dir.x, dir.y * 0.5, dir.z)) : skyColor(vec3(dir.x, dir.y * 0.6 + 0.015, dir.z));
     // in a cave the air is not lit by the sky
     color *= mix(0.03, 1.0, sat(nfMedium.w * 1.4));
     // the edge of the loaded world melts into the sky behind it
-    float edge = nfRange.w * smoothstep(0.82, 0.985, length(rel.xz) / nfRange.x);
-    vec3 far = skyColor(dir) * mix(0.03, 1.0, sat(nfMedium.w * 1.4));
+    float edge = nfRange.w * smoothstep(0.62, 0.985, length(rel.xz) / nfRange.x);
+#ifdef NITRO_HEAVEN
+    color = deepNight(color, dir);
+    vec3 far = deepNight(farColor(dir), dir) * mix(0.03, 1.0, sat(nfMedium.w * 1.4));
+#else
+    vec3 far = farColor(dir) * mix(0.03, 1.0, sat(nfMedium.w * 1.4));
+#endif
     return vec4(mix(color * (1.0 - left), far, edge), left * (1.0 - edge));
 }

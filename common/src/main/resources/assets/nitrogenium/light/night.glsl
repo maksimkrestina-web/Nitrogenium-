@@ -8,11 +8,22 @@ uniform sampler2D nitroStars; // bright stars by place: xy in the cell, z: brigh
 /** Size of a point of the picture on the sky. Set before anything here is called. */
 float skyPoint = 0.001;
 #include "bodies.glsl"
+/** Sideways and upwards on the picture, among the stars. */
+vec3 skyRight = vec3(1.0, 0.0, 0.0), skyUp = vec3(0.0, 1.0, 0.0);
+/** How many points of the far sky lie along a quarter of its circle: as large as those of the sun and the moon. */
+const float SKY_DOTS = 128.0;
 
 /** A small way on the sphere as the picture shows it: wide pictures draw stars out towards their edges, and stars are points. */
 vec3 onGlass(vec3 off, vec3 at) {
     float c = max(dot(at, skyAhead), 0.25);
     return off / c - at * (dot(off, skyAhead) / (c * c));
+}
+
+/** How much of a square of this half size covers a point of the picture; squares smaller than that get pale. */
+float onStar(vec3 off, float half1) {
+    vec2 q = abs(vec2(dot(off, skyRight), dot(off, skyUp)));
+    q = clamp((half1 - q) / skyPoint + 0.5, 0.0, 1.0) * min(1.0, 2.0 * half1 / skyPoint);
+    return q.x * q.y;
 }
 
 // number of the style; a program made for one style knows it already
@@ -21,18 +32,6 @@ vec3 onGlass(vec3 off, vec3 at) {
 #endif
 const int NEUTRAL = 0, WARM = 1, COLD = 2, CINEMATIC = 3, VIVID = 4, NOIR = 5, NOON = 6, SUMMER = 7, NEON = 8, CODE = 9, DUNE = 10, BLOOD = 11,
           DEEP = 12, STONE = 13, OTHER = 14, FILM = 15, NIGHTCAM = 16, CUPRUM = 17;
-
-/** The picture of the far lights, read without the corners of its points. */
-vec4 heavenMap(vec3 d) {
-    // unless one looks closely they cannot be seen
-    if (skyPoint > 0.0008) return textureLod(nitroHeaven, heavenUv(d), 0.0) * nfNight.y;
-    vec2 size = vec2(textureSize(nitroHeaven, 0)), p = heavenUv(d) * size - 0.5, i = floor(p), f = p - i;
-    vec2 w0 = (1.0 - f) * (1.0 - f) * (1.0 - f) / 6.0, w1 = (4.0 - 6.0 * f * f + 3.0 * f * f * f) / 6.0;
-    vec2 w3 = f * f * f / 6.0, w2 = 1.0 - w0 - w1 - w3;
-    vec2 a = w0 + w1, b = w2 + w3, ta = (i - 0.5 + w1 / a) / size, tb = (i + 1.5 + w3 / b) / size;
-    return nfNight.y * ((textureLod(nitroHeaven, ta, 0.0) * a.x + textureLod(nitroHeaven, vec2(tb.x, ta.y), 0.0) * b.x) * a.y
-         + (textureLod(nitroHeaven, vec2(ta.x, tb.y), 0.0) * a.x + textureLod(nitroHeaven, tb, 0.0) * b.x) * b.y);
-}
 
 // ---- the sphere as six faces, so that stars can be counted by cells
 
@@ -49,6 +48,14 @@ vec3 fromFace(vec2 p, int face) {
     p = tan((p - 0.5) * (0.5 * PI));
     float s = (face & 1) == 0 ? 1.0 : -1.0;
     return normalize(face < 2 ? vec3(s, p) : face < 4 ? vec3(p.y, s, p.x) : vec3(p, s));
+}
+
+/** The far lights, drawn with points like everything else up here: a few tones, and where two meet they are mixed point by point. */
+vec3 heavenDots(vec2 p, int face, float tones) {
+    vec2 cell = floor(p * SKY_DOTS);
+    vec3 c = textureLod(nitroHeaven, heavenUv(fromFace((cell + 0.5) / SKY_DOTS, face)), 0.0).rgb;
+    float l = luma(c), h = hash13(ivec3(ivec2(cell), face)), k = sqrt(l * 9.0) * tones, tone = floor(k + h) / tones;
+    return c * (tone * tone / 9.0) / max(l, 1e-5) * nfNight.y;
 }
 
 /** Colour of a star by its heat, 0 red .. 1 blue. */
@@ -78,13 +85,11 @@ vec3 starLayer(vec3 d, vec2 p, int face, float cells, int seed, float many, floa
     vec3 r = hash33(cell);
     if (r.x > many) return vec3(0.0);
     vec3 q = hash33(cell + ivec3(7919, 104, 3));
-    vec3 star = fromFace((floor(at) + 0.18 + 0.64 * q.xy) / cells, face);
-    float size = max(0.00055, skyPoint * 0.62), far = length(onGlass(d - star, star)) / size;
-    if (far > 3.0) return vec3(0.0);
-    // the smaller a star is than a point of the picture, the paler it gets
-    float power = bright * (0.12 + pow(r.y, 5.0) * 1.6) * sq(0.0011 / max(size, 0.0011));
-    float twinkle = 1.0 + 0.28 * sin(nfCamera.w * (2.0 + 5.0 * q.z) + r.z * 40.0);
-    return starColor(r.z, style) * exp(-far * far) * power * twinkle;
+    vec3 star = fromFace((floor(at) + 0.25 + 0.5 * q.xy) / cells, face);
+    float strong = r.y * r.y * r.y, on = onStar(onGlass(d - star, star), bright * (0.0016 + 0.0016 * strong));
+    if (on <= 0.0) return vec3(0.0);
+    float twinkle = 1.0 + 0.30 * sin(nfCamera.w * (1.5 + 3.0 * q.z) + r.z * 40.0);
+    return starColor(r.z, style) * on * bright * (0.22 + 0.85 * strong) * twinkle;
 }
 
 /** Bright stars, among them those of the figures. */
@@ -106,9 +111,8 @@ vec3 brightStars(vec3 d, vec2 p, int face, float up, int style) {
         float beat = s.w * 91.0, near = 1.0 - smoothstep(0.012, 0.045, far);
         // low over the horizon the air makes them dance
         float twinkle = 1.0 + mix(0.38, 0.10, up) * sin(nfCamera.w * (5.0 + fract(beat) * 6.0) + beat * 7.0) * sin(nfCamera.w * 2.3 + beat);
-        float size = max(0.00075, skyPoint * 0.75), k = far / size;
-        float core = exp(-k * k) * 1.9 * sq(0.0012 / max(size, 0.0012));
-        float halo = 0.0000065 / (far * far + 0.0000080) * near;
+        float core = onStar(off, 0.0021 + 0.0022 * s.z) * 1.1;
+        float halo = 0.0000042 / (far * far + 0.0000120) * near;
         vec3 side = normalize(cross(star, vec3(0.0, 1.0, 0.13)));
         vec2 q = abs(vec2(dot(off, side), dot(off, cross(side, star))));
         float rays = 0.0;
@@ -125,7 +129,8 @@ vec3 brightStars(vec3 d, vec2 p, int face, float up, int style) {
             halo *= 2.2;
         } else if (style == SUMMER || style == OTHER) {
             float r = 0.0022 + 0.010 * s.z, w = max(0.0004, skyPoint * 0.5);
-            rays = (exp(-q.x / w) * exp(-q.y / r * 2.4) + exp(-q.y / w) * exp(-q.x / r * 2.4)) * 0.55;
+            q = abs(vec2(dot(off, skyRight), dot(off, skyUp)));
+            rays = (step(q.x, w) * exp(-q.y / r * 2.4) + step(q.y, w) * exp(-q.x / r * 2.4)) * 0.45;
         } else if (style == NEON) {
             float ring = 0.004 + 0.003 * s.z;
             rays = exp(-sq((far - ring) / max(0.0005, skyPoint * 0.6))) * 0.5;
@@ -280,62 +285,50 @@ vec3 satellites(vec3 dir) {
     return light;
 }
 
-/**
- * All of the night behind the clouds, as light of its own.
- *
- * @param middle where the picture looks
- */
-vec3 nightSky(vec3 dir, vec3 middle, float noise) {
+/** All of the night behind the clouds, as light of its own. */
+vec3 nightSky(vec3 dir, float noise) {
     int style = NITRO_LOOK, face;
     vec3 d = amongStars(dir);
-    skyAhead = amongStars(middle);
-    vec4 far = heavenMap(d);
-    // what is finer than the picture of the far lights: threads and grains, as many as one can see from here
-    if (luma(far.rgb) > 0.0008) {
-        vec4 n1 = textureLod(nitroNoise, d * 3.1 + 0.2, 0.0), n2 = textureLod(nitroNoise, d.yzx * 9.7 + 0.6, 0.0);
-        float fine = n1.b * 0.30 + n1.a * 0.30 + n2.g * 0.22 + n2.a * 0.18;
-        far.rgb *= mix(1.0, 0.45 + 1.1 * smoothstep(0.34, 0.70, fine), 0.38);
-    }
+    skyAhead = amongStars(worldAhead);
+    skyRight = amongStars(worldRight);
+    skyUp = cross(skyRight, skyAhead);
     vec2 p = onFace(d, face);
-    float up = smoothstep(0.0, 0.5, dir.y), glow = luma(far.rgb);
-    vec3 light = far.rgb;
+    vec3 far = heavenDots(p, face, 6.0), light = far * 0.26;
+    float up = smoothstep(0.0, 0.5, dir.y);
     if (style == NOIR) {
         light += trails(dir);
     } else {
-        float more = style == STONE ? 1.7 : style == NIGHTCAM ? 2.6 : style == NEON || style == CODE || style == NOON ? 0.55 : 1.0;
-        float crowd = sat(glow * 30.0);
-        light += starLayer(d, p, face, 46.0, 1, 0.20 * more, 0.75, style);
-        light += starLayer(d, p, face, 100.0, 2, (0.10 + 0.30 * crowd) * more, 0.42, style);
-        if (nfNight.z > 0.5) light += starLayer(d, p, face, 190.0, 3, (0.05 + 0.45 * crowd) * more, 0.22, style);
-        // through a spyglass there are always more
-        float closer = smoothstep(0.0009, 0.0004, skyPoint);
-        if (closer > 0.0) light += (starLayer(d, p, face, 370.0, 4, 0.10 + 0.5 * crowd, 0.20, style) + starLayer(d, p, face, 800.0, 5, 0.06 + 0.5 * crowd, 0.12, style)) * closer;
+        float more = style == STONE ? 1.6 : style == NIGHTCAM ? 2.2 : style == NEON || style == CODE || style == NOON ? 0.6 : 1.0;
+        float crowd = sat(luma(far) * 22.0);
+        light += starLayer(d, p, face, 30.0, 1, 0.26 * more, 1.0, style);
+        // the band of the galaxy is a crowd of small stars first of all
+        light += starLayer(d, p, face, 74.0, 2, (0.05 + 0.55 * crowd) * more, 0.66, style);
+        if (nfNight.z > 0.5) light += starLayer(d, p, face, 128.0, 3, (0.02 + 0.62 * crowd) * more, 0.46, style);
         light += brightStars(d, p, face, up, style);
-        light += farGalaxy(d, normalize(vec3(0.939, -0.218, -0.265)), style == CINEMATIC ? 0.20 : 0.085, 0.6, 0.38, vec3(1.0, 0.82, 0.60), vec3(0.52, 0.66, 1.0)) * 0.10;
-        light += farGalaxy(d, normalize(vec3(-0.196, -0.011, -0.981)), 0.055, 2.1, 0.80, vec3(1.0, 0.86, 0.70), vec3(0.60, 0.70, 1.0)) * 0.075;
-        light += farGalaxy(d, normalize(vec3(0.20, 0.72, -0.66)), 0.060, 1.2, 0.22, vec3(1.0, 0.74, 0.50), vec3(0.75, 0.70, 0.90)) * 0.08;
+        vec3 e = fromFace((floor(p * 300.0) + 0.5) / 300.0, face); // islands of stars, far away: finer points
+        light += farGalaxy(e, normalize(vec3(0.939, -0.218, -0.265)), style == CINEMATIC ? 0.20 : 0.085, 0.6, 0.38, vec3(1.0, 0.82, 0.60), vec3(0.52, 0.66, 1.0)) * 0.10;
+        if (style == WARM) light += farGalaxy(e, normalize(vec3(-0.347, -0.402, -0.847)), 0.045, 0.0, 1.0, vec3(1.0, 0.70, 0.36), vec3(1.0, 0.6, 0.3)) * 0.2;
     }
-    if (style == CUPRUM) light += starColor(0.62, style) * far.a * smoothstep(0.965, 0.992, dot(dir, middle)) * 0.042; // somebody stands there
+    if (style == CUPRUM) light += starColor(0.62, style) * textureLod(nitroHeaven, heavenUv(d), 0.0).a * nfNight.y * smoothstep(0.965, 0.992, dot(dir, worldAhead)) * 0.042; // somebody stands there
 
     // and what belongs to one style only
-    if (style == COLD) light += aurora(dir, noise) * 0.105;
+    if (style == COLD) light += aurora(amongStars1(fromFace((floor(p * 256.0) + 0.5) / 256.0, face)), noise) * 0.105;
     if (style == SUMMER) {
-        light += comet(d, vec3(-0.8475, -0.5113, -0.1461), normalize(vec3(-0.181, -0.887, -0.425) - vec3(-0.8475, -0.5113, -0.1461) * 0.669)) * 0.55;
+        light += comet(fromFace((floor(p * 256.0) + 0.5) / 256.0, face), vec3(-0.8475, -0.5113, -0.1461), normalize(vec3(-0.181, -0.887, -0.425) - vec3(-0.8475, -0.5113, -0.1461) * 0.669)) * 0.55;
         light += meteors(dir, 4.6, 3);
     } else {
         light += meteors(dir, 23.0, 1);
     }
     if (style == CODE) light += fallingCode(dir) * 0.16;
     if (style == NIGHTCAM) light += satellites(dir) * 0.9;
-    if (style == WARM) light += (farGalaxy(d, normalize(vec3(-0.347, -0.402, -0.847)), 0.045, 0.0, 1.0, vec3(1.0, 0.70, 0.36), vec3(1.0, 0.6, 0.3))) * 0.2;
     return light;
 }
 
 /** The other world of the one style that has one: its light, and in a what it hides. {@code sun}: where its light comes from. */
 vec4 bodies(vec3 dir, vec3 sun) {
-    vec4 a = ringedWorld(dir, normalize(vec3(0.42, 0.46, -0.78)), 0.125, normalize(vec3(0.34, 0.86, 0.38)), sun), b = vec4(0.0);
-    if (a.a < 1.0) b = stoneMoon(dir, normalize(vec3(0.72, 0.62, -0.55)), 0.024, sun, vec3(0.86, 1.0, 1.05), 9.0);
-    return vec4(a.rgb + b.rgb * b.a * (1.0 - a.a), a.a + b.a * (1.0 - a.a));
+    const vec3 AT = vec3(0.4207, 0.4608, -0.7814);
+    if (dot(dir, AT) < 0.6) return vec4(0.0);
+    return ringedWorld(onDots(dir, AT, 0.0095), AT, 0.125, normalize(vec3(0.34, 0.86, 0.38)), sun);
 }
 
 /** The same by night: something under the horizon still shines on them. */

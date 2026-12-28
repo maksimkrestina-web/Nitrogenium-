@@ -137,8 +137,8 @@ vec3 nebulae(vec3 d, Manner m) { return gasCloud(d, vec3(2.0, -1.0, 4.0), m.near
 vec3 night(vec3 d) {
     Manner m = manner();
     vec3 c = Style == 12 ? whirl(d, m) : galaxyBand(d, m);
-    if (Style == 4) c += nebulae(d, m) * 0.42;
-    if (Style == 8) c += nebulae(d, m) * 0.30;
+    if (Style == 4) c += nebulae(d, m) * 0.22;
+    if (Style == 8) c += nebulae(d, m) * 0.20;
     if (Style == 14) c += nebulae(d, m) * 0.20;
     if (Style == 1) { // the band glows into the whole sky, as dust does in the light of a near star
         float lat = asin(clamp(dot(d, Pole), -1.0, 1.0));

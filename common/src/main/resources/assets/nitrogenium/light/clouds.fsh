@@ -10,7 +10,62 @@ out vec4 result;         // rgb light of the clouds, a light that gets through
 #ifndef NITRO_CLOUD_STEPS
 #define NITRO_CLOUD_STEPS 28
 #endif
+#ifndef NITRO_CLOUD_WALK
+#define NITRO_CLOUD_WALK 72
+#endif
 
+#ifndef NITRO_SOFT_CLOUDS
+// Every ray walks from block to block of the sky. What it meets is a body with faces, not a picture: one can fly round it.
+void main() {
+    vec3 at = unproject(uv, 1.0), dir = normalize(at);
+    float lo = nfClouds.y - nfCamera.y, hi = lo + CLOUD_TALL;
+    if (abs(dir.y) < 1e-4) dir.y = 1e-4;
+    float a = lo / dir.y, b = hi / dir.y, from = max(min(a, b), 0.0), to = max(a, b);
+    vec3 ahead = normalize(unproject(vec2(0.5), 1.0));
+    to = min(min(to, CLOUD_REACH), texture(Depth, uv).r / max(dot(dir, ahead), 0.05));
+    result = vec4(0.0, 0.0, 0.0, 1.0);
+    if (to <= from) return;
+    vec2 eye = nfCamera.xz + cloudDrift(), go = dir.xz, inv = 1.0 / mix(go, vec2(1e-5), lessThan(abs(go), vec2(1e-5)));
+    float t = from, hit = -1.0, way = 0.0, tall = 0.0, cell = 0.0;
+    vec3 n = vec3(0.0, dir.y > 0.0 ? -1.0 : 1.0, 0.0), face = n;
+    for (int i = 0; i < NITRO_CLOUD_WALK; i++) {
+        cell = CLOUD_CELL * (t < 700.0 ? 1.0 : t < 1500.0 ? 2.0 : 4.0); // far away blocks go together
+        vec2 p = (eye + go * (t + 0.01)) / cell, i0 = floor(p), wall = (mix(i0, i0 + 1.0, greaterThan(go, vec2(0.0))) * cell - eye) * inv;
+        float next = min(max(min(wall.x, wall.y), t + 0.02), to), h = cloudBlock((i0 + 0.5) * cell, cell);
+        if (h > 0.0) {
+            // the part of the way that lies between the bottom and the top of this one
+            float c = lo / dir.y, d = (lo + h) / dir.y, in0 = max(min(c, d), t), out0 = min(max(c, d), next);
+            if (out0 > in0) {
+                if (hit < 0.0) {
+                    hit = in0;
+                    tall = h;
+                    if (in0 <= t && t > from) n = face;
+                }
+                way += out0 - max(in0, 5.0);
+                if (way > 34.0) break;
+            }
+        }
+        if (next >= to) break;
+        face = wall.x < wall.y ? vec3(-sign(go.x), 0.0, 0.0) : vec3(0.0, 0.0, -sign(go.y));
+        t = next;
+    }
+    if (hit < 0.0 || way <= 0.0) return;
+    vec3 p = vec3(eye.x, nfCamera.y, eye.y) + dir * hit;
+    float h = clamp(p.y - nfClouds.y, 0.0, tall), open = 1.0;
+    // blocks nearer to the sun stand in the way of its light
+    for (int i = 0; i < 2; i++) {
+        vec3 q = p + n * 0.5 + nfLight.xyz * (i == 0 ? 9.0 : 22.0);
+        open -= smoothstep(-2.0, 5.0, cloudBlock(q.xz, CLOUD_CELL) - (q.y - nfClouds.y)) * (i == 0 ? 0.45 : 0.30);
+    }
+    vec3 light = cloudFace(n, h, tall, open, dir);
+    // under a closed cover all of it is one grey, as bright as the air before it
+    light = mix(light, skyColor(vec3(dir.x, abs(dir.y) * 0.4 + 0.05, dir.z)) * 0.92, 0.75 * nfState.z);
+    // corners are thin
+    float cover = 1.0 - exp(-way * 0.28), fade = exp(-hit / 1900.0), gone = 1.0 - smoothstep(0.42, 0.96, hit / CLOUD_REACH);
+    cover *= gone;
+    result = vec4(mix(skyColor(dir), light, fade) * cover, 1.0 - cover);
+}
+#else
 void main() {
     vec3 at = unproject(uv, 1.0), dir = normalize(at);
     float lo = nfClouds.y - nfCamera.y, hi = lo + nfClouds.z;
@@ -69,3 +124,4 @@ void main() {
     }
     result = vec4(light, through);
 }
+#endif

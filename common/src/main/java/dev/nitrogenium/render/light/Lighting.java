@@ -39,7 +39,7 @@ import org.lwjgl.opengl.GL30;
  */
 public final class Lighting {
 	private static final LightPasses PASSES = new LightPasses();
-	private static final SkyState SKY = new SkyState();
+	static final SkyState SKY = new SkyState();
 	private static final Matrix4f IDENTITY = new Matrix4f();
 	private static final float[] SUN_POWER = {1.0f, 0.985f, 0.95f}, MOON_POWER = {0.50f, 0.68f, 1.0f};
 
@@ -377,9 +377,9 @@ public final class Lighting {
 				SunShadows.release();
 			}
 			if (s.heaven() && (SKY.dimension == 0 || SKY.dimension == 2)) {
-				boolean whole1 = PASSES.heaven(SKY.dimension == 2 ? 0 : look(s).ordinal(), SKY.dimension == 2, 2048);
+				boolean whole1 = PASSES.heaven(SKY.dimension == 2 ? 0 : look(s).ordinal(), SKY.dimension == 2, 512);
 				// a fast device finishes it sooner
-				if (!whole1 && dt < 0.022f) whole1 = PASSES.heaven(SKY.dimension == 2 ? 0 : look(s).ordinal(), SKY.dimension == 2, 2048);
+				if (!whole1 && dt < 0.022f) whole1 = PASSES.heaven(SKY.dimension == 2 ? 0 : look(s).ordinal(), SKY.dimension == 2, 512);
 				farLights = whole1 ? Math.min(1f, farLights + dt * 0.8f) : 0f;
 			}
 			PASSES.share();

@@ -79,7 +79,7 @@ vec3 mirrorSky(vec3 dir, float sky) {
     vec3 c = skyColor(dir);
 #ifdef NITRO_HEAVEN
     float night = nightShare();
-    if (night > 0.0) c = deepNight(c, dir) + heavenGlow(dir, 300.0) * night * smoothstep(-0.02, 0.22, dir.y);
+    if (night > 0.0) c = deepNight(c, dir) + heavenGlow(dir, 300.0) * 0.5 * night * smoothstep(-0.02, 0.22, dir.y);
 #endif
     vec4 cl = cloudSketch(dir);
     c = c * (1.0 - cl.a) + cl.rgb;

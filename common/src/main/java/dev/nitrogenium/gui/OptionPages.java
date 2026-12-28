@@ -255,6 +255,7 @@ public final class OptionPages {
 				new SectionOption("shader_sky", true),
 				tg("shader_heaven", () -> sh().heaven(), v -> sh().heaven = v),
 				tg("shader_clouds", () -> sh().clouds, v -> sh().clouds = v),
+				tg("shader_cloud_blocks", () -> !sh().softClouds, v -> sh().softClouds = !v),
 				sl("shader_cloud_cover", 0, 1, 0.02, OptionPages::percent, () -> sh().cloudCover, v -> sh().cloudCover = v),
 				sl("shader_cloud_height", 160, 400, 8, v -> Component.literal("Y " + (int) Math.round(v)), () -> sh().cloudHeight, v -> sh().cloudHeight = v),
 				sl("shader_haze", 0, 3, 0.1, OptionPages::percent, () -> sh().haze, v -> sh().haze = v),

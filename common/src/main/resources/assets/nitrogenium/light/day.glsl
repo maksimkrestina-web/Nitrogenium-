@@ -1,4 +1,4 @@
-// The sky while the sun is there, and the dusk: thin high clouds, and what each style has of its own.
+// The sky while the sun is there, and the dusk: and what each style has of its own.
 #ifndef NITRO_CLOUD_NOISE
 #define NITRO_CLOUD_NOISE
 uniform sampler3D nitroNoise;
@@ -14,22 +14,6 @@ struct Seen {
     vec3 beam;     // colour of the sun, of brightness 1
     float power;   // brightness of the sky over the sun: what the lights here are measured by
 };
-
-/** Threads of ice far above the clouds. {@code form}: how long they are, how many, how torn. */
-float threads(vec3 dir, float way, vec3 form) {
-    float s = sin(way), c = cos(way);
-    vec2 p = dir.xz / (max(dir.y, 0.0) + 0.16);
-    p = vec2(p.x * c + p.y * s, p.y * c - p.x * s) + vec2(nfCamera.w * 0.0011, 3.0);
-    vec4 wide = textureLod(nitroNoise, vec3(p * vec2(0.045, 0.075), 0.13), 0.0);
-    float where = smoothstep(0.76 - 0.17 * form.y, 0.93 - 0.17 * form.y, wide.r);
-    if (where <= 0.0) return 0.0;
-    // each patch is combed by the wind; the threads bend where it turns, and it tears them
-    p.y += (wide.g - 0.5) * 1.1 + (wide.b - 0.5) * 0.35;
-    vec4 comb = textureLod(nitroNoise, vec3(p.x * 0.10 / form.x, p.y * 0.44, 0.71), 0.0), tuft = textureLod(nitroNoise, vec3(p.x * 0.30 / sqrt(form.x), p.y * 0.62, 0.29), 0.0);
-    float fine = comb.g * 0.42 + comb.b * 0.33 + comb.a * 0.25, d = smoothstep(0.30, 0.72, fine * 0.72 + tuft.g * 0.28 + (where - 0.6) * 0.30);
-    d *= mix(1.0, smoothstep(0.24, 0.60, tuft.b * 0.6 + tuft.a * 0.4), form.z);
-    return where * d * smoothstep(0.02, 0.20, dir.y);
-}
 
 /** Rays that open like a fan from the sun, broken by clouds nobody sees. {@code n}: how many. */
 float fan(Seen s, float n, float speed) {
@@ -131,7 +115,7 @@ Seen seenFrom(vec3 dir) {
 
 /** The disc of the sun, 0..1; p: place in its square, -1..1. */
 float sunDisc(vec2 p, Seen s, int style) {
-    float m = max(abs(p.x), abs(p.y)), l = length(p), w = max(fwidth(m), 0.02);
+    float m = max(abs(p.x), abs(p.y)), l = length(p), w = clamp(skyPoint * 12.0, 0.02, 0.15);
     if (style == NEON) return smoothstep(1.0 + w, 1.0 - w, m) * smoothstep(0.35, 0.10, s.dusk); // at dusk it has another one
     if (style == NOON) return smoothstep(1.3 + w, 1.3 - w, l);
     if (style == CODE) { // points of a screen
@@ -159,33 +143,7 @@ vec3 daySky(vec3 c, vec3 dir, float noise) {
     float t = nfCamera.w, dusk = s.dusk, day = 1.0 - dusk, high = smoothstep(-0.06, 0.02, sun.y), near = exp(-s.r * 2.2);
     vec3 was = c, warm = over / max(s.power, 1e-4);
 
-    // ---- threads of ice: white by day, at dusk they are the last to be lit, from below
-    vec3 form = vec3(2.2, 0.50, 0.55); // length, how many, how torn
-    float way = 0.6, much = 1.0;
-    vec3 lit = mix(warm, vec3(1.0, 0.42, 0.42), 0.45), away = vec3(0.92, 0.50, 0.68);
-    if (style == WARM) { form = vec3(3.0, 0.55, 0.40); lit = vec3(1.0, 0.62, 0.22); away = vec3(1.0, 0.62, 0.42); }
-    if (style == COLD) { form = vec3(1.6, 0.62, 0.65); lit = vec3(1.0, 0.70, 0.72); away = vec3(0.62, 0.72, 1.0); }
-    if (style == CINEMATIC) { form = vec3(6.0, 0.62, 0.25); lit = vec3(1.0, 0.44, 0.14); away = vec3(0.30, 0.66, 0.72); }
-    if (style == VIVID) { form = vec3(1.8, 0.72, 0.35); lit = vec3(1.0, 0.36, 0.30); away = vec3(0.80, 0.32, 0.95); }
-    if (style == NOIR) { form = vec3(5.0, 0.78, 0.75); much = 1.5; }
-    if (style == NOON) much = 0.0;
-    if (style == SUMMER) { form = vec3(2.8, 0.66, 0.60); lit = vec3(1.0, 0.50, 0.44); away = vec3(0.92, 0.46, 0.82); }
-    if (style == NEON) { form = vec3(4.0, 0.60, 0.20); lit = vec3(1.0, 0.36, 0.42); away = vec3(0.36, 0.40, 1.0); }
-    if (style == CODE) much = 0.25;
-    if (style == DUNE) { form = vec3(7.0, 0.80, 0.30); lit = vec3(0.50, 0.72, 1.0); away = vec3(0.90, 0.52, 0.30); much = 0.7; }
-    if (style == BLOOD) { form = vec3(2.4, 0.66, 0.80); lit = vec3(1.0, 0.13, 0.05); away = vec3(0.55, 0.05, 0.12); }
-    if (style == DEEP) much = 0.35;
-    if (style == STONE) { form = vec3(1.3, 0.80, 0.85); lit = vec3(1.0, 0.78, 0.36); away = vec3(0.52, 0.86, 0.72); much = 1.3; way = 1.9; }
-    if (style == OTHER) { form = vec3(3.4, 0.62, 0.50); lit = vec3(1.0, 0.58, 0.50); away = vec3(0.74, 0.62, 1.0); }
-    if (style == CUPRUM) { form = vec3(5.0, 0.60, 0.45); lit = vec3(1.0, 0.50, 0.20); away = vec3(0.24, 0.80, 0.66); }
-    float ice = much > 0.0 ? threads(dir, way, form) * much : 0.0;
-    if (ice > 0.0) {
-        float side = 0.5 + 0.5 * dot(normalize(dir.xz + 1e-5), normalize(sun.xz + 1e-5));
-        vec3 white = directLight() * nfSun.w * (0.075 + 0.14 * pow(max(s.c, 0.0), 10.0)) + mix(vec3(luma(was)), was, 0.35) * 1.45;
-        vec3 fire = mix(away, lit, side * side) * (s.power * (0.10 + 1.25 * pow(side, 3.0) * exp(-s.up * 2.0)) + luma(was) * 0.95) * mix(0.55, 1.0, high);
-        c = mix(c, mix(white, fire, dusk), sat(ice) * mix(0.70, 0.90, dusk));
-        if (ice > 1.0) c *= 1.0 + 0.3 * (ice - 1.0);
-    }
+    vec3 lit = style == SUMMER ? vec3(1.0, 0.50, 0.44) : mix(warm, vec3(1.0, 0.42, 0.42), 0.45);
 
     // ---- what belongs to one style only
     if (style == NEUTRAL) {
@@ -209,15 +167,13 @@ vec3 daySky(vec3 c, vec3 dir, float noise) {
         c += mix(vec3(0.24, 0.62, 1.0), s.beam, 0.25 * day) * line * exp(-q.x * mix(3.6, 1.7, dusk)) * s.power * mix(0.9, 2.0, dusk) * high * step(0.0, s.c);
         c += s.beam * s.power * exp(-sq((s.r - 0.30) / 0.035)) * 0.07 * day;
         c *= mix(1.0, mix(0.72, 1.0, exp(-s.up * 2.0)), dusk);
-    } else if (style == VIVID) { // a double rainbow opposite the sun; mother-of-pearl round it
+    } else if (style == VIVID) { // a double rainbow opposite the sun
         float o = PI - s.r, bow = (0.742 - o) / 0.042 , two = (o - 0.880) / 0.060;
         vec3 arc = spectrum(sat(bow)) * step(0.0, bow) * step(bow, 1.0) + spectrum(sat(two)) * step(0.0, two) * step(two, 1.0) * 0.38;
         c *= 1.0 - 0.16 * smoothstep(0.75, 0.80, o) * smoothstep(0.89, 0.86, o) * high;
         c += arc * luma(was) * 1.15 * high + luma(was) * 0.10 * smoothstep(0.73, 0.40, o) * high;
-        vec3 pearl = 0.5 + 0.5 * cos(6.2832 * (vec3(0.0, 0.33, 0.67) + s.r * 5.5 + ice * 1.7 + textureLod(nitroNoise, dir * 0.55, 0.0).r * 1.8));
-        c = mix(c, c * (0.58 + 0.92 * pearl), sat(ice * 1.8) * exp(-s.r * mix(1.8, 1.1, dusk)) * 0.62);
     } else if (style == NOIR) { // a red filter: black sky, hard light through a blind
-        c *= mix(mix(0.22, 1.0, exp(-s.up * 4.5)), 1.0, sat(ice) * 0.85);
+        c *= mix(0.22, 1.0, exp(-s.up * 4.5));
         c += s.power * fan(s, 4.2, 0.004) * exp(-s.r * 1.5) * mix(0.55, 1.15, dusk) * high;
         float slats = smoothstep(0.30, 0.42, abs(fract(s.p.y * 15.0 - 0.1) - 0.5) + 0.02);
         c *= 1.0 - 0.62 * slats * dusk * exp(-s.r * 1.1) * high;
@@ -336,7 +292,7 @@ vec3 daySky(vec3 c, vec3 dir, float noise) {
     }
     if (style == OTHER) { // pale behind the air, but there
         vec4 far = bodies(dir, sun);
-        c = mix(c, was * 0.62 + far.rgb * mix(vec3(1.0), vec3(1.0, 0.72, 0.70), dusk) * s.power * mix(0.60, 0.95, dusk), far.a * mix(0.60, 0.85, dusk) * smoothstep(0.0, 0.10, dir.y));
+        c += (far.rgb * mix(vec3(1.0), vec3(1.0, 0.72, 0.70), dusk) * s.power * mix(0.50, 0.85, dusk) - c * far.a * mix(0.12, 0.45, dusk)) * smoothstep(0.0, 0.10, dir.y);
     }
     return mix(was, max(c, 0.0), there);
 }

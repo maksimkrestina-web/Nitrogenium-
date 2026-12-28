@@ -49,7 +49,7 @@ vec4 holeSeen(inout vec3 dir, vec3 heart, float noise) {
     float turn = 1.5 * dot(h, h), left = 1.0, high = dot(p, pole);
     vec3 light = vec3(0.0);
     bool gone = false;
-    int steps = nfNight.z > 0.5 ? 72 : 44;
+    int steps = nfNight.z > 0.5 ? 56 : 40;
     for (int i = 0; i < steps; i++) {
         float r2 = dot(p, p), r = sqrt(r2);
         if (r < 1.02) {
@@ -57,7 +57,7 @@ vec4 holeSeen(inout vec3 dir, vec3 heart, float noise) {
             break;
         }
         if (r > HOLE_REACH + 0.2) break;
-        float dt = r * (nfNight.z > 0.5 ? 0.11 : 0.17) * mix(0.55, 1.0, sat((r - 1.5) * 0.4));
+        float dt = r * (nfNight.z > 0.5 ? 0.14 : 0.19) * mix(0.55, 1.0, sat((r - 1.5) * 0.4));
         v -= p * (turn / (r2 * r2 * r)) * dt;
         vec3 q = p + v * dt;
         float now = dot(q, pole);
@@ -81,17 +81,30 @@ vec4 holeSeen(inout vec3 dir, vec3 heart, float noise) {
     return vec4(light, gone ? 0.0 : left);
 }
 
+/** The sky of the End as one knows it: dark points of stone and mist, and clouds of colour far behind them. */
+vec3 endDots(vec2 p, int face) {
+    vec2 cell = floor(p * 96.0);
+    float h = hash13(ivec3(ivec2(cell), face + 40)), wide = noiseSlope(cell * 0.13 + float(face) * 17.0).x;
+    float tone = floor((0.55 * h + 0.75 * wide) * 5.0) / 5.0;
+    return mix(vec3(0.0024, 0.0016, 0.0048), vec3(0.0078, 0.0050, 0.0130), tone) * (0.45 + 0.75 * tone);
+}
+
 /** All of the sky of the End. */
 vec3 endSky(vec3 dir, float noise) {
-    vec3 heart = nfLight.xyz, from = dir;
-    vec4 hole = holeSeen(from, heart, noise);
+    vec3 heart = nfLight.xyz;
+    skyAhead = worldAhead;
+    skyRight = worldRight;
+    skyUp = cross(skyRight, skyAhead);
+    vec4 dots = voidDots(dir, heart, worldAhead);
+    vec3 from = dots.xyz, seen = from;
+    vec4 hole = dots.w > 0.5 ? holeSeen(from, heart, noise) : vec4(0.0, 0.0, 0.0, 1.0);
     vec3 light = vec3(0.0);
     if (hole.a > 0.0) {
-        light = heavenMap(from).rgb;
+        from = normalize(dir + (from - seen)); // the same bend for what lies behind
         int face;
         vec2 p = onFace(from, face);
-        float veil = exp(-luma(light) * 9.0);
-        light += (starLayer(from, p, face, 46.0, 8, 0.16, 0.60, NEUTRAL) + starLayer(from, p, face, 110.0, 9, 0.22, 0.34, COLD)) * vec3(0.92, 0.84, 1.0) * veil;
+        light = endDots(p, face) + heavenDots(p, face, 5.0) * 0.55;
+        light += (starLayer(from, p, face, 26.0, 8, 0.20, 0.9, NEUTRAL) + starLayer(from, p, face, 70.0, 9, 0.16, 0.55, COLD)) * vec3(0.92, 0.84, 1.0) * 0.8;
         light *= hole.a;
     }
     float r = acos(clamp(dot(dir, heart), -1.0, 1.0));
