@@ -1,0 +1,58 @@
+commit: 9fb3571e8c036a2fb8c2bd31e322c1a81b2dcdff
+[Light] continuity for 1.21.10: continuity-3.0.1-beta.2%2B1.21.10.jar
+83:[17:02:20] [main/INFO] (Nitrogenium) [Nitrogenium] Environment: launcher=Desktop, android=false, arch=amd64, cores=4 (big 4), soc=Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, heap=3996 MB, ram=15982 MB, renderer hint=OpenGL
+84:[17:02:20] [main/INFO] (Nitrogenium) [Nitrogenium] Worker threads: at most 3 of 4 cores (4 performance cores)
+90:[17:02:29] [Nitrogenium-Thermal/INFO] (Nitrogenium) [Nitrogenium] Temperature sensors: 0 readable
+91:[17:02:29] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Initialized
+95:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+145:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.10/build/classes/java/gametest:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.10/build/resources/gametest:/home/runner/.gradle/caches/fabric-loom/1.21.10/loom.mappings.1_21_10.layered+hash.2198-v2/mappings.jar:/home/runner/.gradle/
+160:[17:02:32] [Download-2/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+162:[17:02:32] [Render thread/INFO] (Nitrogenium) [Nitrogenium] GL: renderer='llvmpipe (LLVM 20.1.2, 256 bits)', vendor='Mesa', version='4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5' -> backend=OpenGL, gpu=Unknown, workarounds: desktop OpenGL
+163:[17:02:33] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Garbage collector: G1 Young Generation, G1 Concurrent GC (beside the game), G1 Old Generation; heap up to 3996 MB; arguments: -XX:StartFlightRecording=filename=nitrogenium.jfr,settings=profile,dumponexit=true
+167:[17:02:33] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 621.2 ms (usually 0.0): tick 16.8, world 0.0 (chunks 0.0, drawing them 0.0), swap 3.1, garbage collector 0.0, the rest 601.3
+185:java.lang.IllegalStateException: Failed to open OpenAL device
+223:[17:02:36] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 606.1 ms (usually 20.1): tick 4.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 4.5, garbage collector 21.0, the rest 576.6
+224:[17:02:36] [IO-Worker-1/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+225:[17:02:37] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 93.5 ms (usually 18.9): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.9, garbage collector 0.0, the rest 91.6
+229:[17:02:40] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 137.6 ms (usually 20.4): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.6, garbage collector 0.0, the rest 135.9
+238:[17:02:47] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 396.8 ms (usually 39.2): tick 1.6, world 0.0 (chunks 0.0, drawing them 0.0), swap 3.2, garbage collector 0.0, the rest 392.0
+243:[17:02:48] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 244.5 ms (usually 85.6): tick 1.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 3.1, garbage collector 0.0, the rest 240.4
+255:[17:02:49] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 355.0 ms (usually 112.7): tick 0.8, world 0.0 (chunks 0.0, drawing them 0.0), swap 5.6, garbage collector 30.0, the rest 318.7
+323:[17:02:57] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 755.1 ms (usually 219.5): tick 23.2, world 326.2 (chunks 0.6, drawing them 0.2), swap 1.6, garbage collector 0.0, the rest 404.2
+376:[17:03:11] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 131.4 ms (usually 47.0): tick 2.1, world 8.9 (chunks 0.0, drawing them 5.0), swap 12.2, garbage collector 0.0, the rest 108.2
+378:[17:03:15] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] own mesher possible: true
+379:[17:03:15] [Render thread/INFO] (Minecraft) [STDOUT]: [Light] packs: [continuity, continuity:default, continuity:glass_pane_culling_fix, fabric, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-convention
+380:[17:03:15] [Render thread/INFO] (Minecraft) [STDOUT]: [Light] now [vanilla, fabric, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-data-attachment
+382:[17:03:15] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 153.0 ms (usually 49.5): tick 2.5, world 18.8 (chunks 0.6, drawing them 15.7), swap 12.1, garbage collector 0.0, the rest 119.5
+390:[17:03:19] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 93.7 ms (usually 36.5): tick 0.2, world 10.1 (chunks 0.0, drawing them 9.0), swap 43.0, garbage collector 33.0, the rest 7.5
+408:java.lang.IllegalStateException: Failed to open OpenAL device
+446:[17:03:22] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 65.0 ms (usually 24.8): tick 2.5, world 24.6 (chunks 0.0, drawing them 14.3), swap 9.9, garbage collector 0.0, the rest 27.9
+448:[17:03:43] [Render thread/INFO] (Minecraft) [STDOUT]: [Light] packs off: 0 of 29671 states are left to the game, 0 blocks: []
+449:[17:03:43] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 287.3 ms (usually 34.2): tick 1.2, world 5.6 (chunks 0.1, drawing them 0.1), swap 5.5, garbage collector 0.0, the rest 275.0
+450:[17:03:53] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] packs off: all chunks again in 1.59 1.55 1.58 1.55 s; C: 146/4734 D: 8, 61k quads, 7+330 calls, 49/63 MB, +1
+451:[17:03:53] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 135.5 ms (usually 33.9): tick 1.3, world 25.1 (chunks 0.1, drawing them 23.5), swap 3.8, garbage collector 0.0, the rest 105.5
+452:[17:03:53] [Render thread/INFO] (Minecraft) [STDOUT]: [Light] packs: [continuity, continuity:default, continuity:glass_pane_culling_fix, fabric, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-convention
+453:[17:03:53] [Render thread/INFO] (Minecraft) [STDOUT]: [Light] now [vanilla, fabric, continuity, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-view-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v1, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-dat
+479:java.lang.IllegalStateException: Failed to open OpenAL device
+517:[17:03:56] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 234.3 ms (usually 67.4): tick 0.1, world 26.9 (chunks 0.0, drawing them 23.7), swap 3.7, garbage collector 0.0, the rest 203.6
+518:[17:04:21] [Render thread/INFO] (Minecraft) [STDOUT]: [Light] packs on: 0 of 29671 states are left to the game, 0 blocks: []
+519:[17:04:21] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 103.3 ms (usually 33.4): tick 1.1, world 3.5 (chunks 0.2, drawing them 0.0), swap 6.2, garbage collector 0.0, the rest 92.6
+520:[17:04:31] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] packs on: all chunks again in 1.57 1.60 1.61 1.57 s; C: 146/4734 D: 8, 61k quads, 7+330 calls, 49/63 MB, +0
+521:[17:04:34] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 113.1 ms (usually 33.4): tick 1.2, world 24.6 (chunks 0.0, drawing them 23.4), swap 3.8, garbage collector 0.0, the rest 83.4
+525:[17:04:52] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 344.1 ms (usually 92.9): tick 1.3, world 126.3 (chunks 0.0, drawing them 122.9), swap 3.6, garbage collector 0.0, the rest 212.9
+535:[17:05:06] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 351.1 ms (usually 93.0): tick 2.4, world 136.8 (chunks 0.0, drawing them 0.0), swap 3.3, garbage collector 0.0, the rest 208.6
+538:[17:05:11] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 124.3 ms (usually 38.4): tick 1.4, world 38.7 (chunks 0.0, drawing them 0.0), swap 3.3, garbage collector 0.0, the rest 80.9
+539:[17:05:19] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 119.9 ms (usually 33.5): tick 1.0, world 28.2 (chunks 0.0, drawing them 26.9), swap 4.2, garbage collector 0.0, the rest 86.6
+540:[17:05:20] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders on
+541:[17:05:26] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 297.2 ms (usually 37.6): tick 1.0, world 189.2 (chunks 0.0, drawing them 0.0), swap 3.1, garbage collector 0.0, the rest 103.8
+542:[17:05:29] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 407.5 ms (usually 50.6): tick 1.4, world 299.7 (chunks 0.3, drawing them 19.2), swap 3.2, garbage collector 0.0, the rest 103.2
+543:[17:05:33] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 336.7 ms (usually 68.4): tick 0.9, world 222.5 (chunks 3.3, drawing them 43.1), swap 3.2, garbage collector 0.0, the rest 110.1
+544:[17:05:35] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 343.2 ms (usually 81.8): tick 1.3, world 230.7 (chunks 4.1, drawing them 45.6), swap 3.3, garbage collector 0.0, the rest 107.9
+545:[17:05:37] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 433.3 ms (usually 124.2): tick 1.0, world 320.9 (chunks 2.5, drawing them 99.0), swap 0.9, garbage collector 0.0, the rest 110.5
+546:[17:05:38] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 631.1 ms (usually 151.9): tick 1.4, world 522.0 (chunks 1.1, drawing them 70.6), swap 3.3, garbage collector 0.0, the rest 104.4
+547:[17:05:47] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 577.9 ms (usually 221.4): tick 1.0, world 465.5 (chunks 0.4, drawing them 42.4), swap 3.1, garbage collector 0.0, the rest 108.3
+551:[17:07:01] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders off
+554:[17:08:17] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 538.1 ms (usually 192.4): tick 1.0, world 305.8 (chunks 0.0, drawing them 303.3), swap 4.0, garbage collector 0.0, the rest 227.4
+574:BUILD SUCCESSFUL in 6m 21s
+BUILD SUCCESSFUL in 1m 26s
+10 actionable tasks: 10 executed
