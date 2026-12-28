@@ -1,0 +1,816 @@
+== allocation by thread (MB, sampled weight)
+    2797.8  main
+    2448.8  Worker-Main
+     249.1  Server thread
+     122.6  Datafixer Bootstrap
+      69.9  Nitrogenium far
+      67.2  Netty Local IO
+      39.7  IO-Worker
+      14.3  Test thread
+
+== allocation sites: main
+    227.9 MB  jdk/internal/classfile/impl/EntryMap.<init>  <-  jdk/internal/classfile/impl/SplitConstantPool.map
+    143.4 MB  net/minecraft/world/phys/shapes/IndirectMerger.<init>  <-  net/minecraft/world/phys/shapes/Shapes.createIndexMerger
+    109.2 MB  java/util/Arrays.copyOf  <-  java/lang/AbstractStringBuilder.ensureCapacityNewCoder
+     93.4 MB  net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.getRawClassByteArray  <-  net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.getPreMixinClassByteArray
+     90.5 MB  java/lang/StringUTF16.compress  <-  java/lang/String.<init>
+     68.3 MB  org/objectweb/asm/SymbolTable.addConstantUtf8  <-  org/objectweb/asm/SymbolTable.<init>
+     66.8 MB  java/util/Arrays.copyOf  <-  java/io/ByteArrayOutputStream.toByteArray
+     60.6 MB  java/util/Arrays.copyOfRange  <-  java/lang/String.<init>
+     56.7 MB  java/io/ByteArrayOutputStream.<init>  <-  net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.getRawClassByteArray
+     52.1 MB  org/objectweb/asm/ByteVector.<init>  <-  org/objectweb/asm/SymbolTable.<init>
+     51.1 MB  jdk/internal/misc/Unsafe.allocateUninitializedArray  <-  java/lang/StringConcatHelper.newArray
+     47.3 MB  jdk/internal/classfile/impl/SplitConstantPool.<init>  <-  java/lang/classfile/constantpool/ConstantPoolBuilder.of
+     38.8 MB  org/objectweb/asm/ClassReader.readUtf  <-  org/objectweb/asm/ClassReader.readUTF8
+     33.6 MB  org/objectweb/asm/SymbolTable.addConstantMemberReference  <-  org/objectweb/asm/SymbolTable.<init>
+     33.0 MB  java/util/zip/InflaterInputStream.<init>  <-  java/util/zip/ZipFile$ZipFileInflaterInputStream.<init>
+     33.0 MB  java/lang/invoke/DirectMethodHandle.allocateInstance  <-  net/minecraft/world/phys/shapes/Shapes.lambda$joinIsNotEmpty$0
+     32.9 MB  org/objectweb/asm/SymbolTable.<init>  <-  org/objectweb/asm/ClassWriter.<init>
+     32.0 MB  jdk/internal/misc/Unsafe.allocateInstance  <-  java/lang/invoke/DirectMethodHandle.allocateInstance
+     30.7 MB  it/unimi/dsi/fastutil/doubles/DoubleArrayList.wrap  <-  net/minecraft/world/phys/shapes/Shapes.create
+     29.4 MB  java/util/Arrays.copyOfRange  <-  java/lang/StringLatin1.newString
+     28.7 MB  java/lang/invoke/DirectMethodHandle.allocateInstance  <-  net/minecraft/world/phys/shapes/BitSetDiscreteVoxelShape.lambda$join$1
+     26.8 MB  java/util/ArrayList.grow  <-  java/util/ArrayList.add
+     26.7 MB  net/minecraft/world/phys/shapes/CubeVoxelShape.getCoords  <-  net/minecraft/world/phys/shapes/VoxelShape.get
+     26.7 MB  java/util/concurrent/ConcurrentHashMap.initTable  <-  java/util/concurrent/ConcurrentHashMap.putVal
+     26.0 MB  java/lang/invoke/DirectMethodHandle.allocateInstance  <-  net/minecraft/world/phys/shapes/Shapes.lambda$joinIsNotEmpty$1
+-- types: main
+    806.5 MB  [B
+    413.0 MB  [I
+    164.0 MB  org/objectweb/asm/SymbolTable$Entry
+    114.6 MB  java/lang/String
+     82.9 MB  [Ljava/lang/Object;
+     51.3 MB  [D
+     46.8 MB  [Ljava/lang/classfile/constantpool/PoolEntry;
+     40.7 MB  net/minecraft/world/phys/shapes/CubePointRange
+     37.0 MB  net.minecraft.world.phys.shapes.Shapes$$Lambda/0x00000000517df3e0
+     36.1 MB  [C
+     33.5 MB  it/unimi/dsi/fastutil/doubles/DoubleArrayList
+     33.5 MB  net/minecraft/world/phys/shapes/IndirectMerger
+
+== allocation sites: Worker-Main
+    347.2 MB  java/io/BufferedReader.<init>  <-  net/minecraft/server/packs/resources/Resource.openAsReader
+    178.2 MB  java/nio/HeapByteBuffer.<init>  <-  java/nio/ByteBuffer.allocate
+     69.0 MB  jdk/internal/misc/Unsafe.allocateUninitializedArray  <-  java/lang/StringConcatHelper.newArray
+     64.6 MB  java/util/Arrays.copyOfRange  <-  java/lang/StringLatin1.newString
+     61.4 MB  jdk/internal/misc/Unsafe.allocateInstance  <-  java/lang/invoke/DirectMethodHandle.allocateInstance
+     57.9 MB  com/google/gson/stream/JsonReader.<init>  <-  net/minecraft/util/StrictJsonParser.parse
+     57.3 MB  java/nio/channels/Channels$ReadableByteChannelImpl.read  <-  com/mojang/blaze3d/platform/TextureUtil.readResource
+     52.2 MB  com/google/gson/stream/JsonReader.<init>  <-  com/google/gson/internal/bind/JsonTreeReader.<init>
+     48.1 MB  net/minecraft/world/level/biome/CachedChunkBiomeResolver.<init>  <-  net/minecraft/world/level/chunk/ChunkGenerator.lambda$createBiomes$0
+     41.8 MB  net/minecraft/tags/TagLoader.load  <-  net/minecraft/server/ServerFunctionLibrary.lambda$reload$0
+     37.8 MB  net/minecraft/world/level/biome/Climate$Parameter.span  <-  net/minecraft/world/level/biome/Climate$RTree.buildParameterSpace
+     35.4 MB  com/google/gson/stream/JsonReader.<init>  <-  net/minecraft/util/GsonHelper.fromJson
+     34.9 MB  net/minecraft/client/resources/model/cuboid/FaceBakery.bakeQuad  <-  net/minecraft/client/resources/model/cuboid/UnbakedCuboidGeometry.bake
+     32.4 MB  it/unimi/dsi/fastutil/ints/IntOpenHashSet.rehash  <-  it/unimi/dsi/fastutil/ints/IntOpenHashSet.add
+     32.0 MB  java/util/ArrayList.grow  <-  java/util/ArrayList.add
+     31.9 MB  java/lang/StringLatin1.newString  <-  java/lang/String.substring
+     31.1 MB  jdk/internal/foreign/SegmentFactories.makeNativeSegmentUnchecked  <-  java/lang/foreign/MemorySegment.ofAddress
+     28.9 MB  jdk/internal/classfile/impl/EntryMap.<init>  <-  jdk/internal/classfile/impl/SplitConstantPool.map
+     27.0 MB  java/util/stream/StreamSupport.stream  <-  java/util/Collection.stream
+     24.5 MB  java/util/HashMap.newNode  <-  java/util/HashMap.putVal
+     22.6 MB  net/minecraft/client/renderer/FaceInfo$VertexInfo.select  <-  net/minecraft/client/resources/model/cuboid/FaceBakery.bakeVertex
+     21.5 MB  java/util/HashMap.resize  <-  java/util/HashMap.putVal
+     20.3 MB  com/mojang/serialization/DataResult$Success.setLifecycle  <-  com/mojang/serialization/DataResult.apply2stable
+     19.4 MB  java/lang/StringUTF16.compress  <-  java/lang/String.<init>
+     18.2 MB  java/util/IdentityHashMap.resize  <-  java/util/IdentityHashMap.put
+-- types: Worker-Main
+    494.4 MB  [B
+    459.9 MB  [C
+    143.6 MB  [Ljava/lang/Object;
+    142.0 MB  [I
+     96.3 MB  com/mojang/serialization/DataResult$Success
+     63.9 MB  java/util/HashMap
+     56.6 MB  java/lang/String
+     47.5 MB  [J
+     46.8 MB  net/minecraft/world/level/biome/Climate$Parameter
+     34.4 MB  [D
+     32.1 MB  java/util/HashMap$Node
+     31.1 MB  jdk/internal/foreign/NativeMemorySegmentImpl
+
+== allocation sites: Server thread
+     16.9 MB  jdk/internal/classfile/impl/EntryMap.<init>  <-  jdk/internal/classfile/impl/SplitConstantPool.map
+     11.5 MB  java/lang/Object.clone  <-  it/unimi/dsi/fastutil/longs/Long2ObjectLinkedOpenHashMap.clone
+      8.0 MB  java/util/concurrent/Semaphore.<init>  <-  net/minecraft/util/ThreadingDetector.<init>
+      7.0 MB  java/util/Arrays.copyOf  <-  java/io/ByteArrayOutputStream.toByteArray
+      6.0 MB  java/util/concurrent/locks/ReentrantLock.<init>  <-  net/minecraft/util/ThreadingDetector.<init>
+      5.6 MB  jdk/internal/misc/Unsafe.allocateInstance  <-  java/lang/invoke/DirectMethodHandle.allocateInstance
+      5.4 MB  jdk/internal/misc/Unsafe.allocateUninitializedArray  <-  java/lang/StringConcatHelper.newArray
+      5.0 MB  net/minecraft/util/ThreadingDetector.<init>  <-  net/minecraft/world/level/chunk/PalettedContainer.<init>
+      5.0 MB  net/minecraft/world/level/chunk/DataLayer.copy  <-  net/minecraft/world/level/chunk/storage/SerializableChunkData.copyOf
+      5.0 MB  org/objectweb/asm/ByteVector.<init>  <-  org/objectweb/asm/SymbolTable.<init>
+      5.0 MB  net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.getRawClassByteArray  <-  net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.getPreMixinClassByteArray
+      4.8 MB  java/util/Arrays.copyOf  <-  jdk/internal/classfile/impl/BufWriterImpl.grow
+      4.5 MB  net/minecraft/world/level/chunk/PalettedContainer.createOrReuseData  <-  net/minecraft/world/level/chunk/PalettedContainer.<init>
+      4.4 MB  net/minecraft/world/level/Level.getBlockRandomPos  <-  net/minecraft/server/level/ServerLevel.tickChunk
+      4.1 MB  it/unimi/dsi/fastutil/objects/Object2BooleanOpenHashMap$KeySet.iterator  <-  net/minecraft/server/level/ChunkMap.anyPlayerCloseEnoughForSpawningInternal
+      4.0 MB  net/minecraft/world/level/chunk/PalettedContainer.<init>  <-  net/minecraft/world/level/chunk/PalettedContainerFactory.createForBiomes
+      4.0 MB  net/minecraft/util/StaticCache2D.<init>  <-  net/minecraft/util/StaticCache2D.create
+      4.0 MB  java/io/ByteArrayOutputStream.<init>  <-  net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.getRawClassByteArray
+      3.7 MB  net/minecraft/server/level/GenerationChunkHolder.increaseGenerationRefCount  <-  net/minecraft/server/level/ChunkMap.acquireGeneration
+      3.6 MB  java/util/HashMap.newNode  <-  java/util/HashMap.putVal
+      3.0 MB  java/lang/invoke/DirectMethodHandle.allocateInstance  <-  java/lang/invoke/DirectMethodHandle$Holder.newInvokeSpecial
+      3.0 MB  net/minecraft/core/BlockPos.relative  <-  net/minecraft/world/level/redstone/CollectingNeighborUpdater$MultiNeighborUpdate.runNext
+      3.0 MB  org/objectweb/asm/SymbolTable.addConstantNameAndType  <-  org/objectweb/asm/SymbolTable.<init>
+      3.0 MB  java/util/Arrays.copyOf  <-  java/util/ArrayList.grow
+      3.0 MB  java/util/Arrays.copyOf  <-  java/lang/AbstractStringBuilder.ensureCapacityNewCoder
+-- types: Server thread
+     54.5 MB  [B
+     22.2 MB  [J
+     17.9 MB  [I
+     11.9 MB  net/minecraft/core/BlockPos
+      9.0 MB  [Ljava/lang/Object;
+      8.0 MB  java/util/concurrent/Semaphore$NonfairSync
+      7.7 MB  net/minecraft/util/ThreadingDetector
+      6.0 MB  java/util/concurrent/locks/ReentrantLock$NonfairSync
+      6.0 MB  org/objectweb/asm/SymbolTable$Entry
+      5.2 MB  net/minecraft/world/level/chunk/PalettedContainer$Data
+      4.7 MB  java/util/concurrent/CompletableFuture
+      4.7 MB  java/util/ImmutableCollections$ListItr
+
+== allocation sites: Datafixer Bootstrap
+     39.2 MB  java/util/Optional.ofNullable  <-  java/util/Optional.map
+      7.1 MB  com/mojang/datafixers/TypeRewriteRule$OrElse.<init>  <-  com/mojang/datafixers/TypeRewriteRule.orElse
+      4.3 MB  com/mojang/datafixers/TypeRewriteRule.everywhere  <-  com/mojang/datafixers/types/Type.everywhere
+      4.2 MB  com/google/common/collect/ImmutableList.of  <-  com/mojang/datafixers/TypeRewriteRule.seq
+      4.0 MB  com/mojang/datafixers/TypeRewriteRule$All.<init>  <-  com/mojang/datafixers/TypeRewriteRule.all
+      3.3 MB  com/mojang/datafixers/DSL.or  <-  com/mojang/datafixers/types/templates/Sum$1.apply
+      3.2 MB  jdk/internal/misc/Unsafe.allocateInstance  <-  java/lang/invoke/DirectMethodHandle.allocateInstance
+      3.2 MB  com/mojang/datafixers/TypeRewriteRule.all  <-  com/mojang/datafixers/types/Type.everywhere
+      2.9 MB  java/util/BitSet.initWords  <-  java/util/BitSet.<init>
+      2.4 MB  com/mojang/datafixers/RewriteResult.create  <-  com/mojang/datafixers/RewriteResult.compose
+      2.3 MB  com/mojang/datafixers/DSL.field  <-  com/mojang/datafixers/types/templates/Tag$1.apply
+      1.8 MB  jdk/internal/classfile/impl/SplitConstantPool.<init>  <-  java/lang/classfile/constantpool/ConstantPoolBuilder.of
+      1.8 MB  com/mojang/datafixers/TypeRewriteRule$Everywhere.<init>  <-  com/mojang/datafixers/TypeRewriteRule.everywhere
+      1.5 MB  com/mojang/datafixers/types/templates/Sum.apply  <-  com/mojang/datafixers/types/templates/Product$1.apply
+      1.5 MB  com/mojang/datafixers/View.nopView  <-  com/mojang/datafixers/RewriteResult.nop
+      1.3 MB  java/util/Arrays.copyOfRange  <-  java/lang/StringLatin1.newString
+      1.3 MB  com/mojang/datafixers/DSL.and  <-  com/mojang/datafixers/types/templates/Product$1.apply
+      1.3 MB  it/unimi/dsi/fastutil/objects/Object2ObjectOpenHashMap$EntryIterator.next  <-  java/util/AbstractCollection.containsAll
+      1.3 MB  com/mojang/datafixers/types/Type.rewrite  <-  com/mojang/datafixers/types/Type.everywhere
+      1.3 MB  com/mojang/datafixers/RewriteResult.nop  <-  com/mojang/datafixers/TypeRewriteRule$Seq.rewrite
+      1.2 MB  it/unimi/dsi/fastutil/objects/Object2ObjectOpenHashMap.<init>  <-  com/mojang/datafixers/types/templates/TaggedChoice.lambda$apply$1
+      1.2 MB  com/mojang/datafixers/View.compose  <-  com/mojang/datafixers/RewriteResult.compose
+      1.1 MB  com/mojang/datafixers/DSL.func  <-  com/mojang/datafixers/functions/Functions.id
+      1.1 MB  com/mojang/datafixers/DSL.list  <-  com/mojang/datafixers/types/templates/List$1.apply
+      1.0 MB  com/mojang/datafixers/types/templates/Product.apply  <-  com/mojang/datafixers/types/templates/TaggedChoice.lambda$apply$1
+-- types: Datafixer Bootstrap
+     40.5 MB  java/util/Optional
+     19.2 MB  [Ljava/lang/Object;
+      4.3 MB  com/mojang/datafixers/TypeRewriteRule$Everywhere
+      4.2 MB  com/mojang/datafixers/types/templates/Sum$SumType
+      4.0 MB  [B
+      3.6 MB  com/mojang/datafixers/RewriteResult
+      3.6 MB  com/mojang/datafixers/View
+      3.2 MB  com/mojang/datafixers/TypeRewriteRule$All
+      2.9 MB  [J
+      2.8 MB  com/mojang/datafixers/types/templates/Product$1
+      2.3 MB  com/mojang/datafixers/types/templates/Tag$TagType
+      2.0 MB  com/mojang/datafixers/types/templates/Sum$1
+
+== render thread allocation stacks (top 15, 8 game frames)
+    198.1 MB  jdk/internal/classfile/impl/EntryMap.<init>
+      <- jdk/internal/classfile/impl/SplitConstantPool.map
+      <- jdk/internal/classfile/impl/SplitConstantPool.tryFindClassOrInterface
+      <- jdk/internal/classfile/impl/SplitConstantPool.classEntryForClassOrInterface
+      <- jdk/internal/classfile/impl/SplitConstantPool.classEntry
+      <- java/lang/invoke/InnerClassLambdaMetafactory.<init>
+      <- java/lang/invoke/LambdaMetafactory.metafactory
+      <- java/lang/invoke/DirectMethodHandle$Holder.invokeStatic
+     85.0 MB  net/minecraft/world/phys/shapes/IndirectMerger.<init>
+      <- net/minecraft/world/phys/shapes/Shapes.createIndexMerger
+      <- net/minecraft/world/phys/shapes/Shapes.joinIsNotEmpty
+      <- net/minecraft/world/level/block/SupportType$3.isSupporting
+      <- net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase$Cache.<init>
+      <- net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase.initCache
+      <- net/minecraft/world/level/block/Blocks.lambda$static$435
+      <- net.minecraft.world.level.block.Blocks$$Lambda/0x00000000517d3328.run
+     58.2 MB  java/util/Arrays.copyOf
+      <- java/io/ByteArrayOutputStream.toByteArray
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.getRawClassByteArray
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.getPreMixinClassByteArray
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.getPostMixinClassByteArray
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.tryLoadClass
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.loadClass
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassLoader.loadClass
+     55.5 MB  org/objectweb/asm/SymbolTable.addConstantUtf8
+      <- org/objectweb/asm/SymbolTable.<init>
+      <- org/objectweb/asm/ClassWriter.<init>
+      <- net/fabricmc/loader/impl/transformer/FabricTransformer.transform
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.getPreMixinClassByteArray
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.getPostMixinClassByteArray
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.tryLoadClass
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.loadClass
+     52.5 MB  java/util/Arrays.copyOf
+      <- java/lang/AbstractStringBuilder.ensureCapacityNewCoder
+      <- java/lang/AbstractStringBuilder.append
+      <- java/lang/StringBuilder.append
+      <- org/objectweb/asm/Type.appendDescriptor
+      <- org/objectweb/asm/Type.getDescriptor
+      <- org/spongepowered/asm/util/Annotations.getSingle
+      <- org/spongepowered/asm/util/Annotations.getSingleVisible
+     45.8 MB  java/io/ByteArrayOutputStream.<init>
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.getRawClassByteArray
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.getPreMixinClassByteArray
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.getPostMixinClassByteArray
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.tryLoadClass
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.loadClass
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassLoader.loadClass
+      <- java/lang/ClassLoader.loadClass
+     42.5 MB  jdk/internal/classfile/impl/SplitConstantPool.<init>
+      <- java/lang/classfile/constantpool/ConstantPoolBuilder.of
+      <- java/lang/invoke/InnerClassLambdaMetafactory.<init>
+      <- java/lang/invoke/LambdaMetafactory.metafactory
+      <- java/lang/invoke/DirectMethodHandle$Holder.invokeStatic
+      <- java/lang/invoke/BootstrapMethodInvoker.invoke
+      <- java/lang/invoke/CallSite.makeSite
+      <- java/lang/invoke/MethodHandleNatives.linkCallSiteImpl
+     39.3 MB  org/objectweb/asm/ByteVector.<init>
+      <- org/objectweb/asm/SymbolTable.<init>
+      <- org/objectweb/asm/ClassWriter.<init>
+      <- net/fabricmc/loader/impl/transformer/FabricTransformer.transform
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.getPreMixinClassByteArray
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.getPostMixinClassByteArray
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.tryLoadClass
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.loadClass
+     36.0 MB  net/minecraft/world/phys/shapes/IndirectMerger.<init>
+      <- net/minecraft/world/phys/shapes/Shapes.createIndexMerger
+      <- net/minecraft/world/phys/shapes/Shapes.joinIsNotEmpty
+      <- net/minecraft/world/level/block/SupportType$2.isSupporting
+      <- net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase$Cache.<init>
+      <- net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase.initCache
+      <- net/minecraft/world/level/block/Blocks.lambda$static$435
+      <- net.minecraft.world.level.block.Blocks$$Lambda/0x00000000517d3328.run
+     34.1 MB  java/lang/StringUTF16.compress
+      <- java/lang/String.<init>
+      <- java/lang/String.<init>
+      <- org/objectweb/asm/ClassReader.readUtf
+      <- org/objectweb/asm/ClassReader.readUtf
+      <- org/objectweb/asm/SymbolTable.<init>
+      <- org/objectweb/asm/ClassWriter.<init>
+      <- net/fabricmc/loader/impl/transformer/FabricTransformer.transform
+     30.7 MB  it/unimi/dsi/fastutil/doubles/DoubleArrayList.wrap
+      <- it/unimi/dsi/fastutil/doubles/DoubleArrayList.wrap
+      <- net/minecraft/world/phys/shapes/Shapes.create
+      <- net/minecraft/world/phys/shapes/Shapes.box
+      <- net/minecraft/world/phys/shapes/VoxelShape.lambda$optimize$0
+      <- net.minecraft.world.phys.shapes.VoxelShape$$Lambda/0x0000000051689e00.consume
+      <- net/minecraft/world/phys/shapes/VoxelShape.lambda$forAllBoxes$0
+      <- net.minecraft.world.phys.shapes.VoxelShape$$Lambda/0x000000005168a238.consume
+     30.3 MB  java/util/zip/InflaterInputStream.<init>
+      <- java/util/zip/ZipFile$ZipFileInflaterInputStream.<init>
+      <- java/util/zip/ZipFile$ZipFileInflaterInputStream.<init>
+      <- java/util/zip/ZipFile.getInputStream
+      <- java/util/jar/JarFile.getInputStream
+      <- sun/net/www/protocol/jar/JarURLConnection.getInputStream
+      <- java/net/URL.openStream
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.getRawClassByteArray
+     28.6 MB  org/objectweb/asm/SymbolTable.addConstantMemberReference
+      <- org/objectweb/asm/SymbolTable.<init>
+      <- org/objectweb/asm/ClassWriter.<init>
+      <- net/fabricmc/loader/impl/transformer/FabricTransformer.transform
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.getPreMixinClassByteArray
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.getPostMixinClassByteArray
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.tryLoadClass
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.loadClass
+     26.9 MB  org/objectweb/asm/SymbolTable.<init>
+      <- org/objectweb/asm/ClassWriter.<init>
+      <- net/fabricmc/loader/impl/transformer/FabricTransformer.transform
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.getPreMixinClassByteArray
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.getPostMixinClassByteArray
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.tryLoadClass
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassDelegate.loadClass
+      <- net/fabricmc/loader/impl/launch/knot/KnotClassLoader.loadClass
+     26.7 MB  java/util/concurrent/ConcurrentHashMap.initTable
+      <- java/util/concurrent/ConcurrentHashMap.putVal
+      <- java/util/concurrent/ConcurrentHashMap.put
+      <- jdk/jfr/internal/StringPool.storeString
+      <- jdk/jfr/internal/StringPool.addString
+      <- jdk/jfr/internal/event/EventWriter.putString
+      <- jdk/jfr/events/ActiveRecordingEvent.commit
+      <- jdk/jfr/internal/PlatformRecorder.writeMetaEvents
+
+== CPU samples by thread
+    1049  main
+     972  Worker-Main
+     140  Server thread
+     113  Nitrogenium far shapes
+      70  Nitrogenium far
+      31  Netty Local IO
+      25  Nitrogenium builder
+      22  Datafixer Bootstrap
+
+== CPU top frames: main
+     48  dev/nitrogenium/util/AreaList.intersects
+     48    [first game frame] dev/nitrogenium/util/AreaList.intersects
+     24  org/objectweb/asm/ClassReader.readUtf
+     24    [first game frame] org/objectweb/asm/ClassReader.readUtf
+     17  java/util/zip/ZipFile$Source.getEntryPos
+     17    [first game frame] java/util/zip/ZipFile$Source.getEntryPos
+     16  org/objectweb/asm/ClassReader.readCode
+     16    [first game frame] org/objectweb/asm/ClassReader.readCode
+     16  net/minecraft/world/phys/shapes/IndirectMerger.<init>
+     16    [first game frame] net/minecraft/world/phys/shapes/IndirectMerger.<init>
+     12  java/util/HashMap.getNode
+     12    [first game frame] java/util/HashMap.getNode
+     12  net/minecraft/client/gui/font/CodepointMap.get
+     12    [first game frame] net/minecraft/client/gui/font/CodepointMap.get
+     10  net/minecraft/client/gui/navigation/ScreenRectangle.left
+     10    [first game frame] net/minecraft/client/gui/navigation/ScreenRectangle.left
+      9  jdk/internal/util/ArraysSupport.mismatch
+      9    [first game frame] jdk/internal/util/ArraysSupport.mismatch
+      8  java/lang/invoke/DirectMethodHandle.allocateInstance
+      8    [first game frame] java/lang/invoke/DirectMethodHandle.allocateInstance
+      8  java/util/Objects.checkIndex
+      8    [first game frame] java/util/Objects.checkIndex
+      7  java/util/Arrays.copyOf
+      7    [first game frame] java/util/Arrays.copyOf
+      7  java/lang/StringBuilder.<init>
+      7    [first game frame] java/lang/StringBuilder.<init>
+      6  org/objectweb/asm/SymbolTable.<init>
+      6    [first game frame] org/objectweb/asm/SymbolTable.<init>
+      6  java/util/HashMap$HashIterator.nextNode
+      6    [first game frame] java/util/HashMap$HashIterator.nextNode
+      6  net/minecraft/world/phys/shapes/Shapes.joinIsNotEmpty
+      6    [first game frame] net/minecraft/world/phys/shapes/Shapes.joinIsNotEmpty
+      6    [first game frame] org/lwjgl/system/JNI.callPJJPV
+      6  net/minecraft/client/FramerateLimiter.limitDisplayFPS
+      6    [first game frame] net/minecraft/client/FramerateLimiter.limitDisplayFPS
+
+== CPU top frames: Worker-Main
+     40  net/minecraft/world/level/chunk/PalettedContainer.wrapOperation$zlc000$nitrogenium$repackPooled
+     40    [first game frame] net/minecraft/world/level/chunk/PalettedContainer.wrapOperation$zlc000$nitrogenium$repackPooled
+     31  java/util/concurrent/CompletableFuture.reportJoin
+     31    [first game frame] java/util/concurrent/CompletableFuture.reportJoin
+     24  net/minecraft/world/level/chunk/SingleValuePalette.valueFor
+     24    [first game frame] net/minecraft/world/level/chunk/SingleValuePalette.valueFor
+     19  com/mojang/blaze3d/platform/TextureUtil.solidify
+     19    [first game frame] com/mojang/blaze3d/platform/TextureUtil.solidify
+     14  net/minecraft/util/CrudeIncrementalIntIdentityHashBiMap.indexOf
+     14    [first game frame] net/minecraft/util/CrudeIncrementalIntIdentityHashBiMap.indexOf
+     13  org/apache/commons/lang3/Validate.inclusiveBetween
+     13    [first game frame] org/apache/commons/lang3/Validate.inclusiveBetween
+     12  net/minecraft/client/gui/font/CodepointMap.get
+     12    [first game frame] net/minecraft/client/gui/font/CodepointMap.get
+     12  com/google/common/collect/MapMakerInternalMap$Segment.getEntry
+     12    [first game frame] com/google/common/collect/MapMakerInternalMap$Segment.getEntry
+     11  net/minecraft/world/level/biome/CachedChunkBiomeResolver.fill
+     11    [first game frame] net/minecraft/world/level/biome/CachedChunkBiomeResolver.fill
+     10  java/util/HashMap.getNode
+     10    [first game frame] java/util/HashMap.getNode
+     10  net/minecraft/world/level/levelgen/Heightmap.primeHeightmaps
+     10    [first game frame] net/minecraft/world/level/levelgen/Heightmap.primeHeightmaps
+      9  com/mojang/blaze3d/platform/NativeImage.copyRect
+      9    [first game frame] com/mojang/blaze3d/platform/NativeImage.copyRect
+      9  com/mojang/blaze3d/platform/NativeImage.isOutsideBounds
+      9    [first game frame] com/mojang/blaze3d/platform/NativeImage.isOutsideBounds
+      9  net/minecraft/client/renderer/texture/MipmapGenerator.alphaTestCoverage
+      9    [first game frame] net/minecraft/client/renderer/texture/MipmapGenerator.alphaTestCoverage
+      9  java/io/BufferedReader.<init>
+      9    [first game frame] java/io/BufferedReader.<init>
+      9  net/minecraft/client/resources/model/cuboid/FaceBakery.bakeQuad
+      9    [first game frame] net/minecraft/client/resources/model/cuboid/FaceBakery.bakeQuad
+      8    [first game frame] java/lang/invoke/Invokers$Holder.linkToTargetMethod
+      8  net/minecraft/world/level/biome/Climate$RTree.lambda$comparator$0
+      8    [first game frame] net/minecraft/world/level/biome/Climate$RTree.lambda$comparator$0
+
+== CPU top frames: Server thread
+      7  it/unimi/dsi/fastutil/longs/Long2ObjectLinkedOpenHashMap.get
+      7    [first game frame] it/unimi/dsi/fastutil/longs/Long2ObjectLinkedOpenHashMap.get
+      3  org/objectweb/asm/ClassReader.readUtf
+      3    [first game frame] org/objectweb/asm/ClassReader.readUtf
+      3  net/minecraft/world/level/chunk/PalettedContainer.<init>
+      3    [first game frame] net/minecraft/world/level/chunk/PalettedContainer.<init>
+      3  net/minecraft/world/level/chunk/LevelChunkSection.getBlockState
+      3    [first game frame] net/minecraft/world/level/chunk/LevelChunkSection.getBlockState
+      3  it/unimi/dsi/fastutil/longs/LongOpenHashSet.contains
+      3    [first game frame] it/unimi/dsi/fastutil/longs/LongOpenHashSet.contains
+      2  java/util/HashMap.getNode
+      2    [first game frame] java/util/HashMap.getNode
+      2  it/unimi/dsi/fastutil/longs/LongLinkedOpenHashSet.rehash
+      2    [first game frame] it/unimi/dsi/fastutil/longs/LongLinkedOpenHashSet.rehash
+      2  net/minecraft/server/commands/FillCommand.fillBlocks
+      2    [first game frame] net/minecraft/server/commands/FillCommand.fillBlocks
+      2  net/minecraft/world/level/BlockCollisions.computeNext
+      2    [first game frame] net/minecraft/world/level/BlockCollisions.computeNext
+      2  java/util/EnumMap.get
+      2    [first game frame] java/util/EnumMap.get
+      2  net/minecraft/world/level/TicketStorage.shouldKeepDimensionActive
+      2    [first game frame] net/minecraft/world/level/TicketStorage.shouldKeepDimensionActive
+      2  net.minecraft.server.level.ServerChunkCache$$Lambda/0x00000000529c6d60.accept
+      2    [first game frame] net.minecraft.server.level.ServerChunkCache$$Lambda/0x00000000529c6d60.accept
+      2  net/minecraft/server/level/ChunkMap.save
+      2    [first game frame] net/minecraft/server/level/ChunkMap.save
+      1  java/lang/StringCoding.hasNegatives
+      1    [first game frame] java/lang/StringCoding.hasNegatives
+      1  net/minecraft/server/level/ThreadedLevelLightEngine.tryScheduleUpdate
+      1    [first game frame] net/minecraft/server/level/ThreadedLevelLightEngine.tryScheduleUpdate
+      1  org/objectweb/asm/Type.getDescriptor
+      1    [first game frame] org/objectweb/asm/Type.getDescriptor
+      1  java/util/concurrent/CompletableFuture.postComplete
+      1    [first game frame] java/util/concurrent/CompletableFuture.postComplete
+      1  org/spongepowered/asm/mixin/transformer/MixinTargetContext.transformDescriptor
+
+== render thread CPU: 509 samples inside Minecraft.runTick
+-- inclusive
+   64.4 %  Minecraft.renderFrame
+   31.6 %  Minecraft.wrapOperation$zlj000$nitrogenium$window
+   31.6 %  0x0000000052407c10.call
+   31.6 %  GameRenderer.extract
+   31.4 %  Minecraft.mixinextras$bridge$extract$286
+   22.8 %  GameRenderer.render
+   22.6 %  Gui.extractRenderState
+   16.1 %  Screen.extractRenderStateWithTooltipAndSubtitles
+   15.5 %  Minecraft.handler$bhi000$fabric-client-gametest-api-v1$postRunTasksHook
+   15.5 %  Minecraft.postRunTasks
+   14.3 %  0x0000000052a1fa18.call
+   14.3 %  GameRenderer.wrapOperation$zpk000$nitrogenium$behindMap
+   14.3 %  GameRenderer.mixinextras$bridge$renderLevel$70
+   14.3 %  GameRenderer.renderLevel
+   13.9 %  GuiRenderState.findAppropriateNode
+   13.6 %  GuiGraphicsExtractor.innerFill
+   13.4 %  ReentrantBlockableEventLoop.doRunTask
+   13.4 %  BlockableEventLoop.doRunTask
+   13.4 %  GuiGraphicsExtractor.fill
+   13.4 %  GuiRenderState.addGuiElement
+   13.2 %  GuiRenderState.navigateToAboveHighestElementWithIntersectingBounds
+   13.2 %  GuiRenderState.hasIntersection
+   13.2 %  GuiRenderState.handler$zpl000$nitrogenium$fastIntersection
+   13.2 %  AreaList.intersects
+   13.0 %  CompletableFuture$Completion.run
+   13.0 %  BlockableEventLoop.pollTask
+   13.0 %  0x000000005256fd38.call
+   13.0 %  Gui.mixinextras$bridge$extractRenderStateWithTooltipAndSubtitles$45
+   13.0 %  Gui.wrapOperation$zge000$fabric-screen-api-v1$onExtractGui
+   12.8 %  SimpleReloadInstance.lambda$prepareTasks$3
+   12.8 %  0x00000000523f0b68.run
+   12.2 %  GameRenderer.wrapOperation$zpk000$nitrogenium$afterWorld
+   11.4 %  GameRenderer.mixinextras$bridge$render$71
+   11.4 %  LevelRenderer.render
+   11.4 %  0x0000000052a214a8.call
+   10.8 %  LevelLoadingScreen.extractRenderState
+   10.8 %  LevelLoadingScreen.extractChunksForRendering
+   10.0 %  Minecraft.tick
+   10.0 %  CompletableFuture$UniAccept.tryFire
+    9.8 %  ThreadingImpl.lambda$runTaskOnOtherThread$0
+    9.8 %  ThreadingImpl.runTaskOnThisThread
+    9.8 %  0x0000000052571678.run
+    8.3 %  ClientGameTestContextImpl.lambda$computeOnClient$0
+    8.3 %  0x0000000052577ce8.run
+    7.7 %  FrameGraphBuilder.execute
+    7.3 %  GuiRenderer.render
+    7.3 %  LevelExtractor.extract
+    7.1 %  0x0000000052577850.apply
+    7.1 %  TestWorldBuilderImpl.lambda$navigateCreateWorldScreen$0
+    6.9 %  BlockableEventLoop.runAllTasks
+    6.9 %  CreateWorldScreen.openFresh
+    6.7 %  CreateWorldScreen.openCreateWorldScreen
+    6.3 %  HashMap.forEach
+    6.1 %  BlockableEventLoop.managedBlock
+    5.9 %  LevelRenderer.lambda$addMainPass$0
+    5.9 %  0x0000000052a2ab38.run
+    5.5 %  Minecraft.doWorldLoad
+    5.5 %  0x00000000526ff3e0.run
+    5.5 %  Minecraft.md14b0fa$fabric-client-gametest-api-v1$lambda$deferStartIntegratedServer$0$1
+    5.5 %  LevelRenderer.wrapOperation$zok000$nitrogenium$between
+    5.1 %  HudElementRegistryImpl$RootLayer.extractRenderState
+    5.1 %  Hud.extractRenderState
+    4.9 %  0x00000000523d6868.accept
+    4.9 %  0x000000005253c000.accept
+    4.9 %  FontManager.lambda$apply$0
+    4.9 %  FontManager.lambda$reload$0
+    4.9 %  FontManager.createFontSet
+    4.9 %  FontManager.apply
+    4.9 %  NitrogeniumOptionsScreen.extractRenderState
+    4.7 %  FontSet.selectProviders
+    4.7 %  FontSet.reload
+    4.5 %  AtlasManager.updateSpriteMaps
+    4.5 %  AtlasManager.lambda$reload$2
+    4.5 %  0x00000000523d46e8.accept
+    4.3 %  AtlasManager$PendingStitchResults.joinAndUpload
+    4.3 %  0x0000000052530b08.accept
+    4.3 %  AtlasManager$PendingStitch.joinAndUpload
+    4.3 %  AtlasManager$PendingStitchResults.lambda$joinAndUpload$0
+    4.3 %  TextureAtlas.upload
+    4.3 %  ArrayList.forEach
+    4.1 %  Invokers$Holder.linkToTargetMethod
+    4.1 %  0x00000000522fd788.accept
+    4.1 %  IntIterable.forEach
+    4.1 %  IntOpenHashSet.forEach
+    4.1 %  AbstractIntCollection.forEach
+    4.1 %  FontSet.lambda$selectProviders$0
+    3.9 %  PacketProcessor$ListenerAndPacket.handle
+    3.9 %  PacketProcessor.processQueuedPackets
+    3.9 %  FarWorld.draw
+    3.9 %  FarWorld.paint
+    3.7 %  KnotClassLoader.loadClass
+    3.7 %  KnotClassDelegate.loadClass
+    3.7 %  ClassLoader.loadClass
+    3.7 %  ClientLevel.tickNonPassenger
+    3.7 %  ClientLevel.tickEntities
+    3.7 %  0x0000000052a00908.accept
+    3.7 %  EntityTickList.forEach
+    3.7 %  0x0000000052a006c8.accept
+    3.7 %  ClientLevel.lambda$tickEntities$0
+    3.7 %  Level.guardEntityTick
+    3.5 %  KnotClassDelegate.tryLoadClass
+    3.3 %  KnotClassDelegate.getPostMixinClassByteArray
+    3.3 %  LoadingOverlay.extractRenderState
+    3.3 %  Hud.wrapOperation$bdh000$fabric-rendering-v1$wrapChat
+    3.1 %  CommandEncoder.createRenderPass
+    3.1 %  GuiRenderer.prepare
+    3.1 %  GuiGraphicsExtractor.extractWithoutMouse
+    3.1 %  0x0000000052568430.run
+    3.1 %  LoadingOverlay.lambda$extractRenderState$0
+    3.1 %  LocalPlayer.tick
+    3.1 %  0x00000000521a7d10.extractRenderState
+    3.1 %  HudPanels.render
+    2.9 %  FrontendCommandEncoder.createRenderPass
+    2.9 %  GuiRenderState.traverse
+    2.9 %  LevelExtractor.extractPlayerState
+    2.8 %  TextureAtlas.uploadInitialContents
+    2.8 %  VulkanCommandEncoder.createRenderPass
+    2.8 %  FeatureRenderDispatcher.prepareFrameWithContext
+    2.8 %  FeatureRenderDispatcher.prepareFrame
+    2.8 %  NitrogeniumOptionsScreen$Btn.render
+    2.6 %  DirectMethodHandle$Holder.invokeStatic
+    2.6 %  GuiRenderer.draw
+    2.6 %  Player.tick
+    2.6 %  LivingEntity.tick
+    2.6 %  AbstractClientPlayer.tick
+    2.4 %  GuiRenderer.executeDrawRange
+    2.4 %  CompletableFuture$UniRun.tryFire
+    2.4 %  0x00000000523ca0c0.run
+    2.4 %  ResourceManagerReloadListener.lambda$reload$0
+    2.4 %  CodepointMap.get
+    2.4 %  GuiGraphicsExtractor.text
+    2.4 %  0x00000000520a8000.invoke
+    2.4 %  0x0000000051ea8c00.linkToCallSite
+    2.4 %  0x0000000051315400.invokeInterface
+    2.4 %  Minecraft.handler$zfg000$fabric-lifecycle-events-v1$onEndTick
+    2.4 %  0x00000000521acc00.onEndTick
+    2.2 %  LanguageManager.onResourceManagerReload
+    2.2 %  UnihexProvider.getGlyph
+    2.2 %  AtlasManager.tick
+    2.2 %  TextureAtlas.cycleAnimationFrames
+    2.2 %  ClientLevel.update
+    2.2 %  GameRenderer.render3dHud
+    2.2 %  LocalPlayer.aiStep
+    2.2 %  0x00000000521ae608.onEndTick
+    2.2 %  NitrogeniumClient.onEndTick
+    2.0 %  MixinTransformer.transformClass
+    2.0 %  MixinTransformer.transformClassBytes
+    2.0 %  ClientLanguage.loadFrom
+    2.0 %  ScreenRectangle.left
+    2.0 %  ScreenRectangle.intersects
+-- self
+    9.4 %  AreaList.intersects
+    2.4 %  CodepointMap.get
+    2.0 %  ScreenRectangle.left
+    1.6 %  Objects.checkIndex
+    1.2 %  FramerateLimiter.limitDisplayFPS
+    1.0 %  FontSet.lambda$selectProviders$0
+    1.0 %  MapArt.frame
+    0.8 %  Matrix4f.invertGenericNonThis
+    0.8 %  DirectMethodHandle$Holder.invokeStatic
+    0.8 %  DirectMethodHandle.allocateInstance
+    0.6 %  Objects.requireNonNull
+    0.6 %  JNI.callPJJPV
+    0.6 %  TextureAtlas.uploadInitialContents
+    0.6 %  NativeImage.getPixel
+    0.6 %  0x0000000052445600.accept
+    0.6 %  HashMap.hash
+    0.6 %  Invokers$Holder.linkToTargetMethod
+    0.6 %  HashMap.getNode
+    0.6 %  Far.due
+    0.6 %  ServerChunkCache.getChunk
+    0.6 %  Object2IntOpenHashMap.getOrDefault
+    0.4 %  Objects.hashCode
+    0.4 %  Options.extractRenderState
+    0.4 %  StagedVertexBuffer$GpuBufferPool.acquire
+    0.4 %  JsonReader.nextQuotedValue
+    0.4 %  VulkanGpuTexture.<init>
+    0.4 %  Unsafe.copyMemory
+    0.4 %  Minecraft.renderFrame
+    0.4 %  VulkanGpuSurface.blitFromTexture
+    0.4 %  GameRenderer.render
+    0.4 %  Array.newInstance
+    0.4 %  Unsafe.allocateInstance
+    0.4 %  Matcher.reset
+    0.4 %  MemoryUtil.memPutInt
+    0.4 %  0x00000000523308f0.apply
+    0.4 %  ArrayList.grow
+    0.4 %  ZipFile$Source.getEntryPos
+    0.4 %  Validate.inclusiveBetween
+    0.4 %  Level.dimensionType
+    0.4 %  RenderPassCache.getRenderPass
+    0.4 %  LevelChunkSection.getBlockState
+    0.4 %  DataLayerStorageMap.getLayer
+    0.4 %  BlockCollisions.computeNext
+    0.4 %  RenderSetup.prepareTextures
+    0.4 %  WaypointMarkers.capture
+-- call chains: Worker-Main
+    40  PalettedContainer.wrapOperation$zlc000$nitrogenium$repackPooled  <- PalettedContainer.pack  <- PalettedContainer.lambda$codec$2  <- 0x000000005276aea8.apply  <- Encoder$1.encode  <- Codec$2.encode  <- Encoder.encodeStart
+    24  SingleValuePalette.valueFor  <- PalettedContainer.wrapOperation$zlc000$nitrogenium$repackPooled  <- PalettedContainer.pack  <- PalettedContainer.lambda$codec$2  <- 0x000000005276aea8.apply  <- Encoder$1.encode  <- Codec$2.encode
+    19  TextureUtil.solidify  <- MipmapGenerator.generateMipLevels  <- SpriteContents.increaseMipLevel  <- SpriteLoader.lambda$stitch$3  <- 0x000000005240e000.accept  <- HashMap$Values.forEach  <- SpriteLoader.lambda$stitch$2
+    15  CompletableFuture.reportJoin  <- CompletableFuture.getNow  <- ChunkGenerationTask.scheduleChunkInLayer  <- ChunkGenerationTask.scheduleLayer  <- ChunkGenerationTask.scheduleNextLayer  <- ChunkGenerationTask.runUntilWait  <- ChunkMap.lambda$runGenerationTask$0
+    14  CrudeIncrementalIntIdentityHashBiMap.indexOf  <- CrudeIncrementalIntIdentityHashBiMap.getId  <- HashMapPalette.idFor  <- PalettedContainer.wrapOperation$zlc000$nitrogenium$repackPooled  <- PalettedContainer.pack  <- PalettedContainer.lambda$codec$2  <- 0x000000005276aea8.apply
+    12  CodepointMap.get  <- UnihexProvider.getGlyph  <- FontManager.lambda$finalizeProviderLoading$0  <- 0x0000000052475ff8.accept  <- IntOpenHashSet.forEach  <- IntIterable.forEach  <- AbstractIntCollection.forEach
+    12  CompletableFuture.reportJoin  <- CompletableFuture.getNow  <- GenerationChunkHolder.getChunkIfPresentUnchecked  <- WorldGenRegion.lambda$new$2  <- 0x00000000527d1bd0.apply  <- StaticCache2D.lambda$map$0  <- 0x00000000527d1e00.get
+    11  CachedChunkBiomeResolver.fill  <- CachedChunkBiomeResolver.<init>  <- ChunkGenerator.lambda$createBiomes$0  <- 0x00000000527d5b58.get  <- CompletableFuture$AsyncSupply.run  <- CompletableFuture$AsyncSupply.exec  <- ForkJoinTask.doExec
+    11  Validate.inclusiveBetween  <- ZeroBitStorage.get  <- PalettedContainer.get  <- PalettedContainer.get  <- LevelChunkSection.getBlockState  <- ProtoChunk.getBlockState  <- Heightmap.primeHeightmaps
+     9  NativeImage.copyRect  <- CubemapTextureProvider.prepareState  <- CubemapTextureProvider.prepareState  <- TextureManager$Entry.loadContents  <- TextureManager$Entry.lambda$scheduleLoad$0  <- 0x00000000523ca530.get  <- CompletableFuture$AsyncSupply.run
+     8  Climate$RTree.lambda$comparator$0  <- 0x00000000525bf940.applyAsLong  <- Comparator.lambda$comparingLong$6043328a$1  <- 0x000000005106ce10.compare  <- Comparator.lambda$thenComparing$36697e65$1  <- 0x00000000513757a8.compare  <- Comparator.lambda$thenComparing$36697e65$1
+     7  Heightmap.primeHeightmaps  <- ChunkStatusTasks.lambda$buildTerrain$0  <- 0x00000000527d68b0.apply  <- CompletableFuture.uniApplyNow  <- CompletableFuture.uniApplyStage  <- CompletableFuture.thenApply  <- ChunkStatusTasks.buildTerrain
+     6  UnihexProvider$ShortContents.read  <- UnihexProvider.readFromStream  <- UnihexProvider$Definition.loadData  <- UnihexProvider$Definition.load  <- 0x0000000052443400.load  <- FontManager.lambda$safeLoad$0  <- 0x0000000052441600.get
+     5  IntArrayFIFOQueue.reduce  <- IntArrayFIFOQueue.dequeueInt  <- TextureUtil.solidify  <- MipmapGenerator.generateMipLevels  <- SpriteContents.increaseMipLevel  <- SpriteLoader.lambda$stitch$3  <- 0x000000005240e000.accept
+     5  MipmapGenerator.alphaTestCoverage  <- MipmapGenerator.scaleAlphaToCoverage  <- MipmapGenerator.generateMipLevels  <- SpriteContents.increaseMipLevel  <- SpriteLoader.lambda$stitch$3  <- 0x000000005240e000.accept  <- HashMap$Values.forEach
+     5  FaceBakery.bakeQuad  <- FaceBakery.bakeQuad  <- UnbakedCuboidGeometry.bake  <- UnbakedCuboidGeometry.bake  <- ModelDiscovery$ModelWrapper.lambda$bakeTopGeometry$0  <- 0x000000005251e278.apply  <- ConcurrentHashMap.computeIfAbsent
+     5  ChunkGenerationTask.scheduleLayer  <- ChunkGenerationTask.scheduleNextLayer  <- ChunkGenerationTask.runUntilWait  <- ChunkMap.lambda$runGenerationTask$0  <- 0x00000000527c6d28.run  <- ChunkTaskDispatcher.lambda$scheduleForExecution$1  <- 0x00000000527c2478.accept
+     5  RegularImmutableMap$KeySet.get  <- 0x00000000525857f8.apply  <- CollectSpliterators$1WithCharacteristics.lambda$forEachRemaining$0  <- 0x00000000514ac6b8.accept  <- Streams$RangeIntSpliterator.forEachRemaining  <- CollectSpliterators$1WithCharacteristics.forEachRemaining  <- ReferencePipeline$Head.forEach
+     4  NativeImage.isOutsideBounds  <- NativeImage.setPixelABGR  <- NativeImage.copyRect  <- CubemapTextureProvider.prepareState  <- CubemapTextureProvider.prepareState  <- TextureManager$Entry.loadContents  <- TextureManager$Entry.lambda$scheduleLoad$0
+     4  Stitcher$Region.add  <- Stitcher$Region.add  <- Stitcher$Region.add  <- Stitcher$Region.add  <- Stitcher$Region.add  <- Stitcher$Region.add  <- Stitcher$Region.add
+     4  MipmapGenerator.alphaTestCoverage  <- MipmapGenerator.generateMipLevels  <- SpriteContents.increaseMipLevel  <- SpriteLoader.lambda$stitch$3  <- 0x000000005240e000.accept  <- HashMap$Values.forEach  <- SpriteLoader.lambda$stitch$2
+     4  UnihexProvider.readFromStream  <- UnihexProvider$Definition.loadData  <- UnihexProvider$Definition.load  <- 0x0000000052443400.load  <- FontManager.lambda$safeLoad$0  <- 0x0000000052441600.get  <- CompletableFuture$AsyncSupply.run
+     4  BufferedReader.<init>  <- BufferedReader.<init>  <- Resource.openAsReader  <- ModelManager.lambda$loadBlockModels$2  <- 0x000000005245a028.get  <- CompletableFuture$AsyncSupply.run  <- SimpleReloadInstance.lambda$prepareTasks$1
+     4  FontManager.lambda$finalizeProviderLoading$0  <- 0x0000000052475ff8.accept  <- IntOpenHashSet.forEach  <- IntIterable.forEach  <- AbstractIntCollection.forEach  <- FontManager.finalizeProviderLoading  <- FontManager.lambda$prepare$6
+     4  HashMap$HashIterator.nextNode  <- HashMap$EntryIterator.next  <- HashMap$EntryIterator.next  <- VariantSelector.lambda$predicate$0  <- 0x00000000524661f0.test  <- BlockStateModelDispatcher$SimpleModelSelectors.lambda$instantiate$0  <- 0x0000000052464530.accept
+     4  HashMap.getNode  <- LinkedHashMap.get  <- ZipFileSystem.getInode  <- ZipFileSystem.getEntry  <- ZipFileSystem.newInputStream  <- ZipPath.newInputStream  <- ZipFileSystemProvider.newInputStream
+     4  Object2ObjectOpenHashMap.find  <- Object2ObjectOpenHashMap.computeIfAbsent  <- ModelDiscovery.getOrCreateModel  <- 0x00000000525053b0.markDependency  <- Variant.resolveDependencies  <- SingleVariant$Unbaked.resolveDependencies  <- BlockStateModel$SimpleCachedUnbakedRoot.resolveDependencies
+     4  ArrayList$Itr.remove  <- ModelDiscovery.propagateValidity  <- ModelDiscovery.resolve  <- ModelManager.discoverModelDependencies  <- ModelManager.lambda$reload$1  <- 0x00000000523e0218.apply  <- ModelManager.md14b0fa$fabric-model-loading-api-v1$lambda$withModelDispatcher$0$0
+     4  Heightmap.lambda$static$0  <- 0x0000000051b57250.test  <- Heightmap.update  <- ProtoChunk.setBlockState  <- ChunkAccess.setBlockState  <- FlatLevelSource.buildTerrain  <- ChunkStatusTasks.buildTerrain
+     4  CompletableFuture.reportJoin  <- CompletableFuture.getNow  <- GenerationChunkHolder.getPersistedStatus  <- ChunkGenerationTask.scheduleChunkInLayer  <- ChunkGenerationTask.scheduleLayer  <- ChunkGenerationTask.scheduleNextLayer  <- ChunkGenerationTask.runUntilWait
+     3  Channels$ReadableByteChannelImpl.read  <- TextureUtil.readResource  <- TextureUtil.readResource  <- NativeImage.read  <- SpriteResourceLoader.lambda$create$0  <- 0x00000000523cc800.loadSprite  <- SpriteSource$Output.lambda$add$0
+     3  NativeImage.isOutsideBounds  <- NativeImage.setPixelABGR  <- NativeImage.setPixel  <- MipmapGenerator.generateMipLevels  <- SpriteContents.increaseMipLevel  <- SpriteLoader.lambda$stitch$3  <- 0x000000005240e000.accept
+     3  UnihexProvider.copyUntil  <- UnihexProvider.readFromStream  <- UnihexProvider$Definition.loadData  <- UnihexProvider$Definition.load  <- 0x0000000052443400.load  <- FontManager.lambda$safeLoad$0  <- 0x0000000052441600.get
+     3  ClassReader.readUtf  <- ClassReader.readUtf  <- SymbolTable.<init>  <- ClassWriter.<init>  <- FabricTransformer.transform  <- KnotClassDelegate.getPreMixinClassByteArray  <- KnotClassDelegate.getPostMixinClassByteArray
+     3  IntOpenHashSet.add  <- CodepointMap.lambda$keySet$0  <- 0x000000005245e2f0.accept  <- CodepointMap.forEach  <- CodepointMap.keySet  <- UnihexProvider.getSupportedGlyphs  <- FontManager.finalizeProviderLoading
+     3  ForkJoinPool$WorkQueue.nextLocalTask  <- ForkJoinPool$WorkQueue.topLevelExec  <- ForkJoinPool.runWorker  <- ForkJoinWorkerThread.run
+     3  HashMap.getNode  <- HashMap.containsKey  <- MixinConfig.hasMixinsFor  <- MixinProcessor.couldTransformClass  <- MixinTransformer.couldTransformClass  <- MixinTransformer.transformClass  <- MixinTransformer.transformClassBytes
+     3  HashMap.computeIfAbsent  <- ModelGroupCollector.lambda$build$0  <- 0x0000000052507668.accept  <- HashMap.forEach  <- ModelGroupCollector.build  <- ModelManager.buildModelGroups  <- ModelManager.lambda$reload$2
+     3  Object2IntOpenHashMap.rehash  <- Object2IntOpenHashMap.insert  <- Object2IntOpenHashMap.put  <- ModelGroupCollector.lambda$build$3  <- 0x0000000052503bf8.accept  <- Iterable.forEach  <- Collections$SetFromMap.forEach
+     3  TextureSlots$Resolver.resolve  <- ResolvedModel.findTopTextureSlots  <- 0x0000000052515f48.apply  <- ModelDiscovery$ModelWrapper.getSimpleProperty  <- ModelDiscovery$ModelWrapper.getTopTextureSlots  <- SimpleModelWrapper.bake  <- Variant.bake
+-- call chains: render
+    48  AreaList.intersects  <- GuiRenderState.handler$zpl000$nitrogenium$fastIntersection  <- GuiRenderState.hasIntersection  <- GuiRenderState.navigateToAboveHighestElementWithIntersectingBounds  <- GuiRenderState.findAppropriateNode  <- GuiRenderState.addGuiElement  <- GuiGraphicsExtractor.innerFill
+    11  CodepointMap.get  <- UnihexProvider.getGlyph  <- FontSet.lambda$selectProviders$0  <- 0x00000000522fd788.accept  <- IntOpenHashSet.forEach  <- IntIterable.forEach  <- AbstractIntCollection.forEach
+    10  ScreenRectangle.left  <- ScreenRectangle.intersects  <- AreaList.intersects  <- GuiRenderState.handler$zpl000$nitrogenium$fastIntersection  <- GuiRenderState.hasIntersection  <- GuiRenderState.navigateToAboveHighestElementWithIntersectingBounds  <- GuiRenderState.findAppropriateNode
+     8  Objects.checkIndex  <- ArrayList.get  <- AreaList.intersects  <- GuiRenderState.handler$zpl000$nitrogenium$fastIntersection  <- GuiRenderState.hasIntersection  <- GuiRenderState.navigateToAboveHighestElementWithIntersectingBounds  <- GuiRenderState.findAppropriateNode
+     6  FramerateLimiter.limitDisplayFPS  <- Minecraft.renderFrame
+     5  FontSet.lambda$selectProviders$0  <- 0x00000000522fd788.accept  <- IntOpenHashSet.forEach  <- IntIterable.forEach  <- AbstractIntCollection.forEach  <- FontSet.selectProviders  <- FontSet.reload
+     5  MapArt.frame  <- Minimap.render  <- HudPanels.map  <- 0x0000000052a58000.draw  <- HudPanels.render  <- 0x00000000521a7d10.extractRenderState  <- HudElementRegistryImpl$RootLayer.extractRenderState
+     3  TextureAtlas.uploadInitialContents  <- TextureAtlas.upload  <- AtlasManager$PendingStitch.joinAndUpload  <- AtlasManager$PendingStitchResults.lambda$joinAndUpload$0  <- 0x0000000052530b08.accept  <- ArrayList.forEach  <- AtlasManager$PendingStitchResults.joinAndUpload
+     3  NativeImage.getPixel  <- Ui.get  <- ThemeTextures.read  <- ThemeTextures.dress  <- ThemeTextures.atlas  <- TextureAtlas.handler$zna000$nitrogenium$dress  <- TextureAtlas.upload
+     3  0x0000000052445600.accept  <- CodepointMap.forEach  <- CodepointMap.keySet  <- UnihexProvider.getSupportedGlyphs  <- FontSet.selectProviders  <- FontSet.reload  <- FontSet.reload
+     3  Matrix4f.invertGenericNonThis  <- Matrix4f.invertGeneric  <- Matrix4f.invert  <- Frustum.getNearPlaneBounds  <- LevelExtractor.getViewBlockingState  <- LevelExtractor.extractPlayerState  <- LevelExtractor.extract
+     2  Options.extractRenderState  <- GameRenderer.extract  <- Minecraft.mixinextras$bridge$extract$286  <- 0x0000000052407c10.call  <- Minecraft.wrapOperation$zlj000$nitrogenium$window  <- Minecraft.renderFrame
+     2  JsonReader.nextQuotedValue  <- JsonReader.nextString  <- JsonElementTypeAdapter.readTerminal  <- JsonElementTypeAdapter.read  <- JsonElementTypeAdapter.read  <- TypeAdapters$33$1.read  <- Gson.fromJson
+     2  VulkanGpuTexture.<init>  <- VulkanDevice.createTexture  <- FrontendGpuDevice.createTexture  <- FrontendGpuDevice.createTexture  <- TextureAtlas.uploadInitialContents  <- TextureAtlas.upload  <- AtlasManager$PendingStitch.joinAndUpload
+     2  Unsafe.copyMemory  <- MemoryBackendUnsafeLegacy17.memcpy  <- MemoryUtil.memCopy  <- VulkanTransientMemory.upload  <- VulkanTransientMemory.uploadStaging  <- TransientMemory.uploadStaging  <- TransientMemory.uploadStaging
+     2  Minecraft.renderFrame
+     2  GameRenderer.render  <- Minecraft.renderFrame
+     2  Matcher.reset  <- Matcher.<init>  <- Pattern.matcher  <- Language.loadFromJson  <- ClientLanguage.appendFrom  <- ClientLanguage.loadFrom  <- LanguageManager.onResourceManagerReload
+     2  0x00000000523308f0.apply  <- Comparator.lambda$comparing$ea9a8b3a$1  <- 0x0000000051375a50.compare  <- Comparator.lambda$thenComparing$36697e65$1  <- 0x00000000513757a8.compare  <- Comparator.lambda$thenComparing$36697e65$1  <- 0x00000000513757a8.compare
+     2  ZipFile$Source.getEntryPos  <- ZipFile.getEntry  <- JarFile.getEntry  <- JarFile.getJarEntry  <- URLClassPath$JarLoader.getResource  <- URLClassPath$JarLoader.findResource  <- URLClassPath.findResource
+     2  Validate.inclusiveBetween  <- ZeroBitStorage.get  <- PalettedContainer.get  <- PalettedContainer.get  <- LevelChunkSection.getBlockState  <- ChunkSkyLightSources.findLowestSourceY  <- ChunkSkyLightSources.fillFrom
+     2  HashMap.hash  <- HashMap.getNode  <- LinkedHashMap.get  <- Far.due  <- Far.dirty  <- LevelExtractor.handler$zoj000$nitrogenium$dirty  <- LevelExtractor.setSectionDirty
+     2  BlockCollisions.computeNext  <- AbstractIterator.tryToComputeNext  <- AbstractIterator.hasNext  <- CollisionGetter.collidesWithSuffocatingBlock  <- LocalPlayer.suffocatesAt  <- LocalPlayer.moveTowardsClosestSpace  <- LocalPlayer.aiStep
+     2  WaypointMarkers.capture  <- GameRenderer.wrapOperation$zpk000$nitrogenium$afterWorld  <- GameRenderer.renderLevel  <- GameRenderer.mixinextras$bridge$renderLevel$70  <- 0x0000000052a1fa18.call  <- GameRenderer.wrapOperation$zpk000$nitrogenium$behindMap  <- GameRenderer.render
+     2  Engine.columns  <- FarWorld.drawn  <- FarWorld.cover  <- FarWorld.paint  <- FarWorld.draw  <- LevelRenderer.wrapOperation$zok000$nitrogenium$between  <- LevelRenderer.lambda$addMainPass$0
+     2  Matrix4f.mulAffineR  <- Matrix4f.mul  <- FarWorld.paint  <- FarWorld.draw  <- LevelRenderer.wrapOperation$zok000$nitrogenium$between  <- LevelRenderer.lambda$addMainPass$0  <- 0x0000000052a2ab38.run
+     2  Minecraft.continueAttack  <- Minecraft.handleKeybinds  <- Minecraft.tick
+     2  Screenshot.lambda$takeScreenshot$1  <- 0x0000000052ad4f88.run  <- RenderSystem.executePendingTasks  <- Minecraft.renderFrame
+     2  BufferBuilder.setLight  <- BakedSheetGlyph.render  <- BakedSheetGlyph.renderChar  <- BakedSheetGlyph$GlyphInstance.render  <- GlyphRenderState.buildVertices  <- GuiRenderer.addElementToMesh  <- 0x0000000052410000.accept
+     2  LevelExtractor.extract  <- GameRenderer.extract  <- Minecraft.mixinextras$bridge$extract$286  <- 0x0000000052407c10.call  <- Minecraft.wrapOperation$zlj000$nitrogenium$window  <- Minecraft.renderFrame
+     1  MemberRef$Field.getOwner  <- MixinPreProcessorStandard.transformMemberReference  <- MixinPreProcessorStandard.transformField  <- MixinPreProcessorStandard.transform  <- MixinPreProcessorStandard.attach  <- MixinPreProcessorStandard.createContextFor  <- MixinInfo.createContextFor
+     1  Objects.hashCode  <- DirectMethodHandle$Holder.invokeStatic  <- 0x0000000051043400.invoke  <- 0x00000000513b4c00.invoke  <- 0x00000000513b4c00.invoke  <- Invokers$Holder.linkToTargetMethod  <- BindGroupLayout$UniformDescription.hashCode
+     1  MethodTypeForm.cachedLambdaForm  <- DelegatingMethodHandle.makeReinvokerForm  <- DelegatingMethodHandle.makeReinvokerForm  <- BoundMethodHandle.makeReinvoker  <- DirectMethodHandle.rebind  <- MethodHandle.bindArgumentL  <- MethodHandle.bindTo
+     1  0x0000000051318000.callPPPV  <- JNI.callPPPV  <- VK10.nvkUpdateDescriptorSets  <- VK10.vkUpdateDescriptorSets  <- VulkanRenderPass.pushDescriptors  <- VulkanRenderPass.drawIndexed  <- FrontendRenderPass.drawIndexed
+     1  Zoom.update  <- ViewKeys.onFrame  <- Utilities.onFrame  <- Minecraft.handler$zln000$nitrogenium$onFrameStart
+     1  0x0000000052432800.invokeExact_MT  <- 0x000000005242bc00.invoke  <- 0x0000000052430000.invokeStatic  <- 0x0000000052431800.invoke  <- 0x0000000052432000.invokeExact_MT  <- 0x0000000051318000.callPJJPV  <- JNI.callPJJPV
+     1  JNI.callPI  <- VK10.vkEndCommandBuffer  <- VulkanGpuSurface.blitFromTexture  <- FrontendGpuSurface.blitFromTexture  <- Minecraft.renderFrame
+     1  Objects.requireNonNull  <- TransientBlockAllocator.lambda$rotate$1  <- 0x000000005242e8d8.run  <- 0x000000005242eb08.destroy  <- 0x0000000052268878.destroy  <- 0x00000000524af3e8.accept  <- ReferenceArrayList.forEach
+     1  MemoryStack.callocPointer  <- VulkanGpuBuffer$Direct.map  <- GpuBufferSlice.map  <- StagedVertexBuffer.uploadDrawsToBuffers  <- StagedVertexBuffer.upload  <- GuiRenderer.render  <- GameRenderer.render
+     1  GuiRenderState.reset  <- GuiRenderer.render  <- GameRenderer.render  <- Minecraft.renderFrame
+
+== render thread garbage inside Minecraft.runTick: 519 MB
+    200.2 MB  Minecraft.renderFrame
+    151.3 MB  Minecraft.handler$bhi000$fabric-client-gametest-api-v1$postRunTasksHook
+    151.3 MB  Minecraft.postRunTasks
+    135.8 MB  ReentrantBlockableEventLoop.doRunTask
+    135.8 MB  BlockableEventLoop.doRunTask
+    132.6 MB  BlockableEventLoop.pollTask
+    129.3 MB  CompletableFuture$Completion.run
+    127.3 MB  SimpleReloadInstance.lambda$prepareTasks$3
+    127.3 MB  0x00000000523f0b68.run
+    116.1 MB  KnotClassDelegate.loadClass
+    116.1 MB  ClassLoader.loadClass
+    116.1 MB  KnotClassDelegate.tryLoadClass
+    116.1 MB  KnotClassLoader.loadClass
+    108.0 MB  KnotClassDelegate.getPostMixinClassByteArray
+     91.4 MB  ThreadingImpl.lambda$runTaskOnOtherThread$0
+     91.4 MB  ThreadingImpl.runTaskOnThisThread
+     91.4 MB  0x0000000052571678.run
+     91.2 MB  0x0000000052407c10.call
+     91.2 MB  GameRenderer.extract
+     91.2 MB  Minecraft.mixinextras$bridge$extract$286
+     91.2 MB  Minecraft.wrapOperation$zlj000$nitrogenium$window
+     87.2 MB  GameRenderer.render
+     86.9 MB  CompletableFuture$UniAccept.tryFire
+     81.2 MB  KnotClassDelegate.getPreMixinClassByteArray
+     78.1 MB  BlockableEventLoop.runAllTasks
+     73.0 MB  ClientGameTestContextImpl.lambda$computeOnClient$0
+     73.0 MB  0x0000000052577ce8.run
+     71.0 MB  0x0000000052577850.apply
+     71.0 MB  TestWorldBuilderImpl.lambda$navigateCreateWorldScreen$0
+     70.2 MB  Gui.extractRenderState
+     69.7 MB  CreateWorldScreen.openCreateWorldScreen
+     69.7 MB  CreateWorldScreen.openFresh
+     56.2 MB  Minecraft.doWorldLoad
+     56.2 MB  0x00000000526ff3e0.run
+     56.2 MB  Minecraft.md14b0fa$fabric-client-gametest-api-v1$lambda$deferStartIntegratedServer$0$1
+     54.6 MB  PacketProcessor$ListenerAndPacket.handle
+     54.6 MB  PacketProcessor.processQueuedPackets
+     54.5 MB  BlockableEventLoop.managedBlock
+     51.0 MB  HashMap.forEach
+     50.4 MB  FabricTransformer.transform
+     49.0 MB  0x00000000523d6868.accept
+     49.0 MB  FontManager.lambda$reload$0
+     49.0 MB  FontManager.apply
+     48.0 MB  0x000000005253c000.accept
+     48.0 MB  FontManager.lambda$apply$0
+     48.0 MB  FontSet.selectProviders
+     48.0 MB  FontManager.createFontSet
+     48.0 MB  FontSet.reload
+     47.9 MB  Screen.extractRenderStateWithTooltipAndSubtitles
+     47.4 MB  SymbolTable.<init>
+     47.4 MB  ClassWriter.<init>
+     47.2 MB  GuiRenderer.render
+     45.0 MB  GuiRenderer.prepare
+     44.0 MB  GuiRenderState.traverse
+     42.8 MB  CompletableFuture$UniRun.tryFire
+     42.6 MB  MixinTransformer.transformClass
+     42.6 MB  MixinTransformer.transformClassBytes
+     40.0 MB  0x000000005256fd38.call
+     40.0 MB  Gui.mixinextras$bridge$extractRenderStateWithTooltipAndSubtitles$45
+     40.0 MB  Gui.wrapOperation$zge000$fabric-screen-api-v1$onExtractGui
+     39.5 MB  0x00000000523ca0c0.run
+     39.5 MB  ResourceManagerReloadListener.lambda$reload$0
+     36.1 MB  0x0000000052a1fa18.call
+     36.1 MB  GameRenderer.wrapOperation$zpk000$nitrogenium$behindMap
+     36.1 MB  GameRenderer.mixinextras$bridge$renderLevel$70
+     36.1 MB  GameRenderer.renderLevel
+     35.6 MB  MixinApplicatorStandard.apply
+     35.6 MB  TargetClassContext.applyMixins
+     35.6 MB  TargetClassContext.apply
+     35.6 MB  MixinProcessor.applyMixins
+     35.6 MB  AtlasManager$PendingStitchResults.joinAndUpload
+     35.6 MB  0x0000000052530b08.accept
+     35.6 MB  AtlasManager$PendingStitchResults.lambda$joinAndUpload$0
+     35.6 MB  TextureAtlas.upload
+     35.6 MB  AtlasManager.updateSpriteMaps
+     35.6 MB  AtlasManager.lambda$reload$2
+     35.6 MB  ArrayList.forEach
+     35.6 MB  0x00000000523d46e8.accept
+     35.6 MB  AtlasManager$PendingStitch.joinAndUpload
+     34.0 MB  BootstrapMethodInvoker.invoke
+     33.1 MB  CallSite.makeSite
+     33.1 MB  DirectMethodHandle$Holder.invokeStatic
+     33.1 MB  MethodHandleNatives.linkCallSite
+     33.1 MB  MethodHandleNatives.linkCallSiteImpl
+     32.1 MB  LambdaMetafactory.metafactory
+     32.0 MB  NitrogeniumOptionsScreen.extractRenderState
+     30.8 MB  KnotClassDelegate.getRawClassByteArray
+     30.5 MB  TextureAtlas.uploadInitialContents
+     30.3 MB  GameRenderer.mixinextras$bridge$render$71
+     30.3 MB  GameRenderer.wrapOperation$zpk000$nitrogenium$afterWorld
+-- chains
+     21.9 MB  EntryMap.<init>  <- SplitConstantPool.map  <- SplitConstantPool.tryFindClassOrInterface  <- SplitConstantPool.classEntryForClassOrInterface  <- SplitConstantPool.classEntry  <- InnerClassLambdaMetafactory.<init>  <- LambdaMetafactory.metafactory
+     17.0 MB  ArrayList.grow  <- ArrayList.grow  <- ArrayList.add  <- ArrayList.add  <- GuiRenderState$Node.addGlyph  <- GuiRenderState.addGlyphToCurrentLayer  <- GuiRenderer$1.acceptRenderable
+     16.7 MB  UnihexProvider$Glyph.info  <- FontSet.lambda$selectProviders$0  <- 0x00000000522fd788.accept  <- IntOpenHashSet.forEach  <- IntIterable.forEach  <- AbstractIntCollection.forEach  <- FontSet.selectProviders
+     16.3 MB  IntOpenHashSet.rehash  <- IntOpenHashSet.add  <- CodepointMap.lambda$keySet$0  <- 0x000000005245e2f0.accept  <- CodepointMap.forEach  <- CodepointMap.keySet  <- UnihexProvider.getSupportedGlyphs
+     14.7 MB  ClassReader.readUtf  <- ClassReader.readUtf  <- ClassReader.readUTF8  <- SymbolTable.<init>  <- ClassWriter.<init>  <- FabricTransformer.transform  <- KnotClassDelegate.getPreMixinClassByteArray
+     13.0 MB  KnotClassDelegate.getRawClassByteArray  <- KnotClassDelegate.getPreMixinClassByteArray  <- KnotClassDelegate.getPostMixinClassByteArray  <- KnotClassDelegate.tryLoadClass  <- KnotClassDelegate.loadClass  <- KnotClassLoader.loadClass  <- ClassLoader.loadClass
+      9.1 MB  ClassRepository.getSuperInterfaces  <- Class.getGenericInterfaces  <- HashMap.comparableClassFor  <- HashMap$TreeNode.find  <- HashMap$TreeNode.getTreeNode  <- HashMap.getNode  <- LinkedHashMap.get
+      7.1 MB  TextureSetup.singleTextureWithLightmap  <- GlyphRenderState.textureSetup  <- GuiRenderer.addElementToMesh  <- 0x0000000052410000.accept  <- GuiRenderState.lambda$forEachElement$0  <- 0x0000000052410240.accept  <- GuiRenderState.traverse
+      7.0 MB  GlyphRenderState.buildVertices  <- GuiRenderer.addElementToMesh  <- 0x0000000052410000.accept  <- GuiRenderState.lambda$forEachElement$0  <- 0x0000000052410240.accept  <- GuiRenderState.traverse  <- GuiRenderState.traverse
+      6.7 MB  ByteArrayOutputStream.<init>  <- KnotClassDelegate.getRawClassByteArray  <- KnotClassDelegate.getPreMixinClassByteArray  <- KnotClassDelegate.getPostMixinClassByteArray  <- KnotClassDelegate.tryLoadClass  <- KnotClassDelegate.loadClass  <- KnotClassLoader.loadClass
+      6.0 MB  StringUTF16.newBytesFor  <- AbstractStringBuilder.ensureCapacityNewCoder  <- AbstractStringBuilder.append  <- StringBuilder.append  <- FormattedText.lambda$getString$0  <- 0x000000005220a438.accept  <- FormattedText$ContentConsumer$1.accept
+      6.0 MB  SymbolTable.addConstantUtf8  <- SymbolTable.<init>  <- ClassWriter.<init>  <- FabricTransformer.transform  <- KnotClassDelegate.getPreMixinClassByteArray  <- KnotClassDelegate.getPostMixinClassByteArray  <- KnotClassDelegate.tryLoadClass
+      5.7 MB  ArrayList.iterator  <- FontSet.lambda$selectProviders$0  <- 0x00000000522fd788.accept  <- IntOpenHashSet.forEach  <- IntIterable.forEach  <- AbstractIntCollection.forEach  <- FontSet.selectProviders
+      5.4 MB  StringUTF16.compress  <- String.<init>  <- String.<init>  <- ClassReader.readUtf  <- ClassReader.readUtf  <- ClassReader.readUTF8  <- SymbolTable.<init>
+      5.0 MB  ByteVector.<init>  <- SymbolTable.<init>  <- ClassWriter.<init>  <- FabricTransformer.transform  <- KnotClassDelegate.getPreMixinClassByteArray  <- KnotClassDelegate.getPostMixinClassByteArray  <- KnotClassDelegate.tryLoadClass
+      5.0 MB  IntOpenHashSet.rehash  <- IntOpenHashSet.tryCapacity  <- IntOpenHashSet.addAll  <- FontSet.selectProviders  <- FontSet.reload  <- FontSet.reload  <- FontManager.createFontSet
+      5.0 MB  GuiGraphicsExtractor.innerFill  <- GuiGraphicsExtractor.fill  <- GuiGraphicsExtractor.fill  <- LevelLoadingScreen.extractChunksForRendering  <- LevelLoadingScreen.extractRenderState  <- Screen.extractRenderStateWithTooltipAndSubtitles  <- Gui.mixinextras$bridge$extractRenderStateWithTooltipAndSubtitles$45
+      5.0 MB  BufferedReader.<init>  <- BufferedReader.<init>  <- ResourceMetadata.fromJsonStream  <- ModNioPackResources.getMetadataSection  <- Pack.readPackMetadata  <- Pack.readMetaAndCreate  <- ModResourcePackCreator.registerModPack
+      4.8 MB  Matcher.<init>  <- Pattern.matcher  <- ModNioPackResources.readNamespaces  <- ModNioPackResources.<init>  <- ModNioPackResources.create  <- ModPackResourcesUtil.getModResourcePacks  <- ModResourcePackCreator.registerModPack
+      4.8 MB  VkExtent3D.create  <- VkImageCreateInfo.nextent  <- VkImageCreateInfo.extent  <- VulkanGpuTexture.<init>  <- VulkanDevice.createTexture  <- FrontendGpuDevice.createTexture  <- FrontendGpuDevice.createTexture
+      4.6 MB  FrontendRenderPass.setUniform  <- SpriteContents$AnimationState.drawToAtlas  <- TextureAtlas.uploadAnimationFrames  <- TextureAtlas.cycleAnimationFrames  <- AtlasManager.tick
+      4.4 MB  Long.valueOf  <- Far.dirty  <- LevelExtractor.handler$zoj000$nitrogenium$dirty  <- LevelExtractor.setSectionDirty  <- LevelExtractor.setSectionDirty  <- LevelExtractor.setBlocksDirty  <- LevelExtractor.setBlockDirty
+      4.4 MB  EntryMap.<init>  <- SplitConstantPool.map  <- SplitConstantPool.tryFindClassOrInterface  <- SplitConstantPool.classEntryForClassOrInterface  <- SplitConstantPool.classEntry  <- InvokerBytecodeGenerator.<init>  <- InvokerBytecodeGenerator.<init>
+      4.1 MB  SymbolTable.addConstantMemberReference  <- SymbolTable.<init>  <- ClassWriter.<init>  <- FabricTransformer.transform  <- KnotClassDelegate.getPreMixinClassByteArray  <- KnotClassDelegate.getPostMixinClassByteArray  <- KnotClassDelegate.tryLoadClass
+      4.1 MB  ArrayList.iterator  <- NodeSorting.backwardVisit  <- NodeSorting.sort  <- ModPackResourcesSorter.getOrCreatePhase  <- ModPackResourcesSorter.addPack  <- ModPackResourcesUtil.getModResourcePacks  <- ModResourcePackCreator.registerModPack
+      4.0 MB  ScreenRectangle.<init>  <- ScreenRectangle.transformMaxBounds  <- ColoredRectangleRenderState.getBounds  <- ColoredRectangleRenderState.<init>  <- GuiGraphicsExtractor.innerFill  <- GuiGraphicsExtractor.fill  <- GuiGraphicsExtractor.fill
+      4.0 MB  Arrays.copyOf  <- ByteArrayOutputStream.toByteArray  <- KnotClassDelegate.getRawClassByteArray  <- KnotClassDelegate.getPreMixinClassByteArray  <- KnotClassDelegate.getPostMixinClassByteArray  <- KnotClassDelegate.tryLoadClass  <- KnotClassDelegate.loadClass
+      3.9 MB  ParameterizedTypeImpl.getActualTypeArguments  <- HashMap.comparableClassFor  <- HashMap$TreeNode.find  <- HashMap$TreeNode.getTreeNode  <- HashMap.getNode  <- LinkedHashMap.get  <- Far.due
+      3.9 MB  ModelPart$Vertex.remap  <- ModelPart$Polygon.<init>  <- ModelPart$Cube.<init>  <- CubeDefinition.bake  <- PartDefinition.lambda$bake$2  <- 0x0000000052523068.apply  <- ReferencePipeline$3$1.accept
+      3.8 MB  Arrays.copyOf  <- AbstractStringBuilder.ensureCapacityNewCoder  <- AbstractStringBuilder.append  <- StringBuilder.append  <- Type.appendDescriptor  <- Type.getDescriptor  <- Annotations.getSingle
