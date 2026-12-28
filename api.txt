@@ -1,0 +1,479 @@
+##### /home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc.fabric-api/fabric-renderer-api-v1/17.0.23+79385d0b5d/6bf3683d6ddcd09685adcfc5b9ca619d61e8cbe3/fabric-renderer-api-v1-17.0.23+79385d0b5d.jar
+Compiled from "Renderer.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.Renderer {
+  public static net.fabricmc.fabric.api.client.renderer.v1.Renderer get();
+  public static void register(net.fabricmc.fabric.api.client.renderer.v1.Renderer);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter quadEmitter(java.util.function.Consumer<? super net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView>);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableMesh mutableMesh();
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.render.AltModelBlockRenderer altModelBlockRenderer(boolean, boolean, net.minecraft.client.color.block.BlockColors);
+}
+Compiled from "Mesh.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.mesh.Mesh extends net.fabricmc.fabric.api.client.renderer.v1.mesh.MeshView {
+}
+Compiled from "MeshView.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.mesh.MeshView {
+  public abstract int size();
+  public abstract void forEach(java.util.function.Consumer<? super net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadView>);
+  public abstract void outputTo(net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter);
+}
+Compiled from "MutableMesh.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableMesh extends net.fabricmc.fabric.api.client.renderer.v1.mesh.MeshView {
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter emitter();
+  public abstract void forEachMutable(java.util.function.Consumer<? super net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView>);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.Mesh immutableCopy();
+  public abstract void clear();
+}
+Compiled from "MutableQuadView.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView extends net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadView {
+  public static final int BAKE_ROTATE_NONE;
+  public static final int BAKE_ROTATE_90;
+  public static final int BAKE_ROTATE_180;
+  public static final int BAKE_ROTATE_270;
+  public static final int BAKE_LOCK_UV;
+  public static final int BAKE_FLIP_U;
+  public static final int BAKE_FLIP_V;
+  public static final int BAKE_NORMALIZED;
+  public static final float CULL_FACE_EPSILON;
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView pos(int, float, float, float);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView pos(int, org.joml.Vector3f);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView pos(int, org.joml.Vector3fc);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView translate(float, float, float);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView color(int, int);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView color(int, int, int, int);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView multiplyColor(int);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView uv(int, float, float);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView uv(int, org.joml.Vector2f);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView uv(int, org.joml.Vector2fc);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView uvUnitSquare();
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView materialBake(net.minecraft.client.resources.model.sprite.Material$Baked, int);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView postMaterialBake(net.minecraft.client.resources.model.sprite.Material$Baked);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView lightmap(int, int);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView lightmap(int, int, int, int);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView minLightmap(int);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView normal(int, float, float, float);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView normal(int, org.joml.Vector3f);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView normal(int, org.joml.Vector3fc);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView nominalFace(net.minecraft.core.Direction);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView cullFace(net.minecraft.core.Direction);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView atlas(net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadAtlas);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView chunkLayer(net.minecraft.client.renderer.chunk.ChunkSectionLayer);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView itemRenderType(net.minecraft.client.renderer.rendertype.RenderType);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView itemGlintRenderType(net.minecraft.client.renderer.rendertype.RenderType);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView itemGlintSpecialRenderType(net.minecraft.client.renderer.rendertype.RenderType);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView emissive(boolean);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView shadeDirectionOverride(net.minecraft.core.Direction);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView ambientOcclusion(net.fabricmc.fabric.api.util.TriState);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView foilType(net.minecraft.client.renderer.item.ItemStackRenderState$FoilType);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView shadeMode(net.fabricmc.fabric.api.client.renderer.v1.mesh.ShadeMode);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView animated(boolean);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView tintIndex(int);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView tag(int);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView copyFrom(net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadView);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView fromBakedQuad(net.minecraft.client.resources.model.geometry.BakedQuad);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView clear();
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView square(net.minecraft.core.Direction, float, float, float, float, float);
+}
+Compiled from "MutableQuadView.java"
+class net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView$1 {
+}
+Compiled from "QuadAtlas.java"
+public final class net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadAtlas extends java.lang.Enum<net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadAtlas> {
+  public static final net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadAtlas BLOCK;
+  public static final net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadAtlas ITEM;
+  public static net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadAtlas[] values();
+  public static net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadAtlas valueOf(java.lang.String);
+  public static net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadAtlas ofLocation(net.minecraft.resources.Identifier);
+  public static net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadAtlas ofId(net.minecraft.resources.Identifier);
+  public net.minecraft.resources.Identifier getTextureLocation();
+  public net.minecraft.resources.Identifier getId();
+}
+Compiled from "QuadEmitter.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter extends net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView {
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter pos(int, float, float, float);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter pos(int, org.joml.Vector3f);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter pos(int, org.joml.Vector3fc);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter translate(float, float, float);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter color(int, int);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter color(int, int, int, int);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter multiplyColor(int);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter uv(int, float, float);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter uv(int, org.joml.Vector2f);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter uv(int, org.joml.Vector2fc);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView uvUnitSquare();
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter materialBake(net.minecraft.client.resources.model.sprite.Material$Baked, int);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter postMaterialBake(net.minecraft.client.resources.model.sprite.Material$Baked);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter lightmap(int, int);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter lightmap(int, int, int, int);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter minLightmap(int);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter normal(int, float, float, float);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter normal(int, org.joml.Vector3f);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter normal(int, org.joml.Vector3fc);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter nominalFace(net.minecraft.core.Direction);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter cullFace(net.minecraft.core.Direction);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter atlas(net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadAtlas);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter chunkLayer(net.minecraft.client.renderer.chunk.ChunkSectionLayer);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter itemRenderType(net.minecraft.client.renderer.rendertype.RenderType);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter itemGlintRenderType(net.minecraft.client.renderer.rendertype.RenderType);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter itemGlintSpecialRenderType(net.minecraft.client.renderer.rendertype.RenderType);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter emissive(boolean);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter shadeDirectionOverride(net.minecraft.core.Direction);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter ambientOcclusion(net.fabricmc.fabric.api.util.TriState);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter foilType(net.minecraft.client.renderer.item.ItemStackRenderState$FoilType);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter shadeMode(net.fabricmc.fabric.api.client.renderer.v1.mesh.ShadeMode);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter animated(boolean);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter tintIndex(int);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter tag(int);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter copyFrom(net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadView);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter fromBakedQuad(net.minecraft.client.resources.model.geometry.BakedQuad);
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter clear();
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter square(net.minecraft.core.Direction, float, float, float, float, float);
+  public abstract void pushTransform(net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadTransform);
+  public abstract void popTransform();
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter emit();
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView square(net.minecraft.core.Direction, float, float, float, float, float);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView clear();
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView fromBakedQuad(net.minecraft.client.resources.model.geometry.BakedQuad);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView copyFrom(net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadView);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView tag(int);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView tintIndex(int);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView animated(boolean);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView shadeMode(net.fabricmc.fabric.api.client.renderer.v1.mesh.ShadeMode);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView foilType(net.minecraft.client.renderer.item.ItemStackRenderState$FoilType);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView ambientOcclusion(net.fabricmc.fabric.api.util.TriState);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView shadeDirectionOverride(net.minecraft.core.Direction);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView emissive(boolean);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView itemGlintSpecialRenderType(net.minecraft.client.renderer.rendertype.RenderType);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView itemGlintRenderType(net.minecraft.client.renderer.rendertype.RenderType);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView itemRenderType(net.minecraft.client.renderer.rendertype.RenderType);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView chunkLayer(net.minecraft.client.renderer.chunk.ChunkSectionLayer);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView atlas(net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadAtlas);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView cullFace(net.minecraft.core.Direction);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView nominalFace(net.minecraft.core.Direction);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView normal(int, org.joml.Vector3fc);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView normal(int, org.joml.Vector3f);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView normal(int, float, float, float);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView minLightmap(int);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView lightmap(int, int, int, int);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView lightmap(int, int);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView postMaterialBake(net.minecraft.client.resources.model.sprite.Material$Baked);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView materialBake(net.minecraft.client.resources.model.sprite.Material$Baked, int);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView uv(int, org.joml.Vector2fc);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView uv(int, org.joml.Vector2f);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView uv(int, float, float);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView multiplyColor(int);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView color(int, int, int, int);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView color(int, int);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView translate(float, float, float);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView pos(int, org.joml.Vector3fc);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView pos(int, org.joml.Vector3f);
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView pos(int, float, float, float);
+}
+Compiled from "QuadTransform.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadTransform {
+  public abstract boolean transform(net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView);
+}
+Compiled from "QuadView.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadView {
+  public abstract float x(int);
+  public abstract float y(int);
+  public abstract float z(int);
+  public abstract float posByIndex(int, int);
+  public abstract org.joml.Vector3f copyPos(int, org.joml.Vector3f);
+  public abstract int color(int);
+  public abstract float u(int);
+  public abstract float v(int);
+  public abstract org.joml.Vector2f copyUv(int, org.joml.Vector2f);
+  public abstract int lightmap(int);
+  public abstract boolean hasNormal(int);
+  public abstract float normalX(int);
+  public abstract float normalY(int);
+  public abstract float normalZ(int);
+  public abstract org.joml.Vector3f copyNormal(int, org.joml.Vector3f);
+  public abstract org.joml.Vector3fc faceNormal();
+  public abstract net.minecraft.core.Direction lightFace();
+  public abstract net.minecraft.core.Direction nominalFace();
+  public abstract net.minecraft.core.Direction cullFace();
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadAtlas atlas();
+  public abstract net.minecraft.client.renderer.chunk.ChunkSectionLayer chunkLayer();
+  public abstract net.minecraft.client.renderer.rendertype.RenderType itemRenderType();
+  public abstract net.minecraft.client.renderer.rendertype.RenderType itemGlintRenderType();
+  public abstract net.minecraft.client.renderer.rendertype.RenderType itemGlintSpecialRenderType();
+  public abstract boolean emissive();
+  public abstract net.minecraft.core.Direction shadeDirectionOverride();
+  public abstract net.fabricmc.fabric.api.util.TriState ambientOcclusion();
+  public abstract net.minecraft.client.renderer.item.ItemStackRenderState$FoilType foilType();
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.mesh.ShadeMode shadeMode();
+  public abstract boolean animated();
+  public abstract int tintIndex();
+  public abstract int tag();
+  public default net.minecraft.client.resources.model.geometry.BakedQuad toBakedQuad(net.minecraft.client.renderer.texture.TextureAtlasSprite);
+  public abstract void buffer(int, com.mojang.blaze3d.vertex.VertexConsumer);
+  public abstract void buffer(int, com.mojang.blaze3d.vertex.PoseStack$Pose, com.mojang.blaze3d.vertex.VertexConsumer);
+}
+Compiled from "ShadeMode.java"
+public final class net.fabricmc.fabric.api.client.renderer.v1.mesh.ShadeMode extends java.lang.Enum<net.fabricmc.fabric.api.client.renderer.v1.mesh.ShadeMode> {
+  public static final net.fabricmc.fabric.api.client.renderer.v1.mesh.ShadeMode ENHANCED;
+  public static final net.fabricmc.fabric.api.client.renderer.v1.mesh.ShadeMode VANILLA;
+  public static net.fabricmc.fabric.api.client.renderer.v1.mesh.ShadeMode[] values();
+  public static net.fabricmc.fabric.api.client.renderer.v1.mesh.ShadeMode valueOf(java.lang.String);
+}
+Compiled from "FabricBlockStateModel.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.model.FabricBlockStateModel {
+  public default void emitQuads(net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter, net.minecraft.client.renderer.block.BlockAndTintGetter, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.util.RandomSource, java.util.function.Predicate<net.minecraft.core.Direction>);
+  public default java.lang.Object createGeometryKey(net.minecraft.client.renderer.block.BlockAndTintGetter, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.util.RandomSource);
+  public default net.minecraft.client.resources.model.sprite.Material$Baked particleMaterial(net.minecraft.client.renderer.block.BlockAndTintGetter, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+  public default int materialFlags(net.minecraft.client.renderer.block.BlockAndTintGetter, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.util.RandomSource);
+  public default boolean hasMaterialFlag(net.minecraft.client.renderer.block.BlockAndTintGetter, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.util.RandomSource, int);
+}
+Compiled from "FabricBlockStateModelPart.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.model.FabricBlockStateModelPart {
+  public default void emitQuads(net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter, java.util.function.Predicate<net.minecraft.core.Direction>);
+}
+Compiled from "FabricBlockStateModelSet.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.model.FabricBlockStateModelSet {
+  public default net.minecraft.client.resources.model.sprite.Material$Baked getParticleMaterial(net.minecraft.world.level.block.state.BlockState, net.minecraft.client.renderer.block.BlockAndTintGetter, net.minecraft.core.BlockPos);
+}
+Compiled from "MeshQuadCollection.java"
+public final class net.fabricmc.fabric.api.client.renderer.v1.model.MeshQuadCollection extends net.minecraft.client.resources.model.geometry.QuadCollection {
+  public net.fabricmc.fabric.api.client.renderer.v1.model.MeshQuadCollection(net.fabricmc.fabric.api.client.renderer.v1.mesh.Mesh);
+  public net.fabricmc.fabric.api.client.renderer.v1.mesh.Mesh getMesh();
+  public int materialFlags();
+}
+Compiled from "MeshQuadCollection.java"
+class net.fabricmc.fabric.api.client.renderer.v1.model.MeshQuadCollection$1 implements java.util.function.Consumer<net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadView> {
+  public void accept(net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadView);
+  public void accept(java.lang.Object);
+}
+Compiled from "ModelHelper.java"
+public final class net.fabricmc.fabric.api.client.renderer.v1.model.ModelHelper {
+  public static final int NULL_FACE_ID;
+  public static int toFaceIndex(net.minecraft.core.Direction);
+  public static net.minecraft.core.Direction faceFromIndex(int);
+  public static com.mojang.blaze3d.platform.Transparency computeTransparency(net.minecraft.client.renderer.texture.TextureAtlasSprite, net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadView);
+  public static int computeMaterialFlags(net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadView);
+}
+Compiled from "ModelStateHelper.java"
+public final class net.fabricmc.fabric.api.client.renderer.v1.model.ModelStateHelper {
+  public static net.minecraft.client.renderer.block.dispatch.ModelState of(com.mojang.math.Transformation, boolean);
+  public static net.minecraft.client.renderer.block.dispatch.ModelState multiply(net.minecraft.client.renderer.block.dispatch.ModelState, net.minecraft.client.renderer.block.dispatch.ModelState);
+  public static net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadTransform asQuadTransform(net.minecraft.client.renderer.block.dispatch.ModelState, net.fabricmc.fabric.api.client.renderer.v1.sprite.SpriteFinderGetter);
+}
+Compiled from "ModelStateHelper.java"
+class net.fabricmc.fabric.api.client.renderer.v1.model.ModelStateHelper$1 implements net.minecraft.client.renderer.block.dispatch.ModelState {
+  public com.mojang.math.Transformation transformation();
+}
+Compiled from "ModelStateHelper.java"
+class net.fabricmc.fabric.api.client.renderer.v1.model.ModelStateHelper$2 implements net.minecraft.client.renderer.block.dispatch.ModelState {
+  public com.mojang.math.Transformation transformation();
+  public org.joml.Matrix4fc faceTransformation(net.minecraft.core.Direction);
+  public org.joml.Matrix4fc inverseFaceTransformation(net.minecraft.core.Direction);
+}
+Compiled from "ModelStateHelper.java"
+class net.fabricmc.fabric.api.client.renderer.v1.model.ModelStateHelper$3 implements net.minecraft.client.renderer.block.dispatch.ModelState {
+  public com.mojang.math.Transformation transformation();
+  public org.joml.Matrix4fc faceTransformation(net.minecraft.core.Direction);
+  public org.joml.Matrix4fc inverseFaceTransformation(net.minecraft.core.Direction);
+}
+Compiled from "ModelStateHelper.java"
+class net.fabricmc.fabric.api.client.renderer.v1.model.ModelStateHelper$4 implements net.minecraft.client.renderer.block.dispatch.ModelState {
+  public com.mojang.math.Transformation transformation();
+  public org.joml.Matrix4fc faceTransformation(net.minecraft.core.Direction);
+  public org.joml.Matrix4fc inverseFaceTransformation(net.minecraft.core.Direction);
+}
+Compiled from "AltModelBlockRenderer.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.render.AltModelBlockRenderer {
+  public abstract void tesselateBlock(net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter, float, float, float, net.minecraft.client.renderer.block.BlockAndTintGetter, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.client.renderer.block.dispatch.BlockStateModel, long);
+}
+Compiled from "ChunkSectionLayerHelper.java"
+public final class net.fabricmc.fabric.api.client.renderer.v1.render.ChunkSectionLayerHelper {
+  public static net.minecraft.client.renderer.rendertype.RenderType getMovingBlockRenderType(net.minecraft.client.renderer.chunk.ChunkSectionLayer);
+  public static net.minecraft.client.renderer.rendertype.RenderType getRenderType(boolean);
+}
+Compiled from "ChunkSectionLayerHelper.java"
+class net.fabricmc.fabric.api.client.renderer.v1.render.ChunkSectionLayerHelper$1 {
+}
+Compiled from "ExtraLightCoordsUtil.java"
+public final class net.fabricmc.fabric.api.client.renderer.v1.render.ExtraLightCoordsUtil {
+  public static int smoothMax(int, int);
+}
+Compiled from "FabricBlockModelRenderState.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.render.FabricBlockModelRenderState {
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter setupMesh(org.joml.Matrix4fc, boolean);
+}
+Compiled from "FabricLayerRenderState.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.render.FabricLayerRenderState {
+  public default net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter emitter();
+}
+Compiled from "FabricOrderedSubmitNodeCollector.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.render.FabricOrderedSubmitNodeCollector {
+  public default void submitBlockModel(com.mojang.blaze3d.vertex.PoseStack, java.util.function.Function<net.minecraft.client.renderer.chunk.ChunkSectionLayer, net.minecraft.client.renderer.rendertype.RenderType>, boolean, java.util.List<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart>, net.fabricmc.fabric.api.client.renderer.v1.mesh.Mesh, int[], int, int, int);
+  public default void submitBreakingBlockModel(com.mojang.blaze3d.vertex.PoseStack, java.util.List<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart>, net.fabricmc.fabric.api.client.renderer.v1.mesh.Mesh, int, boolean);
+  public default void submitItem(com.mojang.blaze3d.vertex.PoseStack, net.minecraft.world.item.ItemDisplayContext, int, int, int, int[], net.minecraft.client.resources.model.geometry.ItemQuads, net.fabricmc.fabric.api.client.renderer.v1.mesh.MeshView, net.minecraft.client.renderer.item.ItemStackRenderState$FoilType);
+}
+Compiled from "ExtendedBlockModelSubmit.java"
+public final class net.fabricmc.fabric.api.client.renderer.v1.render.submit.ExtendedBlockModelSubmit extends java.lang.Record implements net.minecraft.client.renderer.feature.submit.TranslucentSubmit {
+  public static final net.minecraft.client.renderer.feature.FeatureRendererType<net.fabricmc.fabric.api.client.renderer.v1.render.submit.ExtendedBlockModelSubmit> TYPE;
+  public net.fabricmc.fabric.api.client.renderer.v1.render.submit.ExtendedBlockModelSubmit(com.mojang.blaze3d.vertex.PoseStack$Pose, java.util.function.Function<net.minecraft.client.renderer.chunk.ChunkSectionLayer, net.minecraft.client.renderer.rendertype.RenderType>, java.util.List<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart>, net.fabricmc.fabric.api.client.renderer.v1.mesh.Mesh, int[], int, int, int, com.mojang.blaze3d.vertex.PoseStack$Pose);
+  public float distanceToCameraSq();
+  public net.minecraft.client.renderer.feature.FeatureRendererType<? extends net.minecraft.client.renderer.feature.submit.TranslucentSubmit> featureType();
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public com.mojang.blaze3d.vertex.PoseStack$Pose pose();
+  public java.util.function.Function<net.minecraft.client.renderer.chunk.ChunkSectionLayer, net.minecraft.client.renderer.rendertype.RenderType> renderTypeFunction();
+  public java.util.List<net.minecraft.client.renderer.block.dispatch.BlockStateModelPart> modelParts();
+  public net.fabricmc.fabric.api.client.renderer.v1.mesh.Mesh mesh();
+  public int[] tintLayers();
+  public int lightCoords();
+  public int overlayCoords();
+  public int tintColor();
+  public com.mojang.blaze3d.vertex.PoseStack$Pose sheetedDecalPose();
+}
+Compiled from "ExtendedItemSubmit.java"
+public final class net.fabricmc.fabric.api.client.renderer.v1.render.submit.ExtendedItemSubmit extends java.lang.Record implements net.minecraft.client.renderer.feature.submit.TranslucentSubmit {
+  public static final net.minecraft.client.renderer.feature.FeatureRendererType<net.fabricmc.fabric.api.client.renderer.v1.render.submit.ExtendedItemSubmit> TYPE;
+  public net.fabricmc.fabric.api.client.renderer.v1.render.submit.ExtendedItemSubmit(com.mojang.blaze3d.vertex.PoseStack$Pose, net.minecraft.world.item.ItemDisplayContext, int, int, int, int[], java.util.List<net.minecraft.client.resources.model.geometry.BakedQuad>, net.fabricmc.fabric.api.client.renderer.v1.mesh.MeshView, net.minecraft.client.renderer.item.ItemStackRenderState$FoilType);
+  public float distanceToCameraSq();
+  public net.minecraft.client.renderer.feature.FeatureRendererType<? extends net.minecraft.client.renderer.feature.submit.TranslucentSubmit> featureType();
+  public final java.lang.String toString();
+  public final int hashCode();
+  public final boolean equals(java.lang.Object);
+  public com.mojang.blaze3d.vertex.PoseStack$Pose pose();
+  public net.minecraft.world.item.ItemDisplayContext displayContext();
+  public int lightCoords();
+  public int overlayCoords();
+  public int outlineColor();
+  public int[] tintLayers();
+  public java.util.List<net.minecraft.client.resources.model.geometry.BakedQuad> quads();
+  public net.fabricmc.fabric.api.client.renderer.v1.mesh.MeshView mesh();
+  public net.minecraft.client.renderer.item.ItemStackRenderState$FoilType foilType();
+}
+Compiled from "FabricMaterialBaker.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.sprite.FabricMaterialBaker extends net.fabricmc.fabric.api.client.renderer.v1.sprite.SpriteFinderGetter {
+  public default net.fabricmc.fabric.api.client.renderer.v1.sprite.SpriteFinder spriteFinder(net.minecraft.resources.Identifier);
+  public default net.fabricmc.fabric.api.client.renderer.v1.sprite.SpriteFinder spriteFinder(net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadAtlas);
+}
+Compiled from "FabricPreparations.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.sprite.FabricPreparations {
+  public default net.fabricmc.fabric.api.client.renderer.v1.sprite.SpriteFinder spriteFinder();
+}
+Compiled from "FabricTextureAtlas.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.sprite.FabricTextureAtlas {
+  public default net.fabricmc.fabric.api.client.renderer.v1.sprite.SpriteFinder spriteFinder();
+}
+Compiled from "SpriteFinder.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.sprite.SpriteFinder {
+  public abstract net.minecraft.client.renderer.texture.TextureAtlasSprite find(net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadView);
+  public abstract net.minecraft.client.renderer.texture.TextureAtlasSprite find(float, float);
+}
+Compiled from "SpriteFinderGetter.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.sprite.SpriteFinderGetter {
+  public abstract net.fabricmc.fabric.api.client.renderer.v1.sprite.SpriteFinder spriteFinder(net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadAtlas);
+}
+Compiled from "FabricBlockStateModel.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.model.FabricBlockStateModel {
+  public default void emitQuads(net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter, net.minecraft.client.renderer.block.BlockAndTintGetter, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.util.RandomSource, java.util.function.Predicate<net.minecraft.core.Direction>);
+    Code:
+         0: invokestatic  #1                  // Method net/minecraft/client/Minecraft.getInstance:()Lnet/minecraft/client/Minecraft;
+         3: getfield      #7                  // Field net/minecraft/client/Minecraft.options:Lnet/minecraft/client/Options;
+         6: invokevirtual #11                 // Method net/minecraft/client/Options.cutoutLeaves:()Lnet/minecraft/client/OptionInstance;
+         9: invokevirtual #17                 // Method net/minecraft/client/OptionInstance.get:()Ljava/lang/Object;
+        12: checkcast     #23                 // class java/lang/Boolean
+        15: invokevirtual #25                 // Method java/lang/Boolean.booleanValue:()Z
+        18: istore        7
+        20: iload         7
+        22: aload         4
+        24: invokestatic  #29                 // Method net/minecraft/client/renderer/block/ModelBlockRenderer.forceOpaque:(ZLnet/minecraft/world/level/block/state/BlockState;)Z
+        27: istore        8
+        29: iload         8
+        31: ifeq          45
+        34: aload_1
+        35: invokedynamic #35,  0             // InvokeDynamic #0:transform:()Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/QuadTransform;
+        40: invokeinterface #39,  2           // InterfaceMethod net/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter.pushTransform:(Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/QuadTransform;)V
+        45: new           #45                 // class java/util/ArrayList
+        48: dup
+        49: invokespecial #47                 // Method java/util/ArrayList."<init>":()V
+        52: astore        9
+        54: aload_0
+        55: checkcast     #51                 // class net/minecraft/client/renderer/block/dispatch/BlockStateModel
+        58: aload         5
+        60: aload         9
+        62: invokeinterface #53,  3           // InterfaceMethod net/minecraft/client/renderer/block/dispatch/BlockStateModel.collectParts:(Lnet/minecraft/util/RandomSource;Ljava/util/List;)V
+        67: aload         9
+        69: invokeinterface #57,  1           // InterfaceMethod java/util/List.size:()I
+        74: istore        10
+        76: iconst_0
+        77: istore        11
+        79: iload         11
+        81: iload         10
+        83: if_icmpge     112
+        86: aload         9
+        88: iload         11
+        90: invokeinterface #63,  2           // InterfaceMethod java/util/List.get:(I)Ljava/lang/Object;
+        95: checkcast     #66                 // class net/minecraft/client/renderer/block/dispatch/BlockStateModelPart
+        98: aload_1
+        99: aload         6
+       101: invokeinterface #68,  3           // InterfaceMethod net/minecraft/client/renderer/block/dispatch/BlockStateModelPart.emitQuads:(Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter;Ljava/util/function/Predicate;)V
+       106: iinc          11, 1
+       109: goto          79
+       112: iload         8
+       114: ifeq          123
+       117: aload_1
+       118: invokeinterface #72,  1           // InterfaceMethod net/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter.popTransform:()V
+       123: return
+
+  public default java.lang.Object createGeometryKey(net.minecraft.client.renderer.block.BlockAndTintGetter, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.util.RandomSource);
+    Code:
+         0: aconst_null
+         1: areturn
+
+  public default net.minecraft.client.resources.model.sprite.Material$Baked particleMaterial(net.minecraft.client.renderer.block.BlockAndTintGetter, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState);
+    Code:
+         0: aload_0
+         1: checkcast     #51                 // class net/minecraft/client/renderer/block/dispatch/BlockStateModel
+         4: invokeinterface #75,  1           // InterfaceMethod net/minecraft/client/renderer/block/dispatch/BlockStateModel.particleMaterial:()Lnet/minecraft/client/resources/model/sprite/Material$Baked;
+         9: areturn
+
+  public default int materialFlags(net.minecraft.client.renderer.block.BlockAndTintGetter, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.util.RandomSource);
+    Code:
+         0: aload_0
+         1: checkcast     #51                 // class net/minecraft/client/renderer/block/dispatch/BlockStateModel
+         4: invokeinterface #79,  1           // InterfaceMethod net/minecraft/client/renderer/block/dispatch/BlockStateModel.materialFlags:()I
+         9: ireturn
+
+  public default boolean hasMaterialFlag(net.minecraft.client.renderer.block.BlockAndTintGetter, net.minecraft.core.BlockPos, net.minecraft.world.level.block.state.BlockState, net.minecraft.util.RandomSource, int);
+    Code:
+         0: aload_0
+         1: aload_1
+         2: aload_2
+         3: aload_3
+         4: aload         4
+         6: invokeinterface #82,  5           // InterfaceMethod materialFlags:(Lnet/minecraft/client/renderer/block/BlockAndTintGetter;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/util/RandomSource;)I
+        11: iload         5
+        13: iand
+        14: ifeq          21
+        17: iconst_1
+        18: goto          22
+        21: iconst_0
+        22: ireturn
+
+  private static boolean lambda$emitQuads$0(net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableQuadView);
+    Code:
+         0: aload_0
+         1: getstatic     #87                 // Field net/minecraft/client/renderer/chunk/ChunkSectionLayer.SOLID:Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;
+         4: invokeinterface #93,  2           // InterfaceMethod net/fabricmc/fabric/api/client/renderer/v1/mesh/MutableQuadView.chunkLayer:(Lnet/minecraft/client/renderer/chunk/ChunkSectionLayer;)Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/MutableQuadView;
+         9: pop
+        10: iconst_1
+        11: ireturn
+}
+Compiled from "FabricBlockStateModelPart.java"
+public interface net.fabricmc.fabric.api.client.renderer.v1.model.FabricBlockStateModelPart {
+  public default void emitQuads(net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadEmitter, java.util.function.Predicate<net.minecraft.core.Direction>);
+    Code:
+         0: aload_0
+         1: checkcast     #1                  // class net/minecraft/client/renderer/block/dispatch/BlockStateModelPart
+         4: aload_1
+         5: aload_2
+         6: invokestatic  #3                  // Method net/fabricmc/fabric/impl/client/renderer/VanillaBlockModelPartEncoder.emitQuads:(Lnet/minecraft/client/renderer/block/dispatch/BlockStateModelPart;Lnet/fabricmc/fabric/api/client/renderer/v1/mesh/QuadEmitter;Ljava/util/function/Predicate;)V
+         9: return
+}
