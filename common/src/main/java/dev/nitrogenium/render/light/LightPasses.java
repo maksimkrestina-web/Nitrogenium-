@@ -214,9 +214,12 @@ public final class LightPasses {
 	 */
 	static void connect(int program, boolean game) {
 		int block = GL31.glGetUniformBlockIndex(program, game ? GamePrograms.linkedName("NitroFrame") : "NitroFrame");
-		if (block == GL31.GL_INVALID_INDEX) return;
-		FrameBlock.ensure();
-		GL31.glUniformBlockBinding(program, block, FrameBlock.BINDING);
+		if (block == GL31.GL_INVALID_INDEX && game) return;
+		// a pass that needs nothing of the frame has its textures all the same
+		if (block != GL31.GL_INVALID_INDEX) {
+			FrameBlock.ensure();
+			GL31.glUniformBlockBinding(program, block, FrameBlock.BINDING);
+		}
 		int before = GL11.glGetInteger(GL20.GL_CURRENT_PROGRAM);
 		GL20.glUseProgram(program);
 		for (Object[] s : SHARED) {
