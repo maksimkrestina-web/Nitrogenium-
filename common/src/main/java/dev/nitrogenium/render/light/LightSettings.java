@@ -29,7 +29,7 @@ public final class LightSettings {
 
 	/** Steps of the effects that march through the air or over the screen. */
 	public enum Detail {
-		LOW(14, 10, 6, 6), MEDIUM(20, 14, 9, 8), HIGH(28, 24, 14, 12), ULTRA(40, 36, 20, 18);
+		LOW(14, 10, 6, 6), MEDIUM(16, 14, 9, 8), HIGH(22, 24, 14, 12), ULTRA(34, 36, 20, 18);
 
 		public final int clouds, mirror, beams, corners;
 

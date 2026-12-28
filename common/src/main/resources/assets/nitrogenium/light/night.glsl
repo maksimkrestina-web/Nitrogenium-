@@ -102,13 +102,13 @@ vec3 brightStars(vec3 d, vec2 p, int face, float up, int style) {
         vec4 s = texelFetch(nitroStars, ivec2(int(cell.x) + face * 16, int(cell.y)), 0);
         if (s.z <= 0.0) continue;
         vec2 away = at - cell - s.xy;
-        if (dot(away, away) > 0.42) continue;
+        if (dot(away, away) > 0.075) continue;
         vec3 star = fromFace((cell + s.xy) / 16.0, face), off = d - star;
         if (dot(off, off) > 0.002) continue;
         off = onGlass(off, star);
         float far = length(off);
-        if (far > 0.045) continue;
-        float beat = s.w * 91.0, near = 1.0 - smoothstep(0.012, 0.045, far);
+        if (far > 0.024) continue;
+        float beat = s.w * 91.0, near = 1.0 - smoothstep(0.006, 0.024, far);
         // low over the horizon the air makes them dance
         float twinkle = 1.0 + mix(0.38, 0.10, up) * sin(nfCamera.w * (5.0 + fract(beat) * 6.0) + beat * 7.0) * sin(nfCamera.w * 2.3 + beat);
         float core = onStar(off, 0.0021 + 0.0022 * s.z) * 1.1;
@@ -170,9 +170,13 @@ vec3 aurora(vec3 dir, float noise) {
 /** All of the night behind the clouds, as light of its own. */
 vec3 nightSky(vec3 dir, float noise) {
     int style = NITRO_LOOK, face;
-    vec3 d = amongStars(dir);
-    skyAhead = amongStars(worldAhead);
-    skyRight = amongStars(worldRight);
+    // the turn of the sky, once for all three
+    float s1 = sin(nfAxis.w), c1 = cos(nfAxis.w);
+    vec3 k = nfAxis.xyz, side = k * s1;
+    mat3 turn = mat3(c1) + (1.0 - c1) * outerProduct(k, k) + mat3(0.0, side.z, -side.y, -side.z, 0.0, side.x, side.y, -side.x, 0.0);
+    vec3 d = turn * dir;
+    skyAhead = turn * worldAhead;
+    skyRight = turn * worldRight;
     skyUp = cross(skyRight, skyAhead);
     vec2 p = onFace(d, face);
     vec3 far = heavenDots(p, face, 6.0), light = far * 0.26;

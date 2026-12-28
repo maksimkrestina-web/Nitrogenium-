@@ -73,13 +73,6 @@ vec3 amongStars(vec3 dir) {
     return dir * c + cross(k, dir) * s + k * dot(k, dir) * (1.0 - c);
 }
 
-/** And back. */
-vec3 amongStars1(vec3 d) {
-    float s = -sin(nfAxis.w), c = cos(nfAxis.w);
-    vec3 k = nfAxis.xyz;
-    return d * c + cross(k, d) * s + k * dot(k, d) * (1.0 - c);
-}
-
 /** How much of the night is there. */
 float nightShare() { return smoothstep(0.02, -0.16, nfSun.y) * (1.0 - nfState.z); }
 

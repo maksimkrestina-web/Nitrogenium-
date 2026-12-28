@@ -73,11 +73,20 @@ void main() {
 #ifdef NITRO_HEAVEN
     skyPoint = max(length(rayY) * nfScreen.w, 1e-5);
 #endif
+    vec4 cl = vec4(0.0, 0.0, 0.0, 1.0);
+#if defined(NITRO_CLOUDS) || defined(NITRO_HEAVEN)
+    bool cloudy = nfMedium.x < 0.5 && textureSize(Clouds, 0).x > 1; // a single point: no clouds here
+    if (cloudy) {
+        cl = textureSize(Clouds, 0) == textureSize(Corners, 0) ? texelFetch(Clouds, round4[0], 0) * part4.x + texelFetch(Clouds, round4[1], 0) * part4.y
+                + texelFetch(Clouds, round4[2], 0) * part4.z + texelFetch(Clouds, round4[3], 0) * part4.w : cloudsHere(min(z, FAR_POINT));
+    }
+#endif
     if (z > 5e5) {
         // things without depth (a glowing beam) lie on the sky already
         vec3 dir = normalize(ray);
-        light = heaven(dir, pixelNoise(gl_FragCoord.xy));
-        if (NITRO_PLACE < 0.5 && nfMedium.x < 0.5) light += sunCourt(dir) * smoothstep(-0.25, 0.05, dir.y);
+        light = vec3(0.0);
+        if (cl.a > 0.01) light = heaven(dir, pixelNoise(gl_FragCoord.xy)); // nobody sees what a thick cloud hides
+        if (NITRO_PLACE < 0.5 && nfMedium.x < 0.5 && nfCloudLook.w * (nfSun.w + 0.10) > 0.05) light += sunCourt(dir) * smoothstep(-0.25, 0.05, dir.y);
         light = light * (1.0 - sat(c.a)) + max(c.rgb, 0.0);
         if (nfMedium.x > 0.5) {
             vec4 h = haze(normalize(ray) * nfRange.x);
@@ -92,9 +101,7 @@ void main() {
         light = light * h.a + h.rgb;
     }
 #if defined(NITRO_CLOUDS) || defined(NITRO_HEAVEN)
-    if (nfMedium.x < 0.5 && textureSize(Clouds, 0).x > 1) { // a single point: no clouds here
-        vec4 cl = textureSize(Clouds, 0) == textureSize(Corners, 0) ? texelFetch(Clouds, round4[0], 0) * part4.x + texelFetch(Clouds, round4[1], 0) * part4.y
-                + texelFetch(Clouds, round4[2], 0) * part4.z + texelFetch(Clouds, round4[3], 0) * part4.w : cloudsHere(min(z, FAR_POINT));
+    if (cloudy) {
         light = light * cl.a + cl.rgb;
     }
 #endif
