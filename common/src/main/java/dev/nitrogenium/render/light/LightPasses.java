@@ -39,7 +39,7 @@ public final class LightPasses {
 		return all;
 	}
 
-	private static final String[] VIEW = {"clouds", "depth", "corners", "corners_blur", "shafts", "shafts_blur", "shafts_add", "moved", "taau", "final"};
+	private static final String[] VIEW = {"clouds", "void", "depth", "corners", "corners_blur", "shafts", "shafts_blur", "shafts_add", "moved", "taau", "final"};
 	private static final String[] SCREEN = {"sky_transmittance", "sky_multi", "sky_view", "light_table", "noise3d", "cloud_shadow",
 			"bloom_down", "bloom_up", "exposure", "heaven_map", "cloud_field"};
 
@@ -122,7 +122,7 @@ public final class LightPasses {
 
 	/** The far lights of the sky in every direction, with smaller copies of itself. */
 	private final Image heaven = new Image(GL30.GL_RGBA16F, true);
-	private static final int TILES = 8;
+	private static final int TILES = 16;
 	private int heavenKey = -1, heavenTile, stars, starLines;
 
 	private int noise, noDepth, targetFbo, atlasSampler, testSampler, plainSampler;
@@ -177,7 +177,7 @@ public final class LightPasses {
 		nextSolid = null;
 		int look = scene & 31;
 		String known = "#define NITRO_PLACE " + (scene >> 5) + ".0\n" + (look < 31 ? "#define NITRO_LOOK " + look + "\n" : "");
-		nextSolid = GlProgram.begin("solid", ShaderFiles.withDefines(ShaderFiles.source("solid.vsh"), defines + known), ShaderFiles.withDefines(ShaderFiles.source("solid.fsh"), defines + known));
+		nextSolid = GlProgram.begin("solid", ShaderFiles.source("view.vsh"), ShaderFiles.withDefines(ShaderFiles.source("solid.fsh"), defines + known));
 		nextFor = scene;
 	}
 
@@ -500,8 +500,10 @@ public final class LightPasses {
 			corners.output();
 			GlState.draw();
 		}
-		if (withClouds) {
-			p = use("clouds");
+		// in the End gas takes the place of the clouds
+		boolean gas = !withClouds && (which & 31) < 31 && which >> 5 == 2;
+		if (withClouds || gas) {
+			p = use(gas ? "void" : "clouds");
 			input(p, "Depth", 0, depth.id);
 			clouds.output();
 			GlState.draw();
@@ -511,7 +513,7 @@ public final class LightPasses {
 		input(p, "Color", 0, color);
 		input(p, "Depth", 1, depth.id);
 		input(p, "Corners", 2, withCorners ? corners.id : white.id);
-		input(p, "Clouds", 3, withClouds ? clouds.id : noClouds.id);
+		input(p, "Clouds", 3, withClouds || gas ? clouds.id : noClouds.id);
 		p.set("HalfTexel", 1f / clouds.w, 1f / clouds.h);
 		scene.output();
 		GlState.draw();

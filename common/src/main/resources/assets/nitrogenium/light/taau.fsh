@@ -23,10 +23,11 @@ vec4 history(vec2 at) {
     vec2 w2 = f * (0.75 + f * (1.5 - 1.25 * f)), w3 = f * f * (-0.75 + 0.75 * f);
     vec2 w12 = w1 + w2, a = (c - 1.0) / size, b = (c + w2 / w12) / size, d = (c + 2.0) / size;
     float s0 = w12.x * w0.y, s1 = w0.x * w12.y, s2 = w12.x * w12.y, s3 = w3.x * w12.y, s4 = w12.x * w3.y;
-    vec4 sum = textureLod(History, vec2(b.x, a.y), 0.0) * s0 + textureLod(History, vec2(a.x, b.y), 0.0) * s1
-             + textureLod(History, vec2(b.x, b.y), 0.0) * s2 + textureLod(History, vec2(d.x, b.y), 0.0) * s3
-             + textureLod(History, vec2(b.x, d.y), 0.0) * s4;
-    return max(sum / (s0 + s1 + s2 + s3 + s4), 0.0);
+    vec4 h0 = textureLod(History, vec2(b.x, a.y), 0.0), h1 = textureLod(History, vec2(a.x, b.y), 0.0), h2 = textureLod(History, vec2(b.x, b.y), 0.0);
+    vec4 h3 = textureLod(History, vec2(d.x, b.y), 0.0), h4 = textureLod(History, vec2(b.x, d.y), 0.0);
+    vec4 sum = (h0 * s0 + h1 * s1 + h2 * s2 + h3 * s3 + h4 * s4) / (s0 + s1 + s2 + s3 + s4);
+    // never more than there is around: what is a little too sharp in every frame becomes waves
+    return clamp(sum, min(h2, min(min(h0, h1), min(h3, h4))), max(h2, max(max(h0, h1), max(h3, h4))));
 }
 
 // Puts the picture together from many small ones. Each is shifted by another part of a point, so each knows other points of the

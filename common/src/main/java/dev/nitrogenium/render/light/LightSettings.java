@@ -360,6 +360,7 @@ public final class LightSettings {
 		define(b, "NITRO_SHADOW_TAPS", shadows.taps);
 		define(b, "NITRO_SHADOW_SEARCH", shadows.search);
 		define(b, "NITRO_CLOUD_STEPS", detail.clouds);
+		define(b, "NITRO_VOID_STEPS", detail == Detail.ULTRA ? 22 : 14);
 		define(b, "NITRO_MIRROR_STEPS", mirror ? detail.mirror : 0);
 		define(b, "NITRO_SHAFT_STEPS", detail.beams);
 		define(b, "NITRO_CORNER_TAPS", detail.corners);

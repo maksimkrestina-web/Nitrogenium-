@@ -39,19 +39,19 @@ vec3 moon(vec3 dir) {
 #ifdef NITRO_HEAVEN
     int style = NITRO_LOOK;
     if (style == BLOOD) { // it stands before something brighter: a black disc in a burning wreath
-        vec2 q = (floor(p * 6.0) + 0.5) / 6.0;
-        float r = length(q);
-        vec2 a = q / r;
+        float r = length(p);
+        vec2 a = p / max(r, 1e-4);
         if (r < 1.0) return vec3(0.0);
         float flame = 0.55 + 0.9 * noiseSlope(a * 2.6 + 9.0 - nfCamera.w * 0.05).x * noiseSlope(a * 6.0 + vec2(-5.0, nfCamera.w * 0.07)).x;
-        return vec3(1.0, 0.16, 0.05) * nfNight.y * (0.95 * exp(-(r - 1.0) * 5.5) + 0.42 * flame * exp(-(r - 1.0) * 1.5)) * smoothstep(5.2, 2.5, r) + vec3(1.0, 0.62, 0.36) * 0.8 * step(r, 1.17);
+        return vec3(1.0, 0.16, 0.05) * nfNight.y * (0.95 * exp(-(r - 1.0) * 5.5) + 0.42 * flame * exp(-(r - 1.0) * 1.5)) * smoothstep(5.2, 2.5, r) + vec3(1.0, 0.62, 0.36) * 1.1 * exp(-(r - 1.0) * 24.0);
     }
 #endif
 #ifdef NITRO_HEAVEN
     if (style != NEON) { // a body of its own, and the light falls on it from where this night has it
         float phase1 = nfState.w * 2.0 * PI / 8.0;
         vec3 tint = vec3(1.0, 0.98, 0.92) * (1.0 + vec3(nfCascade[0].w, nfCascade[1].w, nfCascade[2].w)), from = normalize(-m * cos(phase1) + nfAxis.xyz * sin(phase1) + cross(nfAxis.xyz, m) * 0.18);
-        return bodySeen(dir, Body(m, 0.066, 12.0, ROCK, tint, tint * 0.42, nfAxis.xyz, 0.0, 0.0), from, 2.0).rgb * 1.15;
+vec4 b = stoneMoon(dir, m, 0.066, from, tint, 2.0);
+        return b.rgb * b.a * 0.30;
     }
 #endif
     if (max(abs(p.x), abs(p.y)) > 1.0) return vec3(0.0);
@@ -106,7 +106,7 @@ vec3 heaven(vec3 dir, float noise) {
         // nothing shines through the dark side of the moon
         float hidden = dot(dir, -nfSun.xyz) > 0.9 && length(m) < 1.06 ? 1.0 : 0.0;
         vec4 q = nfInvViewProj * vec4(0.0, 0.0, 1.0, 1.0);
-        if (body.a < 1.0 && hidden < 0.5) far += nightSky(dir, normalize(q.xyz / q.w), noise) * nfNight.y * night * (1.0 - body.a) * smoothstep(-0.02, 0.22, dir.y);
+        if (body.a < 1.0 && hidden < 0.5) far += nightSky(dir, normalize(q.xyz / q.w), noise) * night * (1.0 - body.a) * smoothstep(-0.02, 0.22, dir.y);
         far += body.rgb * night * smoothstep(0.0, 0.10, dir.y);
 #else
         far += stars(dir) * night * smoothstep(0.0, 0.25, dir.y);

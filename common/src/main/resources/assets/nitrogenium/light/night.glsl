@@ -25,13 +25,13 @@ const int NEUTRAL = 0, WARM = 1, COLD = 2, CINEMATIC = 3, VIVID = 4, NOIR = 5, N
 /** The picture of the far lights, read without the corners of its points. */
 vec4 heavenMap(vec3 d) {
     // unless one looks closely they cannot be seen
-    if (skyPoint > 0.0013) return textureLod(nitroHeaven, heavenUv(d), 0.0);
+    if (skyPoint > 0.0008) return textureLod(nitroHeaven, heavenUv(d), 0.0) * nfNight.y;
     vec2 size = vec2(textureSize(nitroHeaven, 0)), p = heavenUv(d) * size - 0.5, i = floor(p), f = p - i;
     vec2 w0 = (1.0 - f) * (1.0 - f) * (1.0 - f) / 6.0, w1 = (4.0 - 6.0 * f * f + 3.0 * f * f * f) / 6.0;
     vec2 w3 = f * f * f / 6.0, w2 = 1.0 - w0 - w1 - w3;
     vec2 a = w0 + w1, b = w2 + w3, ta = (i - 0.5 + w1 / a) / size, tb = (i + 1.5 + w3 / b) / size;
-    return (textureLod(nitroHeaven, ta, 0.0) * a.x + textureLod(nitroHeaven, vec2(tb.x, ta.y), 0.0) * b.x) * a.y
-         + (textureLod(nitroHeaven, vec2(ta.x, tb.y), 0.0) * a.x + textureLod(nitroHeaven, tb, 0.0) * b.x) * b.y;
+    return nfNight.y * ((textureLod(nitroHeaven, ta, 0.0) * a.x + textureLod(nitroHeaven, vec2(tb.x, ta.y), 0.0) * b.x) * a.y
+         + (textureLod(nitroHeaven, vec2(ta.x, tb.y), 0.0) * a.x + textureLod(nitroHeaven, tb, 0.0) * b.x) * b.y);
 }
 
 // ---- the sphere as six faces, so that stars can be counted by cells
@@ -290,6 +290,12 @@ vec3 nightSky(vec3 dir, vec3 middle, float noise) {
     vec3 d = amongStars(dir);
     skyAhead = amongStars(middle);
     vec4 far = heavenMap(d);
+    // what is finer than the picture of the far lights: threads and grains, as many as one can see from here
+    if (luma(far.rgb) > 0.0008) {
+        vec4 n1 = textureLod(nitroNoise, d * 3.1 + 0.2, 0.0), n2 = textureLod(nitroNoise, d.yzx * 9.7 + 0.6, 0.0);
+        float fine = n1.b * 0.30 + n1.a * 0.30 + n2.g * 0.22 + n2.a * 0.18;
+        far.rgb *= mix(1.0, 0.45 + 1.1 * smoothstep(0.34, 0.70, fine), 0.38);
+    }
     vec2 p = onFace(d, face);
     float up = smoothstep(0.0, 0.5, dir.y), glow = luma(far.rgb);
     vec3 light = far.rgb;
@@ -325,31 +331,18 @@ vec3 nightSky(vec3 dir, vec3 middle, float noise) {
     return light;
 }
 
-/** The bodies of a style, light first, then what they hide. {@code sun}: where their light comes from. */
+/** The other world of the one style that has one: its light, and in a what it hides. {@code sun}: where its light comes from. */
 vec4 bodies(vec3 dir, vec3 sun) {
-    int style = NITRO_LOOK;
-    vec4 a = vec4(0.0), b = vec4(0.0);
-    if (style == OTHER) {
-        a = bodySeen(dir, Body(normalize(vec3(0.42, 0.46, -0.78)), 0.125, 21.0, GAS, vec3(1.0, 0.80, 0.84), vec3(0.40, 0.33, 0.74), normalize(vec3(0.34, 0.86, 0.38)), 0.035, 1.0), sun, 1.0);
-        b = bodySeen(dir, Body(normalize(vec3(0.72, 0.62, -0.55)), 0.026, 7.0, ROCK, vec3(0.74, 0.95, 0.98), vec3(0.32, 0.50, 0.62), vec3(0.0, 1.0, 0.0), 0.05, 0.0), sun, 3.0);
-    } else if (style == DUNE) { // two companions of the moon, on ways of their own
-        vec3 m = -nfSun.xyz, k = nfAxis.xyz, s = cross(k, m);
-        a = bodySeen(dir, Body(normalize(m * cos(0.42) + s * sin(0.42) + k * 0.16), 0.085, 13.0, ROCK, vec3(1.0, 0.80, 0.55), vec3(0.55, 0.35, 0.22), normalize(vec3(0.2, 1.0, 0.1)), 0.03, 0.0), sun, 5.0);
-        b = bodySeen(dir, Body(normalize(m * cos(0.62) - s * sin(0.62) - k * 0.22), 0.046, 8.0, ROCK, vec3(0.90, 0.94, 1.0), vec3(0.42, 0.46, 0.60), normalize(vec3(-0.3, 1.0, 0.2)), -0.05, 0.0), sun, 2.0);
-    } else if (style == STONE) {
-        a = bodySeen(dir, Body(normalize(vec3(-0.50, 0.52, -0.69)), 0.105, 17.0, BROKEN, vec3(0.86, 0.92, 0.82), vec3(0.36, 0.44, 0.40), normalize(vec3(-0.2, 1.0, 0.25)), 0.016, 0.0), sun, 4.0);
-    } else if (style == NEON) {
-        a = bodySeen(dir, Body(normalize(vec3(-0.62, 0.42, -0.66)), 0.120, 11.0, WIRE, vec3(1.0, 0.20, 0.78), vec3(0.10, 0.62, 1.0), normalize(vec3(0.35, 0.9, 0.1)), 0.06, 0.0), sun, 1.0);
-    } else if (style == CUPRUM) {
-        a = bodySeen(dir, Body(normalize(vec3(0.55, 0.50, 0.67)), 0.090, 15.0, METAL, vec3(1.0, 0.56, 0.32), vec3(0.16, 0.66, 0.56), normalize(vec3(0.1, 1.0, -0.3)), 0.02, 0.0), sun, 6.0);
-    }
-    return vec4(a.rgb + b.rgb * (1.0 - a.a), max(a.a, b.a));
+    vec4 a = ringedWorld(dir, normalize(vec3(0.42, 0.46, -0.78)), 0.125, normalize(vec3(0.34, 0.86, 0.38)), sun), b = vec4(0.0);
+    if (a.a < 1.0) b = stoneMoon(dir, normalize(vec3(0.72, 0.62, -0.55)), 0.024, sun, vec3(0.86, 1.0, 1.05), 9.0);
+    return vec4(a.rgb + b.rgb * b.a * (1.0 - a.a), a.a + b.a * (1.0 - a.a));
 }
 
 /** The same by night: something under the horizon still shines on them. */
 vec4 nightBodies(vec3 dir) {
+    if (NITRO_LOOK != OTHER) return vec4(0.0);
     vec4 b = bodies(dir, normalize(vec3(-0.55, 0.50, 0.62)));
-    return vec4(b.rgb * (NITRO_LOOK == NEON ? 0.45 : NITRO_LOOK == DUNE ? 0.55 : 0.36), b.a);
+    return vec4(b.rgb * 0.40, b.a);
 }
 
 #include "hole.glsl"

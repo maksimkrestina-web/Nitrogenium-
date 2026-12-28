@@ -377,7 +377,9 @@ public final class Lighting {
 				SunShadows.release();
 			}
 			if (s.heaven() && (SKY.dimension == 0 || SKY.dimension == 2)) {
-				boolean whole1 = PASSES.heaven(SKY.dimension == 2 ? 0 : look(s).ordinal(), SKY.dimension == 2, s.detail == LightSettings.Detail.ULTRA ? 2048 : 1024);
+				boolean whole1 = PASSES.heaven(SKY.dimension == 2 ? 0 : look(s).ordinal(), SKY.dimension == 2, 2048);
+				// a fast device finishes it sooner
+				if (!whole1 && dt < 0.022f) whole1 = PASSES.heaven(SKY.dimension == 2 ? 0 : look(s).ordinal(), SKY.dimension == 2, 2048);
 				farLights = whole1 ? Math.min(1f, farLights + dt * 0.8f) : 0f;
 			}
 			PASSES.share();

@@ -38,7 +38,7 @@
  		width = target.width;
  		height = target.height;
  		boolean whole = s.smoothEdges && s.smartScale && NitrogeniumConfig.get().upscaleFilter != NitrogeniumConfig.UpscaleFilter.NEAREST;
-@@ -464,7 +463,7 @@
+@@ -466,7 +465,7 @@
  
  	private static boolean rainsHere(Minecraft client) {
  		var at = client.gameRenderer.getMainCamera().getBlockPosition();
@@ -47,7 +47,7 @@
  				== net.minecraft.world.level.biome.Biome.Precipitation.RAIN;
  	}
  
-@@ -479,7 +478,7 @@
+@@ -481,7 +480,7 @@
  
  	private static int atlas(Minecraft client) {
  		AbstractTexture t = client.getTextureManager().getTexture(TextureAtlas.LOCATION_BLOCKS);
@@ -56,7 +56,7 @@
  	}
  
  	/** Everything solid is drawn; water, glass and particles follow. */
-@@ -529,7 +528,7 @@
+@@ -531,7 +530,7 @@
  		boolean whole = fine < 1f && out.width == fullWidth && out.height == fullHeight;
  		int w = whole ? out.width : width, h = whole ? out.height : height;
  		boolean same = whole || out.width == width && out.height == height;

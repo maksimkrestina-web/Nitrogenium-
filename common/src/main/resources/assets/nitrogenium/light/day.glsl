@@ -334,7 +334,7 @@ vec3 daySky(vec3 c, vec3 dir, float noise) {
         c += vec3(1.0, 0.50, 0.18) * s.power * (exp(-sq((s.r - 0.135) / 0.010)) * 0.9 + exp(-s.r * 5.0) * 0.6) * high;
         c += vec3(1.0, 0.56, 0.24) * s.power * exp(-abs(s.p.y) / 0.012) * exp(-abs(s.p.x) * 2.4) * 0.8 * dusk * step(0.0, s.c);
     }
-    if (style == OTHER || style == DUNE || style == STONE || style == NEON || style == CUPRUM) { // pale behind the air, but there
+    if (style == OTHER) { // pale behind the air, but there
         vec4 far = bodies(dir, sun);
         c = mix(c, was * 0.62 + far.rgb * mix(vec3(1.0), vec3(1.0, 0.72, 0.70), dusk) * s.power * mix(0.60, 0.95, dusk), far.a * mix(0.60, 0.85, dusk) * smoothstep(0.0, 0.10, dir.y));
     }

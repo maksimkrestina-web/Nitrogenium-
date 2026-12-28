@@ -1,8 +1,7 @@
 // What stands in the sky of the End: a hole that has eaten the world that was there. Light bends around it, so the far side of
 // the disc of dust stands over it like a bow. Every ray is followed on its real way; lengths are in radii of the hole.
 
-#include "pieces.glsl"
-flat in vec4 pieceAt[PIECES];
+#include "void.glsl"
 const float DISC_IN = 2.7, DISC_OUT = 12.5, HOLE_REACH = 14.5;
 
 /** Dust and light of the disc where a ray goes through one of its layers. a: what it hides. */
@@ -29,12 +28,12 @@ vec4 discAt(vec3 p, vec3 go, vec3 pole, vec3 e, vec3 f, float layer) {
     vec3 run = normalize(cross(pole, p)) * 0.62 / sqrt(max(r - 0.9, 0.5));
     float shift = 1.0 / max(1.0 + dot(run, go), 0.25);
     float slant = clamp(0.32 / max(abs(dot(go, pole)), 0.08), 0.6, 2.4), hide = 1.0 - exp(-much * slant * 1.15);
-    return vec4(c * (0.12 + 3.6 * heat * heat) * pow(shift, 3.2) * hide, hide * 0.92);
+    return vec4(c * (0.12 + 2.7 * heat * heat) * pow(shift, 3.2) * hide, hide * 0.92);
 }
 
 /** The disc and the hole; {@code dir} becomes the direction the light has come from before it was bent, a: what is left of it. */
 vec4 holeSeen(inout vec3 dir, vec3 heart, float noise) {
-    vec3 o = -heart * HOLE_AWAY + wander() * vec3(2.6, 6.0, 2.6);
+    vec3 o = eyeAtHole(heart);
     float mid = -dot(o, dir), off2 = dot(o, o) - mid * mid, off = sqrt(max(off2, 1e-4));
     if (mid <= 0.0) return vec4(0.0, 0.0, 0.0, 1.0);
     vec3 side = (o + dir * mid) / off;
@@ -82,33 +81,9 @@ vec4 holeSeen(inout vec3 dir, vec3 heart, float noise) {
     return vec4(light, gone ? 0.0 : left);
 }
 
-const vec3 STONE_LIGHT = vec3(0.88, 0.88, 0.62), STONE_DARK = vec3(0.34, 0.28, 0.40);
-
-/** Pieces of the world that was, on their way round. Where they are is found out once for the whole picture (solid.vsh). */
-vec4 pieces(vec3 dir, vec3 heart) {
-    vec4 all = vec4(0.0);
-    float nearest = 1e9;
-    for (int i = 0; i < PIECES; i++) {
-        vec4 piece = pieceAt[i];
-        if (dot(dir, piece.xyz) < 1.0 - piece.w * piece.w * 0.62) continue;
-        vec3 h = hash33(ivec3(i, 5, 88)), g = hash33(ivec3(i, 6, 89));
-        float away = (0.35 + 1.5 * g.x * g.x) / piece.w;
-        if (away > nearest) continue;
-        Body b = Body(piece.xyz, piece.w, 4.0 + 5.0 * g.x, ISLAND, STONE_LIGHT, STONE_DARK, normalize(vec3(0.0, 1.0, 0.0) + (g - 0.5) * 1.1), 0.02 + 0.03 * (g.y - 0.5), 0.0);
-        vec4 s = bodySeen(dir, b, normalize(heart * HOLE_AWAY - piece.xyz * away), h.z * 9.0);
-        if (s.a > 0.5) {
-            nearest = away;
-            all = vec4(s.rgb * vec3(1.0, 0.76, 1.0) * (0.16 + 62.0 / sq(15.0 + 21.0 * h.x)), 1.0);
-        }
-    }
-    return all;
-}
-
 /** All of the sky of the End. */
 vec3 endSky(vec3 dir, float noise) {
     vec3 heart = nfLight.xyz, from = dir;
-    vec4 stone = pieces(dir, heart);
-    if (stone.a > 0.5) return stone.rgb * nfNight.y;
     vec4 hole = holeSeen(from, heart, noise);
     vec3 light = vec3(0.0);
     if (hole.a > 0.0) {
@@ -120,6 +95,6 @@ vec3 endSky(vec3 dir, float noise) {
         light *= hole.a;
     }
     float r = acos(clamp(dot(dir, heart), -1.0, 1.0));
-    light += hole.rgb * 0.30 + vec3(0.62, 0.30, 0.95) * (exp(-r * 6.5) * 0.020 + exp(-r * 2.2) * 0.008) * hole.a;
-    return light * nfNight.y;
+    light += hole.rgb * 0.30 + vec3(0.62, 0.30, 0.95) * exp(-r * 7.0) * 0.010 * hole.a;
+    return light;
 }

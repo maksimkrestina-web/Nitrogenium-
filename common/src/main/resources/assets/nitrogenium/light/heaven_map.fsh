@@ -54,28 +54,65 @@ Manner manner() {
 
 // ---------------------------------------------------------------- the night
 
+/**
+ * The galaxy from inside, as it is: a disc of stars with arms, a bulge in the middle, and clouds of dust and gas in its plane. The way
+ * through it is walked from here outwards, so near clouds are large and hide what is behind them. Lengths in thousands of light years / 3.
+ */
 vec3 galaxyBand(vec3 d, Manner m) {
-    vec3 side = cross(Pole, Core);
-    float bend = fbm(d * 1.7 + 11.0, 4), fine = fbm(d * 7.0 + 3.0, 5);
-    float lat = asin(clamp(dot(d, Pole), -1.0, 1.0)) + bend * 0.10, lon = atan(dot(d, side), dot(d, Core));
-    float mid = exp(-lon * lon / 0.38), wide = mix(0.115, 0.215, mid);
-    float a = lat / wide;
-    float band = exp(-pow(abs(a), 1.5)) * (0.34 + 0.16 * cos(lon)) + mid * exp(-a * a * 1.9) * 0.95;
-    band *= 0.72 + 0.75 * fine + 0.35 * bend;
-    // dust lies in the plane: it swallows blue before red
-    float ridge = ridges(d * 3.1 + vec3(bend, fine, -bend) * 0.55, 5), grains = fbm(d * 15.0 + 5.0, 4);
-    float lane = smoothstep(0.40, 0.95, ridge + 0.30 * exp(-sq(lat * 14.0 + bend * 2.0)) + grains * 0.22) * exp(-sq(lat / (wide * 0.85)));
-    vec3 through = exp(-lane * m.dust * vec3(1.7, 2.3, 3.2));
-    vec3 c = mix(m.arm, m.core, sat(mid * 1.1 * exp(-a * a * 0.6) + 0.10)) * max(band, 0.0);
-    c *= through;
+    vec3 side = cross(Pole, Core), v = vec3(dot(d, Core), dot(d, side), dot(d, Pole));
+    vec3 light = vec3(0.0), through = vec3(1.0);
+    float high = smoothstep(0.62, 0.22, abs(v.z)); // out of the plane there is little of it
+    if (high <= 0.0) return light;
+    const int STEPS = 44;
+    float before = 0.0, shift = fract(sin(dot(gl_FragCoord.xy, vec2(12.9898, 78.233))) * 43758.5453);
+    for (int i = 0; i < STEPS; i++) {
+        float k = (float(i) + 0.25 + 0.5 * shift) / float(STEPS), t = 0.10 + 15.5 * k * k, dt = t - before;
+        before = t;
+        vec3 p = v * t + vec3(-8.0, 0.0, 0.035); // the middle of the galaxy is the origin
+        if (abs(p.z) > 2.2) break;
+        float R = length(p.xy), turn = atan(p.y, p.x) * 2.0 + log(R + 0.3) * 6.2;
+        float arm = pow(0.5 + 0.5 * cos(turn + 1.1), 1.7);
+        // clouds in space, not on the sky
+        float big = noise3(p * vec3(0.95, 0.95, 1.6) + 7.0), mid = fbm(p * vec3(2.3, 2.3, 4.2) + big, 4);
+        float disc = exp(-R / 3.1) * exp(-abs(p.z) / (0.11 + 0.014 * R)) * (0.55 + 1.15 * arm) * (1.0 + 0.9 * mid);
+        float bulge = exp(-dot(p * vec3(1.0, 1.0, 1.45), p * vec3(1.0, 1.0, 1.45)) / 2.6);
+        vec3 glow = m.arm * max(disc, 0.0) * 6.4 + m.core * (bulge * 1.9 + max(disc, 0.0) * 1.5 * smoothstep(6.0, 1.5, R));
+        // dust: a thin layer, torn into clouds and threads
+        float layer = exp(-abs(p.z + 0.16 * big + 0.05 * mid) / (0.085 + 0.05 * max(big, 0.0))), threads = 1.0 - 2.4 * abs(noise3(p * vec3(2.6, 2.6, 5.0) + mid * 1.4));
+        float dust = layer * (0.25 + 2.1 * smoothstep(0.02, 0.50, mid + 0.42 * threads - 0.10 + 0.20 * arm)) * smoothstep(0.5, 2.0, R) * m.dust;
+        // gas that shines by itself where stars are born
+        float born = layer * smoothstep(0.30, 0.62, fbm(p * vec3(2.7, 2.7, 4.0) - 13.0, 3) + 0.14 * arm) * smoothstep(14.0, 5.0, R);
+        glow += (m.near * born * 1.5 + m.other * layer * smoothstep(0.34, 0.66, fbm(p * vec3(2.1, 2.1, 3.0) + 29.0, 3)) * 0.8) * m.clouds;
+        light += glow * through * dt * 0.30;
+        through *= exp(-dust * dt * vec3(1.35, 1.95, 2.8));
+        if (through.r < 0.02) break;
+    }
     // stars too many to tell apart
-    float crowd = noise3(d * 70.0) * 0.45 + noise3(d.zxy * 122.0 + 7.0) * 0.55;
-    c *= 1.0 + 1.5 * max(crowd, 0.0) * sat(band * 1.5);
-    // clouds of gas along the plane
-    float where = exp(-sq(lat / (wide * 1.15)));
-    float g1 = smoothstep(0.20, 0.62, fbm(d * 4.3 + 21.0, 5) + 0.10), g2 = smoothstep(0.22, 0.66, fbm(d * 3.4 - 17.0, 5) + 0.06);
-    c += (m.near * g1 * g1 + m.other * g2 * g2 * 0.7) * where * m.clouds * 0.75 * mix(vec3(1.0), through, 0.7);
-    return c * m.light;
+    float crowd = noise3(d * 110.0) * 0.30 + noise3(d.zxy * 190.0 + 7.0) * 0.40 + noise3(d.yzx * 330.0) * 0.45;
+    light *= 1.0 + 0.8 * crowd * smoothstep(0.02, 0.25, luma(light));
+    return max(light, 0.0) * m.light * 1.35 * high;
+}
+
+/** Light out of a cloud of gas that has a depth: lamps inside it, and a near side that is dark before them. */
+vec3 gasCloud(vec3 d, vec3 from, vec3 one, vec3 two, float much) {
+    vec3 light = vec3(0.0);
+    float through = 1.0, shift = fract(sin(dot(gl_FragCoord.xy, vec2(39.346, 11.135))) * 24634.6345);
+    const int STEPS = 26;
+    for (int i = 0; i < STEPS; i++) {
+        float t = 0.55 + 3.4 * (float(i) + 0.3 + 0.4 * shift) / float(STEPS);
+        vec3 p = d * t + from;
+        float big = noise3(p * 0.62 + 3.0), form = fbm(p * 1.25 + big * 1.4, 4), rib = 1.0 - 2.2 * abs(noise3(p * 2.6 + form * 1.6));
+        float dens = smoothstep(0.10 - much, 0.62 - much * 0.6, form + 0.28 * rib * smoothstep(-0.2, 0.3, form));
+        if (dens <= 0.003) continue;
+        // where lamps are near
+        float lamp = smoothstep(0.02, 0.48, noise3(p * 0.85 - 11.0)), kind = smoothstep(-0.22, 0.26, noise3(p * 0.55 + 23.0));
+        float edge = fbm((p + 0.16) * 1.25 + big * 1.4, 3), relief = clamp(0.55 + (form - edge) * 2.6, 0.12, 1.6);
+        float step1 = exp(-dens * 0.42);
+        light += mix(one, two, kind) * (0.05 + 1.5 * lamp * lamp) * relief * through * (1.0 - step1);
+        through *= step1;
+        if (through < 0.03) break;
+    }
+    return light;
 }
 
 /** Seen from above, as from the bottom of a whirl: the arms run down around the zenith. */
@@ -95,12 +132,7 @@ vec3 whirl(vec3 d, Manner m) {
 }
 
 /** Clouds of gas away from the band. */
-vec3 nebulae(vec3 d, Manner m) {
-    vec3 q = d * 2.1 + 0.9 * vec3(fbm(d * 2.0 + 41.0, 4), fbm(d * 2.0 - 23.0, 4), fbm(d * 2.0 + 77.0, 4));
-    float a = smoothstep(0.10, 0.62, fbm(q, 6)), b = smoothstep(0.12, 0.62, fbm(q * 1.25 + 9.0, 6));
-    float net = pow(max(ridges(q * 2.2 + 2.0, 5), 0.0), 3.0);
-    return m.near * a * a * (0.6 + 1.6 * net) + m.other * b * b * (0.6 + 1.4 * net) + mix(m.near, m.other, 0.5) * a * b * net * 2.0;
-}
+vec3 nebulae(vec3 d, Manner m) { return gasCloud(d, vec3(2.0, -1.0, 4.0), m.near, m.other, 0.10) * 2.2; }
 
 vec3 night(vec3 d) {
     Manner m = manner();
@@ -145,19 +177,11 @@ float lines(vec3 d) {
 
 // ---------------------------------------------------------------- the End
 
-/** The void the hole stands in: clouds in several depths, threads between them, and a light that comes from nowhere. */
+/** Behind the hole: gas very far away, the light of it already old, and other galaxies as grains. */
 vec3 end(vec3 d) {
-    float slow = fbm(d * 1.9 + 3.0, 5);
-    vec3 q = d * 1.5 + 0.7 * vec3(slow, fbm(d * 2.2 + 31.0, 4), fbm(d * 2.2 - 19.0, 4));
-    float web = pow(max(ridges(q * 1.5, 6), 0.0), 6.0), mist = max(0.30 + 1.0 * fbm(q * 0.9 + 8.0, 6), 0.0), deep = max(fbm(q * 1.3 - 21.0, 6) + 0.12, 0.0);
-    vec3 c = vec3(0.075, 0.026, 0.150) * mist * mist * 1.4 + vec3(0.40, 0.17, 0.78) * web * mist * 0.80;
-    c += vec3(0.04, 0.34, 0.36) * pow(deep, 2.2) * 1.5 + vec3(0.62, 0.10, 0.46) * pow(max(fbm(q * 1.1 + 47.0, 6) + 0.05, 0.0), 2.6) * 1.8;
-    // dark clouds before the bright ones, lit at their edges
-    float veil = smoothstep(0.02, 0.42, fbm(q * 1.7 - 9.0, 6) + slow * 0.4);
-    float edge = exp(-sq((fbm(q * 1.7 - 9.0, 6) + slow * 0.4 - 0.05) / 0.07));
-    c = c * (1.0 - 0.80 * veil) + vec3(0.55, 0.28, 0.85) * edge * mist * 0.16;
-    c *= 1.0 + 1.1 * max(noise3(d * 85.0), 0.0);
-    return max(c, 0.0);
+    vec3 c = gasCloud(d, vec3(-3.0, 7.0, 1.0), vec3(0.16, 0.06, 0.34), vec3(0.03, 0.17, 0.22), 0.02) * 0.95 + vec3(0.0035, 0.0020, 0.0070);
+    float crowd = noise3(d * 90.0) * 0.5 + noise3(d.zxy * 170.0) * 0.5;
+    return max(c * (1.0 + 0.8 * crowd), 0.0);
 }
 
 void main() {

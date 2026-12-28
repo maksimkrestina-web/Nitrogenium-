@@ -46,7 +46,7 @@ void main() {
     vec4 c = texelFetch(Color, px, 0);
     float z = texelFetch(Depth, px, 0).r;
     vec3 rel = ray * z, light;
-#if defined(NITRO_CORNERS) || defined(NITRO_CLOUDS)
+#if defined(NITRO_CORNERS) || defined(NITRO_CLOUDS) || defined(NITRO_HEAVEN)
     lookRound(z);
 #endif
 #ifdef NITRO_HEAVEN
@@ -69,7 +69,7 @@ void main() {
         vec4 h = haze(rel);
         light = light * h.a + h.rgb;
     }
-#ifdef NITRO_CLOUDS
+#if defined(NITRO_CLOUDS) || defined(NITRO_HEAVEN)
     if (nfMedium.x < 0.5 && textureSize(Clouds, 0).x > 1) { // a single point: no clouds here
         vec4 cl = texelFetch(Clouds, round4[0], 0) * part4.x + texelFetch(Clouds, round4[1], 0) * part4.y
                 + texelFetch(Clouds, round4[2], 0) * part4.z + texelFetch(Clouds, round4[3], 0) * part4.w;
