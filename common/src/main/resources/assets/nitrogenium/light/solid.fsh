@@ -105,6 +105,13 @@ void main() {
         light = light * cl.a + cl.rgb;
     }
 #endif
+#ifdef NITRO_HEAVEN
+    // a bow stands in the rain, before the clouds and before what is far away
+    if (NITRO_LOOK == SUMMER && nfStorm.w > 0.0 && NITRO_PLACE < 0.5 && nfMedium.x < 0.5) {
+        vec3 d = normalize(ray);
+        light += rainbow(d) * luma(skyColor(vec3(d.x, max(d.y, 0.08), d.z))) * nfStorm.w * smoothstep(30.0, 170.0, z);
+    }
+#endif
     // the mist stands before the sky and the clouds, but not twice before the land
     if (z > 5e5 && nfMedium.x < 0.5) {
         vec4 m = groundMist(normalize(ray), 700.0);

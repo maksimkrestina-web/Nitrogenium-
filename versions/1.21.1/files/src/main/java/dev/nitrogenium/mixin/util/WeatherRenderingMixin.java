@@ -15,7 +15,7 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class WeatherRenderingMixin {
 	@Inject(method = "renderSnowAndRain", at = @At("HEAD"), cancellable = true, require = 0)
 	private void nitrogenium$hideWeather(LightTexture light, float tickDelta, double x, double y, double z, CallbackInfo ci) {
-		if (NitrogeniumConfig.get().hideWeather) ci.cancel();
+		if (dev.nitrogenium.render.light.Lighting.hidesWeather()) ci.cancel();
 	}
 
 	/**

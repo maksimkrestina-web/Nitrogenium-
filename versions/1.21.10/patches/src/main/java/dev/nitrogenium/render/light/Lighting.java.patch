@@ -1,9 +1,0 @@
-@@ -465,7 +465,7 @@
- 	}
- 
- 	private static boolean rainsHere(Minecraft client) {
--		var at = client.gameRenderer.getMainCamera().blockPosition();
-+		var at = client.gameRenderer.getMainCamera().getBlockPosition();
- 		return client.level.getBiome(at).value().getPrecipitationAt(at, client.level.getSeaLevel())
- 				== net.minecraft.world.level.biome.Biome.Precipitation.RAIN;
- 	}

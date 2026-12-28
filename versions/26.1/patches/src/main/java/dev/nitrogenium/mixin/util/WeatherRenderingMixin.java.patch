@@ -16,6 +16,6 @@
 -	private void nitrogenium$hideWeather(MultiBufferSource vertexConsumers, Vec3 cameraPos,
 -			WeatherRenderState state, CallbackInfo ci) {
 +	private void nitrogenium$hideWeather(Vec3 cameraPos, WeatherRenderState state, CallbackInfo ci) {
- 		if (NitrogeniumConfig.get().hideWeather) ci.cancel();
+ 		if (dev.nitrogenium.render.light.Lighting.hidesWeather()) ci.cancel();
  	}
  }

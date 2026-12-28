@@ -45,6 +45,8 @@ final class SkyState {
 	final float[] heldColor = {1f, 0.8f, 0.5f};
 	/** Seconds of game time, for waves, wind and clouds; stands still while the game is paused. */
 	float seconds;
+	/** The same, but it begins again after 64 seconds: fine enough for what falls fast. */
+	float beat64;
 
 	private Level world;
 	private final BlockPos.MutableBlockPos eye = new BlockPos.MutableBlockPos();
@@ -62,6 +64,7 @@ final class SkyState {
 		boolean fresh = level != world;
 		world = level;
 		seconds = (float) ((level.getGameTime() % 1_200_000L + (double) partial) / 20.0);
+		beat64 = (float) ((level.getGameTime() % 1280L + (double) partial) / 20.0);
 
 		dimension = dimension(level);
 		rain = level.getRainLevel(partial);

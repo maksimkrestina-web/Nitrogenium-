@@ -33,18 +33,12 @@ final class MoonPicture {
 		if (texture == 0) texture = GL11.glGenTextures();
 		GlState.bindTex(4, texture);
 		ByteBuffer data = MemoryUtil.memAlloc(size[0] * size[1] * 4);
-		int[] ways = {GL11.GL_UNPACK_ROW_LENGTH, GL11.GL_UNPACK_SKIP_ROWS, GL11.GL_UNPACK_SKIP_PIXELS, GL11.GL_UNPACK_ALIGNMENT}, before = new int[4];
-		for (int i = 0; i < 4; i++) {
-			before[i] = GL11.glGetInteger(ways[i]);
-			GL11.glPixelStorei(ways[i], i == 3 ? 4 : 0);
-		}
 		try {
 			for (int c : all) data.put((byte) (c >> 16)).put((byte) (c >> 8)).put((byte) c).put((byte) (c >> 24));
 			data.flip();
-			GL11.glTexImage2D(GL11.GL_TEXTURE_2D, 0, GL11.GL_RGBA8, size[0], size[1], 0, GL11.GL_RGBA, GL11.GL_UNSIGNED_BYTE, data);
+			LightPasses.upload(() -> GL11.glTexImage2D(GL11.GL_TEXTURE_2D, 0, GL11.GL_RGBA8, size[0], size[1], 0, GL11.GL_RGBA, GL11.GL_UNSIGNED_BYTE, data));
 		} finally {
 			MemoryUtil.memFree(data);
-			for (int i = 0; i < 4; i++) GL11.glPixelStorei(ways[i], before[i]);
 		}
 		GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_NEAREST);
 		GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_NEAREST);

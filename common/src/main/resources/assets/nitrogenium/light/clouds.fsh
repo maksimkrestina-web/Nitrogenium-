@@ -30,6 +30,8 @@ void main() {
     float dt = (to - from) / float(steps), t = from + dt * pixelNoise(gl_FragCoord.xy);
     vec3 light = vec3(0.0), eye = nfCamera.xyz;
     float through = 1.0, c = dot(dir, nfLight.xyz), seen = 0.0, weight = 0.0;
+    // lightning lights the clouds from inside, most where it is
+    vec3 bolt = nfFlash.rgb * (0.10 + 1.5 * pow(max(dot(dir, normalize(vec3(cos(nfFlash.w), 0.45, sin(nfFlash.w)))), 0.0), 7.0));
     vec3 lamps = vec3(0.034, 0.006, 0.030) * nfCloudLook.z * smoothstep(0.05, -0.15, nfSun.y); // a town below
     float dim = mix(1.0, 0.52, smoothstep(0.04, -0.14, nfSun.y)); // by night they are dark against the stars
     vec3 above = skyLight(vec3(0.0, 1.0, 0.0)) * dim, below = skyLight(vec3(0.0, -1.0, 0.0)) * dim;
@@ -63,7 +65,7 @@ void main() {
         float powder = 1.0 - 0.55 * exp(-d * 5.0 - depth * 1.5) * sat(0.7 - c);
         float belly = mix(1.0, 0.30 + 0.70 * h, sat(nfCloudLook.x - 0.8));
         vec3 gain = cloudSun(depth, c) * powder + (above * (0.35 + 0.5 * h) * belly + below * 0.35 * (1.0 - h) * min(1.0, 1.3 - 0.4 * nfCloudLook.x)) * 0.75;
-        gain += lamps * (1.0 - h) * (1.0 - h);
+        gain += lamps * (1.0 - h) * (1.0 - h) + bolt;
         float step = exp(-d * dt * 0.085);
         light += gain * mix(1.0, dim, 0.75) * nfCloudTint.rgb * through * (1.0 - step);
         weight += through * (1.0 - step);

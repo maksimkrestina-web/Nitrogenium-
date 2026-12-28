@@ -13,6 +13,6 @@ public abstract class WeatherRenderingMixin {
 	@Inject(method = {"render(Lnet/minecraft/client/renderer/state/level/WeatherRenderState;Lcom/mojang/renderpearl/api/commands/RenderPass;)V", "renderOit"},
 			at = @At("HEAD"), cancellable = true, require = 0)
 	private void nitrogenium$hideWeather(CallbackInfo ci) {
-		if (NitrogeniumConfig.get().hideWeather) ci.cancel();
+		if (dev.nitrogenium.render.light.Lighting.hidesWeather()) ci.cancel();
 	}
 }

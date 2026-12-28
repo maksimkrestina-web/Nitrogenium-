@@ -104,6 +104,8 @@ public final class LightSettings {
 
 	// sky and air
 	public boolean clouds = true;
+	/** Rain, snow and storms as the style has them, instead of the game's. */
+	public boolean ownWeather = true;
 	public double cloudCover = 0.42;    // 0..1
 	public double cloudHeight = 240;    // 160..400
 	/** Galaxies, figures and what each style has of its own by night; the star of the End. Null: as the quality level has it. */

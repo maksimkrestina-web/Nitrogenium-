@@ -16,11 +16,17 @@ vec4 groundMist(vec3 dir, float dist) {
     float path = abs(rise * dist) < 1e-3 ? dist : (1.0 - exp(-rise * dist)) / rise;
     float thick = nfBody.z * exp(-up) * max(path, 0.0);
     if (nfStream.w > 0.0) { // it drifts in banks
-        vec2 p = nfCamera.xz + dir.xz * min(dist, 260.0) * 0.8 + nfCamera.w * vec2(0.55, 0.2);
+        float seen = min(min(dist, 260.0), 1.6 / nfBody.z) * 0.8;
+        vec2 p = nfCamera.xz + dir.xz * seen - nfCamera.w * vec2(0.55, 0.2);
         thick *= mix(1.0, 0.25 + 1.6 * noiseSlope(p * 0.021).x, nfStream.w);
+        if (nfStorm.z > 0.0) { // a storm tears it
+            vec2 r = nfCamera.xz + dir.xz * seen - nfStorm.xy * nfCamera.w * 0.8;
+            float a = noiseSlope(r * 0.045 + dir.y * 2.0).x, b = noiseSlope(r * 0.13 + dir.y * 5.0 + 9.0).x;
+            thick *= mix(1.0, 0.35 + 1.0 * a + 0.55 * b, nfStorm.z);
+        }
     }
     float left = exp(-min(thick, 6.0)) , c = dot(dir, nfLight.xyz);
-    vec3 light = texelFetch(nitroLightTable, ivec2(7, 0), 0).rgb * 0.95 + directLight() * (0.045 + 0.05 * phaseHg(c, 0.6)) * max(nfLight.y + 0.15, 0.0);
+    vec3 light = texelFetch(nitroLightTable, ivec2(7, 0), 0).rgb * 0.95 + nfFlash.rgb * 0.35 + directLight() * (0.045 + 0.05 * phaseHg(c, 0.6)) * max(nfLight.y + 0.15, 0.0);
     return vec4(light * (1.0 - left) * mix(0.03, 1.0, sat(nfMedium.w * 1.4)), left);
 }
 
@@ -70,6 +76,6 @@ vec4 haze(vec3 rel) {
     vec3 far = farColor(dir) * mix(0.03, 1.0, sat(nfMedium.w * 1.4));
 #endif
     if (nfCloudLook.w > 0.0) color += sunCourt(dir) * mix(0.03, 1.0, sat(nfMedium.w * 1.4));
-    vec4 air = vec4(mix(color * (1.0 - left), far, edge), left * (1.0 - edge)), mist = groundMist(dir, dist);
-    return vec4(air.rgb * mix(1.0, mist.a, 0.7) + mist.rgb * (1.0 - edge), air.a * mist.a);
+    vec4 air = vec4(mix(color * (1.0 - left), far, edge), left * (1.0 - edge)), mist = groundMist(dir, mix(dist, max(dist, 700.0), edge)); // at the edge as thick as before the sky
+    return vec4(air.rgb * mix(1.0, mist.a, mix(0.7, 1.0, edge)) + mist.rgb, air.a * mist.a);
 }

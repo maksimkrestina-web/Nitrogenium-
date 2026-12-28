@@ -10,5 +10,5 @@
 -			at = @At("HEAD"), cancellable = true, require = 0)
 +	@Inject(method = "render", at = @At("HEAD"), cancellable = true, require = 0)
  	private void nitrogenium$hideWeather(CallbackInfo ci) {
- 		if (NitrogeniumConfig.get().hideWeather) ci.cancel();
+ 		if (dev.nitrogenium.render.light.Lighting.hidesWeather()) ci.cancel();
  	}

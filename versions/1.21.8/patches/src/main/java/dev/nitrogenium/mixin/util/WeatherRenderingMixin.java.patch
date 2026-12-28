@@ -18,6 +18,6 @@
 +			at = @At("HEAD"), cancellable = true, require = 0)
 +	private void nitrogenium$hideWeather(Level level, MultiBufferSource vertexConsumers, int ticks, float tickDelta,
 +			Vec3 cameraPos, CallbackInfo ci) {
- 		if (NitrogeniumConfig.get().hideWeather) ci.cancel();
+ 		if (dev.nitrogenium.render.light.Lighting.hidesWeather()) ci.cancel();
  	}
  }

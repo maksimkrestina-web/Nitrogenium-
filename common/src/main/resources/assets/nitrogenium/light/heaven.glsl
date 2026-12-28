@@ -91,6 +91,7 @@ vec3 heaven(vec3 dir, float noise) {
 #ifdef NITRO_HEAVEN
     c = deepNight(c, dir);
 #endif
+    c += nfFlash.rgb * (0.06 + 0.45 * pow(max(dot(dir, normalize(vec3(cos(nfFlash.w), 0.25, sin(nfFlash.w)))), 0.0), 5.0));
     float above = smoothstep(-0.012, 0.012, dir.y), clear = 1.0 - nfState.z;
     if (above <= 0.0) return c;
 #ifdef NITRO_HEAVEN

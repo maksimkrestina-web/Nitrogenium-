@@ -16,6 +16,6 @@ public abstract class WeatherRenderingMixin {
 	@Inject(method = "render", at = @At("HEAD"), cancellable = true, require = 0)
 	private void nitrogenium$hideWeather(MultiBufferSource vertexConsumers, Vec3 cameraPos,
 			WeatherRenderState state, CallbackInfo ci) {
-		if (NitrogeniumConfig.get().hideWeather) ci.cancel();
+		if (dev.nitrogenium.render.light.Lighting.hidesWeather()) ci.cancel();
 	}
 }

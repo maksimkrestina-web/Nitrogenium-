@@ -34,6 +34,9 @@ layout(std140) uniform NitroFrame {
     vec4 nfCloudLook;     // x: how dark below, y: drawn, z: light from the land on them, w: glow round the sun
     vec4 nfBody;          // light on things: x in steps, y round edges; z: mist on the ground per block, w: its height
     vec4 nfStream;        // water: x how often waves come, y: lines of a drawing, z: nets of light below; w: how patchy the mist is
+    // the weather of a style (Storm.java)
+    vec4 nfStorm;         // xy: wind in blocks per second, z: how fast the banks of mist run by, w: how much it rains or snows
+    vec4 nfFlash;         // lightning: rgb its light, w: where it is, an angle
 };
 #ifndef NITRO_PLACE
 #define NITRO_PLACE nfState.y // a program made for one world knows it already

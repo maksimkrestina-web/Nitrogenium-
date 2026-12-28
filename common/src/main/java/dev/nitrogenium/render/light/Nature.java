@@ -158,14 +158,18 @@ final class Nature {
 
 	/**
 	 * The four lines at the end of the frame block (see frame.glsl). {@code rain}: a closed cover has no towers and no drawing.
-	 * {@code up}: height of the sun; the mist lifts when it stands high.
+	 * {@code up}: height of the sun; the mist lifts when it stands high. {@code stormy}: how much of the style's own weather there is.
 	 */
-	void put(float rain, float up) {
-		float mist = air[2] * 0.001f * (1f - (1f - air[5]) * SkyState.smooth(0.10f, 0.50f, up) * (1f - rain));
+	void put(float rain, float up, Storm storm, float stormy) {
+		float mist = air[2] * 0.001f * (1f - (1f - air[5]) * SkyState.smooth(0.10f, 0.50f, up) * (1f - rain)), high = air[3];
+		if (storm != null && stormy > 0f) { // the storm brings its own
+			mist += (storm.mist[0] * 0.001f - mist) * stormy;
+			high += (storm.mist[1] - high) * stormy;
+		}
 		FrameBlock.put(clouds[0], clouds[1], clouds[2] * (1f - 0.4f * rain), clouds[3] * (1f - rain));
 		FrameBlock.put(clouds[6], clouds[7], under, air[1]);
-		FrameBlock.put(light[3], light[4], mist, air[3]);
-		FrameBlock.put(water[1], water[3], water[4], air[4]);
+		FrameBlock.put(light[3], light[4], mist, high);
+		FrameBlock.put(water[1], water[3], water[4], storm != null ? Math.max(air[4], stormy * 0.6f) : air[4]);
 	}
 
 	/** Colour of the water where the player has chosen none. */

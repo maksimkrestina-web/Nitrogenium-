@@ -38,15 +38,6 @@
  		width = target.width;
  		height = target.height;
  		boolean whole = s.smoothEdges && s.smartScale && NitrogeniumConfig.get().upscaleFilter != NitrogeniumConfig.UpscaleFilter.NEAREST;
-@@ -466,7 +465,7 @@
- 
- 	private static boolean rainsHere(Minecraft client) {
- 		var at = client.gameRenderer.getMainCamera().getBlockPosition();
--		return client.level.getBiome(at).value().getPrecipitationAt(at, client.level.getSeaLevel())
-+		return client.level.getBiome(at).value().getPrecipitationAt(at)
- 				== net.minecraft.world.level.biome.Biome.Precipitation.RAIN;
- 	}
- 
 @@ -481,7 +480,7 @@
  
  	private static int atlas(Minecraft client) {

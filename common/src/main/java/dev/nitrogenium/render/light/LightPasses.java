@@ -139,6 +139,7 @@ public final class LightPasses {
 			beginSolid(scene);
 			for (String n : VIEW) programs.put(n, GlProgram.begin(n, view, ShaderFiles.withDefines(ShaderFiles.source(n + ".fsh"), defines)));
 			for (String n : SCREEN) programs.put(n, GlProgram.begin(n, screen, ShaderFiles.withDefines(ShaderFiles.source(n + ".fsh"), defines)));
+			programs.put("weather", GlProgram.begin("weather", ShaderFiles.withDefines(ShaderFiles.source("weather.vsh"), defines), ShaderFiles.withDefines(ShaderFiles.source("weather.fsh"), defines)));
 			map = GlProgram.begin("shadow_map", ShaderFiles.withDefines(ShaderFiles.source("shadow_map.vsh"), defines), ShaderFiles.source("shadow_map.fsh"));
 			programs.put("shadow_map", map);
 			blocks = GlProgram.begin("shadow_blocks", ShaderFiles.withDefines(ShaderFiles.source("shadow_blocks.vsh"), defines + Format.WIDE.shader(false)),
@@ -416,21 +417,11 @@ public final class LightPasses {
 			if (stars == 0) stars = GL11.glGenTextures();
 			GlState.bindTex(0, stars);
 			var data = org.lwjgl.system.MemoryUtil.memAllocFloat(c.picture().length);
-			// the game leaves its own way of reading pictures behind
-			int[] ways = {GL11.GL_UNPACK_ROW_LENGTH, GL11.GL_UNPACK_SKIP_ROWS, GL11.GL_UNPACK_SKIP_PIXELS, GL11.GL_UNPACK_ALIGNMENT}, before = new int[4];
-			for (int i = 0; i < 4; i++) {
-				before[i] = GL11.glGetInteger(ways[i]);
-				GL11.glPixelStorei(ways[i], i == 3 ? 4 : 0);
-			}
-			int buffer = GL11.glGetInteger(org.lwjgl.opengl.GL21.GL_PIXEL_UNPACK_BUFFER_BINDING);
-			if (buffer != 0) org.lwjgl.opengl.GL15.glBindBuffer(org.lwjgl.opengl.GL21.GL_PIXEL_UNPACK_BUFFER, 0);
 			try {
 				data.put(c.picture()).flip();
-				GL11.glTexImage2D(GL11.GL_TEXTURE_2D, 0, GL30.GL_RGBA32F, Constellations.WIDTH, Constellations.HEIGHT, 0, GL11.GL_RGBA, GL11.GL_FLOAT, data);
+				upload(() -> GL11.glTexImage2D(GL11.GL_TEXTURE_2D, 0, GL30.GL_RGBA32F, Constellations.WIDTH, Constellations.HEIGHT, 0, GL11.GL_RGBA, GL11.GL_FLOAT, data));
 			} finally {
 				org.lwjgl.system.MemoryUtil.memFree(data);
-				for (int i = 0; i < 4; i++) GL11.glPixelStorei(ways[i], before[i]);
-				if (buffer != 0) org.lwjgl.opengl.GL15.glBindBuffer(org.lwjgl.opengl.GL21.GL_PIXEL_UNPACK_BUFFER, buffer);
 			}
 			GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_NEAREST);
 			GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MAG_FILTER, GL11.GL_NEAREST);
@@ -456,6 +447,23 @@ public final class LightPasses {
 		GL30.glGenerateMipmap(GL11.GL_TEXTURE_2D);
 		GL11.glTexParameteri(GL11.GL_TEXTURE_2D, GL11.GL_TEXTURE_MIN_FILTER, GL11.GL_LINEAR_MIPMAP_LINEAR);
 		return true;
+	}
+
+	/** Hands a picture to the card: the game leaves its own way of reading them behind. */
+	static void upload(Runnable picture) {
+		int[] ways = {GL11.GL_UNPACK_ROW_LENGTH, GL11.GL_UNPACK_SKIP_ROWS, GL11.GL_UNPACK_SKIP_PIXELS, GL11.GL_UNPACK_ALIGNMENT}, before = new int[4];
+		for (int i = 0; i < 4; i++) {
+			before[i] = GL11.glGetInteger(ways[i]);
+			GL11.glPixelStorei(ways[i], i == 3 ? 4 : 0);
+		}
+		int buffer = GL11.glGetInteger(org.lwjgl.opengl.GL21.GL_PIXEL_UNPACK_BUFFER_BINDING);
+		if (buffer != 0) org.lwjgl.opengl.GL15.glBindBuffer(org.lwjgl.opengl.GL21.GL_PIXEL_UNPACK_BUFFER, 0);
+		try {
+			picture.run();
+		} finally {
+			for (int i = 0; i < 4; i++) GL11.glPixelStorei(ways[i], before[i]);
+			if (buffer != 0) org.lwjgl.opengl.GL15.glBindBuffer(org.lwjgl.opengl.GL21.GL_PIXEL_UNPACK_BUFFER, buffer);
+		}
 	}
 
 	private static void direction(GlProgram p, String name, double[] d) {
@@ -667,6 +675,45 @@ public final class LightPasses {
 		GlState.draw();
 	}
 
+	/**
+	 * What falls out of the sky, over the finished picture: this way it stays sharp at any render scale and leaves no trail.
+	 *
+	 * @param seconds 0 to 64, see {@code weather.vsh}; @param hand the depth buffer as the hand has left it
+	 */
+	void weather(net.minecraft.client.Minecraft client, Storm storm, float rain, float seconds, int hand, int out, int w, int h, float[] grade, float[] shadows, float[] highlights, float[] mono,
+			LightSettings.Detail detail) {
+		var at = client.gameRenderer.getMainCamera().position();
+		int land = Rainfall.texture(client, at.x, at.z);
+		float much = new float[] {0.35f, 0.6f, 1f, 1.5f}[detail.ordinal()];
+		boolean water = storm.fall[0] == Storm.RAIN || storm.fall[0] == Storm.DROP;
+		int drops = Math.round(storm.fall[1] * much), dry = storm.snow == null ? drops : Math.round(drops * (1f - Rainfall.snowy)), splashes = water ? Math.round(420 * much) : 0;
+		GlProgram p = use("weather");
+		input(p, "Depth", 0, lastDepth.id);
+		input(p, "HandDepth", 1, hand);
+		input(p, "Exposure", 2, exposure[exposureAt].id);
+		input(p, "Heights", 3, land);
+		p.set("Time", seconds);
+		p.set("Main", storm.fall[0], storm.fall[2], storm.fall[3], storm.fall[4]);
+		p.set("More", storm.fall[5], storm.fall[6], storm.fall[7], storm.everywhere ? 1f : 0f);
+		p.set("Tint", storm.tint[0], storm.tint[1], storm.tint[2], storm.other[1]);
+		p.set("Other", storm.other[0], storm.other[2], storm.other[3], storm.other[4]);
+		p.set("OtherTint", storm.otherTint[0], storm.otherTint[1], storm.otherTint[2], storm.other[5]);
+		float[] snow = storm.snow;
+		p.set("Snow", snow == null ? 0f : snow[0], snow == null ? 0f : snow[1], snow == null ? 0f : snow[2], snow == null ? 0f : snow[3]);
+		p.set("SnowTint", storm.snowTint[0], storm.snowTint[1], storm.snowTint[2], dry);
+		p.set("Splash", (float) drops, storm.fall[0] == Storm.DROP ? 0.26f : 0.11f);
+		p.set("Grade", grade[0], grade[1], grade[2], grade[3]);
+		p.set("Tones", shadows[0], shadows[1], shadows[2], shadows[3]);
+		p.set("Lights", highlights[0], highlights[1], highlights[2], highlights[3]);
+		p.set("Mono", mono[0], mono[1], mono[2], mono[3]);
+		target(GL30.GL_FRAMEBUFFER, out);
+		GL11.glViewport(0, 0, w, h);
+		GlState.over();
+		GL14.glBlendFuncSeparate(GL11.GL_ONE, GL11.GL_ONE_MINUS_SRC_ALPHA, GL11.GL_ZERO, GL11.GL_ONE);
+		GL11.glDrawArrays(GL11.GL_TRIANGLES, 0, (drops + splashes) * 6);
+		GlState.replace();
+	}
+
 	/** The game's textures may be made anew at any time: none stays attached between frames. */
 	void letGo() {
 		target(GL30.GL_FRAMEBUFFER, 0);
@@ -675,6 +722,7 @@ public final class LightPasses {
 	/** Frees everything; {@link #create} starts again. */
 	void delete() {
 		MoonPicture.delete();
+		Rainfall.delete();
 		for (GlProgram p : programs.values()) p.delete();
 		programs.clear();
 		map = null;

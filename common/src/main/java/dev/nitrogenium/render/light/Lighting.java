@@ -329,7 +329,11 @@ public final class Lighting {
 		var camera = client.gameRenderer.getMainCamera();
 		var at = camera.position();
 		SKY.update(client, s, camera.getPartialTickTime(), dt);
-		mood = Mood.at(s.mood, s.own, SKY.sun.y, SKY.rain, (float) at.y, SKY.eyeSky, SKY.dimension);
+		storm = weather() ? Storm.at(s.ownWeather ? look(s) : LightSettings.Look.NEUTRAL) : null; // plain rain and snow if the player wants no other
+		grey = storm != null ? SKY.rain * storm.grey : SKY.rain;
+		flash(client, dt);
+		mood = Mood.at(s.mood, s.own, SKY.sun.y, grey, (float) at.y, SKY.eyeSky, SKY.dimension);
+		if (storm != null && !s.own.on) storm.paint(mood, SKY.rain);
 		color = ((GlTexture) target.getColorTexture()).glId();
 		depth = ((GlTexture) target.getDepthTexture()).glId();
 		width = target.width;
@@ -391,15 +395,16 @@ public final class Lighting {
 				SHINE[i] = SUN[i] * mood.sun[i];
 				GLEAM[i] = MOON[i] * mood.moon[i];
 			}
-			if (fresh || Math.abs(SKY.angle - skyAngle) > 7e-4f || Math.abs(SKY.rain - skyRain) > 2e-3f || skyMoon != moon + SKY.thunder || skyMood != s.mood || skyOwn != s.own.hash()) {
-				PASSES.sky(SUN, MOON, SKY.rain, mood);
+			if (fresh || Math.abs(SKY.angle - skyAngle) > 7e-4f || Math.abs(SKY.rain - skyRain) > 2e-3f || skyMoon != moon + SKY.thunder || skyMood != s.mood || skyStorm != (storm != null) || skyOwn != s.own.hash()) {
+				PASSES.sky(SUN, MOON, grey, mood);
+				skyStorm = storm != null;
 				skyMood = s.mood;
 				skyOwn = s.own.hash();
 				skyAngle = SKY.angle;
 				skyRain = SKY.rain;
 				skyMoon = moon + SKY.thunder;
 			}
-			PASSES.light(SHINE, GLEAM, SKY.rain, mood.shade);
+			PASSES.light(SHINE, GLEAM, grey, mood.shade);
 			if (s.clouds && SKY.dimension == 0) PASSES.cloudShadow();
 			LAST.set(STEADY);
 			lastX = at.x;
@@ -420,7 +425,7 @@ public final class Lighting {
 	/** The numbers of {@code frame.glsl}, in its order. */
 	private static void writeFrame(Minecraft client, LightSettings s, double x, double y, double z, Vector4f fog, int maps, boolean smooth) {
 		SkyState k = SKY;
-		float rain = k.rain;
+		float rain = k.rain, stormy = storm != null ? rain : 0f;
 		FrameBlock.begin();
 		Nature nature = Nature.at(look(s));
 		FrameBlock.put(VIEW_PROJ);
@@ -436,10 +441,10 @@ public final class Lighting {
 		FrameBlock.put(SkyState.AXIS.x, SkyState.AXIS.y, SkyState.AXIS.z, k.angle);
 		FrameBlock.put(wrap(x), (float) y, wrap(z), k.seconds);
 		FrameBlock.put(width, height, 1f / width, 1f / height);
-		FrameBlock.putState(k.dimension, rain, k.moonPhase);
+		FrameBlock.putState(k.dimension, grey, k.moonPhase);
 		float far = dev.nitrogenium.far.FarWorld.reach(Math.max(32f, client.options.getEffectiveRenderDistance() * 16f));
 		// haze is thicker at a low sun and in rain; a wide view gets less of it, or it would hide what it shows
-		float haze = 0.0011f * (float) s.haze * mood.haze * (1f + 0.5f * (1f - SkyState.smooth(0f, 0.45f, Math.abs(k.sun.y)))) * (1f + 3f * rain)
+		float haze = 0.0011f * (float) s.haze * mood.haze * (1f + 0.5f * (1f - SkyState.smooth(0f, 0.45f, Math.abs(k.sun.y)))) * (1f + (storm != null ? storm.haze : 3f) * rain)
 				* Math.max(0.5f, Math.min(1.2f, 224f / far));
 		FrameBlock.put(far, maps > 0 ? SunShadows.half(maps - 1) * 0.97f : 1f, haze, 1f);
 		FrameBlock.put(k.medium, fogStart, fogEnd, k.eyeSky);
@@ -449,17 +454,21 @@ public final class Lighting {
 		FrameBlock.put(1.25f * (float) s.lampLight * mood.lamps, 0.012f * (float) s.caveLight * (0.4f + 1.2f * gamma), 0.8f * nature.leaves(), reduced() ? 0f : (float) s.corners * nature.corners());
 		FrameBlock.put((float) s.sunLight * nature.sun(), (float) s.skyLight * nature.sky(), Math.min(1.4f, (float) s.shadowSoftness * nature.softness()), s.clouds ? 0.55f : 0f);
 		FrameBlock.put((float) s.waves * nature.waves(), Math.max(0f, Math.min(1f, (float) s.clarity + nature.clearer())), 1f, 1f);
-		float wetNow = !s.wetGround ? 0f : Math.max(mood.wet, rain > 0f && rainsHere(client) ? rain : 0f);
+		float wetNow = !s.wetGround ? 0f : Math.max(mood.wet, rain > 0f && rainsHere(client) ? rain * (storm != null ? storm.wet : 1f) : 0f);
 		wet += (wetNow - wet) * (fresh ? 1f : 1f - (float) Math.exp(-dt * 0.4f));
 		FrameBlock.put((float) s.windLeaves, (float) s.windPlants, 1f, wet < 0.004f ? 0f : wet);
-		FrameBlock.put((float) s.cloudCover + mood.cover + nature.cover() + rain * 0.5f, (float) s.cloudHeight + nature.lift(), nature.thick(), s.clouds ? 1f : 0f);
+		FrameBlock.put((float) s.cloudCover + mood.cover + nature.cover() + rain * (storm != null ? storm.cover : 0.5f), (float) s.cloudHeight + nature.lift(), nature.thick(), s.clouds ? 1f : 0f);
 		FrameBlock.put(smooth ? jitterX / width : 0f, smooth ? jitterY / height : 0f, frame, smooth ? 1f : 0f);
 		FrameBlock.put(fine, fine < 1f ? fullWidth : width, fine < 1f ? fullHeight : height, nature.ink());
 		float[] waterTint = mood.water[3] > 0f ? mood.water : nature.tint();
 		FrameBlock.put(waterTint[0], waterTint[1], waterTint[2], waterTint[3]);
 		FrameBlock.put(mood.clouds[0], mood.clouds[1], mood.clouds[2], mood.clouds[3]);
 		FrameBlock.put(look(s).ordinal(), farLights, s.detail == LightSettings.Detail.ULTRA ? 1f : 0f, k.dimension == 2 ? k.beat() : 0f);
-		nature.put(rain, k.sun.y);
+		nature.put(grey, k.sun.y, storm, stormy);
+		FrameBlock.put(storm != null ? storm.windX : 0f, storm != null ? storm.windZ : 0f, storm != null ? storm.mist[2] * rain : 0f, stormy);
+		float[] bolt = storm != null ? storm.flash : WHITE;
+		float bang = flash * (0.40f + 0.9f * SkyState.smooth(-0.05f, 0.40f, k.sun.y)); // by day the eye is used to more
+		FrameBlock.put(bolt[0] * bang, bolt[1] * bang, bolt[2] * bang, flashAt);
 	}
 
 	/** The style whose sky is drawn. */
@@ -467,10 +476,84 @@ public final class Lighting {
 		return s.mood == LightSettings.Look.CUSTOM ? LightSettings.Look.NEUTRAL : s.mood;
 	}
 
+	// ---------------------------------------------------------------- weather
+
+	private static final float[] WHITE = {0.80f, 0.88f, 1f, 0.35f};
+	/** The weather of the style, or null: then it is the game's. How closed the sky is; lightning, 0 to 1, and where. */
+	private static Storm storm;
+	private static float grey, flash, flashAt, howl;
+	private static boolean skyStorm, struck;
+	private static int farBolt;
+
+	private static Minecraft client() {
+		return Minecraft.getInstance();
+	}
+
+	private static boolean weather() {
+		return SKY.dimension == 0 && !NitrogeniumConfig.get().hideWeather;
+	}
+
+	/** Whether the game's own rain and snow are to be left out: hidden by the player, or replaced by those of the style. */
+	public static boolean hidesWeather() {
+		return NitrogeniumConfig.get().hideWeather || drawing && storm != null;
+	}
+
+	/** Whether the splashes of the game's rain are left out; ours has its own. */
+	public static boolean ownDrops() {
+		return finished && storm != null;
+	}
+
+	/** Whether what falls does not sound like rain. */
+	public static boolean silent() {
+		return finished && storm != null && storm.silent;
+	}
+
+	/** A bolt of the game has struck. */
+	public static void struck() {
+		struck = true;
+	}
+
+	/** Lightning: that of the game, and between the bolts a far one now and then. It never flickers, and stays away if the player wants no flashes. */
+	private static void flash(Minecraft client, float dt) {
+		flash *= (float) Math.exp(-dt * 4.5f);
+		if (flash < 0.004f) flash = 0f;
+		boolean now = struck;
+		struck = false;
+		if (SKY.dimension != 0 || client.options.hideLightningFlash().get()) {
+			flash = 0f;
+			return;
+		}
+		if (now) {
+			flash = 1f;
+			flashAt = (float) (Math.random() * Math.PI * 2);
+		} else if (storm != null && SKY.thunder > 0.5f) {
+			int part = (int) (SKY.seconds / 5f);
+			if (part != farBolt) {
+				farBolt = part;
+				if (Math.random() < 0.55 * storm.flash[3]) {
+					flash = Math.max(flash, 0.35f + 0.3f * (float) Math.random());
+					flashAt = (float) (Math.random() * Math.PI * 2);
+				}
+			}
+		}
+		if (storm != null && storm.howls && SKY.rain > 0.3f && SKY.eyeSky > 0.2f && client.level != null && !client.isPaused()) {
+			howl -= dt;
+			if (howl <= 0f) {
+				howl = 9f;
+				var at = client.gameRenderer.getMainCamera().position();
+				client.level.playLocalSound(at.x, at.y + 2, at.z, net.minecraft.sounds.SoundEvents.ELYTRA_FLYING, net.minecraft.sounds.SoundSource.WEATHER, 0.22f * SKY.rain, 0.7f, false);
+			}
+		}
+	}
+
+	/** What falls on a column of the world: 0 nothing, 1 rain, 2 snow. */
+	static int falls(Minecraft client, net.minecraft.core.BlockPos at) {
+		var kind = client.level.getBiome(at).value().getPrecipitationAt(at, client.level.getSeaLevel());
+		return kind == net.minecraft.world.level.biome.Biome.Precipitation.RAIN ? 1 : kind == net.minecraft.world.level.biome.Biome.Precipitation.SNOW ? 2 : 0;
+	}
+
 	private static boolean rainsHere(Minecraft client) {
-		var at = client.gameRenderer.getMainCamera().blockPosition();
-		return client.level.getBiome(at).value().getPrecipitationAt(at, client.level.getSeaLevel())
-				== net.minecraft.world.level.biome.Biome.Precipitation.RAIN;
+		return falls(client, net.minecraft.core.BlockPos.containing(client.gameRenderer.getMainCamera().position())) == 1;
 	}
 
 	/** Coordinates in the shaders repeat every 8192 blocks: enough precision for waves, and the clouds' noise fits. */
@@ -551,12 +634,16 @@ public final class Lighting {
 				averaged = 0;
 			}
 			int glow = PASSES.glow(light, fresh ? 1f : 1f - (float) Math.exp(-dt * 1.7f), (float) s.adaptation * (SKY.dimension == 0 ? 1f : 0.45f));
-			set(GRADE, (float) Math.pow(2, s.exposure) * mood.exposure * Nature.at(look(s)).exposure(), (float) s.contrast, (float) s.saturation * mood.colour, (float) s.warmth);
+			// a closed sky by night would leave the eye next to nothing
+			set(GRADE, (float) Math.pow(2, s.exposure) * mood.exposure * Nature.at(look(s)).exposure() * (storm != null ? 1f - (1f - storm.bright) * SKY.rain : 1f) * (1f + (look(s) == LightSettings.Look.NOIR ? 2.6f : 0.9f) * grey * (1f - SkyState.smooth(-0.16f, 0.04f, SKY.sun.y))), (float) s.contrast, (float) s.saturation * mood.colour, (float) s.warmth);
 			set(LENS, (float) s.glow * mood.glow, (float) s.vignette, (float) s.sharpness, (float) s.grain);
 			tint(TONES, s.shadowHue, s.shadowTone);
 			tint(LIGHTS, s.highlightHue, s.highlightTone);
 			if (!same) picture = PASSES.small();
 			PASSES.picture(light, glow, picture, w, h, GRADE, LENS, TONES, LIGHTS, mood.mono, mood.scan, Nature.at(look(s)).film());
+			if (storm != null && SKY.rain > 0.01f && SKY.medium == SkyState.AIR) {
+				PASSES.weather(client(), storm, SKY.rain, SKY.beat64, depth, picture, w, h, GRADE, TONES, LIGHTS, mood.mono, reduced() ? LightSettings.Detail.LOW : s.detail);
+			}
 			PASSES.letGo();
 			fresh = false;
 			ok = true;
