@@ -4,6 +4,7 @@
 uniform sampler2D Depth;     // of the world, along the view
 uniform sampler2D HandDepth; // the depth buffer after the hand: nearer than the end is the hand
 uniform sampler2D Before;    // what this shader wrote for the last frame
+uniform float Turn;          // how far the stars have moved around the pole since then
 uniform float First;         // 1: nothing is known about the last frame
 in vec2 uv;
 in vec3 ray;
@@ -37,6 +38,10 @@ void main() {
     vec4 far = nfInvViewProj * vec4(at * 2.0 - 1.0, 1.0, 1.0);
     vec3 dir = far.xyz / far.w;
     dir /= dot(vec3(nfViewProj[0].w, nfViewProj[1].w, nfViewProj[2].w), dir) + nfViewProj[3].w;
+    if (near > 1e4 && Turn != 0.0) {
+        vec3 k = nfAxis.xyz;
+        dir = dir * cos(Turn) + cross(k, dir) * sin(Turn) + k * dot(k, dir) * (1.0 - cos(Turn));
+    }
     vec4 then = nfPrevViewProj * vec4(dir * min(near, 2e4), near > 1e4 ? 0.0 : 1.0);
     if (then.w <= 0.0) {
         result = vec4(9.0, 9.0, z, 0.0);

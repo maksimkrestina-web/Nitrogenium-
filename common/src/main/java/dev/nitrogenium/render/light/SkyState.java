@@ -139,13 +139,9 @@ final class SkyState {
 		return level * 0.93f / 15f;
 	}
 
-	/** How near one of the beams of the star of the End is to the eye, 0 to 1; as beamOf() in night.glsl turns them. */
+	/** The light of the disc around the hole of the End is never quite still, 0 to 1. */
 	float beat() {
-		float a = seconds * 0.42f;
-		Vector3f u = new Vector3f(HEART).cross(new Vector3f(0f, 1f, 0f)).normalize(), v = new Vector3f(u).cross(HEART);
-		Vector3f pole = new Vector3f(v).mul(0.80f).fma(0.42f, u).fma(0.18f, HEART).normalize(), s = new Vector3f(pole).cross(HEART).normalize(), t = new Vector3f(pole).cross(s);
-		Vector3f beam = pole.mul(0.62f).fma((float) Math.cos(a) * 0.78f, s).fma((float) Math.sin(a) * 0.78f, t).normalize();
-		return smooth(0.35f, 1f, Math.abs(beam.dot(HEART)));
+		return 0.5f + 0.10f * (float) Math.sin(seconds * 0.23f) + 0.06f * (float) Math.sin(seconds * 0.61f);
 	}
 
 	static float smooth(float a, float b, float x) {

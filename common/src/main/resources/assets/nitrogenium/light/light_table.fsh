@@ -14,7 +14,7 @@ out vec4 result;
 
 vec3 direct() {
     // the star of the End, brighter when one of its beams comes by
-    if (nfState.y > 1.5 && nfState.y < 2.5) return vec3(0.80, 0.90, 1.12) * (0.34 + 0.34 * nfNight.w) * nfLight.w;
+    if (nfState.y > 1.5 && nfState.y < 2.5) return vec3(1.00, 0.84, 1.14) * (0.34 + 0.34 * nfNight.w) * nfLight.w;
     bool sun = nfSun.w > 0.5;
     vec3 power = (sun ? SunPower : MoonPower) / PI;
     vec3 air = texture(Transmittance, airTableUv(EYE, nfLight.y)).rgb;

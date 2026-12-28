@@ -145,37 +145,18 @@ float lines(vec3 d) {
 
 // ---------------------------------------------------------------- the End
 
-/**
- * The star that is left of a world burst long ago: shells of its gas, one in the other, threads and knots
- * that point away from it, and a web of light through the void.
- */
+/** The void the hole stands in: clouds in several depths, threads between them, and a light that comes from nowhere. */
 vec3 end(vec3 d) {
-    vec3 u = normalize(cross(Heart, vec3(0.0, 1.0, 0.0))), v = cross(u, Heart);
-    float r = acos(clamp(dot(d, Heart), -1.0, 1.0)), t = atan(dot(d, v), dot(d, u));
-    float slow = fbm(d * 2.2 + 3.0, 5), quick = fbm(d * 9.0 - 6.0, 6);
-    // the void
-    vec3 q = d * 1.6 + 0.5 * vec3(slow, fbm(d * 2.2 + 31.0, 4), fbm(d * 2.2 - 19.0, 4));
-    float web = pow(max(ridges(q * 1.7, 6), 0.0), 7.0), mist = max(0.35 + 0.9 * fbm(q * 0.9 + 8.0, 5), 0.0);
-    vec3 c = vec3(0.060, 0.026, 0.115) * mist * mist + vec3(0.30, 0.16, 0.62) * web * 0.55 * mist;
-    c += vec3(0.05, 0.28, 0.30) * pow(max(fbm(q * 1.4 - 21.0, 5) + 0.15, 0.0), 2.5) * 0.9;
-    // shells, drawn out along one axis
-    float along = cos(2.0 * (t - 0.62)), s = r / (1.0 + 0.30 * along) * (1.0 + 0.34 * slow + 0.10 * quick);
-    vec3 dirs = vec3(cos(t), sin(t), 0.0);
-    float rays = noise3(dirs * 13.0 + vec3(0.0, 0.0, r * 2.2)) * 0.6 + noise3(dirs * 34.0 + vec3(0.0, 0.0, r * 3.0 + 5.0)) * 0.4;
-    float threads = max(ridges(d * 7.0 + slow * 1.3, 5), 0.0);
-    float k1 = exp(-sq((s - 0.155) / 0.020)), k2 = exp(-sq((s - 0.255) / 0.040)), k3 = exp(-sq((s - 0.42) / 0.075)), k4 = exp(-sq((s - 0.66) / 0.13));
-    float in1 = smoothstep(0.165, 0.05, s), in2 = smoothstep(0.30, 0.12, s), in3 = smoothstep(0.52, 0.2, s);
-    c += vec3(0.34, 0.92, 1.00) * (k1 * (0.35 + 1.9 * threads * threads + 0.5 * max(rays, 0.0)) + in1 * 0.20);
-    c += vec3(0.16, 0.62, 0.95) * (k2 * (0.35 + 1.2 * threads * threads + 0.8 * rays) + in2 * 0.13);
-    c += vec3(0.62, 0.20, 1.00) * (k3 * (0.20 + 1.5 * threads * threads + 1.3 * max(rays, 0.0)) + in3 * 0.10);
-    c += vec3(1.00, 0.16, 0.62) * (k4 * (0.04 + 1.0 * pow(threads, 3.0) + 0.7 * sq(max(rays, 0.0)) * 2.0));
-    // knots with tails between the second and the third shell
-    float knots = smoothstep(0.25, 0.75, noise3(vec3(dirs.xy * 21.0, r * 9.0))) * smoothstep(0.22, 0.30, s) * smoothstep(0.55, 0.36, s);
-    c += vec3(0.95, 0.55, 0.85) * knots * 0.35;
-    c += vec3(0.40, 0.16, 0.75) * exp(-r * 2.6) * 0.32;
-    // dark dust before it
-    float veil = smoothstep(0.42, 1.0, ridges(d * 3.0 - 9.0 + quick * 0.25, 6) + slow * 0.35);
-    c *= 1.0 - 0.72 * veil * smoothstep(0.10, 0.30, r);
+    float slow = fbm(d * 1.9 + 3.0, 5);
+    vec3 q = d * 1.5 + 0.7 * vec3(slow, fbm(d * 2.2 + 31.0, 4), fbm(d * 2.2 - 19.0, 4));
+    float web = pow(max(ridges(q * 1.5, 6), 0.0), 6.0), mist = max(0.30 + 1.0 * fbm(q * 0.9 + 8.0, 6), 0.0), deep = max(fbm(q * 1.3 - 21.0, 6) + 0.12, 0.0);
+    vec3 c = vec3(0.075, 0.026, 0.150) * mist * mist * 1.4 + vec3(0.40, 0.17, 0.78) * web * mist * 0.80;
+    c += vec3(0.04, 0.34, 0.36) * pow(deep, 2.2) * 1.5 + vec3(0.62, 0.10, 0.46) * pow(max(fbm(q * 1.1 + 47.0, 6) + 0.05, 0.0), 2.6) * 1.8;
+    // dark clouds before the bright ones, lit at their edges
+    float veil = smoothstep(0.02, 0.42, fbm(q * 1.7 - 9.0, 6) + slow * 0.4);
+    float edge = exp(-sq((fbm(q * 1.7 - 9.0, 6) + slow * 0.4 - 0.05) / 0.07));
+    c = c * (1.0 - 0.80 * veil) + vec3(0.55, 0.28, 0.85) * edge * mist * 0.16;
+    c *= 1.0 + 1.1 * max(noise3(d * 85.0), 0.0);
     return max(c, 0.0);
 }
 

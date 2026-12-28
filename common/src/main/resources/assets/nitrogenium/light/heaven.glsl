@@ -47,6 +47,13 @@ vec3 moon(vec3 dir) {
         return vec3(1.0, 0.16, 0.05) * nfNight.y * (0.95 * exp(-(r - 1.0) * 5.5) + 0.42 * flame * exp(-(r - 1.0) * 1.5)) * smoothstep(5.2, 2.5, r) + vec3(1.0, 0.62, 0.36) * 0.8 * step(r, 1.17);
     }
 #endif
+#ifdef NITRO_HEAVEN
+    if (style != NEON) { // a body of its own, and the light falls on it from where this night has it
+        float phase1 = nfState.w * 2.0 * PI / 8.0;
+        vec3 tint = vec3(1.0, 0.98, 0.92) * (1.0 + vec3(nfCascade[0].w, nfCascade[1].w, nfCascade[2].w)), from = normalize(-m * cos(phase1) + nfAxis.xyz * sin(phase1) + cross(nfAxis.xyz, m) * 0.18);
+        return bodySeen(dir, Body(m, 0.066, 12.0, ROCK, tint, tint * 0.42, nfAxis.xyz, 0.0, 0.0), from, 2.0).rgb * 1.15;
+    }
+#endif
     if (max(abs(p.x), abs(p.y)) > 1.0) return vec3(0.0);
     vec2 cell = floor((p * 0.5 + 0.5) * 12.0);
     vec2 q = (cell + 0.5) / 6.0 - 1.0;
@@ -97,7 +104,7 @@ vec3 heaven(vec3 dir, float noise) {
         vec4 body = nightBodies(dir);
         vec2 m = onSquare(dir, -nfSun.xyz, 0.062);
         // nothing shines through the dark side of the moon
-        float hidden = dot(dir, -nfSun.xyz) > 0.9 && (NITRO_LOOK == NEON ? length(m) : max(abs(m.x), abs(m.y))) < 1.0 ? 1.0 : 0.0;
+        float hidden = dot(dir, -nfSun.xyz) > 0.9 && length(m) < 1.06 ? 1.0 : 0.0;
         vec4 q = nfInvViewProj * vec4(0.0, 0.0, 1.0, 1.0);
         if (body.a < 1.0 && hidden < 0.5) far += nightSky(dir, normalize(q.xyz / q.w), noise) * nfNight.y * night * (1.0 - body.a) * smoothstep(-0.02, 0.22, dir.y);
         far += body.rgb * night * smoothstep(0.0, 0.10, dir.y);

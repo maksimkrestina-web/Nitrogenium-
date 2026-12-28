@@ -309,10 +309,6 @@ vec3 daySky(vec3 c, vec3 dir, float noise) {
         float low = exp(-abs(s.p.y - 0.055) / 0.018), beam = exp(-abs(s.p.x) / (0.004 + 0.05 * max(s.p.y, 0.0))) * exp(-max(s.p.y, 0.0) * 2.6) * step(0.0, s.p.y);
         c += green * s.power * last * step(0.0, s.c) * (low * exp(-abs(s.p.x) * 5.0) * 1.1 + beam * 1.7 + exp(-s.r * 6.0) * 0.35);
     } else if (style == OTHER) { // the ringed world is there by day too; light of another kind drifts by
-        vec4 far = ball(dir, normalize(vec3(0.42, 0.46, -0.78)), 0.115, 26.0, vec3(0.95, 0.74, 0.80), vec3(0.42, 0.36, 0.72), sun, 1.0, 1.0);
-        c = mix(c, was * 0.62 + far.rgb * mix(vec3(1.0), vec3(1.0, 0.72, 0.70), dusk) * s.power * mix(0.55, 0.95, dusk), far.a * mix(0.55, 0.85, dusk));
-        vec4 moon2 = ball(dir, normalize(vec3(0.72, 0.62, -0.55)), 0.022, 7.0, vec3(0.72, 0.92, 0.95), vec3(0.36, 0.55, 0.66), sun, 0.0, 0.0);
-        c = mix(c, was * 0.62 + moon2.rgb * s.power * 0.6, moon2.a * 0.6);
         float a = noiseSlope(vec2(dir.x * 1.8 + t * 0.010, dir.z * 1.8 + dir.y)).x, path = abs(fract(a * 3.0 + dir.y * 1.5) - 0.5);
         float flow = exp(-path * 34.0) * smoothstep(0.35, 0.75, noiseSlope(vec2(dir.x * 5.0 - t * 0.09, dir.z * 5.0)).x);
         c += mix(vec3(0.45, 0.90, 1.0), vec3(1.0, 0.66, 0.92), noiseSlope(dir.xz * 2.0 + 9.0).x) * luma(was) * flow * mix(0.65, 1.5, dusk) * smoothstep(0.03, 0.25, dir.y);
@@ -337,6 +333,10 @@ vec3 daySky(vec3 c, vec3 dir, float noise) {
         c = mix(c, vec3(0.16, 1.0, 0.80) * luma(was) * 1.15, green * mix(0.42, 0.55, dusk) * smoothstep(0.05, 0.35, s.up));
         c += vec3(1.0, 0.50, 0.18) * s.power * (exp(-sq((s.r - 0.135) / 0.010)) * 0.9 + exp(-s.r * 5.0) * 0.6) * high;
         c += vec3(1.0, 0.56, 0.24) * s.power * exp(-abs(s.p.y) / 0.012) * exp(-abs(s.p.x) * 2.4) * 0.8 * dusk * step(0.0, s.c);
+    }
+    if (style == OTHER || style == DUNE || style == STONE || style == NEON || style == CUPRUM) { // pale behind the air, but there
+        vec4 far = bodies(dir, sun);
+        c = mix(c, was * 0.62 + far.rgb * mix(vec3(1.0), vec3(1.0, 0.72, 0.70), dusk) * s.power * mix(0.60, 0.95, dusk), far.a * mix(0.60, 0.85, dusk) * smoothstep(0.0, 0.10, dir.y));
     }
     return mix(was, max(c, 0.0), there);
 }

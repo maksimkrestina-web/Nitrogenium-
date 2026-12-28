@@ -58,6 +58,8 @@ public final class Lighting {
 	private static int stage;
 	private static int color, depth, width, height;
 	private static int frame, averaged, turn;
+	/** Where the stars stood in the last frame. */
+	private static float starAngle;
 	private static float jitterX, jitterY;
 	/** The window, and the size of one of its points as a part of a point that is drawn; 1 if the picture is stretched afterwards. */
 	private static int fullWidth, fullHeight;
@@ -534,7 +536,10 @@ public final class Lighting {
 			LightSettings s = settings();
 			int light = color;
 			if (s.smoothEdges) {
-				light = PASSES.average(color, depth, averaged != 0, w, h);
+				// by night what is far away turns with the sky; by day clouds stand there
+				float turned = SKY.dimension == 0 && SKY.sun.y < -0.05f ? SKY.angle - starAngle : 0f;
+				starAngle = SKY.angle;
+				light = PASSES.average(color, depth, averaged != 0, Math.abs(turned) < 0.02f ? turned : 0f, w, h);
 				averaged = 1;
 			} else {
 				PASSES.dropHistory();

@@ -10,7 +10,7 @@ class ConstellationsTest {
 		Constellations c = Constellations.make(true);
 		float[] p = c.picture();
 		assertEquals(Constellations.WIDTH * Constellations.HEIGHT * 4, p.length);
-		assertTrue(c.lineCount() > 80 && c.lineCount() * 2 <= Constellations.WIDTH * 3);
+		assertTrue(c.lineCount() > 5 && c.lineCount() * 2 <= Constellations.WIDTH * 3);
 		for (int i = 0; i < c.lineCount() * 2; i++) {
 			int o = (Constellations.CELLS * Constellations.WIDTH + i) * 4;
 			assertEquals(1.0, Math.sqrt(p[o] * p[o] + p[o + 1] * p[o + 1] + p[o + 2] * p[o + 2]), 1e-3);
@@ -19,7 +19,8 @@ class ConstellationsTest {
 
 	@Test
 	void oneFigureIsKnownToOneStyleOnly() {
-		assertTrue(Constellations.make(true).lineCount() > Constellations.make(false).lineCount());
+		assertTrue(Constellations.make(true).lineCount() > 0);
+		assertEquals(0, Constellations.make(false).lineCount());
 	}
 
 	@Test

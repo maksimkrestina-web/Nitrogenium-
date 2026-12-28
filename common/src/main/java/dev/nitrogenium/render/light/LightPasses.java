@@ -177,7 +177,7 @@ public final class LightPasses {
 		nextSolid = null;
 		int look = scene & 31;
 		String known = "#define NITRO_PLACE " + (scene >> 5) + ".0\n" + (look < 31 ? "#define NITRO_LOOK " + look + "\n" : "");
-		nextSolid = GlProgram.begin("solid", ShaderFiles.source("view.vsh"), ShaderFiles.withDefines(ShaderFiles.source("solid.fsh"), defines + known));
+		nextSolid = GlProgram.begin("solid", ShaderFiles.withDefines(ShaderFiles.source("solid.vsh"), defines + known), ShaderFiles.withDefines(ShaderFiles.source("solid.fsh"), defines + known));
 		nextFor = scene;
 	}
 
@@ -564,9 +564,10 @@ public final class LightPasses {
 	 * Puts a picture of w by h points together from this frame and the ones before, each of which knows other points of it.
 	 *
 	 * @param known whether the last picture shows the same place
+	 * @param turn  how far the stars have moved around the pole since then
 	 * @return the texture with the result
 	 */
-	int average(int color, int depthBuffer, boolean known, int w, int h) {
+	int average(int color, int depthBuffer, boolean known, float turn, int w, int h) {
 		int at = historyAt ^ 1;
 		Image now = history[at], before = history[historyAt];
 		boolean lost = now.ensure(w, h);
@@ -578,6 +579,7 @@ public final class LightPasses {
 		input(p, "HandDepth", 1, depthBuffer);
 		input(p, "Before", 2, moved[historyAt].id);
 		p.set("First", first ? 1f : 0f);
+		p.set("Turn", turn);
 		moved[at].output();
 		GlState.draw();
 		p = use("taau");

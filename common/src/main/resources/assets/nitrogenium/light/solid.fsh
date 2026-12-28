@@ -11,6 +11,7 @@ uniform sampler2D Clouds;  // half size
 uniform vec2 HalfTexel;
 in vec2 uv;
 in vec3 ray;
+flat in vec3 rayX, rayY;
 out vec4 result;
 
 ivec2 round4[4]; // the half-size points round this pixel
@@ -49,7 +50,9 @@ void main() {
     lookRound(z);
 #endif
 #ifdef NITRO_HEAVEN
-    skyPoint = max(length(fwidth(normalize(ray))) * 0.7, 1e-5);
+    vec4 mid = nfInvViewProj * vec4(0.0, 0.0, 1.0, 1.0);
+    skyAhead = normalize(mid.xyz / mid.w);
+    skyPoint = max(length(rayY) * nfScreen.w, 1e-5);
 #endif
     if (z > 5e5) {
         // things without depth (a glowing beam) lie on the sky already
@@ -67,7 +70,7 @@ void main() {
         light = light * h.a + h.rgb;
     }
 #ifdef NITRO_CLOUDS
-    if (nfMedium.x < 0.5) {
+    if (nfMedium.x < 0.5 && textureSize(Clouds, 0).x > 1) { // a single point: no clouds here
         vec4 cl = texelFetch(Clouds, round4[0], 0) * part4.x + texelFetch(Clouds, round4[1], 0) * part4.y
                 + texelFetch(Clouds, round4[2], 0) * part4.z + texelFetch(Clouds, round4[3], 0) * part4.w;
         light = light * cl.a + cl.rgb;
