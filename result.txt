@@ -1,0 +1,109 @@
+commit: 87cfce58f74de93a106d1727cb68ce7294450bca
+82:[08:01:32] [main/INFO] (Nitrogenium) [Nitrogenium] Environment: launcher=Desktop, android=false, arch=amd64, cores=4 (big 4), soc=AMD EPYC 9V74 80-Core Processor, heap=3996 MB, ram=15983 MB, renderer hint=OpenGL
+83:[08:01:32] [main/INFO] (Nitrogenium) [Nitrogenium] Worker threads: at most 3 of 4 cores (4 performance cores)
+89:[08:01:38] [Nitrogenium-Thermal/INFO] (Nitrogenium) [Nitrogenium] Temperature sensors: 0 readable
+90:[08:01:38] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Initialized
+94:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+144:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.8/build/classes/java/gametest:/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.8/build/resources/gametest:/home/runner/.gradle/caches/fabric-loom/1.21.8/loom.mappings.1_21_8.layered+hash.2198-v2/mappings.jar:/home/runner/.gradle/cach
+160:[08:01:40] [Render thread/INFO] (Nitrogenium) [Nitrogenium] GL: renderer='llvmpipe (LLVM 20.1.2, 256 bits)', vendor='Mesa', version='4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5' -> backend=OpenGL, gpu=Unknown, workarounds: desktop OpenGL
+161:[08:01:41] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Garbage collector: G1 Young Generation, G1 Concurrent GC (beside the game), G1 Old Generation; heap up to 3996 MB; arguments: -XX:StartFlightRecording=filename=nitrogenium.jfr,settings=profile,dumponexit=true
+165:[08:01:41] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 810.1 ms (usually 0.0): tick 56.2, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.4, garbage collector 63.0, the rest 689.5
+183:java.lang.IllegalStateException: Failed to open OpenAL device
+217:[08:01:43] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 486.4 ms (usually 70.1): tick 3.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 3.1, garbage collector 37.0, the rest 443.4
+222:[08:01:44] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 86.5 ms (usually 20.7): tick 0.6, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.2, garbage collector 0.0, the rest 84.7
+224:[08:01:45] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 68.7 ms (usually 19.3): tick 0.5, world 0.0 (chunks 0.0, drawing them 0.0), swap 5.0, garbage collector 0.0, the rest 63.3
+245:java.lang.IllegalStateException: Failed to open OpenAL device
+279:[08:01:46] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 258.2 ms (usually 18.7): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.5, garbage collector 23.0, the rest 233.7
+289:[08:01:49] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 274.1 ms (usually 17.6): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.4, garbage collector 0.0, the rest 272.7
+294:[08:01:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 76.0 ms (usually 27.9): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.2, garbage collector 0.0, the rest 74.8
+323:[08:01:51] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 849.5 ms (usually 34.6): tick 28.2, world 444.8 (chunks 0.4, drawing them 11.2), swap 2.8, garbage collector 0.0, the rest 373.7
+329:[08:01:53] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 370.5 ms (usually 51.6): tick 6.3, world 354.8 (chunks 0.2, drawing them 350.5), swap 1.2, garbage collector 0.0, the rest 8.3
+332:[08:01:56] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 61.2 ms (usually 18.7): tick 1.8, world 38.2 (chunks 0.2, drawing them 11.6), swap 1.3, garbage collector 18.0, the rest 2.0
+339:[08:02:09] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 78.5 ms (usually 20.2): tick 0.6, world 31.0 (chunks 0.0, drawing them 29.4), swap 1.2, garbage collector 0.0, the rest 45.7
+345:[08:02:19] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 102.7 ms (usually 10.3): tick 0.0, world 94.1 (chunks 0.4, drawing them 92.7), swap 1.3, garbage collector 0.0, the rest 7.3
+348:[08:02:26] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 72.5 ms (usually 20.2): tick 0.4, world 31.2 (chunks 0.0, drawing them 30.0), swap 1.2, garbage collector 0.0, the rest 39.7
+354:[08:02:35] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 75.6 ms (usually 12.3): tick 1.0, world 29.2 (chunks 0.0, drawing them 28.2), swap 4.8, garbage collector 0.0, the rest 40.6
+370:[08:02:52] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 605.4 ms (usually 33.4): tick 0.4, world 20.0 (chunks 1.1, drawing them 8.8), swap 1.2, garbage collector 0.0, the rest 583.8
+384:[08:03:26] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 93.2 ms (usually 34.1): tick 0.4, world 7.8 (chunks 0.0, drawing them 7.0), swap 1.3, garbage collector 0.0, the rest 83.7
+388:[08:03:30] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 111.8 ms (usually 9.9): tick 0.0, world 107.1 (chunks 0.2, drawing them 10.5), swap 1.3, garbage collector 0.0, the rest 3.3
+390:[08:03:33] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 66.7 ms (usually 11.5): tick 0.4, world 13.6 (chunks 0.0, drawing them 12.1), swap 1.1, garbage collector 0.0, the rest 51.6
+395:[08:03:39] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 52.1 ms (usually 14.6): tick 0.3, world 10.8 (chunks 0.0, drawing them 9.8), swap 1.2, garbage collector 0.0, the rest 39.7
+401:[08:03:41] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 77.4 ms (usually 10.0): tick 0.6, world 2.7 (chunks 0.0, drawing them 0.9), swap 1.2, garbage collector 0.0, the rest 72.8
+405:[08:03:43] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 50.2 ms (usually 8.8): tick 0.4, world 2.1 (chunks 0.0, drawing them 0.9), swap 1.2, garbage collector 0.0, the rest 46.5
+414:[08:04:00] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 88.2 ms (usually 22.0): tick 0.6, world 34.7 (chunks 0.0, drawing them 33.8), swap 1.7, garbage collector 0.0, the rest 51.3
+415:[08:04:00] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders on
+419:[08:04:03] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 97.3 ms (usually 25.4): tick 0.8, world 72.6 (chunks 0.0, drawing them 51.7), swap 1.4, garbage collector 19.0, the rest 3.5
+420:[08:04:04] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 98.5 ms (usually 29.0): tick 0.7, world 80.4 (chunks 0.1, drawing them 32.2), swap 1.1, garbage collector 0.0, the rest 16.1
+423:[08:04:12] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 203.7 ms (usually 67.8): tick 0.8, world 94.1 (chunks 0.1, drawing them 69.1), swap 1.2, garbage collector 0.0, the rest 107.6
+425:[08:04:19] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders change
+430:[08:04:38] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 302.4 ms (usually 118.9): tick 0.7, world 154.8 (chunks 0.0, drawing them 92.4), swap 1.1, garbage collector 0.0, the rest 145.8
+433:[08:04:47] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Parallel shader compilation available
+434:[08:04:48] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders change
+440:[08:05:36] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders change
+446:[08:06:06] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 361.1 ms (usually 137.6): tick 0.6, world 213.7 (chunks 0.0, drawing them 116.7), swap 1.3, garbage collector 0.0, the rest 145.5
+462:[08:06:15] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders change
+465:[08:06:26] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 901.4 ms (usually 137.0): tick 2.2, world 874.9 (chunks 11.1, drawing them 822.3), swap 1.5, garbage collector 0.0, the rest 22.8
+468:[08:06:51] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 305.7 ms (usually 114.5): tick 0.6, world 192.7 (chunks 0.1, drawing them 104.3), swap 1.2, garbage collector 0.0, the rest 111.1
+469:[08:06:57] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 324.4 ms (usually 116.8): tick 0.6, world 208.5 (chunks 0.1, drawing them 114.5), swap 1.2, garbage collector 0.0, the rest 114.1
+474:[08:07:01] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders change
+480:[08:07:27] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders change
+487:[08:07:38] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders change
+490:[08:07:39] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 503.5 ms (usually 115.9): tick 0.8, world 447.1 (chunks 0.2, drawing them 122.4), swap 1.2, garbage collector 0.0, the rest 54.3
+496:[08:08:32] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders change
+499:[08:08:43] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 382.0 ms (usually 148.9): tick 0.7, world 238.9 (chunks 0.1, drawing them 110.2), swap 1.2, garbage collector 0.0, the rest 141.2
+503:[08:08:43] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders change
+505:[08:08:51] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 904.8 ms (usually 107.9): tick 0.7, world 867.8 (chunks 0.0, drawing them 781.6), swap 1.2, garbage collector 0.0, the rest 35.1
+509:[08:09:07] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 370.9 ms (usually 101.7): tick 0.7, world 100.7 (chunks 0.0, drawing them 19.7), swap 0.4, garbage collector 0.0, the rest 269.2
+510:[08:09:09] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 267.5 ms (usually 106.6): tick 0.6, world 122.3 (chunks 0.0, drawing them 29.4), swap 0.3, garbage collector 0.0, the rest 144.3
+523:[08:09:23] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 251.6 ms (usually 99.5): tick 0.6, world 111.8 (chunks 0.0, drawing them 51.5), swap 1.2, garbage collector 0.0, the rest 137.9
+527:[08:09:37] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 252.3 ms (usually 96.2): tick 0.6, world 113.3 (chunks 0.0, drawing them 52.7), swap 1.1, garbage collector 0.0, the rest 137.4
+542:[08:09:40] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 922.2 ms (usually 114.7): tick 0.7, world 884.5 (chunks 0.2, drawing them 836.8), swap 1.3, garbage collector 0.0, the rest 35.7
+551:[08:10:31] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 380.1 ms (usually 144.1): tick 0.7, world 232.8 (chunks 0.1, drawing them 116.2), swap 1.2, garbage collector 0.0, the rest 145.3
+561:[08:11:07] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 809.3 ms (usually 167.8): tick 1.1, world 109.9 (chunks 0.0, drawing them 56.2), swap 1.4, garbage collector 0.0, the rest 697.0
+567:[08:11:13] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Shaders off
+570:[08:11:18] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 101.2 ms (usually 34.3): tick 0.3, world 38.0 (chunks 0.0, drawing them 35.7), swap 1.2, garbage collector 0.0, the rest 61.7
+573:[08:11:19] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 100.2 ms (usually 36.2): tick 0.3, world 39.1 (chunks 0.0, drawing them 36.3), swap 1.3, garbage collector 0.0, the rest 59.5
+574:[08:11:20] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 98.3 ms (usually 35.0): tick 0.3, world 37.2 (chunks 0.0, drawing them 34.6), swap 1.1, garbage collector 0.0, the rest 59.7
+578:[08:11:21] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 96.8 ms (usually 35.8): tick 0.3, world 35.1 (chunks 0.0, drawing them 32.2), swap 1.2, garbage collector 0.0, the rest 60.2
+584:[08:11:22] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark started
+585:[08:11:22] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 122.1 ms (usually 38.4): tick 0.8, world 12.6 (chunks 0.0, drawing them 0.0), swap 1.9, garbage collector 0.0, the rest 106.8
+586:[08:11:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark: 36.4 -> 40.0 fps (+10 %, runs 35.8 39.6 40.4 37.0), 1% low 23.9 -> 26.2, FASTER
+587:[08:11:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [off] 35.8 fps, 99% within 39.0 ms, 1% low 22.2; usual 27.9 ms (tick 0.2, world 11.8, chunks 0.0, swap 1.2, cpu 13.5); slow 45.0 ms (tick 0.3, world 22.7, chunks 0.0, swap 1.4, cpu 25.8)
+588:[08:11:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on] 39.6 fps, 99% within 36.7 ms, 1% low 21.8; usual 25.3 ms (tick 0.2, world 9.8, chunks 8.6, swap 1.2, cpu 11.1); slow 45.9 ms (tick 0.3, world 19.6, chunks 17.8, swap 1.4, cpu 16.9)
+589:[08:11:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on] 40.4 fps, 99% within 32.0 ms, 1% low 30.7; usual 24.8 ms (tick 0.1, world 9.5, chunks 8.3, swap 1.2, cpu 10.8); slow 32.6 ms (tick 0.0, world 14.4, chunks 13.0, swap 1.5, cpu 15.9)
+590:[08:11:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [off] 37.0 fps, 99% within 37.7 ms, 1% low 25.6; usual 27.0 ms (tick 0.1, world 11.4, chunks 0.0, swap 1.2, cpu 12.9); slow 39.0 ms (tick 0.3, world 17.2, chunks 0.0, swap 1.4, cpu 18.3)
+595:[08:11:51] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 100.6 ms (usually 34.7): tick 0.1, world 29.4 (chunks 0.9, drawing them 25.7), swap 1.1, garbage collector 0.0, the rest 69.9
+596:[08:11:51] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark started
+597:[08:12:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark: 36.1 -> 40.7 fps (+13 %, runs 35.6 39.9 41.4 36.6), 1% low 24.0 -> 30.5, FASTER
+598:[08:12:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [off] 35.6 fps, 99% within 38.6 ms, 1% low 21.7; usual 28.1 ms (tick 0.2, world 11.7, chunks 0.0, swap 1.3, cpu 13.1); slow 46.1 ms (tick 0.0, world 24.4, chunks 0.0, swap 1.4, cpu 16.1)
+599:[08:12:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on] 39.9 fps, 99% within 32.0 ms, 1% low 30.3; usual 25.1 ms (tick 0.1, world 9.6, chunks 8.4, swap 1.2, cpu 10.9); slow 33.0 ms (tick 0.3, world 14.3, chunks 13.0, swap 1.2, cpu 15.1)
+600:[08:12:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on, no object culling] 41.2 fps, 99% within 32.5 ms, 1% low 30.6; usual 24.2 ms (tick 0.1, world 9.2, chunks 8.2, swap 1.2, cpu 10.5); slow 32.7 ms (tick 0.3, world 10.6, chunks 9.3, swap 1.5, cpu 11.7)
+601:[08:12:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on, vanilla chunk drawing] 36.8 fps, 99% within 34.9 ms, 1% low 28.4; usual 27.2 ms (tick 0.1, world 11.4, chunks 0.0, swap 1.3, cpu 12.9); slow 35.3 ms (tick 0.0, world 14.0, chunks 0.0, swap 2.9, cpu 16.1)
+602:[08:12:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on, engine, one draw call per region] 41.0 fps, 99% within 31.1 ms, 1% low 30.4; usual 24.4 ms (tick 0.1, world 9.0, chunks 7.9, swap 1.2, cpu 10.3); slow 32.9 ms (tick 0.2, world 12.5, chunks 10.9, swap 1.5, cpu 14.1)
+603:[08:12:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on, engine, single draw calls] 40.7 fps, 99% within 32.4 ms, 1% low 29.6; usual 24.6 ms (tick 0.1, world 9.2, chunks 8.0, swap 1.2, cpu 10.6); slow 33.8 ms (tick 0.2, world 13.2, chunks 11.9, swap 1.5, cpu 14.9)
+604:[08:12:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on, all animations] 40.6 fps, 99% within 32.7 ms, 1% low 26.8; usual 24.7 ms (tick 0.1, world 9.4, chunks 8.3, swap 1.2, cpu 10.7); slow 37.2 ms (tick 0.2, world 13.0, chunks 11.3, swap 2.0, cpu 14.1)
+605:[08:12:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on] 41.4 fps, 99% within 30.7 ms, 1% low 30.7; usual 24.1 ms (tick 0.1, world 9.2, chunks 8.2, swap 1.2, cpu 10.4); slow 32.6 ms (tick 0.3, world 12.4, chunks 11.2, swap 1.5, cpu 11.1)
+606:[08:12:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [off] 36.6 fps, 99% within 37.5 ms, 1% low 26.2; usual 27.3 ms (tick 0.1, world 11.5, chunks 0.0, swap 1.2, cpu 12.9); slow 38.1 ms (tick 0.2, world 16.1, chunks 0.0, swap 1.5, cpu 17.7)
+611:[08:12:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 92.9 ms (usually 33.9): tick 0.1, world 25.6 (chunks 0.9, drawing them 22.3), swap 1.2, garbage collector 0.0, the rest 66.0
+619:[08:12:52] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 94.9 ms (usually 36.4): tick 0.1, world 36.4 (chunks 0.0, drawing them 34.0), swap 1.3, garbage collector 0.0, the rest 57.1
+620:[08:12:52] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Looking for settings: BALANCED
+621:[08:12:56] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Setup[shaders=OFF, scale=100, light=false, way=null, far=64]: 33.1 fps
+622:[08:12:58] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Setup[shaders=OFF, scale=100, light=false, way=null, far=0]: 39.6 fps
+623:[08:12:58] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 92.3 ms (usually 27.5): tick 0.0, world 10.3 (chunks 0.0, drawing them 8.8), swap 1.2, garbage collector 0.0, the rest 80.8
+624:[08:13:00] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Setup[shaders=OFF, scale=60, light=false, way=null, far=0]: 43.9 fps
+626:[08:13:02] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Setup[shaders=OFF, scale=100, light=true, way=null, far=0]: 50.7 fps
+627:[08:13:02] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Settings found: Setup[shaders=OFF, scale=100, light=true, way=null, far=0], about 51 fps, 4 tries
+632:[08:13:03] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 86.7 ms (usually 28.6): tick 0.1, world 11.4 (chunks 0.2, drawing them 9.1), swap 1.4, garbage collector 0.0, the rest 73.9
+634:[08:13:15] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Comparison: off 31.2 (31.4, 31.0), on 36.6 (36.9, 36.2)
+639:[08:13:16] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 132.0 ms (usually 34.1): tick 0.1, world 27.0 (chunks 0.5, drawing them 23.9), swap 1.2, garbage collector 0.0, the rest 103.7
+641:[08:13:28] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Comparison: off 33.2 (32.7, 33.6), on 30.8 (30.8, 30.7)
+646:[08:13:29] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 137.5 ms (usually 32.7): tick 0.1, world 25.3 (chunks 0.3, drawing them 22.4), swap 1.2, garbage collector 0.0, the rest 110.9
+662:[08:13:33] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 55.4 ms (usually 9.0): tick 1.6, world 3.7 (chunks 0.0, drawing them 1.3), swap 1.2, garbage collector 0.0, the rest 49.0
+671:[08:13:38] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 50.7 ms (usually 10.1): tick 0.2, world 2.7 (chunks 0.0, drawing them 0.7), swap 1.4, garbage collector 0.0, the rest 46.4
+678:[08:13:44] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 192.1 ms (usually 23.7): tick 23.8, world 23.4 (chunks 0.4, drawing them 19.4), swap 2.9, garbage collector 19.0, the rest 123.0
+681:[08:13:49] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 77.0 ms (usually 20.6): tick 0.3, world 8.2 (chunks 0.3, drawing them 7.2), swap 2.0, garbage collector 0.0, the rest 66.5
+684:[08:13:54] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 51.0 ms (usually 16.8): tick 0.3, world 4.8 (chunks 0.0, drawing them 0.2), swap 4.9, garbage collector 0.0, the rest 41.1
+689:[08:14:12] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 97.8 ms (usually 26.9): tick 0.2, world 33.6 (chunks 0.0, drawing them 31.7), swap 1.2, garbage collector 0.0, the rest 62.8
+706:BUILD SUCCESSFUL in 12m 55s
+BUILD SUCCESSFUL in 1m 29s
+10 actionable tasks: 10 executed
