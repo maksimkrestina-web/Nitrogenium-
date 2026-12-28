@@ -18,10 +18,10 @@
  		var at = camera.position();
 -		SKY.update(client, s, camera.getPartialTickTime(), dt);
 +		SKY.update(client, s, client.getDeltaTracker().getGameTimeDeltaPartialTick(false), dt);
- 		mood = Mood.at(s.mood, s.own, SKY.sun.y, SKY.rain, (float) at.y, SKY.eyeSky, SKY.dimension);
- 		color = ((GlTexture) target.getColorTexture()).glId();
- 		depth = ((GlTexture) target.getDepthTexture()).glId();
-@@ -480,8 +479,7 @@
+ 		storm = weather() ? Storm.at(s.ownWeather ? look(s) : LightSettings.Look.NEUTRAL) : null; // plain rain and snow if the player wants no other
+ 		grey = storm != null ? SKY.rain * storm.grey : SKY.rain;
+ 		flash(client, dt);
+@@ -566,8 +565,7 @@
  	}
  
  	private static int atlas(Minecraft client) {

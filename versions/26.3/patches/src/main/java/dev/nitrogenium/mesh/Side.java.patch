@@ -1,4 +1,4 @@
-@@ -37,14 +37,15 @@
+@@ -39,14 +39,15 @@
  	/** For the shaders: where it really looks, and the heights of the vertices in the block. */
  	final float nx, ny, nz, y0, y1, y2, y3;
  
@@ -7,8 +7,8 @@
 +	/** @param at     x y z of the four vertices
 +	 * @param shaded the direction whose shade it takes */
 +	Side(float[] at, int[] uv, int looks, int shaded, int layer, int tint, int emission, long animated) {
- 		this.layer = layer;
  		this.looks = looks;
+ 		this.layer = layer;
  		this.tint = tint;
  		this.emission = emission;
  		this.animated = animated;

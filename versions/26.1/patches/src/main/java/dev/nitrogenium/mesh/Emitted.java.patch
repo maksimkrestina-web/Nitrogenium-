@@ -1,0 +1,44 @@
+@@ -2,11 +2,11 @@
+ 
+ import dev.nitrogenium.anim.Animations;
+ import dev.nitrogenium.engine.Packer;
+-import net.fabricmc.fabric.api.renderer.v1.Renderer;
+-import net.fabricmc.fabric.api.renderer.v1.mesh.MutableMesh;
+-import net.fabricmc.fabric.api.renderer.v1.mesh.QuadView;
+-import net.fabricmc.fabric.api.renderer.v1.model.FabricBlockStateModel;
+-import net.fabricmc.fabric.api.renderer.v1.model.SpriteFinder;
++import net.fabricmc.fabric.api.client.renderer.v1.Renderer;
++import net.fabricmc.fabric.api.client.renderer.v1.mesh.MutableMesh;
++import net.fabricmc.fabric.api.client.renderer.v1.mesh.QuadView;
++import net.fabricmc.fabric.api.client.renderer.v1.model.FabricBlockStateModel;
++import net.fabricmc.fabric.api.client.renderer.v1.sprite.SpriteFinder;
+ import net.fabricmc.fabric.api.util.TriState;
+ import net.minecraft.client.Minecraft;
+ import net.minecraft.client.renderer.chunk.ChunkSectionLayer;
+@@ -15,7 +15,7 @@
+ import net.minecraft.core.BlockPos;
+ import net.minecraft.core.Direction;
+ import net.minecraft.util.RandomSource;
+-import net.minecraft.world.level.BlockAndTintGetter;
++import net.minecraft.client.renderer.block.BlockAndTintGetter;
+ 
+ import java.util.Arrays;
+ import java.util.function.Predicate;
+@@ -107,7 +107,7 @@
+ 			key[n++] = q.color(v);
+ 		}
+ 		Direction behind = q.cullFace();
+-		ChunkSectionLayer layer = q.renderLayer();
++		ChunkSectionLayer layer = q.chunkLayer();
+ 		TriState smooth = q.ambientOcclusion();
+ 		int light = q.emissive() ? 0xF000F0 : Math.max(Math.max(q.lightmap(0), q.lightmap(1)), Math.max(q.lightmap(2), q.lightmap(3)));
+ 		key[n++] = q.tintIndex();
+@@ -118,7 +118,7 @@
+ 		int place = (hash ^ hash >>> 16) & PLACES - 1;
+ 		Quad found = known[place];
+ 		if (found == null || found.hash != hash || !Arrays.equals(found.key, key)) {
+-			known[place] = found = new Quad(key, hash, side(q, layer == null ? -1 : layer.ordinal(), light), behind == null ? Part.ALWAYS : behind.ordinal(), smooth == TriState.DEFAULT ? 0 : smooth == TriState.TRUE ? 1 : -1);
++			known[place] = found = new Quad(key, hash, side(q, layer == null ? 0 : layer.ordinal(), light), behind == null ? Part.ALWAYS : behind.ordinal(), smooth == TriState.DEFAULT ? 0 : smooth == TriState.TRUE ? 1 : -1);
+ 			this.key = new int[KEY];
+ 		}
+ 		if (count == quads.length) quads = Arrays.copyOf(quads, count * 2);

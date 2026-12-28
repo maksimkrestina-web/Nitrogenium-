@@ -36,7 +36,8 @@ import java.util.List;
  * array first, all that is known about a block state stands in its {@link Look}, a model is a list of prepared quads, and
  * a vertex is written once, in the engine's format. The picture is the game's: same quads, same light, same shade.
  * <p>
- * One per worker thread. Sections with blocks that another mod draws in its own way are left to the game.
+ * One per worker thread. Models of other mods give their quads through the loader's rendering API ({@link Emitted}); sections
+ * with liquids that another mod draws in its own way are left to the game.
  */
 public final class Mesher implements AutoCloseable {
 	/** The section with two blocks around it. */
@@ -96,6 +97,7 @@ public final class Mesher implements AutoCloseable {
 	private final List<BlockModelPart> asked = new ArrayList<>();
 	private final Reference2ObjectOpenHashMap<BlockModelPart, Part> parts = new Reference2ObjectOpenHashMap<>();
 	private Part[] list = new Part[8];
+	private Emitted emitted;
 	private final List<BlockEntity> entities = new ArrayList<>();
 	private int section;
 	private long animated;
@@ -104,6 +106,8 @@ public final class Mesher implements AutoCloseable {
 	// the block at hand
 	private Look look;
 	private int at, shiftXY, shiftZ, tintIndex, tint;
+	/** Sides whose neighbour was looked at (from bit 8 on), and those that can be seen. */
+	private int sides;
 	private float lift;
 	// the four corners of a side: openness and light
 	private int cornersOf = -1;
@@ -173,7 +177,12 @@ public final class Mesher implements AutoCloseable {
 			cornersOf = -1;
 			section = mesh.local() << 24;
 			lamps = lampColors ? BlockLightColors.lamps() : null;
-			draw();
+			try {
+				draw();
+			} catch (Emitted.Failure e) {
+				looks.refuse(look, e.getCause());
+				return false;
+			}
 			quads.finish(mesh, packer, cameraX, cameraY, cameraZ);
 			mesh.animations |= animated;
 			mesh.links = flood.links(solid);
@@ -421,6 +430,10 @@ public final class Mesher implements AutoCloseable {
 		if (k.liquid != 0) liquids.draw(k, i, x, y, z);
 		Part[] parts;
 		int n;
+		if (k.emits) {
+			emitted(k, i, x, y, z);
+			return;
+		}
 		if (k.parts != null) {
 			parts = k.parts[k.upTo == null ? 0 : pick(k, pos)];
 			n = parts.length;
@@ -431,17 +444,7 @@ public final class Mesher implements AutoCloseable {
 			return;
 		}
 		if (n == 0) return;
-		int dx = x << 11, dy = y << 11, dz = z << 11;
-		lift = 0f;
-		if (k.moved) {
-			Vec3 by = k.state.getOffset(pos);
-			dx += Math.round((float) by.x * 2048f);
-			dy += Math.round((float) by.y * 2048f);
-			dz += Math.round((float) by.z * 2048f);
-			lift = (float) by.y;
-		}
-		shiftXY = dx + (dy << 16);
-		shiftZ = dz;
+		shift(k, x, y, z);
 		boolean smooth = looks.smooth && k.emission == 0 && parts[0].smooth;
 		int asked = 0, seen = 0;
 		for (int p = 0; p < n; p++) {
@@ -465,6 +468,43 @@ public final class Mesher implements AutoCloseable {
 				else flat(q, light(k, out(q) ? i + STEP[q.looks] : i));
 			}
 		}
+	}
+
+	/** Where the block lies in the section, with the small shift that some have by their place. */
+	private void shift(Look k, int x, int y, int z) {
+		int dx = x << 11, dy = y << 11, dz = z << 11;
+		lift = 0f;
+		if (k.moved) {
+			Vec3 by = k.state.getOffset(pos);
+			dx += Math.round((float) by.x * 2048f);
+			dy += Math.round((float) by.y * 2048f);
+			dz += Math.round((float) by.z * 2048f);
+			lift = (float) by.y;
+		}
+		shiftXY = dx + (dy << 16);
+		shiftZ = dz;
+	}
+
+	/** A block with a model of another mod: its quads come from there, light and everything else is made here. */
+	private void emitted(Look k, int i, int x, int y, int z) {
+		if (emitted == null) emitted = new Emitted(looks.sprites, d -> covered(d.ordinal()));
+		sides = 0;
+		random.setSeed(k.state.getSeed(pos));
+		int n = emitted.ask(k, region, pos, random);
+		if (n == 0) return;
+		shift(k, x, y, z);
+		boolean may = looks.smooth, usual = k.emission == 0;
+		for (int e = 0; e < n; e++) {
+			Emitted.Quad q = emitted.quads[e];
+			if (may && (q.smooth > 0 || q.smooth == 0 && usual)) smooth(q.side);
+			else flat(q.side, light(k, q.behind != Part.ALWAYS ? i + STEP[q.behind] : out(q.side) ? i + STEP[q.side.looks] : i));
+		}
+	}
+
+	/** Whether a neighbour hides this side of the block at hand. */
+	private boolean covered(int d) {
+		if ((sides >> 8 + d & 1) == 0) sides |= seen(look, at, d) ? 0x101 << d : 0x100 << d;
+		return (sides >> d & 1) == 0;
 	}
 
 	/** The variant of a model that belongs to this place. */
@@ -543,7 +583,13 @@ public final class Mesher implements AutoCloseable {
 			return;
 		}
 		float s = looks.shade[q.shade];
-		int t = q.tint < 0 ? -1 : tint(q.tint), c = shaded(s, t), l = Packer.light(glow(light, q.emission));
+		int t = q.tint < 0 ? -1 : tint(q.tint), l = Packer.light(glow(light, q.emission));
+		int[] own = q.colors;
+		if (own != null) {
+			put(q, shaded(s, both(t, own[0])), shaded(s, both(t, own[1])), shaded(s, both(t, own[2])), shaded(s, both(t, own[3])), l, l, l, l);
+			return;
+		}
+		int c = shaded(s, t);
 		put(q, c, c, c, c, l, l, l, l);
 	}
 
@@ -618,7 +664,15 @@ public final class Mesher implements AutoCloseable {
 			m2 = glow(m2, e);
 			m3 = glow(m3, e);
 		}
-		put(q, shaded(o0 * s, t), shaded(o1 * s, t), shaded(o2 * s, t), shaded(o3 * s, t), Packer.light(m0), Packer.light(m1), Packer.light(m2), Packer.light(m3));
+		int t0 = t, t1 = t, t2 = t, t3 = t;
+		int[] own = q.colors;
+		if (own != null) {
+			t0 = both(t, own[0]);
+			t1 = both(t, own[1]);
+			t2 = both(t, own[2]);
+			t3 = both(t, own[3]);
+		}
+		put(q, shaded(o0 * s, t0), shaded(o1 * s, t1), shaded(o2 * s, t2), shaded(o3 * s, t3), Packer.light(m0), Packer.light(m1), Packer.light(m2), Packer.light(m3));
 	}
 
 	private float share(float[] w, int v) {
@@ -646,16 +700,33 @@ public final class Mesher implements AutoCloseable {
 		return tint;
 	}
 
+	/** A tint and the colour that a vertex has of its own, red above. */
+	private static int both(int tint, int own) {
+		if (tint == -1) return own;
+		return (tint >> 16 & 255) * (own >> 16 & 255) / 255 << 16 | (tint >> 8 & 255) * (own >> 8 & 255) / 255 << 8 | (tint & 255) * (own & 255) / 255 | 0xFF000000;
+	}
+
 	/** Red in the lowest byte. */
 	static int shaded(float s, int tint) {
 		if (tint == -1) return (int) (s * 255f) * 0x010101;
 		return (int) (s * ((tint >> 16 & 255) / 255f) * 255f) | (int) (s * ((tint >> 8 & 255) / 255f) * 255f) << 8 | (int) (s * ((tint & 255) / 255f) * 255f) << 16;
 	}
 
+	/** The layer a quad goes to. */
+	private int layer(Side q) {
+		return q.layer < 0 ? look.layer : q.layer;
+	}
+
+	/** A colour with red in the lowest byte instead of blue. */
+	private static int turned(int c) {
+		return c >> 16 & 255 | c & 0xFF00 | (c & 255) << 16;
+	}
+
 	private void put(Side q, int c0, int c1, int c2, int c3, int m0, int m1, int m2, int m3) {
 		animated |= q.animated;
-		long p = quads.next(look.layer, look.moved ? Quads.NONE : q.group);
-		int xy = shiftXY, z = shiftZ, s = section, step = stride[look.layer];
+		int layer = layer(q);
+		long p = quads.next(layer, look.moved ? Quads.NONE : q.group);
+		int xy = shiftXY, z = shiftZ, s = section, step = stride[layer];
 		if (step == Format.WIDE.stride) full(p, step);
 		MemoryUtil.memPutLong(p, q.xy0 + xy & 0xFFFFFFFFL | (long) (q.z0 + z | m0) << 32);
 		MemoryUtil.memPutLong(p + 8, c0 | s & 0xFFFFFFFFL | (long) q.uv0 << 32);
@@ -681,12 +752,20 @@ public final class Mesher implements AutoCloseable {
 	private void write(Side q, float o0, float o1, float o2, float o3, int m0, int m1, int m2, int m3) {
 		animated |= q.animated;
 		int t = q.tint < 0 ? -1 : tint(q.tint), e = q.emission, material = look.material, xy = shiftXY, z = shiftZ;
-		int color = (t >> 16 & 255 | t & 0xFF00 | (t & 255) << 16) | section;
-		long p = quads.next(look.layer, look.moved ? Quads.NONE : q.group);
-		vertex(p, q.xy0 + xy, q.z0 + z, color, q.uv0, glow(m0, e), o0, material, q.y0 + lift, q.nx, q.ny, q.nz);
-		vertex(p + 20, q.xy1 + xy, q.z1 + z, color, q.uv1, glow(m1, e), o1, material, q.y1 + lift, q.nx, q.ny, q.nz);
-		vertex(p + 40, q.xy2 + xy, q.z2 + z, color, q.uv2, glow(m2, e), o2, material, q.y2 + lift, q.nx, q.ny, q.nz);
-		vertex(p + 60, q.xy3 + xy, q.z3 + z, color, q.uv3, glow(m3, e), o3, material, q.y3 + lift, q.nx, q.ny, q.nz);
+		int color = turned(t) | section;
+		long p = quads.next(layer(q), look.moved ? Quads.NONE : q.group);
+		int c0 = color, c1 = color, c2 = color, c3 = color;
+		int[] own = q.colors;
+		if (own != null) {
+			c0 = turned(both(t, own[0])) | section;
+			c1 = turned(both(t, own[1])) | section;
+			c2 = turned(both(t, own[2])) | section;
+			c3 = turned(both(t, own[3])) | section;
+		}
+		vertex(p, q.xy0 + xy, q.z0 + z, c0, q.uv0, glow(m0, e), o0, material, q.y0 + lift, q.nx, q.ny, q.nz);
+		vertex(p + 20, q.xy1 + xy, q.z1 + z, c1, q.uv1, glow(m1, e), o1, material, q.y1 + lift, q.nx, q.ny, q.nz);
+		vertex(p + 40, q.xy2 + xy, q.z2 + z, c2, q.uv2, glow(m2, e), o2, material, q.y2 + lift, q.nx, q.ny, q.nz);
+		vertex(p + 60, q.xy3 + xy, q.z3 + z, c3, q.uv3, glow(m3, e), o3, material, q.y3 + lift, q.nx, q.ny, q.nz);
 	}
 
 	private void vertex(long p, int xy, int z, int color, int uv, int light, float open, int material, float height, float nx, float ny, float nz) {

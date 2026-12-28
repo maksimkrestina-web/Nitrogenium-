@@ -23,14 +23,18 @@
  		Matrix4f rotation = null, projection = null;
  		for (Matrix4f m : matrices) {
  			if (m == null) continue;
-@@ -327,11 +326,11 @@
+@@ -327,15 +326,15 @@
  		dt = lastNanos == 0 ? 0.05f : Math.min(0.25f, (now - lastNanos) / 1e9f);
  		lastNanos = now;
  		var camera = client.gameRenderer.getMainCamera();
 -		var at = camera.position();
 +		var at = camera.getPosition();
  		SKY.update(client, s, camera.getPartialTickTime(), dt);
- 		mood = Mood.at(s.mood, s.own, SKY.sun.y, SKY.rain, (float) at.y, SKY.eyeSky, SKY.dimension);
+ 		storm = weather() ? Storm.at(s.ownWeather ? look(s) : LightSettings.Look.NEUTRAL) : null; // plain rain and snow if the player wants no other
+ 		grey = storm != null ? SKY.rain * storm.grey : SKY.rain;
+ 		flash(client, dt);
+ 		mood = Mood.at(s.mood, s.own, SKY.sun.y, grey, (float) at.y, SKY.eyeSky, SKY.dimension);
+ 		if (storm != null && !s.own.on) storm.paint(mood, SKY.rain);
 -		color = ((GlTexture) target.getColorTexture()).glId();
 -		depth = ((GlTexture) target.getDepthTexture()).glId();
 +		color = target.getColorTextureId();
@@ -38,7 +42,7 @@
  		width = target.width;
  		height = target.height;
  		boolean whole = s.smoothEdges && s.smartScale && NitrogeniumConfig.get().upscaleFilter != NitrogeniumConfig.UpscaleFilter.NEAREST;
-@@ -481,7 +480,7 @@
+@@ -567,7 +566,7 @@
  
  	private static int atlas(Minecraft client) {
  		AbstractTexture t = client.getTextureManager().getTexture(TextureAtlas.LOCATION_BLOCKS);
@@ -47,7 +51,7 @@
  	}
  
  	/** Everything solid is drawn; water, glass and particles follow. */
-@@ -531,7 +530,7 @@
+@@ -617,7 +616,7 @@
  		boolean whole = fine < 1f && out.width == fullWidth && out.height == fullHeight;
  		int w = whole ? out.width : width, h = whole ? out.height : height;
  		boolean same = whole || out.width == width && out.height == height;

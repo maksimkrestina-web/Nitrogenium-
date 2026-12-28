@@ -1,4 +1,4 @@
-@@ -28,6 +28,7 @@
+@@ -29,6 +29,7 @@
  import net.minecraft.core.BlockPos;
  import net.minecraft.core.Direction;
  import net.minecraft.core.registries.BuiltInRegistries;
@@ -6,7 +6,7 @@
  import net.minecraft.util.RandomSource;
  import net.minecraft.util.random.Weighted;
  import net.minecraft.world.level.EmptyBlockGetter;
-@@ -202,7 +203,7 @@
+@@ -223,7 +224,7 @@
  		if (hides && !entity && !foreign) cell |= Look.HIDES;
  		if (ask) cell |= Look.ASK;
  		if (foreign) cell |= Look.FOREIGN;
@@ -15,16 +15,16 @@
  		Look l = new Look(this, s, cell);
  		l.covers = covers;
  		l.bare = bare;
-@@ -222,7 +223,7 @@
- 		l.upTo = upTo;
+@@ -244,7 +245,7 @@
  		l.model = asked;
+ 		l.emits = emits;
  		l.wall = s.isSolid();
 -		l.stops = s.blocksMotion();
 +		l.stops = s.is(BlockTags.BLOCKS_FLUID_FLOW);
  		if (kind != 0) {
  			l.liquid = kind;
  			l.liquidLayer = liquidLayer[kind];
-@@ -303,7 +304,8 @@
+@@ -325,7 +326,8 @@
  			for (int i = v * 3; i < v * 3 + 3; i++) if (!(at[i] > -7f && at[i] < 8f)) throw new Foreign("a very large model");
  		}
  		BakedQuad.MaterialInfo m = q.materialInfo();

@@ -1,4 +1,4 @@
-@@ -5,6 +5,7 @@
+@@ -6,6 +6,7 @@
  import dev.nitrogenium.config.NitrogeniumConfig;
  import dev.nitrogenium.engine.Packer;
  import dev.nitrogenium.render.terrain.TerrainMaterial;
@@ -6,7 +6,7 @@
  import net.fabricmc.fabric.api.client.render.fluid.v1.FluidRenderHandlerRegistry;
  import net.minecraft.client.Minecraft;
  import net.minecraft.client.color.block.BlockColors;
-@@ -14,19 +15,16 @@
+@@ -15,19 +16,16 @@
  import net.minecraft.client.renderer.block.LiquidBlockRenderer;
  import net.minecraft.client.renderer.block.model.BakedQuad;
  import net.minecraft.client.renderer.blockentity.BlockEntityRenderer;
@@ -31,7 +31,7 @@
  import net.minecraft.world.level.EmptyBlockGetter;
  import net.minecraft.world.level.block.Block;
  import net.minecraft.world.level.block.LeavesBlock;
-@@ -38,11 +36,13 @@
+@@ -39,11 +37,13 @@
  import net.minecraft.world.level.material.Fluids;
  import net.minecraft.world.phys.shapes.Shapes;
  import net.minecraft.world.phys.shapes.VoxelShape;
@@ -42,20 +42,20 @@
  import java.util.List;
  import java.util.Map;
 +import java.util.function.Predicate;
+ import java.util.Set;
+ import java.util.concurrent.ConcurrentHashMap;
  
- /**
-  * What the mesher has to know about block states and their models, asked of the game once and kept. One for a world: when
-@@ -65,8 +65,7 @@
- 	final long[] stillAnimation = new long[3], flowingAnimation = new long[3];
+@@ -71,8 +71,7 @@
+ 	final Object sprites = Emitted.sprites();
  
  	private final BlockRenderDispatcher models;
 -	private final Map<BlockModelPart, Part> parts = new IdentityHashMap<>();
 -	private final RandomSource any = RandomSource.create(42L);
 +	private final Map<BakedModel, Part> parts = new IdentityHashMap<>();
+ 	/** Models of other mods that did not work out: the game draws them. */
+ 	private final Set<BlockState> refused = ConcurrentHashMap.newKeySet();
  	private int count;
- 
- 	/** A model of a kind that only the game (or another mod) knows how to draw. */
-@@ -100,10 +99,10 @@
+@@ -108,10 +107,10 @@
  		}
  	}
  
@@ -69,8 +69,11 @@
  	}
  
  	/** Any thread. */
-@@ -138,40 +137,49 @@
- 		boolean model = s.getRenderShape() == RenderShape.MODEL, foreign = false, hides = true;
+@@ -151,46 +150,58 @@
+ 		boolean ask = s.hasBlockEntity() || block.hasDynamicShape() || !"minecraft".equals(BuiltInRegistries.BLOCK.getKey(block).getNamespace());
+ 		FluidState liquid = s.getFluidState();
+ 		boolean model = s.getRenderShape() == RenderShape.MODEL, foreign = false, hides = true, emits = false;
++		BakedModel asked = null;
  		Part[][] parts = NOTHING;
  		int[] upTo = null;
 -		BlockStateModel asked = null;
@@ -78,8 +81,9 @@
 +		int[][] pieceUpTo = null;
 +		boolean smooth = false;
  		if (model) {
+-			BlockStateModel m = models.getBlockModel(s);
++			BakedModel m = models.getBlockModel(s);
  			try {
--				BlockStateModel m = models.getBlockModel(s);
 -				if (m.getClass() == WeightedVariants.class) {
 -					List<Weighted<BlockStateModel>> list = ((WeightedVariants) m).list.unwrap();
 -					parts = new Part[list.size()][];
@@ -89,7 +93,6 @@
 -						parts[i] = same(list.get(i).value());
 -						if (parts[i] == null) asked = m;
 -						upTo[i] = sum += list.get(i).weight();
-+				BakedModel m = models.getBlockModel(s);
 +				smooth = m.useAmbientOcclusion();
 +				if (m.getClass() != MultiPartBakedModel.class) {
 +					Part[] variants = variants(m);
@@ -127,7 +130,13 @@
  				}
  				for (Part[] line : parts) for (Part p : line) if (p.sides[Part.ALWAYS].length != 0) hides = false;
  			} catch (Foreign e) {
- 				foreign = true;
+ 				parts = NOTHING;
+ 				upTo = null;
++				pieces = null;
++				pieceUpTo = null;
+ 				asked = m;
+ 				emits = Emitted.POSSIBLE && !refused.contains(s);
+ 				foreign = !emits;
  			}
  		}
 -		int covers = 0, bare = 0;
@@ -141,14 +150,14 @@
 +			else if (shape.isEmpty()) bare |= 1 << d;
 +			if (s.getFaceOcclusionShape(EmptyBlockGetter.INSTANCE, BlockPos.ZERO, DIRECTIONS[d]).isEmpty()) thin |= 1 << d;
  		}
- 		int kind = 0;
- 		if (!liquid.isEmpty()) {
-@@ -180,19 +188,20 @@
+ 		// in the middle of whole blocks nothing of it can be seen, whatever it draws
+ 		if (emits) hides = covers == 63;
+@@ -201,19 +212,20 @@
  			if (kind == 0 || FluidRenderHandlerRegistry.INSTANCE.getOverride(f) != null) foreign = true;
  			hides = false;
  		}
 -		boolean entity = s.hasBlockEntity(), drawn = asked != null || upTo != null || parts.length != 0 && parts[0].length != 0;
-+		boolean entity = s.hasBlockEntity(), drawn = pieces != null || upTo != null || parts.length != 0 && parts[0].length != 0;
++		boolean entity = s.hasBlockEntity(), drawn = asked != null || pieces != null || upTo != null || parts.length != 0 && parts[0].length != 0;
  		int cell = id;
 -		if (s.isSolidRender()) cell |= Look.SOLID;
 +		if (s.isSolidRender(EmptyBlockGetter.INSTANCE, BlockPos.ZERO)) cell |= Look.SOLID;
@@ -167,7 +176,7 @@
  		l.emission = s.getLightEmission();
  		if (!ask) {
  			l.open = s.getShadeBrightness(EmptyBlockGetter.INSTANCE, BlockPos.ZERO);
-@@ -202,66 +211,59 @@
+@@ -223,67 +235,61 @@
  		l.moved = s.hasOffsetFunction();
  		l.leaves = block instanceof LeavesBlock;
  		l.entity = entity;
@@ -175,12 +184,13 @@
 +		l.layer = TerrainPass.index(ItemBlockRenderTypes.getChunkRenderType(s));
  		l.material = TerrainMaterial.classify(s);
 -		l.parts = drawn && asked == null ? parts : null;
-+		l.parts = drawn && pieces == null ? parts : null;
++		l.parts = drawn && asked == null && pieces == null ? parts : null;
  		l.upTo = upTo;
--		l.model = asked;
 +		l.pieces = pieces;
 +		l.pieceUpTo = pieceUpTo;
 +		l.smooth = smooth;
+ 		l.model = asked;
+ 		l.emits = emits;
  		l.wall = s.isSolid();
  		l.stops = s.blocksMotion();
  		if (kind != 0) {
@@ -264,7 +274,7 @@
  			sides[d] = new Side[quads.size()];
  			for (int i = 0; i < sides[d].length; i++) sides[d][i] = side(quads.get(i));
  		}
-@@ -269,8 +271,13 @@
+@@ -291,8 +297,13 @@
  		return p;
  	}
  
@@ -279,12 +289,12 @@
  		if (from.length != 32) throw new Foreign("quads of another form");
  		float[] at = new float[12];
  		int[] uv = new int[4];
-@@ -281,7 +288,7 @@
+@@ -303,7 +314,7 @@
  			uv[v] = Packer.texture(Float.intBitsToFloat(from[n + 4])) | Packer.texture(Float.intBitsToFloat(from[n + 5])) << 16;
  			for (int i = v * 3; i < v * 3 + 3; i++) if (!(at[i] > -7f && at[i] < 8f)) throw new Foreign("a very large model");
  		}
--		return new Side(at, uv, q.direction().ordinal(), q.shade(), q.tintIndex(), q.lightEmission(), Animations.mask(q.sprite()));
-+		return new Side(at, uv, q.getDirection().ordinal(), q.isShade(), q.getTintIndex(), 0, Animations.mask(q.getSprite()));
+-		return new Side(at, uv, q.direction().ordinal(), q.shade(), -1, q.tintIndex(), q.lightEmission(), Animations.mask(q.sprite()));
++		return new Side(at, uv, q.getDirection().ordinal(), q.isShade(), -1, q.getTintIndex(), 0, Animations.mask(q.getSprite()));
  	}
  }
  

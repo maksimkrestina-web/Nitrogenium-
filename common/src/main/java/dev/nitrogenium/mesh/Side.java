@@ -30,14 +30,19 @@ final class Side {
 	final int tint;
 	/** Light of its own. */
 	final int emission;
+	/** The layer it is drawn in, -1: that of its block. */
+	final int layer;
+	/** Colours of the four vertices themselves (red above), null: white. Only models of other mods have some. */
+	int[] colors;
 	/** Animated textures that only the terrain shows, a bit for each. */
 	final long animated;
 	/** For the shaders: where it really looks, and the heights of the vertices in the block. */
 	final float nx, ny, nz, y0, y1, y2, y3;
 
 	/** @param at x y z of the four vertices */
-	Side(float[] at, int[] uv, int looks, boolean shaded, int tint, int emission, long animated) {
+	Side(float[] at, int[] uv, int looks, boolean shaded, int layer, int tint, int emission, long animated) {
 		this.looks = looks;
+		this.layer = layer;
 		this.tint = tint;
 		this.emission = emission;
 		this.animated = animated;

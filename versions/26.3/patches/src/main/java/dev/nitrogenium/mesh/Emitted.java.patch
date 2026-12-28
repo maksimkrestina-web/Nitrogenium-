@@ -1,0 +1,31 @@
+@@ -112,7 +112,7 @@
+ 		int light = q.emissive() ? 0xF000F0 : Math.max(Math.max(q.lightmap(0), q.lightmap(1)), Math.max(q.lightmap(2), q.lightmap(3)));
+ 		key[n++] = q.tintIndex();
+ 		key[n++] = light;
+-		key[n++] = q.lightFace().ordinal() | (behind == null ? Part.ALWAYS : behind.ordinal()) << 4 | (layer == null ? 15 : layer.ordinal()) << 8 | smooth.ordinal() << 12 | (q.diffuseShade() ? 1 : 0) << 16;
++		key[n++] = q.lightFace().ordinal() | (behind == null ? Part.ALWAYS : behind.ordinal()) << 4 | (layer == null ? 15 : layer.ordinal()) << 8 | smooth.ordinal() << 12 | shade(q) << 16;
+ 		int hash = 0;
+ 		for (int i = 0; i < n; i++) hash = (hash ^ key[i]) * 0x9E3779B1 + (hash >>> 15);
+ 		int place = (hash ^ hash >>> 16) & PLACES - 1;
+@@ -123,6 +123,12 @@
+ 		}
+ 		if (count == quads.length) quads = Arrays.copyOf(quads, count * 2);
+ 		quads[count++] = found;
++	}
++
++	/** The direction whose shade it takes. */
++	private static int shade(QuadView q) {
++		Direction d = q.shadeDirectionOverride();
++		return (d == null ? q.lightFace() : d).ordinal();
+ 	}
+ 
+ 	private Side side(QuadView q, int layer, int light) {
+@@ -141,7 +147,7 @@
+ 			}
+ 		}
+ 		TextureAtlasSprite sprite = sprites == null ? null : sprites.find(q);
+-		Side side = new Side(at, uv, q.lightFace().ordinal(), q.diffuseShade(), layer, q.tintIndex(), Math.max(light >> 4 & 15, light >> 20 & 15), sprite == null ? 0L : Animations.mask(sprite));
++		Side side = new Side(at, uv, q.lightFace().ordinal(), shade(q), layer, q.tintIndex(), Math.max(light >> 4 & 15, light >> 20 & 15), sprite == null ? 0L : Animations.mask(sprite));
+ 		side.colors = colors;
+ 		return side;
+ 	}

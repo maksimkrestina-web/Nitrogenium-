@@ -14,7 +14,7 @@
  import net.minecraft.world.level.block.Block;
  import net.minecraft.world.level.block.entity.BlockEntity;
  import net.minecraft.world.level.block.state.BlockState;
-@@ -92,11 +89,9 @@
+@@ -93,12 +90,10 @@
  	int ox, oy, oz;
  	final BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
  	private final BlockPos.MutableBlockPos other = new BlockPos.MutableBlockPos();
@@ -22,13 +22,14 @@
 -	private final List<BlockModelPart> asked = new ArrayList<>();
 -	private final Reference2ObjectOpenHashMap<BlockModelPart, Part> parts = new Reference2ObjectOpenHashMap<>();
  	private Part[] list = new Part[8];
+ 	private Emitted emitted;
 -	private final List<BlockEntity> entities = new ArrayList<>();
 +	/** Block entities, and those among them that are drawn wherever one looks. */
 +	private final List<BlockEntity> entities = new ArrayList<>(), everywhere = new ArrayList<>();
  	private int section;
  	private long animated;
  	private BlockLightColors.Lamps lamps;
-@@ -177,10 +172,15 @@
+@@ -186,10 +181,15 @@
  			quads.finish(mesh, packer, cameraX, cameraY, cameraZ);
  			mesh.animations |= animated;
  			mesh.links = flood.links(solid);
@@ -45,7 +46,7 @@
  			this.region = null;
  			look = null;
  		}
-@@ -290,7 +290,7 @@
+@@ -299,7 +299,7 @@
  		int c = cell(i);
  		if ((c & Look.ASK) == 0) return (c & Look.PASSES) != 0;
  		BlockState s = look(c).state;
@@ -54,7 +55,7 @@
  	}
  
  	// ---- light ----
-@@ -310,7 +310,7 @@
+@@ -319,7 +319,7 @@
  
  	/** Light of a cell as if this block were in it. */
  	private int light(Look k, int i) {
@@ -63,7 +64,7 @@
  		if ((k.cell & Look.ASK) != 0 ? k.state.emissiveRendering(region, place(i)) : k.glows) return 0xF000F0;
  		int p = PLACE[i], l = light.at(p >> 12, p & 15, p >> 8 & 15, p >> 4 & 15);
  		return (l & 0xF0) < k.emission << 4 ? l & 0xF00000 | k.emission << 4 : l;
-@@ -413,7 +413,7 @@
+@@ -422,7 +422,7 @@
  		pos.set(ox + x, oy + y, oz + z);
  		if (k.entity) {
  			BlockEntity e = region.getBlockEntity(pos);
@@ -72,7 +73,7 @@
  		}
  		look = k;
  		at = i;
-@@ -424,7 +424,7 @@
+@@ -437,7 +437,7 @@
  		if (k.parts != null) {
  			parts = k.parts[k.upTo == null ? 0 : pick(k, pos)];
  			n = parts.length;
@@ -81,7 +82,16 @@
  			n = ask(k);
  			parts = list;
  		} else {
-@@ -434,7 +434,7 @@
+@@ -445,7 +445,7 @@
+ 		}
+ 		if (n == 0) return;
+ 		shift(k, x, y, z);
+-		boolean smooth = looks.smooth && k.emission == 0 && parts[0].smooth;
++		boolean smooth = looks.smooth && k.emission == 0 && k.smooth;
+ 		int asked = 0, seen = 0;
+ 		for (int p = 0; p < n; p++) {
+ 			Side[][] sides = parts[p].sides;
+@@ -475,7 +475,7 @@
  		int dx = x << 11, dy = y << 11, dz = z << 11;
  		lift = 0f;
  		if (k.moved) {
@@ -90,16 +100,21 @@
  			dx += Math.round((float) by.x * 2048f);
  			dy += Math.round((float) by.y * 2048f);
  			dz += Math.round((float) by.z * 2048f);
-@@ -442,7 +442,7 @@
- 		}
- 		shiftXY = dx + (dy << 16);
- 		shiftZ = dz;
--		boolean smooth = looks.smooth && k.emission == 0 && parts[0].smooth;
-+		boolean smooth = looks.smooth && k.emission == 0 && k.smooth;
- 		int asked = 0, seen = 0;
- 		for (int p = 0; p < n; p++) {
- 			Side[][] sides = parts[p].sides;
-@@ -469,38 +469,34 @@
+@@ -489,11 +489,10 @@
+ 	private void emitted(Look k, int i, int x, int y, int z) {
+ 		if (emitted == null) emitted = new Emitted(looks.sprites, d -> covered(d.ordinal()));
+ 		sides = 0;
+-		random.setSeed(k.state.getSeed(pos));
+-		int n = emitted.ask(k, region, pos, random);
++		int n = emitted.ask(k, region, pos, k.state.getSeed(pos));
+ 		if (n == 0) return;
+ 		shift(k, x, y, z);
+-		boolean may = looks.smooth, usual = k.emission == 0;
++		boolean may = looks.smooth, usual = k.emission == 0 && k.smooth;
+ 		for (int e = 0; e < n; e++) {
+ 			Emitted.Quad q = emitted.quads[e];
+ 			if (may && (q.smooth > 0 || q.smooth == 0 && usual)) smooth(q.side);
+@@ -509,38 +508,34 @@
  
  	/** The variant of a model that belongs to this place. */
  	static int pick(Look k, BlockPos pos) {
@@ -161,7 +176,7 @@
  		return n;
  	}
  
-@@ -509,13 +505,13 @@
+@@ -549,13 +544,13 @@
  		int n = cell(i + STEP[d]);
  		if ((n & (Look.COVERS | Look.AIR)) != 0) return (n & Look.AIR) != 0;
  		Look next = look(n);

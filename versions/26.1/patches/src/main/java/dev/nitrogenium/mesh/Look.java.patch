@@ -15,13 +15,12 @@
  	int layer;
  	/** For the shaders. */
  	int material;
-@@ -36,6 +38,9 @@
- 	int[] upTo;
+@@ -37,6 +39,8 @@
  	/** A model that has to be asked for its parts at every place. */
  	BlockStateModel model;
-+
+ 
 +	/** Colours of its quads. */
 +	BlockTintSource[] tints;
+ 	/** The same, but it is of another mod's kind and gives its quads itself, see {@link Emitted}. */
+ 	boolean emits;
  
- 	/** Water 1, lava 2, 0 without a liquid. */
- 	int liquid, liquidLayer;

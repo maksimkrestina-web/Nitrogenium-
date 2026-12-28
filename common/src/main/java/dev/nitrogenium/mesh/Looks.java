@@ -1,5 +1,6 @@
 package dev.nitrogenium.mesh;
 
+import dev.nitrogenium.Nitrogenium;
 import dev.nitrogenium.anim.Animations;
 import dev.nitrogenium.compat.Mixed;
 import dev.nitrogenium.config.NitrogeniumConfig;
@@ -45,6 +46,8 @@ import java.util.ArrayList;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
+import java.util.concurrent.ConcurrentHashMap;
 
 /**
  * What the mesher has to know about block states and their models, asked of the game once and kept. One for a world: when
@@ -66,9 +69,14 @@ public final class Looks {
 	/** Bits of their animations. */
 	final long[] stillAnimation = new long[3], flowingAnimation = new long[3];
 
+	/** For {@link Emitted}. */
+	final Object sprites = Emitted.sprites();
+
 	private final BlockRenderDispatcher models;
 	private final Map<BlockModelPart, Part> parts = new IdentityHashMap<>();
 	private final RandomSource any = RandomSource.create(42L);
+	/** Models of other mods that did not work out: the game draws them. */
+	private final Set<BlockState> refused = ConcurrentHashMap.newKeySet();
 	private int count;
 
 	/** A model of a kind that only the game (or another mod) knows how to draw. */
@@ -123,6 +131,13 @@ public final class Looks {
 		return l;
 	}
 
+	/** Any thread: this model cannot be drawn by the mesher after all. */
+	synchronized void refuse(Look l, Throwable why) {
+		if (!refused.add(l.state)) return;
+		((LookHolder) (Object) l.state).nitrogenium$look(null);
+		Nitrogenium.LOGGER.warn("[Nitrogenium] The game draws {} itself: {}", l.state, why.toString());
+	}
+
 	/** For somebody else than the mesher: not kept. */
 	synchronized Look fresh(BlockState s) {
 		return build(s, 0);
@@ -137,13 +152,13 @@ public final class Looks {
 		Block block = s.getBlock();
 		boolean ask = s.hasBlockEntity() || block.hasDynamicShape() || !"minecraft".equals(BuiltInRegistries.BLOCK.getKey(block).getNamespace());
 		FluidState liquid = s.getFluidState();
-		boolean model = s.getRenderShape() == RenderShape.MODEL, foreign = false, hides = true;
+		boolean model = s.getRenderShape() == RenderShape.MODEL, foreign = false, hides = true, emits = false;
 		Part[][] parts = NOTHING;
 		int[] upTo = null;
 		BlockStateModel asked = null;
 		if (model) {
+			BlockStateModel m = models.getBlockModel(s);
 			try {
-				BlockStateModel m = models.getBlockModel(s);
 				if (m.getClass() == WeightedVariants.class) {
 					List<Weighted<BlockStateModel>> list = ((WeightedVariants) m).list.unwrap();
 					parts = new Part[list.size()][];
@@ -166,7 +181,11 @@ public final class Looks {
 				}
 				for (Part[] line : parts) for (Part p : line) if (p.sides[Part.ALWAYS].length != 0) hides = false;
 			} catch (Foreign e) {
-				foreign = true;
+				parts = NOTHING;
+				upTo = null;
+				asked = m;
+				emits = Emitted.POSSIBLE && !refused.contains(s);
+				foreign = !emits;
 			}
 		}
 		int covers = 0, bare = 0;
@@ -175,6 +194,8 @@ public final class Looks {
 			if (shape == Shapes.block()) covers |= 1 << d;
 			else if (shape == Shapes.empty()) bare |= 1 << d;
 		}
+		// in the middle of whole blocks nothing of it can be seen, whatever it draws
+		if (emits) hides = covers == 63;
 		int kind = 0;
 		if (!liquid.isEmpty()) {
 			Fluid f = liquid.getType();
@@ -209,6 +230,7 @@ public final class Looks {
 		l.parts = drawn && asked == null ? parts : null;
 		l.upTo = upTo;
 		l.model = asked;
+		l.emits = emits;
 		l.wall = s.isSolid();
 		l.stops = s.blocksMotion();
 		if (kind != 0) {
@@ -283,6 +305,6 @@ public final class Looks {
 			uv[v] = Packer.texture(UVPair.unpackU(t)) | Packer.texture(UVPair.unpackV(t)) << 16;
 			for (int i = v * 3; i < v * 3 + 3; i++) if (!(at[i] > -7f && at[i] < 8f)) throw new Foreign("a very large model");
 		}
-		return new Side(at, uv, q.direction().ordinal(), q.shade(), q.tintIndex(), q.lightEmission(), Animations.mask(q.sprite()));
+		return new Side(at, uv, q.direction().ordinal(), q.shade(), -1, q.tintIndex(), q.lightEmission(), Animations.mask(q.sprite()));
 	}
 }

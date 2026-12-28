@@ -1,4 +1,4 @@
-@@ -5,23 +5,25 @@
+@@ -6,23 +6,25 @@
  import dev.nitrogenium.config.NitrogeniumConfig;
  import dev.nitrogenium.engine.Packer;
  import dev.nitrogenium.render.terrain.TerrainMaterial;
@@ -36,26 +36,28 @@
  import net.minecraft.client.model.geom.builders.UVPair;
  import net.minecraft.core.BlockPos;
  import net.minecraft.core.Direction;
-@@ -65,9 +67,15 @@
+@@ -68,12 +70,18 @@
  	final TextureAtlasSprite overlay;
  	/** Bits of their animations. */
  	final long[] stillAnimation = new long[3], flowingAnimation = new long[3];
--
--	private final BlockRenderDispatcher models;
--	private final Map<BlockModelPart, Part> parts = new IdentityHashMap<>();
 +	/** Their colours (null: none) and layers. */
 +	final BlockTintSource[] liquidTint = new BlockTintSource[3];
 +	private final int[] liquidLayer = new int[3];
 +	/** See-through leaves. */
 +	private final boolean cutoutLeaves;
-+
+ 
+ 	/** For {@link Emitted}. */
+ 	final Object sprites = Emitted.sprites();
+ 
+-	private final BlockRenderDispatcher models;
+-	private final Map<BlockModelPart, Part> parts = new IdentityHashMap<>();
 +	private final BlockStateModelSet models;
 +	private final FluidStateModelSet liquids;
 +	private final Map<BlockStateModelPart, Part> parts = new IdentityHashMap<>();
  	private final RandomSource any = RandomSource.create(42L);
- 	private int count;
- 
-@@ -81,22 +89,25 @@
+ 	/** Models of other mods that did not work out: the game draws them. */
+ 	private final Set<BlockState> refused = ConcurrentHashMap.newKeySet();
+@@ -89,22 +97,25 @@
  	public Looks(ClientLevel level) {
  		this.level = level;
  		Minecraft client = Minecraft.getInstance();
@@ -92,16 +94,16 @@
  			stillAnimation[i] = Animations.mask(still[i]);
  			flowingAnimation[i] = Animations.mask(flowing[i]);
  		}
-@@ -143,7 +154,7 @@
+@@ -157,7 +168,7 @@
+ 		int[] upTo = null;
  		BlockStateModel asked = null;
  		if (model) {
+-			BlockStateModel m = models.getBlockModel(s);
++			BlockStateModel m = models.get(s);
  			try {
--				BlockStateModel m = models.getBlockModel(s);
-+				BlockStateModel m = models.get(s);
  				if (m.getClass() == WeightedVariants.class) {
  					List<Weighted<BlockStateModel>> list = ((WeightedVariants) m).list.unwrap();
- 					parts = new Part[list.size()][];
-@@ -179,7 +190,7 @@
+@@ -200,7 +211,7 @@
  		if (!liquid.isEmpty()) {
  			Fluid f = liquid.getType();
  			kind = f == Fluids.WATER || f == Fluids.FLOWING_WATER ? 1 : f == Fluids.LAVA || f == Fluids.FLOWING_LAVA ? 2 : 0;
@@ -110,7 +112,7 @@
  			hides = false;
  		}
  		boolean entity = s.hasBlockEntity(), drawn = asked != null || upTo != null || parts.length != 0 && parts[0].length != 0;
-@@ -191,7 +202,7 @@
+@@ -212,7 +223,7 @@
  		if (hides && !entity && !foreign) cell |= Look.HIDES;
  		if (ask) cell |= Look.ASK;
  		if (foreign) cell |= Look.FOREIGN;
@@ -119,7 +121,7 @@
  		Look l = new Look(this, s, cell);
  		l.covers = covers;
  		l.bare = bare;
-@@ -204,7 +215,8 @@
+@@ -225,7 +236,8 @@
  		l.moved = s.hasOffsetFunction();
  		l.leaves = block instanceof LeavesBlock;
  		l.entity = entity;
@@ -129,7 +131,7 @@
  		l.material = TerrainMaterial.classify(s);
  		l.parts = drawn && asked == null ? parts : null;
  		l.upTo = upTo;
-@@ -213,7 +225,7 @@
+@@ -235,7 +247,7 @@
  		l.stops = s.blocksMotion();
  		if (kind != 0) {
  			l.liquid = kind;
@@ -138,7 +140,7 @@
  			l.height = liquid.getOwnHeight();
  			for (int d = 0; d < 6; d++) if (Liquids.hides(s, d ^ 1, 1f)) l.holds |= 1 << d;
  		}
-@@ -222,9 +234,9 @@
+@@ -244,9 +256,9 @@
  
  	/** The parts of a model that looks the same everywhere, null if it does not. */
  	private Part[] same(BlockStateModel m) {
@@ -150,7 +152,7 @@
  		List<Part> all = new ArrayList<>();
  		for (BlockStateModel piece : ((MultiPartModel) m).models) {
  			Part[] some = same(piece);
-@@ -234,12 +246,18 @@
+@@ -256,12 +268,18 @@
  		return all.toArray(new Part[0]);
  	}
  
@@ -171,7 +173,7 @@
  			for (BlockStateModel piece : ((MultiPartModel) m).models) check(piece);
  		} else if (m.getClass() == WeightedVariants.class) {
  			for (Weighted<BlockStateModel> w : ((WeightedVariants) m).list.unwrap()) check(w.value());
-@@ -250,14 +268,15 @@
+@@ -272,14 +290,15 @@
  
  	/** The parts of a model that looks different at every place. Any thread. */
  	Part[] parts(Look k, long seed) {
@@ -189,11 +191,11 @@
  		Part p = parts.get(from);
  		if (p != null) return p;
  		if (from.getClass() != SimpleModelWrapper.class || ((SimpleModelWrapper) from).quads().getClass() != QuadCollection.class) throw new Foreign(from.getClass().getName());
-@@ -283,7 +302,8 @@
+@@ -305,7 +324,8 @@
  			uv[v] = Packer.texture(UVPair.unpackU(t)) | Packer.texture(UVPair.unpackV(t)) << 16;
  			for (int i = v * 3; i < v * 3 + 3; i++) if (!(at[i] > -7f && at[i] < 8f)) throw new Foreign("a very large model");
  		}
--		return new Side(at, uv, q.direction().ordinal(), q.shade(), q.tintIndex(), q.lightEmission(), Animations.mask(q.sprite()));
+-		return new Side(at, uv, q.direction().ordinal(), q.shade(), -1, q.tintIndex(), q.lightEmission(), Animations.mask(q.sprite()));
 +		BakedQuad.MaterialInfo m = q.materialInfo();
 +		return new Side(at, uv, q.direction().ordinal(), m.shade(), m.layer().ordinal(), m.tintIndex(), m.lightEmission(), Animations.mask(m.sprite()));
  	}

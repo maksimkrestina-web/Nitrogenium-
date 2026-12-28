@@ -37,6 +37,9 @@ public final class Look {
 	/** A model that has to be asked for its parts at every place. */
 	BlockStateModel model;
 
+	/** The same, but it is of another mod's kind and gives its quads itself, see {@link Emitted}. */
+	boolean emits;
+
 	/** Water 1, lava 2, 0 without a liquid. */
 	int liquid, liquidLayer;
 	float height;

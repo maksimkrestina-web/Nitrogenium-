@@ -1,11 +1,12 @@
-@@ -1,6 +1,5 @@
+@@ -1,6 +1,6 @@
  package dev.nitrogenium.mesh;
  
 -import net.minecraft.client.renderer.block.model.BlockStateModel;
++import net.minecraft.client.resources.model.BakedModel;
  import net.minecraft.world.level.block.state.BlockState;
  
  /** A block state as the mesher sees it. Made once, see {@link Looks}. */
-@@ -21,6 +20,8 @@
+@@ -21,6 +21,8 @@
  	final int cell;
  	/** Sides (a bit for each) that it fills completely, and those where it leaves everything open. */
  	int covers, bare;
@@ -14,7 +15,7 @@
  	/** How bright a corner next to it is. */
  	float open = 1f;
  	int emission;
-@@ -34,8 +35,11 @@
+@@ -34,10 +36,14 @@
  	Part[][] parts;
  	/** For the choice: weights added up. */
  	int[] upTo;
@@ -26,5 +27,9 @@
 +	/** Its corners are shaded by the blocks around. */
 +	boolean smooth;
  
+-	/** The same, but it is of another mod's kind and gives its quads itself, see {@link Emitted}. */
++	/** Another mod's model that gives its quads itself, see {@link Emitted}. */
++	BakedModel model;
+ 	boolean emits;
+ 
  	/** Water 1, lava 2, 0 without a liquid. */
- 	int liquid, liquidLayer;

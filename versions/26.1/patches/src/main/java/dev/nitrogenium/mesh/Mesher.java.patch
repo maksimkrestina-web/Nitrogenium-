@@ -12,7 +12,7 @@
  import net.minecraft.client.renderer.chunk.SectionCompiler;
  import net.minecraft.core.BlockPos;
  import net.minecraft.util.BitStorage;
-@@ -93,8 +95,8 @@
+@@ -94,8 +96,8 @@
  	final BlockPos.MutableBlockPos pos = new BlockPos.MutableBlockPos();
  	private final BlockPos.MutableBlockPos other = new BlockPos.MutableBlockPos();
  	private final RandomSource random = RandomSource.create();
@@ -21,9 +21,9 @@
 +	private final List<BlockStateModelPart> asked = new ArrayList<>();
 +	private final Reference2ObjectOpenHashMap<BlockStateModelPart, Part> parts = new Reference2ObjectOpenHashMap<>();
  	private Part[] list = new Part[8];
+ 	private Emitted emitted;
  	private final List<BlockEntity> entities = new ArrayList<>();
- 	private int section;
-@@ -126,7 +128,7 @@
+@@ -130,7 +132,7 @@
  	/** Whether nobody else has changed how the game makes them. */
  	public static boolean possible() {
  		if (OFF) return false;
@@ -32,7 +32,7 @@
  			String other = Mixed.other(c, null);
  			if (other == null) continue;
  			Nitrogenium.LOGGER.info("[Nitrogenium] Sections are made by the game itself: {} changes how", other);
-@@ -290,7 +292,7 @@
+@@ -299,7 +301,7 @@
  		int c = cell(i);
  		if ((c & Look.ASK) == 0) return (c & Look.PASSES) != 0;
  		BlockState s = look(c).state;
@@ -41,7 +41,7 @@
  	}
  
  	// ---- light ----
-@@ -310,7 +312,7 @@
+@@ -319,7 +321,7 @@
  
  	/** Light of a cell as if this block were in it. */
  	private int light(Look k, int i) {
@@ -50,7 +50,7 @@
  		if ((k.cell & Look.ASK) != 0 ? k.state.emissiveRendering(region, place(i)) : k.glows) return 0xF000F0;
  		int p = PLACE[i], l = light.at(p >> 12, p & 15, p >> 8 & 15, p >> 4 & 15);
  		return (l & 0xF0) < k.emission << 4 ? l & 0xF00000 | k.emission << 4 : l;
-@@ -367,10 +369,17 @@
+@@ -376,10 +378,17 @@
  		l3 = blend(m3, m1, m13, own);
  	}
  
@@ -71,7 +71,7 @@
  		return a + b + c + own >> 2 & 0xFF00FF;
  	}
  
-@@ -496,7 +505,7 @@
+@@ -537,7 +546,7 @@
  		int n = asked.size();
  		if (list.length < n) list = new Part[n * 2];
  		for (int i = 0; i < n; i++) {
@@ -80,25 +80,29 @@
  			Part p = parts.get(from);
  			if (p == null) parts.put(from, p = looks.part(from));
  			list[i] = p;
-@@ -543,7 +552,7 @@
+@@ -587,10 +596,10 @@
+ 		int t = q.tint < 0 ? -1 : tint(q.tint), l = Packer.light(glow(light, q.emission));
+ 		int[] own = q.colors;
+ 		if (own != null) {
+-			put(q, shaded(s, both(t, own[0])), shaded(s, both(t, own[1])), shaded(s, both(t, own[2])), shaded(s, both(t, own[3])), l, l, l, l);
++			put(q, tinted((int) (s * 255f), both(t, own[0])), tinted((int) (s * 255f), both(t, own[1])), tinted((int) (s * 255f), both(t, own[2])), tinted((int) (s * 255f), both(t, own[3])), l, l, l, l);
  			return;
  		}
- 		float s = looks.shade[q.shade];
--		int t = q.tint < 0 ? -1 : tint(q.tint), c = shaded(s, t), l = Packer.light(glow(light, q.emission));
-+		int t = q.tint < 0 ? -1 : tint(q.tint), c = tinted((int) (s * 255f), t), l = Packer.light(glow(light, q.emission));
+-		int c = shaded(s, t);
++		int c = tinted((int) (s * 255f), t);
  		put(q, c, c, c, c, l, l, l, l);
  	}
  
-@@ -618,7 +627,7 @@
- 			m2 = glow(m2, e);
- 			m3 = glow(m3, e);
+@@ -673,7 +682,7 @@
+ 			t2 = both(t, own[2]);
+ 			t3 = both(t, own[3]);
  		}
--		put(q, shaded(o0 * s, t), shaded(o1 * s, t), shaded(o2 * s, t), shaded(o3 * s, t), Packer.light(m0), Packer.light(m1), Packer.light(m2), Packer.light(m3));
-+		put(q, tinted(grey(o0, s), t), tinted(grey(o1, s), t), tinted(grey(o2, s), t), tinted(grey(o3, s), t), Packer.light(m0), Packer.light(m1), Packer.light(m2), Packer.light(m3));
+-		put(q, shaded(o0 * s, t0), shaded(o1 * s, t1), shaded(o2 * s, t2), shaded(o3 * s, t3), Packer.light(m0), Packer.light(m1), Packer.light(m2), Packer.light(m3));
++		put(q, tinted(grey(o0, s), t0), tinted(grey(o1, s), t1), tinted(grey(o2, s), t2), tinted(grey(o3, s), t3), Packer.light(m0), Packer.light(m1), Packer.light(m2), Packer.light(m3));
  	}
  
  	private float share(float[] w, int v) {
-@@ -641,21 +650,28 @@
+@@ -696,9 +705,15 @@
  	private int tint(int index) {
  		if (index != tintIndex) {
  			tintIndex = index;
@@ -107,13 +111,17 @@
 +			tint = index < t.length && t[index] != null ? t[index].colorInWorld(look.state, region, pos) : -1;
  		}
  		return tint;
- 	}
- 
++	}
++
 +	/** Openness of a corner and shade of the side together, 0 to 255. */
 +	private static int grey(float open, float shade) {
 +		return (int) ((int) (open * 255f) * shade);
-+	}
-+
+ 	}
+ 
+ 	/** A tint and the colour that a vertex has of its own, red above. */
+@@ -708,14 +723,14 @@
+ 	}
+ 
  	/** Red in the lowest byte. */
 -	static int shaded(float s, int tint) {
 -		if (tint == -1) return (int) (s * 255f) * 0x010101;
@@ -123,26 +131,14 @@
 +		return grey * (tint >> 16 & 255) / 255 | grey * (tint >> 8 & 255) / 255 << 8 | grey * (tint & 255) / 255 << 16;
  	}
  
- 	private void put(Side q, int c0, int c1, int c2, int c3, int m0, int m1, int m2, int m3) {
- 		animated |= q.animated;
--		long p = quads.next(look.layer, look.moved ? Quads.NONE : q.group);
--		int xy = shiftXY, z = shiftZ, s = section, step = stride[look.layer];
-+		int layer = look.layer < 0 ? q.layer : look.layer;
-+		long p = quads.next(layer, look.moved ? Quads.NONE : q.group);
-+		int xy = shiftXY, z = shiftZ, s = section, step = stride[layer];
- 		if (step == Format.WIDE.stride) full(p, step);
- 		MemoryUtil.memPutLong(p, q.xy0 + xy & 0xFFFFFFFFL | (long) (q.z0 + z | m0) << 32);
- 		MemoryUtil.memPutLong(p + 8, c0 | s & 0xFFFFFFFFL | (long) q.uv0 << 32);
-@@ -682,7 +698,7 @@
- 		animated |= q.animated;
- 		int t = q.tint < 0 ? -1 : tint(q.tint), e = q.emission, material = look.material, xy = shiftXY, z = shiftZ;
- 		int color = (t >> 16 & 255 | t & 0xFF00 | (t & 255) << 16) | section;
--		long p = quads.next(look.layer, look.moved ? Quads.NONE : q.group);
-+		long p = quads.next(look.layer < 0 ? q.layer : look.layer, look.moved ? Quads.NONE : q.group);
- 		vertex(p, q.xy0 + xy, q.z0 + z, color, q.uv0, glow(m0, e), o0, material, q.y0 + lift, q.nx, q.ny, q.nz);
- 		vertex(p + 20, q.xy1 + xy, q.z1 + z, color, q.uv1, glow(m1, e), o1, material, q.y1 + lift, q.nx, q.ny, q.nz);
- 		vertex(p + 40, q.xy2 + xy, q.z2 + z, color, q.uv2, glow(m2, e), o2, material, q.y2 + lift, q.nx, q.ny, q.nz);
-@@ -713,7 +729,7 @@
+ 	/** The layer a quad goes to. */
+ 	private int layer(Side q) {
+-		return q.layer < 0 ? look.layer : q.layer;
++		return look.layer < 0 ? q.layer : look.layer;
+ 	}
+ 
+ 	/** A colour with red in the lowest byte instead of blue. */
+@@ -793,7 +808,7 @@
  		int g = Packer.side(xyz[0], xyz[1], xyz[2], xyz[3], xyz[4], xyz[5], xyz[6], xyz[7], xyz[8], xyz[9], xyz[10], xyz[11]);
  		long p = quads.next(k.liquidLayer, g);
  		if (!wide) {
