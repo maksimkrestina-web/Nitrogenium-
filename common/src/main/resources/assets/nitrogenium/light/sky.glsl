@@ -42,6 +42,8 @@ vec3 skyLight(vec3 n) {
          + texelFetch(nitroLightTable, ivec2(n.z > 0.0 ? 4 : 5, 0), 0).rgb * q.z;
 }
 
+#include "below.glsl"
+
 /** A colour of the screen as light that comes out as this colour again: labels, outlines, overlays. */
 vec3 asShown(vec3 c) {
     c = toLinear(clamp(c, 0.0, 1.0));

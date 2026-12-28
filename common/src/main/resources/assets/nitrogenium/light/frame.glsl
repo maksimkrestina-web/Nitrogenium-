@@ -37,6 +37,11 @@ layout(std140) uniform NitroFrame {
     // the weather of a style (Storm.java)
     vec4 nfStorm;         // xy: wind in blocks per second, z: how fast the banks of mist run by, w: how much it rains or snows
     vec4 nfFlash;         // lightning: rgb its light, w: where it is, an angle
+    // the Nether of a style (Below.java)
+    vec4 nfAsh;           // colour of its air, w: how much of it takes the place of the biome's
+    vec4 nfFire;          // what the sea of lava sends up: rgb, w: how high it reaches
+    vec4 nfSmoke;         // x: how thick the air is, y: how dark the smoke under the roof, z: how it drifts in banks, w: how much of the fire lies on things
+    vec4 nfLava;          // colour of the lava, w: how much its crust stands out
 };
 #ifndef NITRO_PLACE
 #define NITRO_PLACE nfState.y // a program made for one world knows it already

@@ -211,7 +211,7 @@ final class Mood {
 			if (own.all[LightSettings.Colors.CLOUDS] >= 0) tint(n.clouds, own.all[LightSettings.Colors.CLOUDS]);
 		}
 		System.arraycopy(m.mono, 0, n.mono, 0, 4);
-		if (look == Look.DEEP) deep(n.mono, dimension == 0 ? y : dimension == 2 ? 10f : -40f);
+		if (look == Look.DEEP) deep(n.mono, dimension == 0 ? y : dimension == 2 ? 10f : dimension == 1 ? 34f : -40f);
 		n.haze = m.haze;
 		n.glow = m.glow;
 		n.lamps = m.lamps;

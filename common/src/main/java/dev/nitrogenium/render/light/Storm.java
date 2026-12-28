@@ -93,17 +93,17 @@ final class Storm {
 		return s;
 	}
 
-	private Storm falls(float... v) {
+	Storm falls(float... v) {
 		fall = v;
 		return this;
 	}
 
-	private Storm tint(float... v) {
+	Storm tint(float... v) {
 		tint = v;
 		return this;
 	}
 
-	private Storm other(float... v) {
+	Storm other(float... v) {
 		System.arraycopy(v, 0, other = new float[6], 0, 6);
 		System.arraycopy(v, 6, otherTint = new float[3], 0, 3);
 		return this;
@@ -116,12 +116,12 @@ final class Storm {
 	}
 
 	/** Snow or rain, it makes no difference here. */
-	private Storm same() {
+	Storm same() {
 		snow = null;
 		return this;
 	}
 
-	private Storm wind(float x, float z) {
+	Storm wind(float x, float z) {
 		windX = x;
 		windZ = z;
 		return this;
@@ -151,7 +151,7 @@ final class Storm {
 		return this;
 	}
 
-	private Storm everywhere() {
+	Storm everywhere() {
 		everywhere = true;
 		return this;
 	}

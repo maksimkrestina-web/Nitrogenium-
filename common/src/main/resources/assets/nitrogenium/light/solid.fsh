@@ -118,10 +118,11 @@ void main() {
         light = light * m.a + m.rgb;
     }
     // ink where one thing ends and another begins: planes have no bend in 1 / distance
-    if (nfPicture.w > 0.0 && z < 180.0) {
+    float inked = NITRO_PLACE > 0.5 && NITRO_PLACE < 1.5 ? 95.0 : 180.0; // not through the thick air of the Nether
+    if (nfPicture.w > 0.0 && z < inked) {
         float a = 1.0 / z, x = texelFetch(Depth, px + ivec2(1, 0), 0).r, y = texelFetch(Depth, px - ivec2(1, 0), 0).r, u = texelFetch(Depth, px + ivec2(0, 1), 0).r, v = texelFetch(Depth, px - ivec2(0, 1), 0).r;
         float bend = max(abs(1.0 / x + 1.0 / y - 2.0 * a), abs(1.0 / u + 1.0 / v - 2.0 * a)) * z;
-        light *= 1.0 - 0.86 * smoothstep(0.035, 0.12, bend) * smoothstep(180.0, 60.0, z) * nfPicture.w;
+        light *= 1.0 - 0.86 * smoothstep(0.035, 0.12, bend) * smoothstep(inked, inked * 0.33, z) * nfPicture.w;
     }
     result = vec4(min(light, vec3(6e4)), 1.0);
 }

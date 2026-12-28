@@ -804,7 +804,7 @@ public final class Mesher implements AutoCloseable {
 		float ax = xyz[3] - xyz[0], ay = xyz[4] - xyz[1], az = xyz[5] - xyz[2], bx = xyz[6] - xyz[0], by = xyz[7] - xyz[1], bz = xyz[8] - xyz[2];
 		float nx = ay * bz - az * by, ny = az * bx - ax * bz, nz = ax * by - ay * bx, l = (float) Math.sqrt(nx * nx + ny * ny + nz * nz);
 		l = l > 1e-6f ? 1f / l : 0f;
-		int color = (tint >> 16 & 255 | tint & 0xFF00 | (tint & 255) << 16) | section, material = k.liquid == 1 ? TerrainMaterial.WATER : TerrainMaterial.EMISSIVE + 15;
+		int color = (tint >> 16 & 255 | tint & 0xFF00 | (tint & 255) << 16) | section, material = k.liquid == 1 ? TerrainMaterial.WATER : TerrainMaterial.LAVA;
 		for (int v = 0; v < 4; v++, p += 20) {
 			vertex(p, Packer.place(xyz[v * 3]) | Packer.place(xyz[v * 3 + 1]) << 16, Packer.place(xyz[v * 3 + 2]), color, Packer.texture(uv[v * 2]) | Packer.texture(uv[v * 2 + 1]) << 16, light, 1f, material, 0f,
 					nx * l, ny * l, nz * l);

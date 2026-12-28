@@ -57,6 +57,7 @@ void main() {
     }
     float direct;
     vec3 light = surfaceLight(s, noise, direct);
+    if (abs(tag - TAG_LAVA) < 0.5) light = s.color * lavaGlow(nitroRel, n, max(tex.r, max(tex.g, tex.b))) * nfLook.x; // it has only its own
     vec3 v = normalize(nitroRel);
 #ifdef NITRO_WET
     if (nfWind.w > 0.0 && n.y > 0.5 && s.leaf < 0.5) {

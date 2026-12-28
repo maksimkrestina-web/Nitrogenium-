@@ -680,12 +680,12 @@ public final class LightPasses {
 	 *
 	 * @param seconds 0 to 64, see {@code weather.vsh}; @param hand the depth buffer as the hand has left it
 	 */
-	void weather(net.minecraft.client.Minecraft client, Storm storm, float rain, float seconds, int hand, int out, int w, int h, float[] grade, float[] shadows, float[] highlights, float[] mono,
+	void weather(net.minecraft.client.Minecraft client, Storm storm, boolean below, float seconds, int hand, int out, int w, int h, float[] grade, float[] shadows, float[] highlights, float[] mono,
 			LightSettings.Detail detail) {
 		var at = client.gameRenderer.getMainCamera().position();
-		int land = Rainfall.texture(client, at.x, at.z);
+		int land = below ? noClouds.id : Rainfall.texture(client, at.x, at.z); // no roof matters under the great roof
 		float much = new float[] {0.35f, 0.6f, 1f, 1.5f}[detail.ordinal()];
-		boolean water = storm.fall[0] == Storm.RAIN || storm.fall[0] == Storm.DROP;
+		boolean water = !below && (storm.fall[0] == Storm.RAIN || storm.fall[0] == Storm.DROP);
 		int drops = Math.round(storm.fall[1] * much), dry = storm.snow == null ? drops : Math.round(drops * (1f - Rainfall.snowy)), splashes = water ? Math.round(420 * much) : 0;
 		GlProgram p = use("weather");
 		input(p, "Depth", 0, lastDepth.id);
@@ -694,7 +694,7 @@ public final class LightPasses {
 		input(p, "Heights", 3, land);
 		p.set("Time", seconds);
 		p.set("Main", storm.fall[0], storm.fall[2], storm.fall[3], storm.fall[4]);
-		p.set("More", storm.fall[5], storm.fall[6], storm.fall[7], storm.everywhere ? 1f : 0f);
+		p.set("More", storm.fall[5], storm.fall[6], storm.fall[7], below ? 2f : storm.everywhere ? 1f : 0f);
 		p.set("Tint", storm.tint[0], storm.tint[1], storm.tint[2], storm.other[1]);
 		p.set("Other", storm.other[0], storm.other[2], storm.other[3], storm.other[4]);
 		p.set("OtherTint", storm.otherTint[0], storm.otherTint[1], storm.otherTint[2], storm.other[5]);

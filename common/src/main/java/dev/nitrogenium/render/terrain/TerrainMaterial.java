@@ -29,6 +29,7 @@ public final class TerrainMaterial {
 	public static final int GLASS = 228;
 	/** Blocks that give light: 200 + light level (1..15). */
 	public static final int EMISSIVE = 200;
+	public static final int LAVA = 220;
 
 	private TerrainMaterial() {
 	}

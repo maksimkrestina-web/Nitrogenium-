@@ -4,6 +4,7 @@
 #define TAG_PLANT 230.0
 #define TAG_GLASS 228.0
 #define TAG_LAMP 200.0
+#define TAG_LAVA 220.0
 
 vec3 sway(vec3 p, float tag) {
     float t = nfCamera.w * nfWind.z;

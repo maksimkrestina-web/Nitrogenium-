@@ -9,7 +9,7 @@ uniform sampler2D Heights;  // the land around, 64 by 64 columns: r height, g 0 
 uniform sampler2D Exposure;
 uniform float Time;         // seconds, 0 to 64: everything here repeats after that
 uniform vec4 Main;          // kind, blocks per second, length or size, width
-uniform vec4 More;          // how thick, light of its own, how it sways, 1: in the desert as well
+uniform vec4 More;          // how thick, light of its own, how it sways, 1: in the desert as well, 2: this is the Nether
 uniform vec4 Tint;          // rgb, w: part of them that is something else
 uniform vec4 Other;         // of those: kind, blocks per second, size, how thick
 uniform vec4 OtherTint;     // rgb, light of their own
@@ -101,9 +101,13 @@ void main() {
     way += sway * vec3(wave(18.0 + 30.0 * g.x, g.y), 0.35 * wave(25.0 + 30.0 * g.y, g.x), wave(16.0 + 28.0 * g.z, g.x + 0.3)) * 0.55;
     vec3 box = vec3(BOX, HIGH, BOX);
     rel = mod(h * box + way - eye, box) - 0.5 * box;
-    vec2 l = land(rel.xz);
+    bool below = More.w > 1.5; // under the great roof no other counts
+    vec2 l = below ? vec2(-99.0, 1.0) : land(rel.xz);
     bool here = snow ? l.y > 1.5 : l.y > 0.5 && (l.y < 1.5 || Snow.y <= 0.0) || More.w > 0.5;
     if (!here || rel.y + eye.y < l.x + 0.05) { none(); return; }
+
+    // sparks go out on their way up
+    if (below && kind > 6.5 && fract(number * 7.13) > 0.22 + 0.78 * exp(-max(rel.y + eye.y - FIRE_SEA, 0.0) / 26.0)) { none(); return; }
 
     float dist = length(rel);
     vec3 look = rel / max(dist, 1e-3);
@@ -141,6 +145,7 @@ void main() {
     float cosine = dot(look, nfLight.xyz);
     if (kind > 1.5 && kind < 2.5) tint *= 0.45 + 1.15 * g.z; // light and dark grains
     vec3 lit = tint * (texelFetch(nitroLightTable, ivec2(2, 0), 0).rgb * (kind < 0.5 ? mix(1.7, 0.62, smoothstep(-0.12, 0.10, nfSun.y)) : 0.90) + directLight() * (kind < 0.5 ? 0.05 + 0.10 * phaseHg(cosine, 0.72) : 0.16 + 0.06 * phaseHg(cosine, 0.6)));
+    if (below) lit = tint * ashLight(vec3(0.0, -0.3, 0.0), rel.y + eye.y) * 1.3;
     if (kind > 0.5 && kind < 1.5) lit *= 1.7; // snow is the brightest thing under a grey sky
     float b;
     vec3 shown = developed(lit * texelFetch(Exposure, ivec2(0), 0).r * Grade.x, b), own = mix(tint, vec3(luma(tint)) * Mono.rgb, Mono.w);
@@ -149,7 +154,7 @@ void main() {
     // what a lamp beside the eye shines on (night camera)
     shown = mix(shown, own, sat(glow));
     // near ones would only be blots, far ones go into the mist
-    thick *= smoothstep(0.5, 1.8, dist) * smoothstep(0.5 * BOX, 0.36 * BOX, dist) * exp(-dist * nfBody.z * 0.8);
+    thick *= smoothstep(0.5, 1.8, dist) * smoothstep(0.5 * BOX, 0.36 * BOX, dist) * (below ? 1.0 : exp(-dist * nfBody.z * 0.8));
     if (kind > 4.5 && kind < 5.5) thick *= min(trail, 1.0) * smoothstep(2.5, 5.0, dist);
     color = vec4(shown, thick);
 

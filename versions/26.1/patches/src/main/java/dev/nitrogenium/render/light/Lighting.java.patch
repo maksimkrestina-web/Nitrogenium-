@@ -19,9 +19,9 @@
 -		SKY.update(client, s, camera.getPartialTickTime(), dt);
 +		SKY.update(client, s, client.getDeltaTracker().getGameTimeDeltaPartialTick(false), dt);
  		storm = weather() ? Storm.at(s.ownWeather ? look(s) : LightSettings.Look.NEUTRAL) : null; // plain rain and snow if the player wants no other
+ 		sparks = SKY.dimension == 1 && s.ownWeather ? Below.at(look(s)).sparks : null;
  		grey = storm != null ? SKY.rain * storm.grey : SKY.rain;
- 		flash(client, dt);
-@@ -566,8 +565,7 @@
+@@ -571,8 +570,7 @@
  	}
  
  	private static int atlas(Minecraft client) {

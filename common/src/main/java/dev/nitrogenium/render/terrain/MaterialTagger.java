@@ -100,7 +100,7 @@ public final class MaterialTagger {
 			}
 			int tag;
 			if (state.getBlock() instanceof LiquidBlock) {
-				tag = state.getFluidState().is(FluidTags.WATER) ? TerrainMaterial.WATER : TerrainMaterial.EMISSIVE + 15;
+				tag = state.getFluidState().is(FluidTags.WATER) ? TerrainMaterial.WATER : TerrainMaterial.LAVA;
 			} else if (translucent && state.getFluidState().is(FluidTags.WATER) && !(state.getBlock() instanceof HalfTransparentBlock)) {
 				tag = TerrainMaterial.WATER; // the water around seagrass, kelp, waterlogged slabs...
 			} else {

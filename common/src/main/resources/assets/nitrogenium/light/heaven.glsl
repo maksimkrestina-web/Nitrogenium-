@@ -85,6 +85,7 @@ vec3 heaven(vec3 dir, float noise) {
             return vec3(0.020, 0.012, 0.034) * (0.5 + 1.6 * a * b) + stars(dir) * 0.35;
 #endif
         }
+        if (NITRO_PLACE < 1.5) return ashAir(dir, 1e4).rgb;
         return nfFogColor.rgb;
     }
     vec3 c = farColor(dir);

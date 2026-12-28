@@ -78,7 +78,8 @@ vec3 surfaceLight(Surface s, float noise, out float directShare) {
     if (end) soft += (heavenGlow(n, 8.0) * 2.0 + vec3(0.030, 0.025, 0.041)) * shade;
     else
 #endif
-    if (nfState.y > 0.5) soft += (nfFogColor.rgb * 0.5 + vec3(luma(nfFogColor.rgb)) * 0.6 + 0.045) * shade * (n.y * 0.2 + 0.9);
+    if (nfState.y > 0.5 && nfState.y < 1.5) soft += ashLight(s.leaf > 0.5 ? vec3(0.0, 0.2, 0.0) : n, s.rel.y + nfCamera.y) * shade;
+    else if (nfState.y > 0.5) soft += (nfFogColor.rgb * 0.5 + vec3(luma(nfFogColor.rgb)) * 0.6 + 0.045) * shade * (n.y * 0.2 + 0.9);
     direct *= mix(1.0, corner, 0.2);
     vec3 total = soft + direct;
     directShare = sat(luma(direct) / max(luma(total), 1e-5));

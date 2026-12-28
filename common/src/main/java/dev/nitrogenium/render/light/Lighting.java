@@ -330,6 +330,7 @@ public final class Lighting {
 		var at = camera.position();
 		SKY.update(client, s, camera.getPartialTickTime(), dt);
 		storm = weather() ? Storm.at(s.ownWeather ? look(s) : LightSettings.Look.NEUTRAL) : null; // plain rain and snow if the player wants no other
+		sparks = SKY.dimension == 1 && s.ownWeather ? Below.at(look(s)).sparks : null;
 		grey = storm != null ? SKY.rain * storm.grey : SKY.rain;
 		flash(client, dt);
 		mood = Mood.at(s.mood, s.own, SKY.sun.y, grey, (float) at.y, SKY.eyeSky, SKY.dimension);
@@ -465,10 +466,12 @@ public final class Lighting {
 		FrameBlock.put(mood.clouds[0], mood.clouds[1], mood.clouds[2], mood.clouds[3]);
 		FrameBlock.put(look(s).ordinal(), farLights, s.detail == LightSettings.Detail.ULTRA ? 1f : 0f, k.dimension == 2 ? k.beat() : 0f);
 		nature.put(grey, k.sun.y, storm, stormy);
-		FrameBlock.put(storm != null ? storm.windX : 0f, storm != null ? storm.windZ : 0f, storm != null ? storm.mist[2] * rain : 0f, stormy);
+		Storm air = storm != null ? storm : sparks;
+		FrameBlock.put(air != null ? air.windX : 0f, air != null ? air.windZ : 0f, storm != null ? storm.mist[2] * rain : 0f, sparks != null ? 1f : stormy);
 		float[] bolt = storm != null ? storm.flash : WHITE;
 		float bang = flash * (0.40f + 0.9f * SkyState.smooth(-0.05f, 0.40f, k.sun.y)); // by day the eye is used to more
 		FrameBlock.put(bolt[0] * bang, bolt[1] * bang, bolt[2] * bang, flashAt);
+		Below.at(look(s)).put((float) s.haze);
 	}
 
 	/** The style whose sky is drawn. */
@@ -481,6 +484,8 @@ public final class Lighting {
 	private static final float[] WHITE = {0.80f, 0.88f, 1f, 0.35f};
 	/** The weather of the style, or null: then it is the game's. How closed the sky is; lightning, 0 to 1, and where. */
 	private static Storm storm;
+	/** What flies about in the Nether, null elsewhere. */
+	private static Storm sparks;
 	private static float grey, flash, flashAt, howl;
 	private static boolean skyStorm, struck;
 	private static int farBolt;
@@ -641,8 +646,8 @@ public final class Lighting {
 			tint(LIGHTS, s.highlightHue, s.highlightTone);
 			if (!same) picture = PASSES.small();
 			PASSES.picture(light, glow, picture, w, h, GRADE, LENS, TONES, LIGHTS, mood.mono, mood.scan, Nature.at(look(s)).film());
-			if (storm != null && SKY.rain > 0.01f && SKY.medium == SkyState.AIR) {
-				PASSES.weather(client(), storm, SKY.rain, SKY.beat64, depth, picture, w, h, GRADE, TONES, LIGHTS, mood.mono, reduced() ? LightSettings.Detail.LOW : s.detail);
+			if ((storm != null && SKY.rain > 0.01f || sparks != null) && SKY.medium == SkyState.AIR) {
+				PASSES.weather(client(), sparks != null ? sparks : storm, sparks != null, SKY.beat64, depth, picture, w, h, GRADE, TONES, LIGHTS, mood.mono, reduced() ? LightSettings.Detail.LOW : s.detail);
 			}
 			PASSES.letGo();
 			fresh = false;
