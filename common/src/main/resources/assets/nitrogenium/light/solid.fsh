@@ -67,7 +67,7 @@ void main() {
         light = light * h.a + h.rgb;
     }
 #ifdef NITRO_CLOUDS
-    if (nfMedium.x < 0.5) {
+    if (nfMedium.x < 0.5 && textureSize(Clouds, 0).x > 1) { // a single point: no clouds here
         vec4 cl = texelFetch(Clouds, round4[0], 0) * part4.x + texelFetch(Clouds, round4[1], 0) * part4.y
                 + texelFetch(Clouds, round4[2], 0) * part4.z + texelFetch(Clouds, round4[3], 0) * part4.w;
         light = light * cl.a + cl.rgb;
