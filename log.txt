@@ -1,0 +1,150 @@
+
+> Configure project :
+Fabric Loom: 1.20.2
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir UP-TO-DATE
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig
+> Task :generateDLIConfig
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[17:24:22] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 26.1.2 with Fabric Loader 0.20.1
+[17:24:22] [main/INFO] (FabricLoader/Mappings) Mappings not present!
+[17:24:22] [main/INFO] (FabricLoader) Loading 44 mods:
+	- fabric-api 0.155.5+26.1.2
+	- fabric-api-base 2.0.3+ece063234c
+	- fabric-api-lookup-api-v1 2.0.12+d5a053b64c
+	- fabric-biome-api-v1 18.0.5+2fa62b4e4c
+	- fabric-block-api-v1 3.0.2+ec56b6014c
+	- fabric-block-getter-api-v2 2.0.6+ec56b6014c
+	- fabric-command-api-v2 3.0.5+e2bdee784c
+	- fabric-content-registries-v0 11.3.2+af8a297c4c
+	- fabric-convention-tags-v2 4.6.2+4f11f7994c
+	- fabric-crash-report-info-v1 1.0.3+9f78a5a84c
+	- fabric-creative-tab-api-v1 5.0.13+a981f2874c
+	- fabric-data-attachment-api-v1 2.2.12+44a0bd1d4c
+	- fabric-data-generation-api-v1 24.3.6+cda368334c
+	- fabric-debug-api-v1 1.0.1+c792624d4c
+	- fabric-dimensions-v1 5.1.7+ad343a8d4c
+	- fabric-entity-events-v1 5.0.2+e2bdee784c
+	- fabric-events-interaction-v0 5.2.4+07b380be4c
+	- fabric-game-rule-api-v1 4.0.5+d871b99e4c
+	- fabric-gametest-api-v1 4.0.20+867b87624c
+	- fabric-item-api-v1 14.3.1+6d1aaa724c
+	- fabric-lifecycle-events-v1 4.1.1+df84eb3d4c
+	- fabric-loot-api-v3 3.0.13+00a1fba64c
+	- fabric-menu-api-v1 2.0.16+d871b99e4c
+	- fabric-message-api-v1 7.0.5+dae8ce3e4c
+	- fabric-networking-api-v1 6.3.3+446f5fd94c
+	- fabric-object-builder-api-v1 23.1.3+abb459f14c
+	- fabric-particles-v1 5.0.17+b61fef434c
+	- fabric-permission-api-v1 1.0.4+25ffbac14c
+	- fabric-recipe-api-v1 9.0.18+be4b75ae4c
+	- fabric-registry-sync-v0 7.1.2+2fa62b4e4c
+	- fabric-rendering-fluids-v1 6.0.1+d871b99e4c
+	- fabric-resource-conditions-api-v1 6.1.0+83dd0ba34c
+	- fabric-resource-loader-v0 3.3.18+4fc5413f4c
+	- fabric-resource-loader-v1 2.0.11+4ddce2424c
+	- fabric-serialization-api-v1 2.0.3+11a26f314c
+	- fabric-tag-api-v1 2.1.2+371cf5db4c
+	- fabric-transfer-api-v1 8.0.6+357ea7334c
+	- fabric-transitive-access-wideners-v1 8.1.3+3ff549fb4c
+	- fabricloader 0.20.1
+	- java 25
+	- minecraft 26.1.2
+	- mixinextras 0.5.5
+	- nitrogenium 3.1.0-alpha.9
+	- nitrogenium-gametest 1.0.0
+[17:24:22] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[17:24:23] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[17:24:30] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[17:24:31] [Worker-Main-2/INFO] (Minecraft) No existing world data, creating new world
+[17:24:32] [main/INFO] (Minecraft) Loaded 1515 recipes
+[17:24:32] [main/INFO] (Minecraft) Loaded 1617 advancements
+[17:24:32] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 65 new biomes in 1.562 ms
+[17:24:32] [Server thread/INFO] (Minecraft) Starting minecraft server version 26.1.2
+[17:24:32] [Server thread/INFO] (Minecraft) Loading properties
+[17:24:32] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[17:24:32] [Server thread/INFO] (Minecraft) Generating keypair
+[17:24:32] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[17:24:32] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[17:24:32] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[17:24:32] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[17:24:32] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[17:24:32] [Server thread/INFO] (Minecraft) Preparing level "world"
+[17:24:33] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[17:24:35] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 15 ms: 13 functions by column, 8 on the grid
+[17:24:37] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[17:24:37] [Server thread/INFO] (Minecraft) Preparing spawn area: 100%
+[17:24:37] [Server thread/INFO] (Minecraft) Time elapsed: 4436 ms
+[17:24:37] [Server thread/INFO] (Minecraft) Done (4.825s)! For help, type "help"
+[17:24:37] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[17:24:37] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[17:24:37] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[17:24:37] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[17:24:37] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[17:24:37] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[17:24:37] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[17:24:51] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen overworld | round 0 | 288 chunks | game: biomes 7.18 noise 17.59 surface 7.90 ms | ours: 2.50 3.43 4.34 ms
+[17:25:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen overworld | round 2 | 288 chunks | game: biomes 4.64 noise 13.79 surface 6.08 ms | ours: 0.98 2.54 1.64 ms
+[17:25:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld | 0 of 864 chunks differ, 0 ties of biomes
+[17:25:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld heights | 0 of 800 differ | game 3866.0 us, ours 364.3 us
+[17:25:12] [Worker-Main-3/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 2 functions by column, 1 on the grid
+[17:25:15] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen nether | round 0 | 108 chunks | game: biomes 1.80 noise 3.79 surface 15.21 ms | ours: 0.65 0.86 1.89 ms
+[17:25:19] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen nether | round 2 | 108 chunks | game: biomes 0.98 noise 2.37 surface 12.17 ms | ours: 0.51 0.63 1.13 ms
+[17:25:19] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same nether | 0 of 324 chunks differ, 0 ties of biomes
+[17:25:19] [Worker-Main-3/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 1 functions by column, 1 on the grid
+[17:25:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen end | round 0 | 144 chunks | game: biomes 0.68 noise 4.83 surface 0.92 ms | ours: 0.55 1.05 0.35 ms
+[17:25:21] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen end | round 1 | 144 chunks | game: biomes 0.43 noise 4.07 surface 0.67 ms | ours: 0.37 0.31 0.16 ms
+[17:25:21] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same end | 0 of 288 chunks differ, 0 ties of biomes
+[17:25:21] [Worker-Main-3/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 1 ms: 13 functions by column, 8 on the grid
+[17:25:26] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen amplified | round 0 | 108 chunks | game: biomes 8.29 noise 14.44 surface 9.85 ms | ours: 2.47 2.29 5.56 ms
+[17:25:30] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen amplified | round 1 | 108 chunks | game: biomes 5.02 noise 13.49 surface 8.70 ms | ours: 1.05 2.00 2.40 ms
+[17:25:30] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same amplified | 0 of 216 chunks differ, 0 ties of biomes
+[17:25:30] [Worker-Main-3/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 1 ms: 13 functions by column, 8 on the grid
+[17:25:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen large biomes | round 0 | 108 chunks | game: biomes 5.17 noise 13.51 surface 6.46 ms | ours: 1.08 2.46 3.71 ms
+[17:25:36] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen large biomes | round 1 | 108 chunks | game: biomes 4.89 noise 13.44 surface 5.96 ms | ours: 0.97 2.33 1.46 ms
+[17:25:36] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same large biomes | 0 of 216 chunks differ, 0 ties of biomes
+[17:25:36] [Worker-Main-3/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 0 functions by column, 1 on the grid
+[17:25:37] [Server thread/INFO] (Minecraft) Server empty for 60 seconds, pausing
+[17:25:39] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen caves | round 0 | 72 chunks | game: biomes 0.64 noise 3.59 surface 19.60 ms | ours: 0.59 0.75 4.24 ms
+[17:25:41] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen caves | round 1 | 72 chunks | game: biomes 0.33 noise 3.63 surface 19.25 ms | ours: 0.20 0.72 4.13 ms
+[17:25:41] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same caves | 0 of 144 chunks differ, 0 ties of biomes
+[17:25:41] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 0 functions by column, 1 on the grid
+[17:25:42] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen islands | round 0 | 72 chunks | game: biomes 0.35 noise 3.33 surface 15.00 ms | ours: 0.18 0.57 2.85 ms
+[17:25:44] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen islands | round 1 | 72 chunks | game: biomes 0.36 noise 4.08 surface 15.50 ms | ours: 0.20 0.64 2.91 ms
+[17:25:44] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same islands | 0 of 144 chunks differ, 0 ties of biomes
+[17:25:44] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 13 functions by column, 8 on the grid
+[17:25:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 1 | round 0 | 72 chunks | game: biomes 7.02 noise 15.85 surface 6.52 ms | ours: 0.96 3.12 3.58 ms
+[17:25:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 1 | 0 of 72 chunks differ, 0 ties of biomes
+[17:25:47] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 1 ms: 13 functions by column, 8 on the grid
+[17:25:49] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 2 | round 0 | 72 chunks | game: biomes 4.30 noise 16.88 surface 6.53 ms | ours: 0.74 3.84 3.60 ms
+[17:25:49] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 2 | 0 of 72 chunks differ, 0 ties of biomes
+[17:25:49] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 1 ms: 13 functions by column, 8 on the grid
+[17:25:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 3 | round 0 | 72 chunks | game: biomes 4.20 noise 16.34 surface 7.26 ms | ours: 0.65 3.68 3.43 ms
+[17:25:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 3 | 0 of 72 chunks differ, 0 ties of biomes
+[17:25:52] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 13 functions by column, 8 on the grid
+[17:25:55] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 4 | round 0 | 72 chunks | game: biomes 4.31 noise 15.66 surface 6.18 ms | ours: 0.61 3.25 3.24 ms
+[17:25:55] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 4 | 0 of 72 chunks differ, 0 ties of biomes
+[17:25:55] [bench/INFO] (Minecraft) [STDOUT]: [Logic] done
+[17:25:55] [Server thread/INFO] (Minecraft) Stopping server
+[17:25:55] [Server thread/INFO] (Minecraft) Saving players
+[17:25:55] [Server thread/INFO] (Minecraft) Saving worlds
+[17:25:55] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[17:25:55] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[17:25:55] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[17:25:55] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[17:25:55] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[17:25:55] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[17:25:55] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798565060442.json
+
+BUILD SUCCESSFUL in 1m 35s
+9 actionable tasks: 4 executed, 5 up-to-date
