@@ -1,0 +1,38 @@
+commit: 49cb5b0d0d0dbd91b7e7a9c78c653869deacaed5
+model name	: Intel(R) Xeon(R) 6973P-C
+[Logic] lithium for 26.2: lithium-fabric-0.25.3%2Bmc26.2.jar
+[Logic] c2me-fabric for 26.2: c2me-fabric-mc26.2-0.4.2-alpha.0.79.jar
+[Logic] noisium for 26.2: 
+[Logic] scalablelux for 26.2: ScalableLux-fabric-0.3.0-alpha.0.3-all.jar
+[Logic] ferrite-core for 26.2: ferritecore-9.0.0-fabric.jar
+/home/runner/work/Nitrogenium-/Nitrogenium-/port/26.2/src/main/java/dev/nitrogenium/gen/Ground.java:67: error: Context(SurfaceSystem,RandomState,ChunkAccess,NoiseChunk,Function<BlockPos,Holder<Biome>>,WorldGenerationContext,@org.jspecify.annotations.Nullable Set<Holder<Biome>>) has protected access in Context
+		SurfaceRules.Context context = new SurfaceRules.Context(system, random, chunk, noise, p -> zoom.at(p.getX(), p.getY(), p.getZ()), heights, null);
+		                               ^
+/home/runner/work/Nitrogenium-/Nitrogenium-/port/26.2/src/main/java/dev/nitrogenium/mixin/logic/ServerExplosionMixin.java:41: error: random has protected access in Level
+		List<BlockPos> l = Blast.positions((Explosion) this, level, ((Near) level).nitrogenium$current(), damageCalculator, center, radius, level.random);
+		                                                                                                                                         ^
+Note: Some input files use or override a deprecated API.
+--
+> Task :compileJava FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798564566612.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Nitrogenium-/Nitrogenium-/port/26.2/build/reports/problems/problems-report.html
+--
+  /home/runner/work/Nitrogenium-/Nitrogenium-/port/26.2/src/main/java/dev/nitrogenium/gen/Ground.java:67: error: Context(SurfaceSystem,RandomState,ChunkAccess,NoiseChunk,Function<BlockPos,Holder<Biome>>,WorldGenerationContext,@org.jspecify.annotations.Nullable Set<Holder<Biome>>) has protected access in Context
+  		SurfaceRules.Context context = new SurfaceRules.Context(system, random, chunk, noise, p -> zoom.at(p.getX(), p.getY(), p.getZ()), heights, null);
+  		                               ^
+  /home/runner/work/Nitrogenium-/Nitrogenium-/port/26.2/src/main/java/dev/nitrogenium/mixin/logic/ServerExplosionMixin.java:41: error: random has protected access in Level
+  		List<BlockPos> l = Blast.positions((Explosion) this, level, ((Near) level).nitrogenium$current(), damageCalculator, center, radius, level.random);
+  		                                                                                                                                         ^
+  Note: Some input files use or override a deprecated API.
+--
+/home/runner/work/Nitrogenium-/Nitrogenium-/port/26.2/src/main/java/dev/nitrogenium/gen/Ground.java:67: error: Context(SurfaceSystem,RandomState,ChunkAccess,NoiseChunk,Function<BlockPos,Holder<Biome>>,WorldGenerationContext,@org.jspecify.annotations.Nullable Set<Holder<Biome>>) has protected access in Context
+		SurfaceRules.Context context = new SurfaceRules.Context(system, random, chunk, noise, p -> zoom.at(p.getX(), p.getY(), p.getZ()), heights, null);
+		                               ^
+/home/runner/work/Nitrogenium-/Nitrogenium-/port/26.2/src/main/java/dev/nitrogenium/mixin/logic/ServerExplosionMixin.java:41: error: random has protected access in Level
+		List<BlockPos> l = Blast.positions((Explosion) this, level, ((Near) level).nitrogenium$current(), damageCalculator, center, radius, level.random);
+		                                                                                                                                         ^
+Note: Some input files use or override a deprecated API.
+--
+BUILD FAILED in 28s
+1 actionable task: 1 executed
