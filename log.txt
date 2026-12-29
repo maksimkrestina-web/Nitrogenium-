@@ -1,0 +1,741 @@
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir UP-TO-DATE
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig
+> Task :generateRemapClasspath
+> Task :generateDLIConfig
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[14:14:20] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.11 with Fabric Loader 0.18.4
+[14:14:20] [main/INFO] (FabricLoader) Loading 44 mods:
+	- fabric-api 0.141.6+1.21.11
+	- fabric-api-base 1.0.5+4ebb5c083e
+	- fabric-api-lookup-api-v1 1.6.114+20dc27073e
+	- fabric-biome-api-v1 17.1.1+4fc5413f3e
+	- fabric-block-api-v1 1.1.10+4ebb5c083e
+	- fabric-block-view-api-v2 1.0.39+4ebb5c083e
+	- fabric-command-api-v2 2.4.7+6b42a6003e
+	- fabric-content-registries-v0 10.2.14+4fc5413f3e
+	- fabric-convention-tags-v1 2.1.55+7f945d5b3e
+	- fabric-convention-tags-v2 2.17.3+8ef948ba3e
+	- fabric-crash-report-info-v1 0.3.23+4ebb5c083e
+	- fabric-data-attachment-api-v1 1.8.48+eed0806f3e
+	- fabric-data-generation-api-v1 23.5.0+88d7da613e
+	- fabric-dimensions-v1 4.0.28+4fc5413f3e
+	- fabric-entity-events-v1 3.1.1+1d0ab4303e
+	- fabric-events-interaction-v0 4.1.1+3b89ecf63e
+	- fabric-game-rule-api-v1 2.0.3+4fc5413f3e
+	- fabric-gametest-api-v1 3.1.27+4fc5413f3e
+	- fabric-item-api-v1 11.6.0+67f17bb43e
+	- fabric-item-group-api-v1 4.2.36+4fc5413f3e
+	- fabric-lifecycle-events-v1 2.6.15+4ebb5c083e
+	- fabric-loot-api-v2 3.0.73+3f89f5a53e
+	- fabric-loot-api-v3 2.0.20+78c8b4663e
+	- fabric-message-api-v1 6.1.12+4ebb5c083e
+	- fabric-networking-api-v1 5.1.6+6b6d71a53e
+	- fabric-object-builder-api-v1 21.1.40+4fc5413f3e
+	- fabric-particles-v1 4.2.12+4fc5413f3e
+	- fabric-recipe-api-v1 8.2.4+4ebb5c083e
+	- fabric-registry-sync-v0 6.2.6+1718722b3e
+	- fabric-rendering-fluids-v1 3.1.43+4ebb5c083e
+	- fabric-resource-conditions-api-v1 5.0.35+4fc5413f3e
+	- fabric-resource-loader-v0 3.3.4+4fc5413f3e
+	- fabric-resource-loader-v1 1.0.10+78c8b4663e
+	- fabric-screen-handler-api-v1 1.3.162+4fc5413f3e
+	- fabric-serialization-api-v1 1.0.5+4ebb5c083e
+	- fabric-tag-api-v1 1.3.0+88d7da613e
+	- fabric-transfer-api-v1 6.0.25+4fc5413f3e
+	- fabric-transitive-access-wideners-v1 7.1.0+014c8cec3e
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.11
+	- mixinextras 0.5.0
+	- nitrogenium 3.1.0-alpha.9
+	- nitrogenium-gametest 1.0.0
+[14:14:20] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[14:14:20] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[14:14:20] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[14:14:20] [main/WARN] (Nitrogenium) [Nitrogenium] Safe mode: all optimization modules are disabled for this session
+[14:14:21] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[14:14:29] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[14:14:30] [main/INFO] (Minecraft) No existing world data, creating new world
+[14:14:31] [main/INFO] (Minecraft) Loaded 1470 recipes
+[14:14:31] [main/INFO] (Minecraft) Loaded 1584 advancements
+[14:14:32] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 65 new biomes in 1.725 ms
+[14:14:34] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.11
+[14:14:34] [Server thread/INFO] (Minecraft) Loading properties
+[14:14:34] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[14:14:34] [Server thread/INFO] (Minecraft) Generating keypair
+[14:14:35] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[14:14:35] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[14:14:35] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[14:14:35] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[14:14:35] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[14:14:35] [Server thread/INFO] (Minecraft) Preparing level "world"
+[14:14:35] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[14:14:42] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[14:14:42] [Server thread/INFO] (Minecraft) Preparing spawn area: 100%
+[14:14:42] [Server thread/INFO] (Minecraft) Time elapsed: 6608 ms
+[14:14:42] [Server thread/INFO] (Minecraft) Done (7.105s)! For help, type "help"
+[14:14:42] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | started after 23.3 s
+[14:14:43] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | memory after start 211 MB
+[14:14:43] [Server thread/INFO] (Minecraft) bench[embedded] logged in with entity id 2 at (0.0, 0.0, 0.0)
+[14:14:43] [Server thread/INFO] (Minecraft) bench joined the game
+[14:15:02] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 19346ms or 193469 ticks behind
+[14:15:03] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | gen 0 | 256 chunks: wall 19.04 s | cpu: AWT-EventQueue 0.05 s, IO-Worker 0.25 s, Server thread 1.25 s, Worker-Main 35.63 s, 
+[14:15:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | gen 1 | 256 chunks: wall 15.05 s | cpu: AWT-EventQueue 0.04 s, IO-Worker 0.18 s, Server thread 0.90 s, Worker-Main 29.37 s, 
+[14:15:36] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | gen 2 | 256 chunks: wall 18.24 s | cpu: AWT-EventQueue 0.04 s, IO-Worker 0.88 s, Server thread 1.20 s, Worker-Main 31.71 s, 
+[14:15:41] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[14:15:41] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[14:15:41] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[14:15:41] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[14:15:41] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | save all | 3.63 s
+[14:15:46] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | load 0 | 512 chunks: wall 5.09 s | cpu: IO-Worker 0.54 s, Server thread 0.99 s, Worker-Main 8.76 s, 
+[14:15:48] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | load 1 | 512 chunks: wall 1.24 s | cpu: IO-Worker 0.73 s, Server thread 0.17 s, Worker-Main 2.19 s, 
+[14:15:50] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | load 2 | 512 chunks: wall 1.60 s | cpu: IO-Worker 0.51 s, Server thread 0.28 s, Worker-Main 2.81 s, 
+[14:15:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | memory at the end 418 MB
+[14:15:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | done
+[14:15:52] [Server thread/INFO] (Minecraft) Stopping server
+[14:15:52] [Server thread/INFO] (Minecraft) Saving players
+[14:15:52] [Server thread/INFO] (Minecraft) bench lost connection: Server closed
+[14:15:52] [Server thread/INFO] (Minecraft) bench left the game
+[14:15:52] [Server thread/INFO] (Minecraft) Saving worlds
+[14:15:53] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[14:15:55] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[14:15:55] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[14:15:55] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[14:15:55] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[14:15:55] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[14:15:55] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798553657364.json
+
+BUILD SUCCESSFUL in 1m 40s
+10 actionable tasks: 5 executed, 5 up-to-date
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateRemapClasspath UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[14:15:59] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.11 with Fabric Loader 0.18.4
+[14:15:59] [main/INFO] (FabricLoader) Loading 44 mods:
+	- fabric-api 0.141.6+1.21.11
+	- fabric-api-base 1.0.5+4ebb5c083e
+	- fabric-api-lookup-api-v1 1.6.114+20dc27073e
+	- fabric-biome-api-v1 17.1.1+4fc5413f3e
+	- fabric-block-api-v1 1.1.10+4ebb5c083e
+	- fabric-block-view-api-v2 1.0.39+4ebb5c083e
+	- fabric-command-api-v2 2.4.7+6b42a6003e
+	- fabric-content-registries-v0 10.2.14+4fc5413f3e
+	- fabric-convention-tags-v1 2.1.55+7f945d5b3e
+	- fabric-convention-tags-v2 2.17.3+8ef948ba3e
+	- fabric-crash-report-info-v1 0.3.23+4ebb5c083e
+	- fabric-data-attachment-api-v1 1.8.48+eed0806f3e
+	- fabric-data-generation-api-v1 23.5.0+88d7da613e
+	- fabric-dimensions-v1 4.0.28+4fc5413f3e
+	- fabric-entity-events-v1 3.1.1+1d0ab4303e
+	- fabric-events-interaction-v0 4.1.1+3b89ecf63e
+	- fabric-game-rule-api-v1 2.0.3+4fc5413f3e
+	- fabric-gametest-api-v1 3.1.27+4fc5413f3e
+	- fabric-item-api-v1 11.6.0+67f17bb43e
+	- fabric-item-group-api-v1 4.2.36+4fc5413f3e
+	- fabric-lifecycle-events-v1 2.6.15+4ebb5c083e
+	- fabric-loot-api-v2 3.0.73+3f89f5a53e
+	- fabric-loot-api-v3 2.0.20+78c8b4663e
+	- fabric-message-api-v1 6.1.12+4ebb5c083e
+	- fabric-networking-api-v1 5.1.6+6b6d71a53e
+	- fabric-object-builder-api-v1 21.1.40+4fc5413f3e
+	- fabric-particles-v1 4.2.12+4fc5413f3e
+	- fabric-recipe-api-v1 8.2.4+4ebb5c083e
+	- fabric-registry-sync-v0 6.2.6+1718722b3e
+	- fabric-rendering-fluids-v1 3.1.43+4ebb5c083e
+	- fabric-resource-conditions-api-v1 5.0.35+4fc5413f3e
+	- fabric-resource-loader-v0 3.3.4+4fc5413f3e
+	- fabric-resource-loader-v1 1.0.10+78c8b4663e
+	- fabric-screen-handler-api-v1 1.3.162+4fc5413f3e
+	- fabric-serialization-api-v1 1.0.5+4ebb5c083e
+	- fabric-tag-api-v1 1.3.0+88d7da613e
+	- fabric-transfer-api-v1 6.0.25+4fc5413f3e
+	- fabric-transitive-access-wideners-v1 7.1.0+014c8cec3e
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.11
+	- mixinextras 0.5.0
+	- nitrogenium 3.1.0-alpha.9
+	- nitrogenium-gametest 1.0.0
+[14:15:59] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[14:15:59] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[14:16:00] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[14:16:00] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[14:16:08] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[14:16:09] [main/INFO] (Minecraft) No existing world data, creating new world
+[14:16:10] [main/INFO] (Minecraft) Loaded 1470 recipes
+[14:16:10] [main/INFO] (Minecraft) Loaded 1584 advancements
+[14:16:10] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 65 new biomes in 1.703 ms
+[14:16:10] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.11
+[14:16:10] [Server thread/INFO] (Minecraft) Loading properties
+[14:16:10] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[14:16:10] [Server thread/INFO] (Minecraft) Generating keypair
+[14:16:10] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[14:16:11] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[14:16:11] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[14:16:11] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[14:16:11] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[14:16:11] [Server thread/INFO] (Minecraft) Preparing level "world"
+[14:16:11] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[14:16:13] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 14 ms: 13 functions by column, 8 on the grid
+[14:16:15] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[14:16:15] [Server thread/INFO] (Minecraft) Preparing spawn area: 100%
+[14:16:15] [Server thread/INFO] (Minecraft) Time elapsed: 4481 ms
+[14:16:15] [Server thread/INFO] (Minecraft) Done (4.867s)! For help, type "help"
+[14:16:15] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | started after 17.6 s
+[14:16:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | memory after start 210 MB
+[14:16:17] [Server thread/INFO] (Minecraft) bench[embedded] logged in with entity id 2 at (0.0, 0.0, 0.0)
+[14:16:17] [Server thread/INFO] (Minecraft) bench joined the game
+[14:16:26] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 9031ms or 90317 ticks behind
+[14:16:26] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | gen 0 | 256 chunks: wall 8.69 s | cpu: AWT-EventQueue 0.03 s, IO-Worker 0.24 s, Server thread 0.65 s, Worker-Main 11.06 s, 
+[14:16:32] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | gen 1 | 256 chunks: wall 6.42 s | cpu: IO-Worker 0.17 s, Server thread 0.53 s, Worker-Main 8.73 s, 
+[14:16:40] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | gen 2 | 256 chunks: wall 7.18 s | cpu: IO-Worker 0.86 s, Server thread 0.60 s, Worker-Main 9.33 s, 
+[14:16:44] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[14:16:44] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[14:16:44] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[14:16:44] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[14:16:44] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | save all | 4.05 s
+[14:16:48] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | load 0 | 512 chunks: wall 3.38 s | cpu: IO-Worker 0.55 s, Server thread 0.95 s, Worker-Main 3.82 s, 
+[14:16:51] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | load 1 | 512 chunks: wall 1.22 s | cpu: IO-Worker 0.53 s, Server thread 0.27 s, Worker-Main 1.44 s, 
+[14:16:53] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | load 2 | 512 chunks: wall 1.28 s | cpu: IO-Worker 0.84 s, Server thread 0.37 s, Worker-Main 1.36 s, 
+[14:16:55] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | memory at the end 383 MB
+[14:16:55] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | done
+[14:16:55] [Server thread/INFO] (Minecraft) Stopping server
+[14:16:55] [Server thread/INFO] (Minecraft) Saving players
+[14:16:55] [Server thread/INFO] (Minecraft) bench lost connection: Server closed
+[14:16:55] [Server thread/INFO] (Minecraft) bench left the game
+[14:16:55] [Server thread/INFO] (Minecraft) Saving worlds
+[14:16:55] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[14:16:58] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[14:16:58] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[14:16:58] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[14:16:58] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[14:16:58] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[14:16:58] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798553757821.json
+
+BUILD SUCCESSFUL in 1m 2s
+10 actionable tasks: 3 executed, 7 up-to-date
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateRemapClasspath UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[14:17:02] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.11 with Fabric Loader 0.18.4
+[14:17:02] [main/INFO] (FabricLoader) Loading 72 mods:
+	- c2me 0.4.0-alpha.0.28+1.21.11
+	   |-- c2me-base 0.4.0-alpha.0.28+1.21.11
+	   |-- c2me-client-uncapvd 0.4.0-alpha.0.28+1.21.11
+	   |-- c2me-fixes-chunkio-threading-issues 0.4.0-alpha.0.28+1.21.11
+	   |-- c2me-fixes-general-threading-issues 0.4.0-alpha.0.28+1.21.11
+	   |-- c2me-fixes-worldgen-threading-issues 0.4.0-alpha.0.28+1.21.11
+	   |-- c2me-fixes-worldgen-vanilla-bugs 0.4.0-alpha.0.28+1.21.11
+	   |-- c2me-notickvd 0.4.0-alpha.0.28+1.21.11
+	   |-- c2me-opts-allocs 0.4.0-alpha.0.28+1.21.11
+	   |-- c2me-opts-chunkio 0.4.0-alpha.0.28+1.21.11
+	   |-- c2me-opts-dfc 0.4.0-alpha.0.28+1.21.11
+	   |-- c2me-opts-math 0.4.0-alpha.0.28+1.21.11
+	   |-- c2me-opts-scheduling 0.4.0-alpha.0.28+1.21.11
+	   |-- c2me-opts-worldgen-general 0.4.0-alpha.0.28+1.21.11
+	   |-- c2me-opts-worldgen-vanilla 0.4.0-alpha.0.28+1.21.11
+	   |-- c2me-rewrites-chunk-serializer 0.4.0-alpha.0.28+1.21.11
+	   |-- c2me-rewrites-chunk-system 0.4.0-alpha.0.28+1.21.11
+	   |-- c2me-rewrites-chunkio 0.4.0-alpha.0.28+1.21.11
+	   |-- c2me-server-utils 0.4.0-alpha.0.28+1.21.11
+	   |-- c2me-threading-lighting 0.4.0-alpha.0.28+1.21.11
+	   |-- com_electronwill_night-config_core 3.6.5
+	   |-- com_electronwill_night-config_toml 3.6.5
+	   |-- com_github_ben-manes_caffeine_caffeine 3.2.1
+	   |-- com_ibm_async_asyncutil 0.1.0
+	   |-- io_reactivex_rxjava3_rxjava 3.1.12
+	   |-- mixinsquared 0.3.7-beta.1
+	   |-- net_objecthunter_exp4j 0.4.8
+	   |-- org_jctools_jctools-core 4.0.5
+	   \-- org_reactivestreams_reactive-streams 1.0.4
+	- fabric-api 0.141.6+1.21.11
+	- fabric-api-base 1.0.5+4ebb5c083e
+	- fabric-api-lookup-api-v1 1.6.114+20dc27073e
+	- fabric-biome-api-v1 17.1.1+4fc5413f3e
+	- fabric-block-api-v1 1.1.10+4ebb5c083e
+	- fabric-block-view-api-v2 1.0.39+4ebb5c083e
+	- fabric-command-api-v2 2.4.7+6b42a6003e
+	- fabric-content-registries-v0 10.2.14+4fc5413f3e
+	- fabric-convention-tags-v1 2.1.55+7f945d5b3e
+	- fabric-convention-tags-v2 2.17.3+8ef948ba3e
+	- fabric-crash-report-info-v1 0.3.23+4ebb5c083e
+	- fabric-data-attachment-api-v1 1.8.48+eed0806f3e
+	- fabric-data-generation-api-v1 23.5.0+88d7da613e
+	- fabric-dimensions-v1 4.0.28+4fc5413f3e
+	- fabric-entity-events-v1 3.1.1+1d0ab4303e
+	- fabric-events-interaction-v0 4.1.1+3b89ecf63e
+	- fabric-game-rule-api-v1 2.0.3+4fc5413f3e
+	- fabric-gametest-api-v1 3.1.27+4fc5413f3e
+	- fabric-item-api-v1 11.6.0+67f17bb43e
+	- fabric-item-group-api-v1 4.2.36+4fc5413f3e
+	- fabric-lifecycle-events-v1 2.6.15+4ebb5c083e
+	- fabric-loot-api-v2 3.0.73+3f89f5a53e
+	- fabric-loot-api-v3 2.0.20+78c8b4663e
+	- fabric-message-api-v1 6.1.12+4ebb5c083e
+	- fabric-networking-api-v1 5.1.6+6b6d71a53e
+	- fabric-object-builder-api-v1 21.1.40+4fc5413f3e
+	- fabric-particles-v1 4.2.12+4fc5413f3e
+	- fabric-recipe-api-v1 8.2.4+4ebb5c083e
+	- fabric-registry-sync-v0 6.2.6+1718722b3e
+	- fabric-rendering-fluids-v1 3.1.43+4ebb5c083e
+	- fabric-resource-conditions-api-v1 5.0.35+4fc5413f3e
+	- fabric-resource-loader-v0 3.3.4+4fc5413f3e
+	- fabric-resource-loader-v1 1.0.10+78c8b4663e
+	- fabric-screen-handler-api-v1 1.3.162+4fc5413f3e
+	- fabric-serialization-api-v1 1.0.5+4ebb5c083e
+	- fabric-tag-api-v1 1.3.0+88d7da613e
+	- fabric-transfer-api-v1 6.0.25+4fc5413f3e
+	- fabric-transitive-access-wideners-v1 7.1.0+014c8cec3e
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.11
+	- mixinextras 0.5.0
+	- nitrogenium 3.1.0-alpha.9
+	- nitrogenium-gametest 1.0.0
+[14:17:06] [pool-2-thread-4/WARN] (FabricLoader/ModRemap) Cannot remap getChunkBlocking because it does not exists in any of the targets [net/minecraft/class_3215]
+[14:17:06] [pool-2-thread-4/WARN] (FabricLoader/ModRemap) Cannot remap getChunkBlocking because it does not exists in any of the targets [net/minecraft/class_3215]
+[14:17:06] [pool-2-thread-4/WARN] (FabricLoader/ModRemap) Cannot remap data because it does not exists in any of the targets [] or their parents.
+[14:17:06] [pool-2-thread-4/WARN] (FabricLoader/ModRemap) Cannot remap state because it does not exists in any of the targets [] or their parents.
+[14:17:10] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[14:17:10] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[14:17:10] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_16
+[14:17:10] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[14:17:10] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.allocs.mixin
+[14:17:10] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.worldgen.vanilla.mixin
+[14:17:10] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.fixes.general.threading_issues.mixin
+[14:17:10] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.rewrites.chunk_serializer.mixin
+[14:17:10] [main/INFO] (C2ME Config Updater) Updating config from 0 to 1
+[14:17:10] [main/INFO] (C2ME Config Updater) Updating config from 1 to 2
+[14:17:10] [main/INFO] (C2ME Config Updater) Updating config from 2 to 3
+[14:17:10] [main/INFO] (C2ME Modules Manager) Disabling com.ishland.c2me.rewrites.chunk_serializer.mixin
+[14:17:10] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.server.utils.mixin
+[14:17:10] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.fixes.worldgen.vanilla_bugs.mixin
+[14:17:10] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.notickvd.mixin
+[14:17:10] [main/INFO] (ModuleEntryPoint) CPU name: AMD EPYC 7763 64-Core Processor
+[14:17:10] [main/INFO] (ModuleEntryPoint) Detected 2 available physical CPUs, 4 available logical CPUs
+[14:17:10] [main/INFO] (ModuleEntryPoint) Detected 2 available physical CPUs, 4 available logical CPUs
+[14:17:10] [main/INFO] (C2ME Config System) Global Executor Parallelism: 2 configured, 2 evaluated, 2 default evaluated
+[14:17:10] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.worldgen.general.mixin
+[14:17:10] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.math.mixin
+[14:17:10] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.fixes.worldgen.threading_issues.mixin
+[14:17:10] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.base.mixin
+[14:17:10] [main/WARN] (Nitrogenium) [Nitrogenium] Safe mode: all optimization modules are disabled for this session
+[14:17:10] [main/INFO] (Nitrogenium) [Nitrogenium] 'c2me' detected: disabling Nitrogenium mixins in 'gen.'
+[14:17:10] [main/INFO] (Nitrogenium) [Nitrogenium] 'c2me' detected: disabling Nitrogenium mixins in 'world.'
+[14:17:10] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.rewrites.chunkio.mixin
+[14:17:10] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.chunkio.mixin
+[14:17:10] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.rewrites.chunksystem.mixin
+[14:17:10] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.dfc.mixin
+[14:17:10] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.fixes.chunkio.threading_issues.mixin
+[14:17:10] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.scheduling.mixin
+[14:17:10] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.threading.lighting.mixin
+[14:17:11] [main/WARN] (FabricLoader/Mixin) Error loading class: ca/spottedleaf/starlight/common/integration/v0/ChunkSystemHooks (java.lang.ClassNotFoundException: ca/spottedleaf/starlight/common/integration/v0/ChunkSystemHooks)
+[14:17:11] [main/WARN] (FabricLoader/Mixin) @Mixin target ca/spottedleaf/starlight/common/integration/v0/ChunkSystemHooks was not found c2me-rewrites-chunk-system.mixins.json:scalablelux.MixinChunkSystemHooks from mod c2me-rewrites-chunk-system
+[14:17:11] [main/WARN] (FabricLoader/Mixin) Error loading class: ca/spottedleaf/starlight/common/thread/SchedulingUtil (java.lang.ClassNotFoundException: ca/spottedleaf/starlight/common/thread/SchedulingUtil)
+[14:17:11] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[14:17:19] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[14:17:20] [main/INFO] (Minecraft) No existing world data, creating new world
+[14:17:21] [main/INFO] (Minecraft) Loaded 1470 recipes
+[14:17:21] [main/INFO] (Minecraft) Loaded 1584 advancements
+[14:17:21] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 65 new biomes in 1.403 ms
+[14:17:21] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.11
+[14:17:21] [Server thread/INFO] (Minecraft) Loading properties
+[14:17:21] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[14:17:21] [Server thread/INFO] (Minecraft) Generating keypair
+[14:17:22] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[14:17:22] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[14:17:22] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[14:17:22] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[14:17:22] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[14:17:22] [Server thread/INFO] (Minecraft) Preparing level "world"
+[14:17:22] [Server thread/INFO] (CheckedThreadLocalRandom) Enforcing safe world random access
+[14:17:22] [Server thread/INFO] (Minecraft) [STDOUT]: Density function compilation finished in 383.2 ms
+[14:17:23] [Server thread/INFO] (TheSpeedyObjectFactory) Using TheSpeedyObjectFactory with Unsafe
+[14:17:23] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[14:17:28] [Server thread/INFO] (Minecraft) [STDOUT]: Density function compilation finished in 20.74 ms
+[14:17:28] [Server thread/INFO] (Minecraft) [STDOUT]: Density function compilation finished in 6.229 ms
+[14:17:28] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[14:17:28] [Server thread/INFO] (Minecraft) Preparing spawn area: 100%
+[14:17:28] [Server thread/INFO] (Minecraft) Time elapsed: 5337 ms
+[14:17:28] [Server thread/INFO] (Minecraft) Done (6.395s)! For help, type "help"
+[14:17:28] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | started after 27.7 s
+[14:17:29] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | memory after start 303 MB
+[14:17:30] [Server thread/INFO] (Minecraft) bench[embedded] logged in with entity id 2 at (0.0, 0.0, 0.0)
+[14:17:30] [Server thread/INFO] (Minecraft) bench joined the game
+[14:17:42] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 12838ms or 128388 ticks behind
+[14:17:43] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | gen 0 | 256 chunks: wall 12.56 s | cpu: AWT-EventQueue 0.03 s, C2ME Storage 0.07 s, Server thread 0.66 s, Worker-Main 0.05 s, c2me-worker 23.15 s, minecraft_overworld - Light 0.61 s, 
+[14:17:53] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | gen 1 | 256 chunks: wall 10.17 s | cpu: C2ME Storage 0.12 s, Server thread 1.13 s, Worker-Main 0.03 s, c2me-worker 18.81 s, minecraft_overworld - Light 0.75 s, 
+[14:18:03] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | gen 2 | 256 chunks: wall 10.00 s | cpu: C2ME Storage 0.10 s, Server thread 1.28 s, c2me-worker 19.26 s, minecraft_overworld - Light 0.78 s, 
+[14:18:06] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[14:18:06] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[14:18:06] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[14:18:06] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[14:18:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | save all | 2.63 s
+[14:18:08] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | load 0 | 512 chunks: wall 1.46 s | cpu: C2ME Storage 0.07 s, Server thread 0.22 s, c2me-worker 2.28 s, minecraft_overworld - Light 0.13 s, 
+[14:18:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | load 1 | 512 chunks: wall 2.50 s | cpu: C2ME Storage 0.53 s, ForkJoinPool-3-worker 0.03 s, Server thread 0.29 s, c2me-worker 3.28 s, minecraft_overworld - Light 0.14 s, 
+[14:18:16] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | load 2 | 512 chunks: wall 2.66 s | cpu: C2ME Storage 0.44 s, ForkJoinPool-3-worker 0.04 s, Server thread 0.34 s, c2me-worker 3.90 s, minecraft_overworld - Light 0.18 s, 
+[14:18:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | memory at the end 563 MB
+[14:18:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | done
+[14:18:17] [Server thread/INFO] (Minecraft) Stopping server
+[14:18:17] [Server thread/INFO] (Minecraft) Saving players
+[14:18:17] [Server thread/INFO] (Minecraft) bench lost connection: Server closed
+[14:18:17] [Server thread/INFO] (Minecraft) bench left the game
+[14:18:18] [Server thread/INFO] (Minecraft) Saving worlds
+[14:18:18] [Server thread/INFO] (Minecraft) ServerLevel[world]/minecraft:overworld: waiting for 5503 chunks to unload
+[14:18:20] [Server thread/INFO] (Minecraft) ServerLevel[world]/minecraft:overworld: waiting for 756 chunks to unload
+[14:18:20] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[14:18:20] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[14:18:20] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[14:18:20] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[14:18:20] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[14:18:20] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[14:18:20] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[14:18:20] [C2ME Storage #3/INFO] (C2ME Storage) Storage thread Thread[#63,C2ME Storage #3,5,main] stopped
+[14:18:20] [C2ME Storage #2/INFO] (C2ME Storage) Storage thread Thread[#62,C2ME Storage #2,5,main] stopped
+[14:18:20] [C2ME Storage #1/INFO] (C2ME Storage) Storage thread Thread[#61,C2ME Storage #1,5,main] stopped
+[14:18:20] [C2ME Storage #6/INFO] (C2ME Storage) Storage thread Thread[#69,C2ME Storage #6,5,main] stopped
+[14:18:20] [C2ME Storage #5/INFO] (C2ME Storage) Storage thread Thread[#68,C2ME Storage #5,5,main] stopped
+[14:18:20] [C2ME Storage #4/INFO] (C2ME Storage) Storage thread Thread[#67,C2ME Storage #4,5,main] stopped
+[14:18:20] [C2ME Storage #9/INFO] (C2ME Storage) Storage thread Thread[#72,C2ME Storage #9,5,main] stopped
+[14:18:20] [C2ME Storage #8/INFO] (C2ME Storage) Storage thread Thread[#71,C2ME Storage #8,5,main] stopped
+[14:18:20] [C2ME Storage #7/INFO] (C2ME Storage) Storage thread Thread[#70,C2ME Storage #7,5,main] stopped
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798553820491.json
+
+BUILD SUCCESSFUL in 1m 21s
+10 actionable tasks: 3 executed, 7 up-to-date
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateRemapClasspath UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[14:18:23] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.11 with Fabric Loader 0.18.4
+[14:18:23] [main/INFO] (FabricLoader) Loading 44 mods:
+	- fabric-api 0.141.6+1.21.11
+	- fabric-api-base 1.0.5+4ebb5c083e
+	- fabric-api-lookup-api-v1 1.6.114+20dc27073e
+	- fabric-biome-api-v1 17.1.1+4fc5413f3e
+	- fabric-block-api-v1 1.1.10+4ebb5c083e
+	- fabric-block-view-api-v2 1.0.39+4ebb5c083e
+	- fabric-command-api-v2 2.4.7+6b42a6003e
+	- fabric-content-registries-v0 10.2.14+4fc5413f3e
+	- fabric-convention-tags-v1 2.1.55+7f945d5b3e
+	- fabric-convention-tags-v2 2.17.3+8ef948ba3e
+	- fabric-crash-report-info-v1 0.3.23+4ebb5c083e
+	- fabric-data-attachment-api-v1 1.8.48+eed0806f3e
+	- fabric-data-generation-api-v1 23.5.0+88d7da613e
+	- fabric-dimensions-v1 4.0.28+4fc5413f3e
+	- fabric-entity-events-v1 3.1.1+1d0ab4303e
+	- fabric-events-interaction-v0 4.1.1+3b89ecf63e
+	- fabric-game-rule-api-v1 2.0.3+4fc5413f3e
+	- fabric-gametest-api-v1 3.1.27+4fc5413f3e
+	- fabric-item-api-v1 11.6.0+67f17bb43e
+	- fabric-item-group-api-v1 4.2.36+4fc5413f3e
+	- fabric-lifecycle-events-v1 2.6.15+4ebb5c083e
+	- fabric-loot-api-v2 3.0.73+3f89f5a53e
+	- fabric-loot-api-v3 2.0.20+78c8b4663e
+	- fabric-message-api-v1 6.1.12+4ebb5c083e
+	- fabric-networking-api-v1 5.1.6+6b6d71a53e
+	- fabric-object-builder-api-v1 21.1.40+4fc5413f3e
+	- fabric-particles-v1 4.2.12+4fc5413f3e
+	- fabric-recipe-api-v1 8.2.4+4ebb5c083e
+	- fabric-registry-sync-v0 6.2.6+1718722b3e
+	- fabric-rendering-fluids-v1 3.1.43+4ebb5c083e
+	- fabric-resource-conditions-api-v1 5.0.35+4fc5413f3e
+	- fabric-resource-loader-v0 3.3.4+4fc5413f3e
+	- fabric-resource-loader-v1 1.0.10+78c8b4663e
+	- fabric-screen-handler-api-v1 1.3.162+4fc5413f3e
+	- fabric-serialization-api-v1 1.0.5+4ebb5c083e
+	- fabric-tag-api-v1 1.3.0+88d7da613e
+	- fabric-transfer-api-v1 6.0.25+4fc5413f3e
+	- fabric-transitive-access-wideners-v1 7.1.0+014c8cec3e
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.11
+	- mixinextras 0.5.0
+	- nitrogenium 3.1.0-alpha.9
+	- nitrogenium-gametest 1.0.0
+[14:18:23] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[14:18:24] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[14:18:24] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[14:18:24] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[14:18:31] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[14:18:33] [main/INFO] (Minecraft) No existing world data, creating new world
+[14:18:34] [main/INFO] (Minecraft) Loaded 1470 recipes
+[14:18:34] [main/INFO] (Minecraft) Loaded 1584 advancements
+[14:18:34] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 65 new biomes in 1.600 ms
+[14:18:34] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.11
+[14:18:34] [Server thread/INFO] (Minecraft) Loading properties
+[14:18:34] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[14:18:34] [Server thread/INFO] (Minecraft) Generating keypair
+[14:18:34] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[14:18:34] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[14:18:34] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[14:18:34] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[14:18:34] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[14:18:34] [Server thread/INFO] (Minecraft) Preparing level "world"
+[14:18:35] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[14:18:37] [Worker-Main-3/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 15 ms: 13 functions by column, 8 on the grid
+[14:18:39] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[14:18:39] [Server thread/INFO] (Minecraft) Preparing spawn area: 100%
+[14:18:39] [Server thread/INFO] (Minecraft) Time elapsed: 4443 ms
+[14:18:39] [Server thread/INFO] (Minecraft) Done (4.836s)! For help, type "help"
+[14:18:39] [bench/INFO] (Minecraft) [STDOUT]: [Logic] oursprof | started after 17.1 s
+[14:18:40] [bench/INFO] (Minecraft) [STDOUT]: [Logic] oursprof | memory after start 215 MB
+[14:18:40] [Server thread/INFO] (Minecraft) bench[embedded] logged in with entity id 2 at (0.0, 0.0, 0.0)
+[14:18:41] [Server thread/INFO] (Minecraft) bench joined the game
+[14:18:50] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 9404ms or 94047 ticks behind
+[14:18:50] [bench/INFO] (Minecraft) [STDOUT]: [Logic] oursprof | gen 0 | 256 chunks: wall 9.01 s | cpu: IO-Worker 0.24 s, Server thread 0.69 s, Worker-Main 11.56 s, 
+[14:18:56] [bench/INFO] (Minecraft) [STDOUT]: [Logic] oursprof | gen 1 | 256 chunks: wall 6.00 s | cpu: IO-Worker 0.17 s, Server thread 0.52 s, Worker-Main 8.26 s, 
+[14:19:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P gen | Worker-Main | 1613 samples, 5817 MB
+[14:19:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   self: 3.8% dev.nitrogenium.gen.Ground.column; 3.1% dev.nitrogenium.gen.Octave.add; 2.9% world.level.levelgen.feature.OreFeature.doPlace; 2.2% dev.nitrogenium.gen.Water.at; 2.0% dev.nitrogenium.gen.Climates.deep; 2.0% world.level.Level.dimensionType; 1.9% dev.nitrogenium.gen.Climates.walk; 1.7% util.SimpleBitStorage.get; 1.6% world.level.chunk.PalettedContainer.get; 1.3% java.util.Arrays.fill; 1.3% server.level.WorldGenRegion.getChunk; 1.3% world.level.levelgen.feature.GeodeFeature.place; 1.1% world.level.levelgen.SurfaceRules$LazyCondition.test; 0.9% util.SimpleBitStorage.cellIndex; 0.9% world.level.levelgen.SurfaceRules$TestRule.tryApply; 0.9% server.level.GenerationChunkHolder.getChunkIfPresentUnchecked; 0.9% world.level.lighting.DataLayerStorageMap.getLayer; 0.8% dev.nitrogenium.gen.CellFn$Mix.values; 0.8% dev.nitrogenium.gen.Climates.flat; 0.7% dev.nitrogenium.gen.Ground.solid; 0.7% java.lang.Math.floorMod; 0.7% java.util.concurrent.atomic.AtomicLong.get; 0.7% dev.nitrogenium.gen.Fn$Two.range; 0.7% dev.nitrogenium.gen.Num.lerp; 0.6% world.level.levelgen.SurfaceRules$StoneDepthCheck$1StoneDepthCondition.compute; 0.6% world.level.block.state.StateHolder.getValue; 0.6% dev.nitrogenium.gen.Writer.write; 0.6% world.phys.shapes.DiscreteVoxelShape.forAllAxisFaces; 0.6% world.level.material.LavaFluid.createLegacyBlock; 0.6% world.level.chunk.ChunkAccess.getMinY; 0.6% world.level.levelgen.Heightmap.primeHeightmaps; 0.6% dev.nitrogenium.gen.Climates.fill; 0.6% java.util.BitSet.get; 0.6% world.level.block.state.BlockBehaviour$BlockStateBase.getBlock; 0.6% org.apache.commons.lang3.Validate.inclusiveBetween; 0.6% world.level.levelgen.carver.CaveWorldCarver.createTunnel; 0.6% util.Mth.floor; 0.6% world.level.levelgen.SurfaceRules$SequenceRule.tryApply; 0.6% world.level.levelgen.BitRandomSource.nextInt; 
+[14:19:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T 97.1 ForkJoinWorkerThread.run > ForkJoinTask.doExec
+[14:19:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .76.1 ForkJoinTask$RunnableExecuteAction.exec > Util.runNamed
+[14:19:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..70.0 0x00007f3be8eb1ad8.run > ChunkStep.apply
+[14:19:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...38.7 0x00007f3be8a5c7d0.doWork > ChunkStatusTasks.generateFeatures
+[14:19:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....37.4 ChunkGenerator.applyBiomeDecoration
+[14:19:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....36.0 PlacedFeature.placeWithBiomeCheck > ReferencePipeline$7$1.accept
+[14:19:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......30.6 ReferencePipeline.forEach > ReferencePipeline$7$1.accept
+[14:19:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......29.1 ReferencePipeline$Head.forEach > Streams$StreamBuilderImpl.forEachRemaining
+[14:19:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........15.8 ReferencePipeline$7$1.accept
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........15.3 ReferencePipeline$Head.forEach > Streams$StreamBuilderImpl.forEachRemaining
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........15.0 ForEachOps$ForEachOp$OfRef.accept > Feature.place
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........14.0 RandomSelectorFeature.place
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............12.4 WeightedPlacedFeature.place > TreeFeature.place
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............6.8 Optional.map > TreeFeature.method_35363
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..............4.0 StructureTemplate.updateShapeAtEdge > DiscreteVoxelShape.forAllAxisFaces [own 0.6]
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...............2.7 0x00007f3be914c680.consume > StructureTemplate.method_15173
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ................2.1 BlockBehaviour$BlockStateBase.updateShape
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .................1.8 VineBlock.updateShape
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..................1.5 VineBlock.getUpdatedState
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..............2.7 TreeFeature.updateLeaves [own 0.5]
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............4.5 TreeFeature.doPlace
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..............3.9 ArrayList.forEach > FoliagePlacer.createFoliage
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...............3.8 RandomSpreadFoliagePlacer.createFoliage
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ................3.2 FoliagePlacer.tryPlaceLeaf
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .................1.7 TreeFeature$1.set
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..................1.4 LevelWriter.setBlock > WorldGenRegion.setBlock
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............1.5 PlacedFeature.place > TreeFeature.place
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........13.3 ForEachOps$ForEachOp$OfRef.accept > Feature.place
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........11.0 OreFeature.place
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........7.3 OreFeature.doPlace [own 2.8]
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........1.5 LevelChunkSection.setBlockState
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............1.4 PalettedContainer.getAndSetUnchecked > PalettedContainer.getAndSet
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........3.5 WorldGenRegion.getHeight
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........2.0 ChunkAccess.getHeight
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............1.3 Heightmap.getFirstAvailable > Heightmap.getFirstAvailable
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........1.4 WorldGenRegion.getChunk > WorldGenRegion.getChunk
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........1.2 RandomPatchFeature.place
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......5.3 ReferencePipeline$Head.forEach > Streams$StreamBuilderImpl.forEachRemaining
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......4.6 ReferencePipeline$7$1.accept > Feature.place
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........4.2 GeodeFeature.place [own 1.3]
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........1.5 NormalNoise.getValue > PerlinNoise.getValue
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.4 Heightmap.primeHeightmaps
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...15.9 0x00007f3be8a5bee0.doWork > Ground.build
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....13.0 Ground.column [own 3.8]
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....5.2 SurfaceRules$SequenceRule.tryApply
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......4.5 SurfaceRules$TestRule.tryApply
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......2.7 SurfaceRules$SequenceRule.tryApply
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........2.2 SurfaceRules$TestRule.tryApply [own 0.5]
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.5 SurfaceRules$LazyCondition.test [own 0.5]
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.9 Zoom.at [own 0.4]
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...6.9 0x00007f3be8a5ad00.doWork > Structure.generate
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....6.2 Structure$GenerationStub.getPiecesBuilder > Structure$GenerationStub.method_44021
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....6.0 0x00007f3be9101000.accept > JigsawPlacement$Placer.tryPlacingChildren
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......2.3 SinglePoolElement.getShuffledJigsawBlocks
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...6.2 0x00007f3be8a5c358.doWork > NoiseBasedChunkGenerator.applyCarvers
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....5.2 ConfiguredWorldCarver.carve
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....5.0 CaveWorldCarver.carve > CaveWorldCarver.carve
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......4.6 CaveWorldCarver.createTunnel [own 0.4]
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......2.0 CaveWorldCarver.createTunnel
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........1.4 WorldCarver.carveEllipsoid
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.3 WorldCarver.carveEllipsoid
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..5.9 0x00007f3be9141a00.run > ThreadedLevelLightEngine.runUpdate
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...4.8 LevelLightEngine.runLightUpdates > LightEngine.propagateIncreases
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....3.6 SkyLightEngine.propagateIncrease
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .21.0 CompletableFuture$AsyncSupply.exec > CompletableFuture$AsyncSupply.run
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..14.8 0x00007f3be9125dc0.get > Filler.fill
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...4.6 Corner.open
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....3.3 Fn.fill > Fn.fill
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....3.3 Fn$Two.row > Fn.fill
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......3.2 Fn$Choice.row > Fn.fill
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.8 Fn$Terrain.row > Smeared.column
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........1.3 Smeared.limit
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.2 Fn$Two.range > Fn$Two.range
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...3.5 Filler.mixed
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.4 Filler.density
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.2 CellFn$Two.values
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...2.6 Filler.hollow [own 0.4]
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....2.0 Water.at [own 1.4]
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.4 Filler.solid
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.2 CellFn$Two.range
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..6.1 0x00007f3be911b7f8.get > NoiseBasedChunkGenerator.doCreateBiomes
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...5.6 ChunkAccess.fillBiomesFromNoise > Climates.fill [own 0.6]
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....4.6 Climates.walk > Climates.walk
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....4.2 Climates.walk
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......3.1 Climates.walk [own 0.6]
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.6 Climates.walk [own 0.6]
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T 2.5 ChunkGenerationTask.runUntilWait > ChunkStep.apply
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .2.0 0x00007f3be8a5c7d0.doWork > ChunkStatusTasks.generateFeatures
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..1.9 ChunkGenerator.applyBiomeDecoration
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.9 PlacedFeature.placeWithBiomeCheck > ReferencePipeline$7$1.accept
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.7 ReferencePipeline.forEach > ReferencePipeline$7$1.accept
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.7 ReferencePipeline$Head.forEach > ReferencePipeline$7$1.accept
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.5 ReferencePipeline$Head.forEach > Streams$StreamBuilderImpl.forEachRemaining
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.4 ForEachOps$ForEachOp$OfRef.accept > OreFeature.place
+[14:19:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   alloc: 25.9% SectionStorage.method_61778 < 0x00007f3be90f34d8.apply; 23.9% BlockLightSectionStorage$BlockDataLayerStorageMap.copy < BlockLightSectionStorage$BlockDataLayerStorageMap.copy < LayerLightSectionStorage.swapSectionMap; 20.7% WorldCarver.getCarveState < WorldCarver.carveBlock < WorldCarver.carveEllipsoid; 1.9% SkyLightSectionStorage$SkyDataLayerStorageMap.copy < SkyLightSectionStorage$SkyDataLayerStorageMap.copy < LayerLightSectionStorage.swapSectionMap; 1.8% XoroshiroRandomSource.<init> < XoroshiroRandomSource$XoroshiroPositionalRandomFactory.at < SurfaceRules$VerticalGradientConditionSource$1VerticalGradientCondition.compute; 1.8% SurfaceRules$SequenceRule.tryApply < Ground.column < Ground.build; 1.5% SurfaceRules$SequenceRule.tryApply < SurfaceRules$TestRule.tryApply < SurfaceRules$SequenceRule.tryApply; 1.5% OreFeature.doPlace < OreFeature.place < Feature.place; 0.9% GeodeFeature.place < Feature.place < ConfiguredFeature.place; 0.8% PlacedFeature.placeWithContext < PlacedFeature.place < RandomPatchFeature.place; 0.7% PlacementFilter.getPositions < PlacedFeature.method_39649 < 0x00007f3be9139aa0.apply; 0.6% LightEngine.propagateIncreases < LightEngine.runLightUpdates < LevelLightEngine.runLightUpdates; 0.6% InSquarePlacement.getPositions < PlacedFeature.method_39649 < 0x00007f3be9139aa0.apply; 0.6% XoroshiroRandomSource$XoroshiroPositionalRandomFactory.at < SurfaceRules$VerticalGradientConditionSource$1VerticalGradientCondition.compute < SurfaceRules$LazyCondition.test; 0.6% IndirectMerger.<init> < Shapes.createIndexMerger < Shapes.joinIsNotEmpty; 0.5% HeightRangePlacement.getPositions < PlacedFeature.method_39649 < 0x00007f3be9139aa0.apply; 
+[14:19:17] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[14:19:17] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[14:19:17] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[14:19:17] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[14:19:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] oursprof | save all | 4.66 s
+[14:19:22] [bench/INFO] (Minecraft) [STDOUT]: [Logic] oursprof | load 0 | 512 chunks: wall 3.36 s | cpu: IO-Worker 0.58 s, Server thread 0.80 s, Worker-Main 3.65 s, 
+[14:19:24] [bench/INFO] (Minecraft) [STDOUT]: [Logic] oursprof | load 1 | 512 chunks: wall 1.04 s | cpu: IO-Worker 0.61 s, Server thread 0.23 s, Worker-Main 1.21 s, 
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P load | Worker-Main | 145 samples, 9778 MB
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   self: 9.0% it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap.addToValue; 5.5% it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap.addTo; 4.8% util.SimpleBitStorage.getAll; 4.8% world.level.chunk.PalettedContainer.get; 2.8% world.level.levelgen.feature.OreFeature.doPlace; 2.1% java.lang.String.equals; 2.1% world.level.lighting.SkyLightEngine.propagateIncrease; 2.1% world.level.Level.dimensionType; 2.1% dev.nitrogenium.gen.Ground.column; 1.4% world.level.levelgen.Heightmap.getFirstAvailable; 1.4% it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.get; 1.4% it.unimi.dsi.fastutil.longs.Long2ByteOpenHashMap.get; 1.4% world.level.biome.BiomeManager.getFiddledDistance; 1.4% world.level.chunk.Strategy.getIndex; 1.4% server.level.ChunkGenerationTask$$Lambda.0x00007f3be919da78.accept; 1.4% dev.nitrogenium.gen.Writer.section; 1.4% dev.nitrogenium.gen.Zoom.at; 1.4% world.level.levelgen.BitRandomSource.nextInt; 1.4% java.util.HashMap.getNode; 1.4% org.joml.Math.invsqrt; 1.4% com.mojang.serialization.CompressorHolder.<init>; 1.4% world.level.lighting.DataLayerStorageMap.getLayer; 0.7% world.level.chunk.DataLayer.get; 0.7% java.util.function.Function$$Lambda.0x00007f3be82fc778.apply; 0.7% util.Mth.lerp; 0.7% dev.nitrogenium.gen.Fn$Two.range; 0.7% world.level.levelgen.structure.StructurePiece.getWorldPos; 0.7% java.lang.invoke.VarHandleReferences$FieldInstanceReadWrite.compareAndSet; 0.7% server.level.WorldGenRegion.getCenter; 0.7% world.level.material.LavaFluid.createLegacyBlock; 0.7% it.unimi.dsi.fastutil.HashCommon.mix; 0.7% core.SectionPos.asLong; 0.7% world.level.chunk.DataLayer.getIndex; 0.7% java.util.BitSet.expandTo; 0.7% it.unimi.dsi.fastutil.objects.ObjectArrayList.listIterator; 0.7% com.mojang.serialization.codecs.RecordCodecBuilder$Instance$3.decode; 0.7% server.level.GenerationChunkHolder.getPersistedStatus; 0.7% core.HolderSet$Direct.contains; 0.7% world.level.chunk.ChunkAccess.getSection; 0.7% com.mojang.serialization.Codec$4.decode; 0.7% util.CrudeIncrementalIntIdentityHashBiMap.indexOf; 0.7% java.lang.StringLatin1.hashCode; 0.7% dev.nitrogenium.gen.Climates.walk; 0.7% dev.nitrogenium.gen.Ground.lowest; 0.7% util.SimpleBitStorage.get; 0.7% world.level.chunk.PalettedContainer$Data.copyFrom; 0.7% world.level.block.state.properties.BooleanProperty.getValue; 0.7% com.mojang.serialization.DataResult$Instance.ap2; 0.7% dev.nitrogenium.gen.CellFn$Mix.values; 0.7% it.unimi.dsi.fastutil.longs.LongOpenHashSet.add; 0.7% it.unimi.dsi.fastutil.objects.Reference2ObjectArrayMap.containsKey; 0.7% world.level.chunk.storage.SerializableChunkData.method_68291; 0.7% dev.nitrogenium.gen.Climates.deep; 0.7% world.level.lighting.LightEngine.getState; 0.7% util.StaticCache2D.contains; 0.7% java.util.AbstractList$Itr.checkForComodification; 0.7% dev.nitrogenium.gen.Water.pressure; 0.7% world.level.lighting.LayerLightSectionStorage.getStoredLevel; 0.7% dev.nitrogenium.gen.Octave.at; 0.7% util.Mth.floor; 
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T 100.0 ForkJoinWorkerThread.run > ForkJoinTask.doExec
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .60.7 ForkJoinTask$RunnableExecuteAction.exec > Util.runNamed
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..45.5 0x00007f3be8eb1ad8.run > ChunkGenerationTask.runUntilWait
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...44.1 ChunkGenerationTask.scheduleNextLayer > ChunkGenerationTask.scheduleChunkInLayer
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....42.8 GenerationChunkHolder.applyStep
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....42.1 ChunkMap.applyStep > ChunkStep.apply
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......24.8 0x00007f3be8a5c7d0.doWork > ChunkStatusTasks.generateFeatures
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......24.1 ChunkGenerator.applyBiomeDecoration
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........22.8 PlacedFeature.placeWithBiomeCheck > ReferencePipeline$7$1.accept
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........20.0 ReferencePipeline.forEach > ReferencePipeline$7$1.accept
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........16.6 ReferencePipeline$Head.forEach > Streams$StreamBuilderImpl.forEachRemaining
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........12.4 ForEachOps$ForEachOp$OfRef.accept > Feature.place
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............11.7 OreFeature.place
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............8.3 OreFeature.doPlace [own 2.8]
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..............2.1 BulkSectionAccess.getSection
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..............1.4 LevelChunkSection.setBlockState > PalettedContainer.getAndSetUnchecked
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............2.1 WorldGenRegion.getHeight
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..............1.4 ChunkAccess.getHeight
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............1.4 BitRandomSource.nextInt [own 1.4]
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........4.1 ReferencePipeline$7$1.accept > Streams$StreamBuilderImpl.forEachRemaining
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............2.8 ReferencePipeline$7$1.accept > Feature.place
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............1.4 VegetationPatchFeature.place
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............1.4 BlockColumnFeature.place
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............1.4 ForEachOps$ForEachOp$OfRef.accept > MultifaceGrowthFeature.placeGrowthIfPossible
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........3.4 0x00007f3be9139aa0.apply > PlacedFeature.method_39649
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........2.1 EnvironmentScanPlacement.getPositions > WorldGenRegion.getBlockState
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........1.4 PlacementFilter.getPositions > BiomeManager.getFiddledDistance [own 1.4]
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........2.8 ReferencePipeline$Head.forEach > GeodeFeature.place
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........1.4 Mth.invSqrt > Math.invsqrt [own 1.4]
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........1.4 NormalNoise.getValue > ImprovedNoise.sampleAndLerp
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........1.4 ImmutableList.forEach > OceanMonumentPieces$MonumentBuilding.postProcess
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......8.3 0x00007f3be8a5bee0.doWork > Ground.build
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......6.2 Ground.column [own 2.1]
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........2.1 Zoom.at > Zoom.corner [own 0.7]
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.4 SurfaceRules$Context.updateXZ > Mth.floor [own 0.7]
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......4.8 0x00007f3be8a5c358.doWork > NoiseBasedChunkGenerator.applyCarvers
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......4.1 ConfiguredWorldCarver.carve > CaveWorldCarver.createTunnel
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........2.1 BitRandomSource.nextFloat > LegacyRandomSource.next
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........1.4 CaveWorldCarver.createTunnel > WorldCarver.carveBlock
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......3.4 0x00007f3be8a5f308.doWork > ChunkStatusTasks.initializeLight
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......2.8 ImposterProtoChunk.initializeLightSources > ChunkSkyLightSources.fillFrom
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........2.1 ChunkSkyLightSources.findLowestSourceY
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.4 ChunkGenerationTask.releaseClaim > 0x00007f3be919da78.accept [own 1.4]
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..14.5 0x00007f3be9141a00.run > ThreadedLevelLightEngine.runUpdate
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...11.7 LevelLightEngine.runLightUpdates > LightEngine.propagateIncreases
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....11.0 SkyLightEngine.propagateIncrease [own 2.1]
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....2.8 LayerLightSectionStorage.storingLightForSection > HashCommon.mix [own 0.7]
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....2.1 LightEngine.getState > PalettedContainer.get [own 1.4]
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....2.1 LayerLightSectionStorage.getStoredLevel > DataLayer.get
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...2.1 0x00007f3be9140d10.run > LayerLightSectionStorage.updateSectionStatus
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.4 Long2ByteOpenHashMap.get [own 1.4]
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .31.0 CompletableFuture$Completion.exec > SerializableChunkData.parse
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..19.3 LevelChunkSection.<init> > Int2IntOpenHashMap.addToValue [own 9.0]
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..9.0 Optional.map
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...5.5 0x00007f3be9312648.apply > Iterable.forEach
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....3.4 0x00007f3be8ca7d08.accept > KeyDispatchCodec.lambda$decode$3
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....2.1 0x00007f3be82fc778.apply > CompressorHolder.<init> [own 1.4]
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...3.4 0x00007f3be9313cb8.apply > RecordCodecBuilder$Instance$3.decode
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....2.8 MapCodec$2.decode > FieldDecoder.decode
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....2.1 Decoder.parse > Iterable.forEach
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.4 0x00007f3be8ca7d08.accept > String.equals [own 1.4]
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..1.4 CompoundTag.read > FieldDecoder.decode
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .8.3 CompletableFuture$AsyncSupply.exec > CompletableFuture$AsyncSupply.run
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..6.9 0x00007f3be9125dc0.get > Filler.fill
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...2.1 Filler.mixed
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.4 Water.at
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.4 Filler.solid > Filler.vein
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.4 Writer.write > Writer.section [own 0.7]
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.4 Corner.open > Octave.at [own 0.7]
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..1.4 0x00007f3be911b7f8.get > Climates.fill
+[14:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   alloc: 34.7% SurfaceRules$SequenceRule.tryApply < Ground.column < Ground.build; 31.5% GeodeFeature.place < Feature.place < ConfiguredFeature.place; 30.2% LightEngine.propagateIncreases < LightEngine.runLightUpdates < LevelLightEngine.runLightUpdates; 0.9% ChunkMap.method_43377 < 0x00007f3be90f7b20.apply; 0.4% Pair.of < PrimitiveCodec.lambda$decode$0 < 0x00007f3be8ca6218.apply; 0.4% SkyLightSectionStorage$SkyDataLayerStorageMap.copy < SkyLightSectionStorage$SkyDataLayerStorageMap.copy < LayerLightSectionStorage.swapSectionMap; 0.4% BlockLightSectionStorage$BlockDataLayerStorageMap.copy < BlockLightSectionStorage$BlockDataLayerStorageMap.copy < LayerLightSectionStorage.swapSectionMap; 0.2% MultifaceGrowthConfiguration.getShuffledDirectionsExcept < MultifaceGrowthFeature.place < Feature.place; 0.2% DataResult$Success.setLifecycle < MapDecoder.compressedDecode < MapCodec$MapCodecCodec.decode; 0.2% MappedRegistry.get < Registry.method_57065 < 0x00007f3be83da640.apply; 0.1% ListCodec$DecoderState.build < ListCodec.lambda$decode$2 < 0x00007f3be8ca78a0.apply; 0.1% 0x00007f3be918d038.accept < ListCodec.lambda$decode$2 < 0x00007f3be8ca78a0.apply; 0.1% StructurePiece.getWorldPos < StructurePiece.getBlock < OceanMonumentPieces$OceanMonumentPiece.generateWaterBox; 0.0% OreFeature.doPlace < OreFeature.place < Feature.place; 0.0% PalettedContainer.<init> < PalettedContainer.recreate < Climates.fill; 0.0% Pair.of < ThreadedLevelLightEngine.method_17313 < 0x00007f3be9141388.run; 
+[14:19:29] [bench/INFO] (Minecraft) [STDOUT]: [Logic] oursprof | memory at the end 407 MB
+[14:19:29] [bench/INFO] (Minecraft) [STDOUT]: [Logic] oursprof | done
+[14:19:29] [Server thread/INFO] (Minecraft) Stopping server
+[14:19:29] [Server thread/INFO] (Minecraft) Saving players
+[14:19:29] [Server thread/INFO] (Minecraft) bench lost connection: Server closed
+[14:19:29] [Server thread/INFO] (Minecraft) bench left the game
+[14:19:29] [Server thread/INFO] (Minecraft) Saving worlds
+[14:19:29] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[14:19:32] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[14:19:32] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[14:19:32] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[14:19:32] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[14:19:32] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[14:19:32] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798553902061.json
+
+BUILD SUCCESSFUL in 1m 12s
+10 actionable tasks: 3 executed, 7 up-to-date
