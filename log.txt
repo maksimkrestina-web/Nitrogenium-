@@ -1,0 +1,466 @@
+
+> Configure project :
+Fabric Loom: 1.20.2
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir UP-TO-DATE
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig
+> Task :generateDLIConfig
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[13:09:59] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 26.4.1 with Fabric Loader 0.20.1
+[13:09:59] [main/INFO] (FabricLoader/Mappings) Mappings not present!
+[13:09:59] [main/INFO] (FabricLoader) Loading 45 mods:
+	- fabric-advancement-api-v1 1.0.12+d014d2f6ed
+	- fabric-api 0.170.0+26.4.1
+	- fabric-api-base 2.2.0+d014d2f6ed
+	- fabric-api-lookup-api-v1 2.0.32+d014d2f6ed
+	- fabric-biome-api-v1 20.2.11+d014d2f6ed
+	- fabric-block-api-v1 3.2.1+d014d2f6ed
+	- fabric-block-getter-api-v2 2.0.16+d014d2f6ed
+	- fabric-command-api-v2 4.0.6+d014d2f6ed
+	- fabric-content-registries-v0 16.0.3+d014d2f6ed
+	- fabric-convention-tags-v2 4.12.6+a5185b5eed
+	- fabric-crash-report-info-v1 1.0.12+d014d2f6ed
+	- fabric-creative-tab-api-v1 5.0.33+d014d2f6ed
+	- fabric-data-attachment-api-v1 2.2.55+d014d2f6ed
+	- fabric-data-generation-api-v1 28.0.17+a5185b5eed
+	- fabric-debug-api-v1 1.0.13+d014d2f6ed
+	- fabric-dimensions-v1 5.1.30+d014d2f6ed
+	- fabric-entity-events-v1 6.0.12+d014d2f6ed
+	- fabric-events-interaction-v0 5.3.24+d014d2f6ed
+	- fabric-game-rule-api-v1 5.0.5+d014d2f6ed
+	- fabric-gametest-api-v1 4.0.56+d014d2f6ed
+	- fabric-item-api-v1 15.0.7+d014d2f6ed
+	- fabric-lifecycle-events-v1 4.1.16+d014d2f6ed
+	- fabric-loot-api-v3 4.0.20+d014d2f6ed
+	- fabric-menu-api-v1 2.0.50+d014d2f6ed
+	- fabric-message-api-v1 7.1.5+d014d2f6ed
+	- fabric-mod-protocol-api-v1 1.0.7+d014d2f6ed
+	- fabric-networking-api-v1 6.4.11+d014d2f6ed
+	- fabric-object-builder-api-v1 25.0.20+d014d2f6ed
+	- fabric-particles-v1 5.0.43+d014d2f6ed
+	- fabric-permission-api-v1 2.0.7+d014d2f6ed
+	- fabric-recipe-api-v1 10.0.26+d014d2f6ed
+	- fabric-registry-sync-v0 8.1.16+d014d2f6ed
+	- fabric-rendering-fluids-v1 7.0.3+d014d2f6ed
+	- fabric-resource-conditions-api-v1 7.0.4+d014d2f6ed
+	- fabric-resource-loader-v0 3.3.37+4fc5413fed
+	- fabric-resource-loader-v1 3.1.9+d014d2f6ed
+	- fabric-serialization-api-v1 2.0.14+d014d2f6ed
+	- fabric-tag-api-v1 2.1.21+d014d2f6ed
+	- fabric-transfer-api-v1 8.0.41+d014d2f6ed
+	- fabric-transitive-access-wideners-v1 9.0.9+d014d2f6ed
+	- fabricloader 0.20.1
+	- java 25
+	- minecraft 26.4.1
+	- mixinextras 0.5.5
+	- nitrogenium-gametest 1.0.0
+[13:09:59] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[13:10:00] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[13:10:06] [main/INFO] (Minecraft) Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[13:10:06] [Worker-Main-1/INFO] (Minecraft) No existing world data, creating new world
+[13:10:07] [Worker-Main-1/INFO] (Minecraft) Loaded 1919 advancements
+[13:10:07] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 68 new biomes in 1.090 ms
+[13:10:07] [Server thread/INFO] (Minecraft) Starting minecraft server version 26.4.1
+[13:10:07] [Server thread/INFO] (Minecraft) Loading properties
+[13:10:07] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[13:10:07] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[13:10:07] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[13:10:07] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[13:10:07] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[13:10:07] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[13:10:07] [Server thread/INFO] (Minecraft) Preparing level "world"
+[13:10:08] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[13:10:10] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[13:10:10] [Server thread/INFO] (Minecraft) Preparing spawn area: 100%
+[13:10:10] [Server thread/INFO] (Minecraft) Time elapsed: 2521 ms
+[13:10:10] [Server thread/INFO] (Minecraft) Done (2.680s)! For help, type "help"
+[13:10:10] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[13:10:10] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[13:10:10] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[13:10:10] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | started after 11.9 s
+[13:10:11] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | memory after start 155 MB
+[13:10:11] [Server thread/INFO] (Minecraft) bench[embedded] logged in with entity id 2 at (0.0, 0.0, 0.0)
+[13:10:11] [Server thread/INFO] (Minecraft) System chat: bench joined the game
+[13:10:15] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 3970ms or 39709 ticks behind
+[13:10:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | idle | cpu 1.371 ms/tick | wall 1.853 | worst 18.2 | alloc 269 KB/tick | 65 entities
+[13:10:26] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | mobs | cpu 5.889 ms/tick | wall 6.364 | worst 27.7 | alloc 2052 KB/tick | 523 entities
+[13:10:32] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/841, l='ServerLevel[world]', x=22069.50, y=150.00, z=-19.50] died, message: 'Villager suffocated in a wall'
+[13:10:32] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/921, l='ServerLevel[world]', x=22069.50, y=150.00, z=20.50] died, message: 'Villager suffocated in a wall'
+[13:10:37] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | villagers | cpu 5.767 ms/tick | wall 6.102 | worst 20.8 | alloc 1753 KB/tick | 288 entities
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/822, l='ServerLevel[world]', x=22024.50, y=150.00, z=-24.50] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Shepherd'/823, l='ServerLevel[world]', x=22025.82, y=150.00, z=-18.18] died, message: 'Shepherd was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/824, l='ServerLevel[world]', x=22027.76, y=150.00, z=-22.24] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Farmer'/825, l='ServerLevel[world]', x=22021.05, y=150.00, z=16.65] died, message: 'Farmer was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/826, l='ServerLevel[world]', x=22036.33, y=150.00, z=-18.85] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/827, l='ServerLevel[world]', x=22060.42, y=150.00, z=-20.73] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/828, l='ServerLevel[world]', x=22061.64, y=150.00, z=-21.38] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/829, l='ServerLevel[world]', x=22035.17, y=150.00, z=-22.71] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Cartographer'/830, l='ServerLevel[world]', x=22065.52, y=152.00, z=-19.83] died, message: 'Cartographer was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Fletcher'/831, l='ServerLevel[world]', x=22066.00, y=150.00, z=-23.36] died, message: 'Fletcher was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Farmer'/832, l='ServerLevel[world]', x=22023.39, y=150.56, z=-14.75] died, message: 'Farmer was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/833, l='ServerLevel[world]', x=22024.87, y=150.00, z=-13.22] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Mason'/834, l='ServerLevel[world]', x=22035.51, y=150.56, z=-19.71] died, message: 'Mason was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Fisherman'/835, l='ServerLevel[world]', x=22035.28, y=150.00, z=-15.82] died, message: 'Fisherman was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Mason'/836, l='ServerLevel[world]', x=22035.17, y=150.56, z=20.17] died, message: 'Mason was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Cleric'/837, l='ServerLevel[world]', x=22055.36, y=150.13, z=-19.97] died, message: 'Cleric was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Librarian'/838, l='ServerLevel[world]', x=22054.56, y=150.00, z=-25.40] died, message: 'Librarian was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/839, l='ServerLevel[world]', x=22055.98, y=150.00, z=-8.09] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/840, l='ServerLevel[world]', x=22075.47, y=152.00, z=-12.70] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Farmer'/842, l='ServerLevel[world]', x=22026.22, y=150.00, z=-22.73] died, message: 'Farmer was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/843, l='ServerLevel[world]', x=22033.95, y=150.00, z=-15.93] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/844, l='ServerLevel[world]', x=22036.92, y=150.00, z=-18.21] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/845, l='ServerLevel[world]', x=22028.75, y=150.00, z=-6.72] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Armorer'/846, l='ServerLevel[world]', x=22043.90, y=150.00, z=-16.95] died, message: 'Armorer was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/847, l='ServerLevel[world]', x=22052.67, y=150.00, z=-26.29] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/848, l='ServerLevel[world]', x=22054.51, y=150.00, z=-19.58] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/849, l='ServerLevel[world]', x=22055.18, y=150.00, z=-7.94] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Librarian'/850, l='ServerLevel[world]', x=22055.32, y=150.88, z=-14.03] died, message: 'Librarian was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Fletcher'/851, l='ServerLevel[world]', x=22068.67, y=150.00, z=-15.93] died, message: 'Fletcher was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Shepherd'/852, l='ServerLevel[world]', x=22025.85, y=150.00, z=9.11] died, message: 'Shepherd was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/853, l='ServerLevel[world]', x=22035.94, y=150.00, z=1.82] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Shepherd'/854, l='ServerLevel[world]', x=22024.69, y=150.00, z=-8.68] died, message: 'Shepherd was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Mason'/855, l='ServerLevel[world]', x=22035.84, y=150.00, z=-10.81] died, message: 'Mason was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Armorer'/856, l='ServerLevel[world]', x=22045.80, y=150.00, z=-8.27] died, message: 'Armorer was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Butcher'/857, l='ServerLevel[world]', x=22044.33, y=150.00, z=-20.44] died, message: 'Butcher was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/858, l='ServerLevel[world]', x=22064.31, y=150.00, z=-22.30] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Butcher'/859, l='ServerLevel[world]', x=22045.39, y=151.00, z=-24.13] died, message: 'Butcher was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Cartographer'/860, l='ServerLevel[world]', x=22065.45, y=150.00, z=-8.22] died, message: 'Cartographer was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Fletcher'/861, l='ServerLevel[world]', x=22065.83, y=151.00, z=-4.51] died, message: 'Fletcher was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/862, l='ServerLevel[world]', x=22026.50, y=150.00, z=5.31] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Farmer'/863, l='ServerLevel[world]', x=22026.78, y=150.00, z=-4.63] died, message: 'Farmer was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Fisherman'/864, l='ServerLevel[world]', x=22035.22, y=151.00, z=-4.18] died, message: 'Fisherman was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Cleric'/865, l='ServerLevel[world]', x=22055.14, y=150.13, z=-9.36] died, message: 'Cleric was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Butcher'/866, l='ServerLevel[world]', x=22044.12, y=150.00, z=-5.76] died, message: 'Butcher was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/867, l='ServerLevel[world]', x=22047.02, y=150.00, z=0.30] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/868, l='ServerLevel[world]', x=22054.42, y=150.00, z=-5.50] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Librarian'/869, l='ServerLevel[world]', x=22055.49, y=150.88, z=-4.50] died, message: 'Librarian was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/870, l='ServerLevel[world]', x=22086.49, y=150.00, z=10.18] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/871, l='ServerLevel[world]', x=22071.68, y=150.00, z=-3.82] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Shepherd'/872, l='ServerLevel[world]', x=22026.46, y=150.00, z=2.06] died, message: 'Shepherd was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/873, l='ServerLevel[world]', x=22050.11, y=150.00, z=7.02] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Armorer'/874, l='ServerLevel[world]', x=22045.94, y=150.00, z=-0.30] died, message: 'Armorer was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Fisherman'/875, l='ServerLevel[world]', x=22035.85, y=150.00, z=-23.22] died, message: 'Fisherman was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/876, l='ServerLevel[world]', x=22048.02, y=150.56, z=0.25] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/877, l='ServerLevel[world]', x=22047.82, y=150.56, z=7.14] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Cleric'/878, l='ServerLevel[world]', x=22055.32, y=150.88, z=0.33] died, message: 'Cleric was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/879, l='ServerLevel[world]', x=22056.78, y=150.00, z=3.76] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Fletcher'/880, l='ServerLevel[world]', x=22066.52, y=150.00, z=7.12] died, message: 'Fletcher was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Cartographer'/881, l='ServerLevel[world]', x=22068.53, y=150.56, z=0.30] died, message: 'Cartographer was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/882, l='ServerLevel[world]', x=22024.02, y=150.56, z=-8.55] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Farmer'/883, l='ServerLevel[world]', x=22025.53, y=151.00, z=5.82] died, message: 'Farmer was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Mason'/884, l='ServerLevel[world]', x=22036.68, y=150.00, z=0.81] died, message: 'Mason was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/885, l='ServerLevel[world]', x=22035.14, y=150.00, z=-3.19] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Butcher'/886, l='ServerLevel[world]', x=22045.52, y=150.00, z=6.77] died, message: 'Butcher was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/887, l='ServerLevel[world]', x=22038.71, y=150.00, z=19.46] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/888, l='ServerLevel[world]', x=22055.78, y=150.00, z=3.57] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Librarian'/889, l='ServerLevel[world]', x=22055.33, y=150.88, z=5.26] died, message: 'Librarian was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/890, l='ServerLevel[world]', x=22078.22, y=150.00, z=1.49] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Cartographer'/891, l='ServerLevel[world]', x=22066.32, y=151.00, z=19.75] died, message: 'Cartographer was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/892, l='ServerLevel[world]', x=22020.96, y=150.00, z=18.02] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/893, l='ServerLevel[world]', x=22027.29, y=150.00, z=6.75] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Mason'/894, l='ServerLevel[world]', x=22034.35, y=150.00, z=9.55] died, message: 'Mason was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Fisherman'/895, l='ServerLevel[world]', x=22035.60, y=151.00, z=5.87] died, message: 'Fisherman was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Shepherd'/896, l='ServerLevel[world]', x=22026.09, y=150.00, z=22.19] died, message: 'Shepherd was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Armorer'/897, l='ServerLevel[world]', x=22045.08, y=150.00, z=9.29] died, message: 'Armorer was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/898, l='ServerLevel[world]', x=22050.58, y=150.00, z=7.75] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Cleric'/899, l='ServerLevel[world]', x=22056.50, y=150.00, z=12.86] died, message: 'Cleric was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/900, l='ServerLevel[world]', x=22060.40, y=150.00, z=1.74] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Cartographer'/901, l='ServerLevel[world]', x=22066.57, y=150.00, z=11.57] died, message: 'Cartographer was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/902, l='ServerLevel[world]', x=22021.92, y=150.00, z=17.81] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/903, l='ServerLevel[world]', x=22028.20, y=150.56, z=21.84] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/904, l='ServerLevel[world]', x=22037.47, y=150.00, z=21.33] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Fisherman'/905, l='ServerLevel[world]', x=22035.46, y=150.00, z=16.75] died, message: 'Fisherman was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/906, l='ServerLevel[world]', x=22045.73, y=150.00, z=9.27] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/907, l='ServerLevel[world]', x=22054.20, y=150.56, z=14.77] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/908, l='ServerLevel[world]', x=22055.75, y=150.00, z=13.44] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Librarian'/909, l='ServerLevel[world]', x=22055.12, y=150.00, z=14.28] died, message: 'Librarian was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Fletcher'/910, l='ServerLevel[world]', x=22065.45, y=150.00, z=16.79] died, message: 'Fletcher was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/911, l='ServerLevel[world]', x=22067.25, y=152.00, z=19.46] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/912, l='ServerLevel[world]', x=22022.74, y=150.00, z=18.94] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/913, l='ServerLevel[world]', x=22029.47, y=150.00, z=21.50] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/914, l='ServerLevel[world]', x=22037.60, y=150.00, z=22.43] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/915, l='ServerLevel[world]', x=22025.12, y=150.00, z=21.90] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Armorer'/916, l='ServerLevel[world]', x=22044.36, y=150.00, z=17.72] died, message: 'Armorer was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Butcher'/917, l='ServerLevel[world]', x=22045.44, y=151.00, z=20.22] died, message: 'Butcher was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/918, l='ServerLevel[world]', x=22055.50, y=152.00, z=30.73] died, message: 'Villager was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Cleric'/919, l='ServerLevel[world]', x=22053.66, y=150.56, z=20.68] died, message: 'Cleric was killed'
+[13:10:37] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/920, l='ServerLevel[world]', x=22073.50, y=154.54, z=20.34] died, message: 'Villager was killed'
+[13:10:42] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | crammed | cpu 3.996 ms/tick | wall 4.029 | worst 21.2 | alloc 1611 KB/tick | 369 entities
+[13:10:46] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | chase | cpu 1.377 ms/tick | wall 1.376 | worst 3.4 | alloc 554 KB/tick | 96 entities
+[13:10:46] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/1778, l='ServerLevel[world]', x=24080.50, y=155.00, z=-9.50] died, message: 'Villager was killed'
+[13:10:46] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/1779, l='ServerLevel[world]', x=24096.50, y=155.00, z=-9.50] died, message: 'Villager was killed'
+[13:10:46] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/1780, l='ServerLevel[world]', x=24112.50, y=155.00, z=-9.50] died, message: 'Villager was killed'
+[13:10:46] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/1781, l='ServerLevel[world]', x=24080.50, y=155.00, z=10.50] died, message: 'Villager was killed'
+[13:10:46] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/1782, l='ServerLevel[world]', x=24096.50, y=155.00, z=10.50] died, message: 'Villager was killed'
+[13:10:46] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/1783, l='ServerLevel[world]', x=24112.50, y=155.00, z=10.50] died, message: 'Villager was killed'
+[13:10:51] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | items | cpu 4.906 ms/tick | wall 4.990 | worst 27.7 | alloc 2038 KB/tick | 1030 entities
+[13:10:54] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | hoppers | cpu 0.730 ms/tick | wall 0.745 | worst 1.5 | alloc 128 KB/tick | 23 entities
+[13:10:57] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | machines | cpu 0.855 ms/tick | wall 0.874 | worst 11.7 | alloc 286 KB/tick | 29 entities
+[13:11:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | redstone | cpu 21.200 ms/tick | wall 21.520 | worst 129.1 | alloc 14420 KB/tick | 4 entities
+[13:11:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | fluids | cpu 0.989 ms/tick | wall 1.015 | worst 39.5 | alloc 831 KB/tick | 5 entities
+[13:11:15] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | tnt | cpu 4.954 ms/tick | wall 6.993 | worst 48.4 | alloc 1611 KB/tick | 132 entities
+[13:11:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | light | cpu: IO-Worker 0.36 s, Server thread 0.58 s, Worker-Main 0.69 s,  | wall 0.62 s
+[13:11:21] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | gen 0 | 256 chunks: wall 3.83 s | cpu: IO-Worker 0.43 s, Server thread 0.25 s, Worker-Main 9.46 s, 
+[13:11:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | gen 1 | 256 chunks: wall 3.74 s | cpu: IO-Worker 0.30 s, Server thread 0.26 s, Worker-Main 9.59 s, 
+[13:11:30] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | gen 2 | 256 chunks: wall 4.44 s | cpu: IO-Worker 0.49 s, Server thread 0.32 s, Worker-Main 10.49 s, 
+[13:11:32] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | save all | 2.65 s
+[13:11:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | load 0 | 512 chunks: wall 1.21 s | cpu: IO-Worker 0.36 s, Server thread 0.42 s, Worker-Main 1.74 s, 
+[13:11:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | load 1 | 512 chunks: wall 0.29 s | cpu: IO-Worker 0.17 s, Server thread 0.07 s, Worker-Main 0.32 s, 
+[13:11:35] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | load 2 | 512 chunks: wall 0.41 s | cpu: IO-Worker 0.34 s, Server thread 0.14 s, Worker-Main 0.42 s, 
+[13:11:37] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | memory at the end 515 MB
+[13:11:37] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | done
+[13:11:37] [Server thread/INFO] (Minecraft) Stopping server
+[13:11:37] [Server thread/INFO] (Minecraft) Saving players
+[13:11:37] [Server thread/INFO] (Minecraft) bench lost connection: Server closed
+[13:11:37] [Server thread/INFO] (Minecraft) System chat: bench left the game
+[13:11:37] [Server thread/INFO] (Minecraft) Saving worlds
+[13:11:38] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[13:11:40] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[13:11:40] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798549798012.json
+
+BUILD SUCCESSFUL in 1m 42s
+9 actionable tasks: 4 executed, 5 up-to-date
+
+> Configure project :
+Fabric Loom: 1.20.2
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[13:11:41] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 26.4.1 with Fabric Loader 0.20.1
+[13:11:41] [main/INFO] (FabricLoader/Mappings) Mappings not present!
+[13:11:42] [main/INFO] (FabricLoader) Loading 46 mods:
+	- fabric-advancement-api-v1 1.0.12+d014d2f6ed
+	- fabric-api 0.170.0+26.4.1
+	- fabric-api-base 2.2.0+d014d2f6ed
+	- fabric-api-lookup-api-v1 2.0.32+d014d2f6ed
+	- fabric-biome-api-v1 20.2.11+d014d2f6ed
+	- fabric-block-api-v1 3.2.1+d014d2f6ed
+	- fabric-block-getter-api-v2 2.0.16+d014d2f6ed
+	- fabric-command-api-v2 4.0.6+d014d2f6ed
+	- fabric-content-registries-v0 16.0.3+d014d2f6ed
+	- fabric-convention-tags-v2 4.12.6+a5185b5eed
+	- fabric-crash-report-info-v1 1.0.12+d014d2f6ed
+	- fabric-creative-tab-api-v1 5.0.33+d014d2f6ed
+	- fabric-data-attachment-api-v1 2.2.55+d014d2f6ed
+	- fabric-data-generation-api-v1 28.0.17+a5185b5eed
+	- fabric-debug-api-v1 1.0.13+d014d2f6ed
+	- fabric-dimensions-v1 5.1.30+d014d2f6ed
+	- fabric-entity-events-v1 6.0.12+d014d2f6ed
+	- fabric-events-interaction-v0 5.3.24+d014d2f6ed
+	- fabric-game-rule-api-v1 5.0.5+d014d2f6ed
+	- fabric-gametest-api-v1 4.0.56+d014d2f6ed
+	- fabric-item-api-v1 15.0.7+d014d2f6ed
+	- fabric-lifecycle-events-v1 4.1.16+d014d2f6ed
+	- fabric-loot-api-v3 4.0.20+d014d2f6ed
+	- fabric-menu-api-v1 2.0.50+d014d2f6ed
+	- fabric-message-api-v1 7.1.5+d014d2f6ed
+	- fabric-mod-protocol-api-v1 1.0.7+d014d2f6ed
+	- fabric-networking-api-v1 6.4.11+d014d2f6ed
+	- fabric-object-builder-api-v1 25.0.20+d014d2f6ed
+	- fabric-particles-v1 5.0.43+d014d2f6ed
+	- fabric-permission-api-v1 2.0.7+d014d2f6ed
+	- fabric-recipe-api-v1 10.0.26+d014d2f6ed
+	- fabric-registry-sync-v0 8.1.16+d014d2f6ed
+	- fabric-rendering-fluids-v1 7.0.3+d014d2f6ed
+	- fabric-resource-conditions-api-v1 7.0.4+d014d2f6ed
+	- fabric-resource-loader-v0 3.3.37+4fc5413fed
+	- fabric-resource-loader-v1 3.1.9+d014d2f6ed
+	- fabric-serialization-api-v1 2.0.14+d014d2f6ed
+	- fabric-tag-api-v1 2.1.21+d014d2f6ed
+	- fabric-transfer-api-v1 8.0.41+d014d2f6ed
+	- fabric-transitive-access-wideners-v1 9.0.9+d014d2f6ed
+	- fabricloader 0.20.1
+	- java 25
+	- lithium 0.27.1+mc26.4
+	- minecraft 26.4.1
+	- mixinextras 0.5.5
+	- nitrogenium-gametest 1.0.0
+[13:11:42] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[13:11:42] [main/INFO] (Lithium) Loaded configuration file for Lithium: 169 options available, 0 override(s) found.
+[13:11:42] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[13:11:48] [main/INFO] (Minecraft) Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[13:11:49] [Worker-Main-1/INFO] (Minecraft) No existing world data, creating new world
+[13:11:49] [Worker-Main-1/INFO] (Minecraft) Loaded 1919 advancements
+[13:11:50] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 68 new biomes in 1.400 ms
+[13:11:50] [Server thread/INFO] (Minecraft) Starting minecraft server version 26.4.1
+[13:11:50] [Server thread/INFO] (Minecraft) Loading properties
+[13:11:50] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[13:11:50] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[13:11:50] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[13:11:50] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[13:11:50] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[13:11:50] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[13:11:50] [Server thread/INFO] (Minecraft) Preparing level "world"
+[13:11:50] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[13:11:53] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[13:11:53] [Server thread/INFO] (Minecraft) Preparing spawn area: 100%
+[13:11:53] [Server thread/INFO] (Minecraft) Time elapsed: 2634 ms
+[13:11:53] [Server thread/INFO] (Minecraft) Done (2.891s)! For help, type "help"
+[13:11:53] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[13:11:53] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[13:11:53] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[13:11:53] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | started after 11.9 s
+[13:11:54] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | memory after start 164 MB
+[13:11:54] [Server thread/INFO] (Minecraft) bench[embedded] logged in with entity id 2 at (0.0, 0.0, 0.0)
+[13:11:54] [Server thread/INFO] (Minecraft) System chat: bench joined the game
+[13:11:58] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 3975ms or 39751 ticks behind
+[13:11:59] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | idle | cpu 0.961 ms/tick | wall 1.326 | worst 14.7 | alloc 118 KB/tick | 49 entities
+[13:12:08] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | mobs | cpu 4.291 ms/tick | wall 5.195 | worst 22.0 | alloc 1735 KB/tick | 527 entities
+[13:12:13] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/854, l='ServerLevel[world]', x=22069.50, y=150.00, z=20.50] died, message: 'Villager suffocated in a wall'
+[13:12:16] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | villagers | cpu 3.641 ms/tick | wall 4.237 | worst 33.1 | alloc 868 KB/tick | 400 entities
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/755, l='ServerLevel[world]', x=22024.50, y=150.00, z=-24.50] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Shepherd'/756, l='ServerLevel[world]', x=22026.37, y=150.00, z=-20.65] died, message: 'Shepherd was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Butcher'/757, l='ServerLevel[world]', x=22044.93, y=150.00, z=-25.62] died, message: 'Butcher was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/758, l='ServerLevel[world]', x=22044.54, y=150.00, z=-24.41] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Butcher'/759, l='ServerLevel[world]', x=22045.72, y=151.00, z=-14.16] died, message: 'Butcher was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Librarian'/760, l='ServerLevel[world]', x=22055.66, y=150.88, z=-14.34] died, message: 'Librarian was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Librarian'/761, l='ServerLevel[world]', x=22055.82, y=150.00, z=-23.17] died, message: 'Librarian was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Cleric'/762, l='ServerLevel[world]', x=22055.33, y=150.88, z=-19.65] died, message: 'Cleric was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/763, l='ServerLevel[world]', x=22083.27, y=150.00, z=-31.49] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Fletcher'/764, l='ServerLevel[world]', x=22065.19, y=151.00, z=-24.63] died, message: 'Fletcher was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/765, l='ServerLevel[world]', x=22032.09, y=150.00, z=-26.34] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Farmer'/766, l='ServerLevel[world]', x=22025.57, y=151.00, z=-14.21] died, message: 'Farmer was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/767, l='ServerLevel[world]', x=22032.89, y=150.00, z=-26.19] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Mason'/768, l='ServerLevel[world]', x=22035.83, y=150.00, z=-20.84] died, message: 'Mason was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Fisherman'/769, l='ServerLevel[world]', x=22035.21, y=151.00, z=-24.58] died, message: 'Fisherman was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Armorer'/770, l='ServerLevel[world]', x=22048.71, y=150.56, z=-18.29] died, message: 'Armorer was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Cartographer'/771, l='ServerLevel[world]', x=22064.43, y=150.00, z=-9.73] died, message: 'Cartographer was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/772, l='ServerLevel[world]', x=22065.90, y=150.00, z=-8.49] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/773, l='ServerLevel[world]', x=22063.91, y=151.00, z=-24.29] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/774, l='ServerLevel[world]', x=22069.50, y=150.00, z=-19.50] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Shepherd'/775, l='ServerLevel[world]', x=22025.90, y=150.00, z=-10.89] died, message: 'Shepherd was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/776, l='ServerLevel[world]', x=22027.42, y=150.00, z=-21.20] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Fisherman'/777, l='ServerLevel[world]', x=22036.78, y=150.00, z=-13.25] died, message: 'Fisherman was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Mason'/778, l='ServerLevel[world]', x=22036.84, y=150.00, z=-9.77] died, message: 'Mason was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/779, l='ServerLevel[world]', x=22036.87, y=150.00, z=-11.11] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Armorer'/780, l='ServerLevel[world]', x=22044.05, y=150.56, z=-9.31] died, message: 'Armorer was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/781, l='ServerLevel[world]', x=22037.78, y=150.56, z=-14.24] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/782, l='ServerLevel[world]', x=22066.58, y=150.00, z=-4.66] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Fletcher'/783, l='ServerLevel[world]', x=22064.70, y=150.00, z=-15.10] died, message: 'Fletcher was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/784, l='ServerLevel[world]', x=22077.50, y=150.00, z=-22.89] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/785, l='ServerLevel[world]', x=22023.74, y=150.00, z=-20.38] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/786, l='ServerLevel[world]', x=22022.23, y=150.00, z=2.17] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/787, l='ServerLevel[world]', x=22031.23, y=150.00, z=-1.78] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Fisherman'/788, l='ServerLevel[world]', x=22037.34, y=150.00, z=-5.16] died, message: 'Fisherman was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/789, l='ServerLevel[world]', x=22038.77, y=150.00, z=-6.21] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/790, l='ServerLevel[world]', x=22044.78, y=150.00, z=-8.57] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/791, l='ServerLevel[world]', x=22047.22, y=150.00, z=-19.66] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Cleric'/792, l='ServerLevel[world]', x=22052.34, y=150.00, z=-8.42] died, message: 'Cleric was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/793, l='ServerLevel[world]', x=22063.33, y=150.00, z=-6.69] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/794, l='ServerLevel[world]', x=22081.51, y=150.00, z=-3.95] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Farmer'/795, l='ServerLevel[world]', x=22024.58, y=150.00, z=-21.63] died, message: 'Farmer was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/796, l='ServerLevel[world]', x=22028.41, y=150.00, z=-2.45] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Farmer'/797, l='ServerLevel[world]', x=22025.79, y=150.00, z=-5.81] died, message: 'Farmer was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Mason'/798, l='ServerLevel[world]', x=22035.16, y=150.00, z=1.80] died, message: 'Mason was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/799, l='ServerLevel[world]', x=22047.74, y=150.00, z=3.24] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Butcher'/800, l='ServerLevel[world]', x=22047.73, y=150.56, z=-4.52] died, message: 'Butcher was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/801, l='ServerLevel[world]', x=22062.29, y=150.00, z=3.46] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Librarian'/802, l='ServerLevel[world]', x=22054.24, y=150.56, z=-4.87] died, message: 'Librarian was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/803, l='ServerLevel[world]', x=22062.99, y=150.00, z=-6.07] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/804, l='ServerLevel[world]', x=22070.69, y=150.00, z=11.48] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/805, l='ServerLevel[world]', x=22023.62, y=150.00, z=2.70] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/806, l='ServerLevel[world]', x=22029.69, y=150.00, z=-1.45] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/807, l='ServerLevel[world]', x=22032.94, y=150.00, z=3.45] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/808, l='ServerLevel[world]', x=22033.78, y=150.00, z=3.45] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Armorer'/809, l='ServerLevel[world]', x=22045.12, y=150.00, z=-0.98] died, message: 'Armorer was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Shepherd'/810, l='ServerLevel[world]', x=22025.75, y=150.00, z=1.80] died, message: 'Shepherd was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Cleric'/811, l='ServerLevel[world]', x=22055.61, y=150.00, z=9.20] died, message: 'Cleric was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Cleric'/812, l='ServerLevel[world]', x=22053.60, y=151.00, z=-3.12] died, message: 'Cleric was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Fletcher'/813, l='ServerLevel[world]', x=22065.44, y=151.00, z=-4.49] died, message: 'Fletcher was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Cartographer'/814, l='ServerLevel[world]', x=22065.82, y=150.00, z=2.00] died, message: 'Cartographer was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Farmer'/815, l='ServerLevel[world]', x=22025.47, y=150.00, z=6.73] died, message: 'Farmer was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/816, l='ServerLevel[world]', x=22025.82, y=150.00, z=3.62] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Shepherd'/817, l='ServerLevel[world]', x=22026.82, y=150.00, z=10.24] died, message: 'Shepherd was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Fisherman'/818, l='ServerLevel[world]', x=22035.17, y=150.00, z=6.78] died, message: 'Fisherman was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/819, l='ServerLevel[world]', x=22046.72, y=150.00, z=8.54] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Butcher'/820, l='ServerLevel[world]', x=22047.05, y=150.00, z=4.77] died, message: 'Butcher was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Librarian'/821, l='ServerLevel[world]', x=22055.24, y=150.88, z=5.34] died, message: 'Librarian was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/822, l='ServerLevel[world]', x=22063.17, y=150.56, z=5.22] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Fletcher'/823, l='ServerLevel[world]', x=22065.23, y=150.00, z=6.73] died, message: 'Fletcher was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/824, l='ServerLevel[world]', x=22067.67, y=150.00, z=14.51] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/825, l='ServerLevel[world]', x=22026.20, y=150.00, z=7.42] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/826, l='ServerLevel[world]', x=22032.49, y=150.00, z=2.33] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Mason'/827, l='ServerLevel[world]', x=22038.39, y=150.56, z=6.68] died, message: 'Mason was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Butcher'/828, l='ServerLevel[world]', x=22045.60, y=151.00, z=15.87] died, message: 'Butcher was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Cartographer'/829, l='ServerLevel[world]', x=22065.76, y=151.00, z=20.18] died, message: 'Cartographer was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Armorer'/830, l='ServerLevel[world]', x=22045.27, y=150.00, z=9.19] died, message: 'Armorer was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/831, l='ServerLevel[world]', x=22068.95, y=153.00, z=22.48] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/832, l='ServerLevel[world]', x=22062.16, y=150.00, z=-5.80] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Cartographer'/833, l='ServerLevel[world]', x=22069.76, y=150.00, z=11.49] died, message: 'Cartographer was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Fletcher'/834, l='ServerLevel[world]', x=22067.22, y=150.00, z=15.75] died, message: 'Fletcher was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/835, l='ServerLevel[world]', x=22038.46, y=150.00, z=25.29] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/836, l='ServerLevel[world]', x=22025.84, y=150.00, z=8.85] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Fisherman'/837, l='ServerLevel[world]', x=22034.41, y=150.00, z=14.40] died, message: 'Fisherman was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Mason'/838, l='ServerLevel[world]', x=22035.62, y=150.00, z=19.22] died, message: 'Mason was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/839, l='ServerLevel[world]', x=22053.23, y=151.00, z=36.49] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Librarian'/840, l='ServerLevel[world]', x=22055.08, y=150.00, z=14.20] died, message: 'Librarian was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/841, l='ServerLevel[world]', x=22044.77, y=150.00, z=8.49] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/842, l='ServerLevel[world]', x=22055.76, y=150.00, z=13.41] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/843, l='ServerLevel[world]', x=22063.58, y=150.56, z=6.52] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/844, l='ServerLevel[world]', x=22085.09, y=162.00, z=32.48] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Shepherd'/845, l='ServerLevel[world]', x=22025.76, y=150.00, z=19.16] died, message: 'Shepherd was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Farmer'/846, l='ServerLevel[world]', x=22025.55, y=150.00, z=14.20] died, message: 'Farmer was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/847, l='ServerLevel[world]', x=22034.47, y=150.00, z=21.50] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/848, l='ServerLevel[world]', x=22035.56, y=150.00, z=21.76] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Armorer'/849, l='ServerLevel[world]', x=22045.82, y=151.00, z=20.52] died, message: 'Armorer was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/850, l='ServerLevel[world]', x=22055.24, y=150.00, z=7.23] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Cleric'/851, l='ServerLevel[world]', x=22055.53, y=150.88, z=20.60] died, message: 'Cleric was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/852, l='ServerLevel[world]', x=22066.37, y=150.00, z=1.37] died, message: 'Villager was killed'
+[13:12:16] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/853, l='ServerLevel[world]', x=22068.62, y=154.00, z=21.28] died, message: 'Villager was killed'
+[13:12:21] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | crammed | cpu 2.678 ms/tick | wall 2.732 | worst 17.2 | alloc 1327 KB/tick | 372 entities
+[13:12:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | chase | cpu 1.279 ms/tick | wall 1.379 | worst 5.8 | alloc 361 KB/tick | 117 entities
+[13:12:23] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/1691, l='ServerLevel[world]', x=24080.50, y=155.00, z=-9.50] died, message: 'Villager was killed'
+[13:12:23] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/1692, l='ServerLevel[world]', x=24096.50, y=155.00, z=-9.50] died, message: 'Villager was killed'
+[13:12:23] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/1693, l='ServerLevel[world]', x=24112.50, y=155.00, z=-9.50] died, message: 'Villager was killed'
+[13:12:23] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/1694, l='ServerLevel[world]', x=24080.50, y=155.00, z=10.50] died, message: 'Villager was killed'
+[13:12:23] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/1695, l='ServerLevel[world]', x=24096.50, y=155.00, z=10.50] died, message: 'Villager was killed'
+[13:12:23] [Server thread/INFO] (Minecraft) Villager Villager['Villager'/1696, l='ServerLevel[world]', x=24112.50, y=155.00, z=10.50] died, message: 'Villager was killed'
+[13:12:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | items | cpu 1.326 ms/tick | wall 1.419 | worst 29.2 | alloc 1697 KB/tick | 1030 entities
+[13:12:29] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | hoppers | cpu 0.637 ms/tick | wall 0.686 | worst 25.7 | alloc 53 KB/tick | 23 entities
+[13:12:32] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | machines | cpu 0.638 ms/tick | wall 0.637 | worst 1.8 | alloc 162 KB/tick | 30 entities
+[13:12:40] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | redstone | cpu 11.866 ms/tick | wall 12.118 | worst 91.4 | alloc 13890 KB/tick | 4 entities
+[13:12:42] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | fluids | cpu 0.653 ms/tick | wall 0.720 | worst 20.2 | alloc 155 KB/tick | 5 entities
+[13:12:44] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | tnt | cpu 2.463 ms/tick | wall 3.420 | worst 68.3 | alloc 822 KB/tick | 139 entities
+[13:12:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | light | cpu: IO-Worker 0.31 s, Server thread 0.58 s, Worker-Main 0.92 s,  | wall 0.55 s
+[13:12:51] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | gen 0 | 256 chunks: wall 3.77 s | cpu: IO-Worker 0.44 s, Server thread 0.23 s, Worker-Main 9.21 s, 
+[13:12:55] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | gen 1 | 256 chunks: wall 3.94 s | cpu: IO-Worker 0.68 s, Server thread 0.25 s, Worker-Main 9.10 s, 
+[13:12:59] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | gen 2 | 256 chunks: wall 4.51 s | cpu: IO-Worker 0.84 s, Server thread 0.28 s, Worker-Main 9.96 s, 
+[13:13:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | save all | 2.58 s
+[13:13:03] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | load 0 | 512 chunks: wall 1.23 s | cpu: IO-Worker 0.35 s, Server thread 0.37 s, Worker-Main 1.61 s, 
+[13:13:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | load 1 | 512 chunks: wall 0.23 s | cpu: IO-Worker 0.12 s, Server thread 0.08 s, Worker-Main 0.20 s, 
+[13:13:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | load 2 | 512 chunks: wall 0.46 s | cpu: IO-Worker 0.28 s, Server thread 0.13 s, Worker-Main 0.45 s, 
+[13:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | memory at the end 474 MB
+[13:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lithium | done
+[13:13:06] [Server thread/INFO] (Minecraft) Stopping server
+[13:13:06] [Server thread/INFO] (Minecraft) Saving players
+[13:13:06] [Server thread/INFO] (Minecraft) bench lost connection: Server closed
+[13:13:06] [Server thread/INFO] (Minecraft) System chat: bench left the game
+[13:13:06] [Server thread/INFO] (Minecraft) Saving worlds
+[13:13:06] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[13:13:08] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[13:13:08] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798549900980.json
+
+BUILD SUCCESSFUL in 1m 28s
+9 actionable tasks: 3 executed, 6 up-to-date
