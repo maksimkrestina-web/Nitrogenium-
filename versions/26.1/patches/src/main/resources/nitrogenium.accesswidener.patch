@@ -58,3 +58,12 @@
  accessible	field	net/minecraft/world/level/levelgen/Beardifier	affectedBox	Lnet/minecraft/world/level/levelgen/structure/BoundingBox;
  accessible	method	net/minecraft/world/level/levelgen/OreVeinifier	create	(Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/PositionalRandomFactory;)Lnet/minecraft/world/level/levelgen/NoiseChunk$BlockStateFiller;
  accessible	class	net/minecraft/world/level/levelgen/SurfaceRules$Context
+@@ -157,6 +154,7 @@
+ accessible	method	net/minecraft/world/level/pathfinder/WalkNodeEvaluator	getPathTypeFromState	(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/pathfinder/PathType;
+ accessible	method	net/minecraft/world/entity/ai/attributes/AttributeSupplier	getAttributeInstance	(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/entity/ai/attributes/AttributeInstance;
+ accessible	class	net/minecraft/server/level/ChunkMap$DistanceManager
+-accessible	field	net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState	transform	Lnet/minecraft/client/renderer/block/model/ItemTransform;
++accessible	field	net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState	itemTransform	Lnet/minecraft/client/resources/model/cuboid/ItemTransform;
++accessible	field	net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState	localTransform	Lorg/joml/Matrix4f;
+ accessible	field	net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState	extents	Ljava/util/function/Supplier;
+ 

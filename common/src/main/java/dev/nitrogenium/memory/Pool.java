@@ -51,7 +51,13 @@ public final class Pool {
 		if (s == null || s == Shapes.block() || s == Shapes.empty()) return s;
 		synchronized (SHAPES) {
 			if (KEPT.contains(s)) return s;
-			VoxelShape k = SHAPES.putIfAbsent(new Key(s), s);
+			VoxelShape k;
+			try {
+				k = SHAPES.putIfAbsent(new Key(s), s);
+			} catch (IndexOutOfBoundsException e) {
+				// the side of a shape that ends before it: older versions of the game cut a slice from beside it, which cannot be read
+				return s;
+			}
 			if (k != null) return k;
 			KEPT.add(s);
 			return s;
@@ -110,9 +116,13 @@ public final class Pool {
 			}
 			DiscreteVoxelShape d = s.shape;
 			int nx = d.getXSize(), ny = d.getYSize(), nz = d.getZSize();
-			full = new long[(nx * ny * nz + 63) / 64 + 1];
+			full = new long[(nx * ny * nz + 63) / 64 + 3];
 			full[0] = (long) nx << 40 | (long) ny << 20 | nz;
-			for (int x = 0, i = 64; x < nx; x++) for (int y = 0; y < ny; y++) for (int z = 0; z < nz; z++, i++) if (d.isFull(x, y, z)) full[i >> 6] |= 1L << i;
+			for (Direction.Axis a : AXES) {
+				full[1] = full[1] * 4099 + d.firstFull(a);
+				full[2] = full[2] * 4099 + d.lastFull(a);
+			}
+			for (int x = 0, i = 192; x < nx; x++) for (int y = 0; y < ny; y++) for (int z = 0; z < nz; z++, i++) if (d.isFull(x, y, z)) full[i >> 6] |= 1L << i;
 			hash = (Arrays.deepHashCode(lines) * 31 + Arrays.hashCode(full)) * 31 + kind.hashCode();
 		}
 

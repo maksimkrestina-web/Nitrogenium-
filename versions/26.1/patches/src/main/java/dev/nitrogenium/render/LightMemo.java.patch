@@ -1,0 +1,9 @@
+@@ -40,7 +40,7 @@
+ 		int i = (int) (h >>> 51);
+ 		if (KEY[i] == key && WHEN[i] == now) return VALUE[i];
+ 		POS.set(x, y, z);
+-		int light = level.hasChunkAt(POS) ? LevelRenderer.getLightColor(level, POS) : 0;
++		int light = level.hasChunkAt(POS) ? LevelRenderer.getLightCoords(level, POS) : 0;
+ 		KEY[i] = key;
+ 		WHEN[i] = now;
+ 		return VALUE[i] = light;

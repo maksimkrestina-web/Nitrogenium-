@@ -1,5 +1,5 @@
-@@ -54,6 +54,8 @@
- 		"inv.ItemStackTooltipMixin",
+@@ -55,6 +55,8 @@
+ 		"render.draw.ParticleLightMixin",
  		"render.draw.WeatherEffectRendererMixin",
  		"render.entity.BlockEntityRenderDispatcherMixin",
 +		"render.entity.BufferSourceMixin",
@@ -7,7 +7,7 @@
  		"render.entity.EntityRenderDispatcherMixin",
  		"render.entity.ItemStackRenderStateMixin",
  		"render.pass.CommandEncoderMixin",
-@@ -73,6 +75,7 @@
+@@ -74,15 +76,16 @@
  		"render.terrain.ClientChunkCacheMixin",
  		"render.terrain.FrustumAccessor",
  		"render.terrain.LevelRendererMixin",
@@ -15,3 +15,13 @@
  		"render.terrain.OctreeMixin",
  		"render.terrain.SectionCompilerMixin",
  		"render.terrain.SectionOcclusionGraphMixin",
+ 		"render.terrain.SectionRenderDispatcherMixin",
+ 		"render.terrain.ShadersMixin",
+ 		"render.terrain.VisibilitySetAccessor",
+-		"render.vertex.BlockFeatureRendererMixin",
+ 		"render.vertex.BufferBuilderMixin",
+ 		"render.vertex.BufferSourceMixin",
++		"render.vertex.ItemFrameRendererMixin",
+ 		"render.vertex.MeshDataAccessor",
+ 		"render.vertex.ModelCubeMixin",
+ 		"render.vertex.ModelPartMixin",

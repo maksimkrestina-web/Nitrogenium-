@@ -16,7 +16,7 @@
  	private static final Crowd ONE = new Crowd();
  	private static final boolean TRUSTED = !FabricLoader.getInstance().isModLoaded("sodium");
  	/** The body the game is asking about now, if there is no doubt that it is in view. */
-@@ -124,12 +122,12 @@
+@@ -126,12 +124,12 @@
  	}
  
  	/** Whether nothing but its box and its place decides if a body is drawn. */
@@ -34,7 +34,7 @@
  			return false;
  		}
  		return e.getPassengers().isEmpty() && !(e instanceof Leashable l && l.getLeashHolder() != null);
-@@ -178,7 +176,7 @@
+@@ -180,7 +178,7 @@
  		}
  	}
  
@@ -43,7 +43,7 @@
  		Shown(EntityRendererProvider.Context context) {
  			super(context);
  		}
-@@ -189,24 +187,13 @@
+@@ -191,24 +189,13 @@
  		}
  	}
  

@@ -9,7 +9,7 @@
  		"client.GameModeAccessor",
  		"client.GameOptionsScreenAccessor",
  		"client.GameRendererTimingMixin",
-@@ -66,7 +65,6 @@
+@@ -67,7 +66,6 @@
  		"render.shader.GlCommandEncoderAccessor",
  		"render.shader.ProgramUniformsMixin",
  		"render.shader.ShaderLoaderMixin",
@@ -17,15 +17,25 @@
  		"render.shader.TransparencyMixin",
  		"render.shader.WorldRendererCloudsMixin",
  		"render.shader.WorldRendererEntitiesMixin",
-@@ -78,7 +76,6 @@
+@@ -79,17 +77,14 @@
  		"render.terrain.OctreeMixin",
  		"render.terrain.SectionCompilerMixin",
  		"render.terrain.SectionOcclusionGraphMixin",
 -		"render.terrain.SectionRenderDispatcherMixin",
  		"render.terrain.ShadersMixin",
  		"render.terrain.VisibilitySetAccessor",
+-		"render.vertex.BlockFeatureRendererMixin",
  		"render.vertex.BufferBuilderMixin",
-@@ -93,6 +90,7 @@
+ 		"render.vertex.BufferSourceMixin",
+ 		"render.vertex.MeshDataAccessor",
+ 		"render.vertex.ModelCubeMixin",
+ 		"render.vertex.ModelPartMixin",
+ 		"render.vertex.ParticleQuadMixin",
+-		"render.vertex.QuadListMixin",
+ 		"render.vertex.SortStateMixin",
+ 		"render.vertex.SpriteCoordinateExpanderAccessor",
+ 		"start.CodepointMapMixin",
+@@ -98,6 +93,7 @@
  		"start.MipmapGeneratorMixin",
  		"start.NativeImageMixin",
  		"util.AnimateTickMixin",
@@ -33,7 +43,7 @@
  		"util.CameraMixin",
  		"util.ChatHudMixin",
  		"util.DiggingMixin",
-@@ -142,6 +140,7 @@
+@@ -147,6 +143,7 @@
  		"logic.DefaultRedstoneWireEvaluatorMixin",
  		"logic.DimensionDataStorageMixin",
  		"logic.DistanceManagerMixin",
@@ -41,7 +51,7 @@
  		"logic.EntityMixin",
  		"logic.EntitySectionMixin",
  		"logic.EntitySectionStorageMixin",
-@@ -172,13 +171,11 @@
+@@ -178,13 +175,11 @@
  		"memory.BlockStateBaseMixin",
  		"memory.PalettedContainerMixin",
  		"memory.StateCacheMixin",
