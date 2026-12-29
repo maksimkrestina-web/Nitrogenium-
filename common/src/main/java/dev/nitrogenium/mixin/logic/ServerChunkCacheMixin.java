@@ -1,6 +1,8 @@
 package dev.nitrogenium.mixin.logic;
 
 import dev.nitrogenium.logic.Loaded;
+import dev.nitrogenium.logic.Roll;
+import net.minecraft.server.level.ChunkMap;
 import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.ChunkAccess;
@@ -30,6 +32,9 @@ public abstract class ServerChunkCacheMixin implements Loaded {
 	@Shadow
 	@Final
 	private Thread mainThread;
+	@Shadow
+	@Final
+	public ChunkMap chunkMap;
 
 	@Override
 	public LevelChunk nitrogenium$loaded(int x, int z) {
@@ -66,5 +71,10 @@ public abstract class ServerChunkCacheMixin implements Loaded {
 	private void nitrogenium$now(int x, int z, CallbackInfoReturnable<LevelChunk> cir) {
 		LevelChunk c = nitrogenium$loaded(x, z);
 		if (c != null) cir.setReturnValue(c);
+	}
+
+	@Inject(method = "runDistanceManagerUpdates", at = @At("RETURN"))
+	private void nitrogenium$moved(CallbackInfoReturnable<Boolean> cir) {
+		if (cir.getReturnValueZ()) ((Roll) chunkMap).nitrogenium$stale();
 	}
 }

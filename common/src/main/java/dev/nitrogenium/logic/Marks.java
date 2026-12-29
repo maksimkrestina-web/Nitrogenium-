@@ -2,6 +2,7 @@ package dev.nitrogenium.logic;
 
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.Fluids;
 
 /**
  * What a block state can mean to a moving body, as bits. A chunk section keeps the union of its blocks, so most
@@ -19,7 +20,14 @@ public final class Marks {
 	public static final int LARGE = 16;
 	/** A liquid; only striders and the like can stand on it. */
 	public static final int LIQUID = 32;
-	public static final int ALL = KNOWN | FLUID | TOUCH | SOLID | LARGE | LIQUID;
+	/** A liquid that does more to a body than putting out a fire: anything but water. */
+	public static final int BURNS = 64;
+	/** Mobs keep away from it when they walk. */
+	public static final int HAZARD = 128;
+	public static final int ALL = KNOWN | FLUID | TOUCH | SOLID | LARGE | LIQUID | BURNS | HAZARD;
+
+	/** Goes up when data packs were loaded: what is known about states and sections may be different now. */
+	public static int epoch;
 
 	private Marks() {
 	}
@@ -36,6 +44,11 @@ public final class Marks {
 		Form nitrogenium$form();
 	}
 
+	/** Implemented by the game's block states: everything above may have changed, the tags were loaded again. */
+	public interface Forgetful {
+		void nitrogenium$forget();
+	}
+
 	public static int of(BlockState state) {
 		return ((Holder) (Object) state).nitrogenium$marks();
 	}
@@ -43,8 +56,12 @@ public final class Marks {
 	/** Worked out once per state. */
 	public static int make(BlockState state, Form form) {
 		int m = KNOWN;
-		if (!state.getFluidState().isEmpty()) m |= FLUID;
+		if (!state.getFluidState().isEmpty()) {
+			m |= FLUID;
+			if (!state.getFluidState().getType().isSame(Fluids.WATER) || !state.getFluidState().getType().getClass().getName().startsWith("net.minecraft.")) m |= BURNS;
+		}
 		if (Samples.TOUCH.in(state.getBlock().getClass())) m |= TOUCH;
+		if (Road.harmful(((Road.Holder) (Object) state).nitrogenium$road())) m |= HAZARD;
 		if (form == Form.LIQUID) m |= LIQUID;
 		else if (form != Form.NONE) {
 			m |= SOLID;

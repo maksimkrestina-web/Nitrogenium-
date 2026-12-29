@@ -2,6 +2,7 @@ package dev.nitrogenium.mixin.logic;
 
 import dev.nitrogenium.logic.Folk;
 import dev.nitrogenium.logic.Housed;
+import dev.nitrogenium.logic.Kinds;
 import net.minecraft.util.AbortableIterationConsumer;
 import net.minecraft.world.level.entity.EntityAccess;
 import net.minecraft.world.level.entity.EntitySection;
@@ -59,6 +60,10 @@ public abstract class EntitySectionMixin<T extends EntityAccess> implements Hous
 		if (f.foreign) return;
 		double x0 = q.minX, y0 = q.minY, z0 = q.minZ, x1 = q.maxX, y1 = q.maxY, z1 = q.maxZ;
 		Class<?> base = kind.getBaseClass();
+		if (!f.may(Kinds.of(base))) {
+			cir.setReturnValue(AbortableIterationConsumer.Continuation.CONTINUE);
+			return;
+		}
 		for (int i = 0, p = 0; i < f.size; i++, p += 6) {
 			double[] b = f.box;
 			if (!(b[p] < x1 && b[p + 3] > x0 && b[p + 1] < y1 && b[p + 4] > y0 && b[p + 2] < z1 && b[p + 5] > z0)) continue;

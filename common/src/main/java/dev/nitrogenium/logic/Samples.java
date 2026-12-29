@@ -2,12 +2,15 @@ package dev.nitrogenium.logic;
 
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.InsideBlockEffectApplier;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.LevelReader;
+import net.minecraft.world.level.ScheduledTickAccess;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.state.BlockBehaviour;
 import net.minecraft.world.level.block.state.BlockState;
@@ -63,6 +66,17 @@ public final class Samples {
 		@Override
 		protected int getDirectSignal(BlockState state, BlockGetter level, BlockPos pos, Direction side) {
 			return 0;
+		}
+	}
+
+	abstract static class Shapes extends Block {
+		Shapes(Properties p) {
+			super(p);
+		}
+
+		@Override
+		protected BlockState updateShape(BlockState state, LevelReader level, ScheduledTickAccess ticks, BlockPos pos, Direction side, BlockPos from, BlockState other, RandomSource random) {
+			return state;
 		}
 	}
 

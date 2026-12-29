@@ -63,6 +63,9 @@ public abstract class EntityMixin implements Resident {
 	@Shadow
 	public abstract double getEyeY();
 
+	@Shadow
+	public abstract int getRemainingFireTicks();
+
 	@Override
 	public int nitrogenium$kin() {
 		int k = nitrogenium$kin;
@@ -97,7 +100,7 @@ public abstract class EntityMixin implements Resident {
 		if (r != null) cir.setReturnValue(r);
 	}
 
-	/** Nothing around does anything to a body and there is no liquid: the walk through the blocks would change nothing. */
+	/** Nothing around does anything to a body: the walk through the blocks would change nothing. */
 	@Inject(method = "checkInsideBlocks(Ljava/util/List;Lnet/minecraft/world/entity/InsideBlockEffectApplier$StepBasedCollector;)V", at = @At("HEAD"), cancellable = true)
 	private void nitrogenium$touch(List<Entity.Movement> moves, InsideBlockEffectApplier.StepBasedCollector effects, CallbackInfo ci) {
 		if ((nitrogenium$kin() & (Kin.WATCHES | Kin.BOX)) != 0) return;
@@ -121,10 +124,12 @@ public abstract class EntityMixin implements Resident {
 		x1 += bx + 1.0E-3;
 		y1 += by + 1.0E-3;
 		z1 += bz + 1.0E-3;
+		// water only puts out fires
+		int matters = getRemainingFireTicks() > 0 ? Marks.TOUCH | Marks.FLUID : Marks.TOUCH | Marks.BURNS;
 		Walls w = Walls.of(level);
 		int m = w.marks(x0, y0, z0, x1, y1, z1);
-		if (m > 0 && (m & (Marks.TOUCH | Marks.FLUID)) != 0) m = w.marksIn(x0, y0, z0, x1, y1, z1);
-		if (m >= 0 && (m & (Marks.TOUCH | Marks.FLUID)) == 0) ci.cancel();
+		if (m > 0 && (m & matters) != 0) m = w.marksIn(x0, y0, z0, x1, y1, z1);
+		if (m >= 0 && (m & matters) == 0) ci.cancel();
 	}
 
 	@Inject(method = "updateFluidHeightAndDoFluidPushing", at = @At("HEAD"), cancellable = true)

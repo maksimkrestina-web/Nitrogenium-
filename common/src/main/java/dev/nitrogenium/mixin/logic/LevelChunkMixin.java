@@ -1,5 +1,6 @@
 package dev.nitrogenium.mixin.logic;
 
+import dev.nitrogenium.logic.Soil;
 import net.minecraft.core.BlockPos;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.Level;
@@ -19,16 +20,25 @@ import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Overwrite;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 
 /** Blocks of a chunk without a detour. */
 @Mixin(LevelChunk.class)
-public abstract class LevelChunkMixin extends ChunkAccess {
+public abstract class LevelChunkMixin extends ChunkAccess implements Soil.Holder {
+	@Unique
+	private Soil nitrogenium$soil;
 	@Shadow
 	@Final
 	Level level;
 
 	private LevelChunkMixin(ChunkPos pos, UpgradeData upgrade, LevelHeightAccessor height, PalettedContainerFactory factory, long time, LevelChunkSection[] sections, BlendingData blending) {
 		super(pos, upgrade, height, factory, time, sections, blending);
+	}
+
+	@Override
+	public Soil nitrogenium$soil() {
+		Soil s = nitrogenium$soil;
+		return s != null ? s : (nitrogenium$soil = new Soil(sections));
 	}
 
 	/**

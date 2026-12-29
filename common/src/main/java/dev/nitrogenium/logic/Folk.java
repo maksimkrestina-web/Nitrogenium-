@@ -24,6 +24,9 @@ public final class Folk {
 		void nitrogenium$hard(int more);
 
 		boolean nitrogenium$hardIn(double minX, double minY, double minZ, double maxX, double maxY, double maxZ);
+
+		/** A body with these {@link Kinds} came (1) or went (-1). */
+		void nitrogenium$kinds(long mask, int more);
 	}
 
 	public EntityAccess[] who = NOBODY;
@@ -34,6 +37,10 @@ public final class Folk {
 	/** Something is stored here that is not known in full; the game's own lists answer. */
 	public boolean foreign;
 	public Town town;
+	/** Which {@link Kinds} are here; a few too many after somebody has left. */
+	private long kinds;
+	private int version = -1;
+	private int left;
 
 	public void add(EntityAccess e) {
 		if (size == who.length) {
@@ -43,6 +50,9 @@ public final class Folk {
 		}
 		int at = size++;
 		who[at] = e;
+		long mask = Kinds.mask(e.getClass());
+		kinds |= mask;
+		if (town != null) town.nitrogenium$kinds(mask, 1);
 		put(at, e.getBoundingBox());
 		if (e instanceof Entity body) {
 			Resident r = (Resident) body;
@@ -75,6 +85,8 @@ public final class Folk {
 			}
 		}
 		who[size] = null;
+		if (++left > 8) version = -1;
+		if (town != null) town.nitrogenium$kinds(Kinds.mask(e.getClass()), -1);
 		if (e instanceof Entity body) {
 			Resident r = (Resident) body;
 			if (r.nitrogenium$home() == this) r.nitrogenium$settle(null, -1);
@@ -90,6 +102,19 @@ public final class Folk {
 	private void count(int more) {
 		hard += more;
 		if (town != null) town.nitrogenium$hard(more);
+	}
+
+	/** False when nobody here is of a class, by its number. */
+	public boolean may(int kind) {
+		if (kind < 0) return true;
+		if (version != Kinds.version) {
+			version = Kinds.version;
+			left = 0;
+			long k = 0;
+			for (int i = 0; i < size; i++) k |= Kinds.mask(who[i].getClass());
+			kinds = k;
+		}
+		return (kinds >>> kind & 1L) != 0L;
 	}
 
 	/** A body of this section has a new box. */

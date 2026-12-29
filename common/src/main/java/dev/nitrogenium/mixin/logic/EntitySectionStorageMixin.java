@@ -2,6 +2,7 @@ package dev.nitrogenium.mixin.logic;
 
 import dev.nitrogenium.logic.Folk;
 import dev.nitrogenium.logic.Housed;
+import dev.nitrogenium.logic.Kinds;
 import it.unimi.dsi.fastutil.longs.Long2ObjectMap;
 import net.minecraft.core.SectionPos;
 import net.minecraft.util.AbortableIterationConsumer;
@@ -9,6 +10,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.entity.EntityAccess;
 import net.minecraft.world.level.entity.EntitySection;
 import net.minecraft.world.level.entity.EntitySectionStorage;
+import net.minecraft.world.level.entity.EntityTypeTest;
 import net.minecraft.world.phys.AABB;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -36,6 +38,36 @@ public abstract class EntitySectionStorageMixin<T extends EntityAccess> implemen
 	@Override
 	public void nitrogenium$hard(int more) {
 		nitrogenium$hard += more;
+	}
+
+	/** How many bodies of each numbered class there are. */
+	@Unique
+	private final int[] nitrogenium$kinds = new int[64];
+	@Unique
+	private int nitrogenium$version = -1;
+
+	@Override
+	public void nitrogenium$kinds(long mask, int more) {
+		if (nitrogenium$version != Kinds.version) return;
+		for (; mask != 0; mask &= mask - 1) nitrogenium$kinds[Long.numberOfTrailingZeros(mask)] += more;
+	}
+
+	/** Nobody of this class anywhere: nothing to look for. */
+	@Inject(method = "getEntities(Lnet/minecraft/world/level/entity/EntityTypeTest;Lnet/minecraft/world/phys/AABB;Lnet/minecraft/util/AbortableIterationConsumer;)V", at = @At("HEAD"), cancellable = true)
+	private <U extends T> void nitrogenium$nobody(EntityTypeTest<T, U> type, AABB q, AbortableIterationConsumer<U> to, CallbackInfo ci) {
+		int k = Kinds.of(type.getBaseClass());
+		if (k < 0) return;
+		if (nitrogenium$version != Kinds.version) {
+			nitrogenium$version = Kinds.version;
+			java.util.Arrays.fill(nitrogenium$kinds, 0);
+			for (EntitySection<T> s : sections.values()) {
+				Folk f = ((Housed) s).nitrogenium$folk();
+				if (f.foreign) nitrogenium$version = -1;
+				for (int i = 0; i < f.size; i++) nitrogenium$kinds(Kinds.mask(f.who[i].getClass()), 1);
+			}
+			if (nitrogenium$version == -1) return;
+		}
+		if (nitrogenium$kinds[k] == 0) ci.cancel();
 	}
 
 	@Inject(method = "createSection", at = @At("RETURN"))
