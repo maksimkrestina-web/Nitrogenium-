@@ -93,6 +93,27 @@ public final class QuadOrder {
 		return order;
 	}
 
+	/**
+	 * Puts the sides of a finished mesh in order. The game writes the middle of each side into an array of its own first.
+	 *
+	 * @param p      where the vertices are, {@code stride} bytes each, the place first
+	 * @param flat   by depth on the screen instead of the distance to the eye
+	 */
+	public static int[] of(long p, int stride, int n, boolean flat) {
+		float[] distance = distances(n);
+		long line = stride * 4L, across = stride * 2L;
+		for (int i = 0; i < n; i++, p += line) {
+			float z = (MemoryUtil.memGetFloat(p + 8) + MemoryUtil.memGetFloat(p + across + 8)) / 2.0F;
+			if (flat) {
+				distance[i] = -z;
+				continue;
+			}
+			float x = (MemoryUtil.memGetFloat(p) + MemoryUtil.memGetFloat(p + across)) / 2.0F, y = (MemoryUtil.memGetFloat(p + 4) + MemoryUtil.memGetFloat(p + across + 4)) / 2.0F;
+			distance[i] = x * x + (y * y + z * z);
+		}
+		return farthestFirst(distance, n);
+	}
+
 	/** Two triangles for each side, in this order. */
 	public static void write(long p, int[] order, int n, boolean small) {
 		for (int i = 0; i < n; i++) {

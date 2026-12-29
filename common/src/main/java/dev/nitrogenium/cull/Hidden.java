@@ -84,10 +84,12 @@ public final class Hidden {
 	/** Whether an entity the game would draw can be left out. */
 	public static boolean hides(Entity e) {
 		if (!active || inWall || !NitrogeniumConfig.get().entityCulling) return false;
-		if (e instanceof Player && !NitrogeniumConfig.get().cullPlayers || e.isCurrentlyGlowing() || e.isVehicle() || e.isPassenger() || e.isCustomNameVisible()) return false;
 		// another mod does this work (or it is switched off): then nothing of ours is in there
 		if (!(e instanceof Hideable h)) return false;
 		Memory m = h.nitrogenium$memory();
+		// seen a moment ago
+		if (!m.hidden && (m.place == place || frame - m.again < 0)) return false;
+		if (e instanceof Player && !NitrogeniumConfig.get().cullPlayers || e.isCurrentlyGlowing() || e.isVehicle() || e.isPassenger() || e.isCustomNameVisible()) return false;
 		double x = e.getX(), y = e.getY(), z = e.getZ(), dx = x - m.x, dy = y - m.y, dz = z - m.z;
 		if (m.hidden ? m.place != place || frame - m.again >= 0 || dx * dx + dy * dy + dz * dz > MOVED * MOVED : m.place != place && frame - m.again >= 0) {
 			m.x = x;

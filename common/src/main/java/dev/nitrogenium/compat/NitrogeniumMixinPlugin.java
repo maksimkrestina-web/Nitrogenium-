@@ -59,6 +59,9 @@ public final class NitrogeniumMixinPlugin implements IMixinConfigPlugin {
 			"render.draw.TextureFilter", new String[]{"iris"},
 			"util.FramebufferOverride", new String[]{"iris"});
 
+	/** {@code -Dnitrogenium.without=memory,logic}: the same for one start only. */
+	private static final List<String> WITHOUT = System.getProperty("nitrogenium.without", "").isBlank() ? List.of() : List.of(System.getProperty("nitrogenium.without").split(","));
+
 	private NitrogeniumConfig config;
 	private boolean safeMode;
 
@@ -145,7 +148,7 @@ public final class NitrogeniumMixinPlugin implements IMixinConfigPlugin {
 
 	/** Safe mode or a {@code disabledModules} entry ("render.terrain" or "render.terrain.") covers this mixin. */
 	boolean moduleDisabled(String rel) {
-		return moduleDisabled(rel, safeMode, config.disabledModules);
+		return moduleDisabled(rel, safeMode, config.disabledModules) || !WITHOUT.isEmpty() && moduleDisabled(rel, false, WITHOUT);
 	}
 
 	static boolean moduleDisabled(String rel, boolean safeMode, List<String> disabledModules) {

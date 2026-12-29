@@ -1,9 +1,13 @@
 package dev.nitrogenium.mixin.render.entity;
 
 import com.llamalad7.mixinextras.injector.ModifyReturnValue;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+import dev.nitrogenium.render.vertex.ItemSize;
 import net.minecraft.client.renderer.item.ItemStackRenderState;
+import net.minecraft.world.item.ItemDisplayContext;
+import net.minecraft.world.phys.AABB;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.Unique;
@@ -19,6 +23,12 @@ public abstract class ItemStackRenderStateMixin {
 	private int activeLayerCount;
 	@Shadow
 	private ItemStackRenderState.LayerRenderState[] layers;
+	@Shadow
+	ItemDisplayContext displayContext;
+	@Shadow
+	private AABB cachedModelBoundingBox;
+	@Unique
+	private static final ItemSize[] NITROGENIUM$SIZES = new ItemSize[256];
 
 	@WrapOperation(method = "<init>", at = @At(value = "NEW", target = "net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState"))
 	private ItemStackRenderState.LayerRenderState nitrogenium$later(ItemStackRenderState owner, Operation<ItemStackRenderState.LayerRenderState> original) {
@@ -34,6 +44,18 @@ public abstract class ItemStackRenderStateMixin {
 	@ModifyReturnValue(method = "firstLayer", at = @At("RETURN"))
 	private ItemStackRenderState.LayerRenderState nitrogenium$first(ItemStackRenderState.LayerRenderState layer) {
 		return layer != null ? layer : nitrogenium$make(0);
+	}
+
+	/** How large a thing is does not change from frame to frame; the game measures every corner of every item on the ground in each of them. */
+	@WrapMethod(method = "getModelBoundingBox")
+	private AABB nitrogenium$size(Operation<AABB> measure) {
+		if (cachedModelBoundingBox != null || activeLayerCount != 1) return measure.call();
+		ItemStackRenderState.LayerRenderState layer = layers[0];
+		boolean left = displayContext.leftHand();
+		int i = System.identityHashCode(layer.extents) * 31 + System.identityHashCode(layer.transform) & NITROGENIUM$SIZES.length - 1;
+		ItemSize known = NITROGENIUM$SIZES[i];
+		if (known == null || known.extents() != layer.extents || known.transform() != layer.transform || known.left() != left) NITROGENIUM$SIZES[i] = known = new ItemSize(layer.extents, layer.transform, left, measure.call());
+		return cachedModelBoundingBox = known.box();
 	}
 
 	@Unique
