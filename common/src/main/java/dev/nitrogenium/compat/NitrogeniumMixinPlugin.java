@@ -28,19 +28,23 @@ public final class NitrogeniumMixinPlugin implements IMixinConfigPlugin {
 	private static final String ROOT = "dev.nitrogenium.mixin.";
 
 	/** package prefix -> mod ids that make the package redundant */
-	private static final Map<String, String[]> OVERLAPS = Map.of(
-			"world.", new String[]{"lithium", "c2me"},
-			"logic.", new String[]{"lithium", "radium", "canary"},
-			"gen.", new String[]{"c2me", "noisium", "noisiumforked", "noisiumed", "fastnoise", "zfastnoise"},
-			"cull.Entity", new String[]{"entityculling"},
-			"cull.BlockEntity", new String[]{"entityculling"},
-			"cull.LeavesBlock", new String[]{"moreculling"},
-			"cull.Particle", new String[]{"particlecore"},
-			"render.draw.Gui", new String[]{"immediatelyfast"},
-			"anim.", new String[]{"sodium-extra"});
+	private static final Map<String, String[]> OVERLAPS = Map.ofEntries(
+			Map.entry("world.", new String[]{"lithium", "c2me"}),
+			Map.entry("logic.", new String[]{"lithium", "radium", "canary"}),
+			Map.entry("gen.", new String[]{"c2me", "noisium", "noisiumforked", "noisiumed", "fastnoise", "zfastnoise"}),
+			Map.entry("cull.Entity", new String[]{"entityculling"}),
+			Map.entry("cull.BlockEntity", new String[]{"entityculling"}),
+			Map.entry("cull.LeavesBlock", new String[]{"moreculling"}),
+			Map.entry("cull.Particle", new String[]{"particlecore"}),
+			Map.entry("render.draw.Gui", new String[]{"immediatelyfast"}),
+			Map.entry("anim.", new String[]{"sodium-extra"}),
+			Map.entry("memory.Paletted", new String[]{"lithium", "c2me", "ferritecore"}),
+			Map.entry("memory.State", new String[]{"ferritecore", "modernfix"}),
+			Map.entry("memory.BlockState", new String[]{"ferritecore"}),
+			Map.entry("memory.Voxel", new String[]{"ferritecore"}));
 
 	/** Everything that changes rendering or game behaviour; safe mode leaves all of these out. */
-	static final String[] MODULES = {"cull.", "render.terrain.", "render.shader.", "render.entity.", "render.vertex.", "render.pass.", "render.draw.", "anim.", "util.", "world.", "inv.", "gen.", "logic."};
+	static final String[] MODULES = {"cull.", "render.terrain.", "render.shader.", "render.entity.", "render.vertex.", "render.pass.", "render.draw.", "anim.", "util.", "world.", "inv.", "gen.", "logic.", "memory."};
 
 	/**
 	 * Packages that must never load next to these mods, whatever yieldToOtherMods says: both would

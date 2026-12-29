@@ -19,7 +19,7 @@ public final class Own {
 	};
 
 	/** @param sample a class that overrides just one method; {@code base} is the class of the game that has it first */
-	Own(Class<?> sample, Class<?> base) {
+	public Own(Class<?> sample, Class<?> base) {
 		this.base = base;
 		String name = null;
 		Class<?>[] takes = null;
