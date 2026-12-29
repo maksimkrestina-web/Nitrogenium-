@@ -1,0 +1,62 @@
+commit: eb546604b48491a29c8810434a24fe3d30ec98df
+model name	: Intel(R) Xeon(R) 6975P-C
+[Logic] lithium for 26.3: lithium-fabric-0.26.6%2Bmc26.3.jar
+[Logic] c2me-fabric for 26.3: c2me-fabric-mc26.3-0.4.2-alpha.0.134.jar
+[Logic] noisium for 26.3: 
+[Logic] scalablelux for 26.3: ScalableLux-fabric-mc26.3-0.3.0-alpha.0.7-all.jar
+[Logic] ferrite-core for 26.3: ferritecore-9.0.0-fabric.jar
+BUILD SUCCESSFUL in 42s
+4 actionable tasks: 4 executed
+[18:10:56] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | signs public static net.fabricmc.fabric.api.registry.LandPathTypeRegistry$PathTypeProvider net.fabricmc.fabric.api.registry.LandPathTypeRegistry.getPathTypeProvider(net.minecraft.world.level.block.Block)
+[18:10:56] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | started after 11.8 s
+[18:10:57] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | memory after start 148 MB
+[18:11:14] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | save 0 | 512 chunks: wall 1.10 s | cpu: IO-Worker 0.65 s, Server thread 0.28 s, Worker-Main 0.26 s, 
+[18:11:15] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | save 1 | 512 chunks: wall 0.81 s | cpu: IO-Worker 0.60 s, Server thread 0.10 s, Worker-Main 0.25 s, 
+[18:11:16] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | save 2 | 512 chunks: wall 0.72 s | cpu: IO-Worker 0.56 s, Server thread 0.07 s, Worker-Main 0.23 s, 
+[18:11:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | save 3 | 512 chunks: wall 0.70 s | cpu: IO-Worker 0.56 s, Server thread 0.06 s, Worker-Main 0.21 s, 
+[18:11:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | save 4 | 512 chunks: wall 0.63 s | cpu: IO-Worker 0.52 s, Server thread 0.04 s, Worker-Main 0.19 s, 
+[18:11:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | still there after the unloading: 299 of 512
+[18:11:53] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | read back same: c94f4cba823907e4 c94f4cba823907e4
+[18:11:53] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | on disk 1999 chunks, 4546 bytes each
+[18:11:54] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | memory at the end 551 MB
+[18:11:54] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | done
+[18:12:08] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | signs public static net.fabricmc.fabric.api.registry.LandPathTypeRegistry$PathTypeProvider net.fabricmc.fabric.api.registry.LandPathTypeRegistry.getPathTypeProvider(net.minecraft.world.level.block.Block)
+[18:12:08] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | started after 11.0 s
+[18:12:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | memory after start 147 MB
+[18:12:28] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | save 0 | 512 chunks: wall 0.94 s | cpu: IO-Worker 0.37 s, Server thread 0.51 s, Worker-Main 0.11 s, 
+[18:12:29] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | save 1 | 512 chunks: wall 0.37 s | cpu: IO-Worker 0.28 s, Server thread 0.05 s, Worker-Main 0.07 s, 
+[18:12:29] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | save 2 | 512 chunks: wall 0.39 s | cpu: IO-Worker 0.29 s, Server thread 0.04 s, Worker-Main 0.07 s, 
+[18:12:30] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | save 3 | 512 chunks: wall 0.36 s | cpu: IO-Worker 0.28 s, Server thread 0.04 s, Worker-Main 0.08 s, 
+[18:12:30] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | save 4 | 512 chunks: wall 0.29 s | cpu: IO-Worker 0.24 s, Server thread 0.03 s, Worker-Main 0.06 s, 
+[18:13:03] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | still there after the unloading: 0 of 512
+java.lang.IllegalStateException: Invalid block entity minecraft:vault // net.minecraft.world.level.block.entity.vault.VaultBlockEntity state at BlockPos{x=104595, y=-18, z=51314}, got Block{minecraft:birch_leaves}[distance=2,persistent=true,waterlogged=false]
+java.lang.IllegalStateException: Invalid block entity minecraft:vault // net.minecraft.world.level.block.entity.vault.VaultBlockEntity state at BlockPos{x=104654, y=-19, z=51252}, got Block{minecraft:oak_leaves}[distance=4,persistent=true,waterlogged=false]
+java.lang.IllegalStateException: Invalid block entity minecraft:barrel // net.minecraft.world.level.block.entity.BarrelBlockEntity state at BlockPos{x=104645, y=-26, z=51260}, got Block{minecraft:poplar_sapling}[stage=1]
+java.lang.IllegalStateException: Invalid block entity minecraft:vault // net.minecraft.world.level.block.entity.vault.VaultBlockEntity state at BlockPos{x=104642, y=-19, z=51254}, got Block{minecraft:pale_oak_sapling}[stage=0]
+java.lang.IllegalStateException: Invalid block entity minecraft:hopper // net.minecraft.world.level.block.entity.HopperBlockEntity state at BlockPos{x=104645, y=-25, z=51260}, got Block{minecraft:coal_ore}
+java.lang.IllegalStateException: Invalid block entity minecraft:vault // net.minecraft.world.level.block.entity.vault.VaultBlockEntity state at BlockPos{x=104653, y=-24, z=51257}, got Block{minecraft:stripped_dark_oak_wood}[axis=z]
+[18:13:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | read back same: ad6dd1cdbaa4559e ad6dd1cdbaa4559e
+[18:13:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | on disk 4495 chunks, 2670 bytes each
+[18:13:05] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | memory at the end 514 MB
+[18:13:05] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | done
+[18:13:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | signs public static net.fabricmc.fabric.api.registry.LandPathTypeRegistry$PathTypeProvider net.fabricmc.fabric.api.registry.LandPathTypeRegistry.getPathTypeProvider(net.minecraft.world.level.block.Block)
+[18:13:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | started after 11.9 s
+[18:13:21] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | memory after start 147 MB
+[18:13:38] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | save 0 | 512 chunks: wall 0.88 s | cpu: IO-Worker 0.34 s, Server thread 0.46 s, Worker-Main 0.15 s, 
+[18:13:39] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | save 1 | 512 chunks: wall 0.38 s | cpu: IO-Worker 0.28 s, Server thread 0.05 s, Worker-Main 0.07 s, 
+[18:13:39] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | save 2 | 512 chunks: wall 0.38 s | cpu: IO-Worker 0.27 s, Server thread 0.04 s, Worker-Main 0.07 s, 
+[18:13:39] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | save 3 | 512 chunks: wall 0.38 s | cpu: IO-Worker 0.28 s, Server thread 0.04 s, Worker-Main 0.08 s, 
+[18:13:40] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | save 4 | 512 chunks: wall 0.33 s | cpu: IO-Worker 0.26 s, Server thread 0.04 s, Worker-Main 0.08 s, 
+[18:14:14] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | still there after the unloading: 0 of 512
+java.lang.IllegalStateException: Invalid block entity minecraft:trial_spawner // net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity state at BlockPos{x=104647, y=-23, z=51283}, got Block{minecraft:oak_wood}[axis=z]
+java.lang.IllegalStateException: Invalid block entity minecraft:decorated_pot // net.minecraft.world.level.block.entity.DecoratedPotBlockEntity state at BlockPos{x=104640, y=-28, z=51289}, got Block{minecraft:oak_wood}[axis=y]
+java.lang.IllegalStateException: Invalid block entity minecraft:decorated_pot // net.minecraft.world.level.block.entity.DecoratedPotBlockEntity state at BlockPos{x=104654, y=-23, z=51282}, got Block{minecraft:stripped_cherry_wood}[axis=y]
+java.lang.IllegalStateException: Invalid block entity minecraft:trial_spawner // net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity state at BlockPos{x=104647, y=-23, z=51288}, got Block{minecraft:stripped_acacia_log}[axis=z]
+java.lang.IllegalStateException: Invalid block entity minecraft:decorated_pot // net.minecraft.world.level.block.entity.DecoratedPotBlockEntity state at BlockPos{x=104654, y=-23, z=51284}, got Block{minecraft:stripped_jungle_wood}[axis=x]
+java.lang.IllegalStateException: Invalid block entity minecraft:decorated_pot // net.minecraft.world.level.block.entity.DecoratedPotBlockEntity state at BlockPos{x=104654, y=-23, z=51288}, got Block{minecraft:mangrove_propagule}[age=0,hanging=false,stage=1,waterlogged=false]
+java.lang.IllegalStateException: Invalid block entity minecraft:decorated_pot // net.minecraft.world.level.block.entity.DecoratedPotBlockEntity state at BlockPos{x=104654, y=-23, z=51287}, got Block{minecraft:jungle_wood}[axis=z]
+java.lang.IllegalStateException: Invalid block entity minecraft:decorated_pot // net.minecraft.world.level.block.entity.DecoratedPotBlockEntity state at BlockPos{x=104654, y=-28, z=51282}, got Block{minecraft:mangrove_propagule}[age=2,hanging=true,stage=0,waterlogged=true]
+[18:14:15] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | read back same: c5cf2ee0e609f5c0 c5cf2ee0e609f5c0
+[18:14:15] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | on disk 4498 chunks, 2669 bytes each
+[18:14:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | memory at the end 516 MB
+[18:14:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | done
