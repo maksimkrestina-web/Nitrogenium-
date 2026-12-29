@@ -1,0 +1,21 @@
+@@ -52,9 +52,6 @@
+ 
+ 	@Shadow
+ 	public abstract double getEyeY();
+-
+-	@Shadow
+-	public abstract int getRemainingFireTicks();
+ 
+ 	@Override
+ 	public int nitrogenium$kin() {
+@@ -114,8 +111,8 @@
+ 		x1 += bx + 1.0E-3;
+ 		y1 += by + 1.0E-3;
+ 		z1 += bz + 1.0E-3;
+-		// water only puts out fires
+-		int matters = getRemainingFireTicks() > 0 ? Marks.TOUCH | Marks.FLUID : Marks.TOUCH | Marks.BURNS;
++		// a liquid softens the fall as well
++		int matters = Marks.TOUCH | Marks.FLUID;
+ 		Walls w = Walls.of(level);
+ 		int m = w.marks(x0, y0, z0, x1, y1, z1);
+ 		if (m > 0 && (m & matters) != 0) m = w.marksIn(x0, y0, z0, x1, y1, z1);

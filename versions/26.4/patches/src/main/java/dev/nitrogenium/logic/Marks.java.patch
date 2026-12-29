@@ -1,9 +1,19 @@
-@@ -58,7 +58,7 @@
+@@ -1,5 +1,6 @@
+ package dev.nitrogenium.logic;
+ 
++import net.minecraft.tags.BlockTags;
+ import net.minecraft.world.level.block.LiquidBlock;
+ import net.minecraft.world.level.block.state.BlockState;
+ import net.minecraft.world.level.material.Fluids;
+@@ -58,9 +59,9 @@
  		int m = KNOWN;
  		if (!state.getFluidState().isEmpty()) {
  			m |= FLUID;
 -			if (!state.getFluidState().getType().isSame(Fluids.WATER) || !state.getFluidState().getType().getClass().getName().startsWith("net.minecraft.")) m |= BURNS;
 +			if (!state.getFluidState().is(Fluids.WATER) || !state.getFluidState().getType().getClass().getName().startsWith("net.minecraft.")) m |= BURNS;
  		}
- 		if (Samples.TOUCH.in(state.getBlock().getClass())) m |= TOUCH;
+-		if (Samples.TOUCH.in(state.getBlock().getClass())) m |= TOUCH;
++		if (Samples.TOUCH.in(state.getBlock().getClass()) || state.is(BlockTags.FALL_DAMAGE_RESETTING)) m |= TOUCH;
  		if (Road.harmful(((Road.Holder) (Object) state).nitrogenium$road())) m |= HAZARD;
+ 		if (form == Form.LIQUID) m |= LIQUID;
+ 		else if (form != Form.NONE) {

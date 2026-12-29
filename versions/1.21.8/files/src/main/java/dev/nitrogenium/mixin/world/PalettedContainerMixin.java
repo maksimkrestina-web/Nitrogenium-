@@ -2,21 +2,37 @@ package dev.nitrogenium.mixin.world;
 
 import com.llamalad7.mixinextras.sugar.Local;
 import com.mojang.serialization.Codec;
+import dev.nitrogenium.disk.Packer;
 import dev.nitrogenium.gen.StateMemo;
+import net.minecraft.core.IdMap;
 import net.minecraft.util.SimpleBitStorage;
 import net.minecraft.world.level.chunk.HashMapPalette;
 import net.minecraft.world.level.chunk.LinearPalette;
 import net.minecraft.world.level.chunk.Palette;
 import net.minecraft.world.level.chunk.PalettedContainer;
+import net.minecraft.world.level.chunk.PalettedContainerRO;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.ModifyVariable;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
-/** Saved chunks: names of blocks are remembered, and counting the blocks of a section takes an array instead of a map. */
+import java.util.Arrays;
+import java.util.Optional;
+
+/** Saved chunks: sections are written the way they lie in memory, names of blocks are remembered, and counting the blocks of a section takes an array instead of a map. */
 @Mixin(PalettedContainer.class)
 public abstract class PalettedContainerMixin {
+	/** See {@link Packer}. */
+	@SuppressWarnings({"unchecked", "rawtypes"})
+	@Inject(method = "pack", at = @At("HEAD"), cancellable = true)
+	private void nitrogenium$pack(IdMap known, PalettedContainer.Strategy strategy, CallbackInfoReturnable<PalettedContainerRO.PackedData> cir) {
+		PalettedContainer.Data<?> d = ((PalettedContainer<?>) (Object) this).data;
+		Packer.Packed p = Packer.pack(d.storage(), d.palette());
+		if (p != null) cir.setReturnValue(new PalettedContainerRO.PackedData(p.names(), p.data() == null ? Optional.empty() : Optional.of(Arrays.stream(p.data()))));
+	}
+
 	/** Names of blocks in saved chunks are remembered. */
 	@ModifyVariable(method = "codecRW", at = @At("HEAD"), argsOnly = true, ordinal = 0)
 	private static <T> Codec<T> nitrogenium$memo(Codec<T> codec, @Local(argsOnly = true) T example) {
