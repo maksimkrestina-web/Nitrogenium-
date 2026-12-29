@@ -5,9 +5,9 @@
 -import com.mojang.blaze3d.vertex.PoseStack;
 -import com.mojang.blaze3d.vertex.VertexConsumer;
  import dev.nitrogenium.gfx.Pic;
+ import dev.nitrogenium.render.vertex.QuadWriter;
  import dev.nitrogenium.util.Ui;
- import net.minecraft.client.renderer.RenderType;
-@@ -56,12 +54,13 @@
+@@ -57,12 +55,13 @@
  			return sheet.type;
  		}
  

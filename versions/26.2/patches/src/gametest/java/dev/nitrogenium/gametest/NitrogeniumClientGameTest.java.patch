@@ -143,7 +143,7 @@
  	}
  
  	/** Items on the ground, in frames, worn and held, and those who hold them: written by us and by the game itself they look the same. */
-@@ -681,7 +733,7 @@
+@@ -693,7 +745,7 @@
  		}
  		context.waitTicks(60);
  		server.runCommand("tick freeze");
@@ -152,7 +152,7 @@
  		context.waitTicks(30);
  		Path ours = context.takeScreenshot("nitrogenium-things");
  		context.runOnClient(client -> dev.nitrogenium.render.vertex.QuadWriter.gamesWay = true);
-@@ -934,11 +986,11 @@
+@@ -946,11 +998,11 @@
  		}
  		int before = -1;
  		for (int second = 0; second <= 90; second += 5) {

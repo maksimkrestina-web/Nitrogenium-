@@ -1,6 +1,6 @@
-@@ -5,8 +5,7 @@
- import com.mojang.blaze3d.vertex.VertexConsumer;
+@@ -6,8 +6,7 @@
  import dev.nitrogenium.gfx.Pic;
+ import dev.nitrogenium.render.vertex.QuadWriter;
  import dev.nitrogenium.util.Ui;
 -import net.minecraft.client.renderer.rendertype.RenderType;
 -import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -8,7 +8,7 @@
  import net.minecraft.resources.ResourceLocation;
  import org.lwjgl.system.MemoryUtil;
  
-@@ -37,7 +36,7 @@
+@@ -38,7 +37,7 @@
  	private MapSheet() {
  		ResourceLocation name = Ui.id("maps/" + number++);
  		picture.show(name, false);

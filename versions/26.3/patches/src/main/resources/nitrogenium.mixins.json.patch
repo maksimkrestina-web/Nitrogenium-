@@ -1,4 +1,4 @@
-@@ -59,24 +59,23 @@
+@@ -59,26 +59,25 @@
  		"render.draw.QuadParticleStateMixin",
  		"render.draw.WeatherEffectRendererMixin",
  		"render.entity.BlockEntityRenderDispatcherMixin",
@@ -6,6 +6,8 @@
  		"render.entity.EntityRenderDispatcherMixin",
  		"render.entity.ItemStackRenderStateMixin",
 -		"render.entity.LayerRenderStateMixin",
+ 		"render.maps.MapInstanceMixin",
+ 		"render.maps.MapRendererMixin",
  		"render.pass.CommandEncoderMixin",
  		"render.pass.FirstClearMixin",
 -		"render.pass.OutlineMixin",
@@ -26,7 +28,7 @@
  		"render.terrain.ClientChunkCacheMixin",
  		"render.terrain.FrustumAccessor",
  		"render.terrain.LevelExtractorMixin",
-@@ -85,7 +84,6 @@
+@@ -87,7 +86,6 @@
  		"render.terrain.OctreeMixin",
  		"render.terrain.SectionCompilerMixin",
  		"render.terrain.SectionOcclusionGraphMixin",
@@ -34,7 +36,7 @@
  		"render.terrain.VisibilitySetAccessor",
  		"render.vertex.BufferBuilderMixin",
  		"render.vertex.ItemFeatureMixin",
-@@ -93,7 +91,6 @@
+@@ -95,7 +93,6 @@
  		"render.vertex.ModelPartMixin",
  		"render.vertex.ParticleQuadMixin",
  		"render.vertex.SortStateMixin",
@@ -42,7 +44,7 @@
  		"start.CodepointMapMixin",
  		"start.FontManagerMixin",
  		"start.FontSetMixin",
-@@ -125,17 +122,6 @@
+@@ -127,17 +124,6 @@
  		"defaultRequire": 1
  	},
  	"mixins": [
