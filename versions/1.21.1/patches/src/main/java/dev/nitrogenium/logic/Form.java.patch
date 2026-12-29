@@ -1,0 +1,31 @@
+@@ -227,7 +227,7 @@
+ 			}
+ 
+ 			@Override
+-			public int getMinY() {
++			public int getMinBuildHeight() {
+ 				asked = true;
+ 				return 0;
+ 			}
+@@ -235,7 +235,7 @@
+ 
+ 		private final class Body extends EntityCollisionContext {
+ 			Body() {
+-				super(false, false, -Double.MAX_VALUE, ItemStack.EMPTY, fluid -> false, null);
++				super(false, -Double.MAX_VALUE, ItemStack.EMPTY, fluid -> false, null);
+ 			}
+ 
+ 			@Override
+@@ -267,12 +267,6 @@
+ 				asked = true;
+ 				return null;
+ 			}
+-
+-			@Override
+-			public boolean isPlacement() {
+-				asked = true;
+-				return false;
+-			}
+ 		}
+ 	}
+ }

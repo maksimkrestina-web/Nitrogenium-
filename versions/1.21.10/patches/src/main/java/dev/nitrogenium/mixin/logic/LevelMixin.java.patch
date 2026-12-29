@@ -1,0 +1,39 @@
+@@ -8,7 +8,6 @@
+ import dev.nitrogenium.logic.Walls;
+ import net.minecraft.core.BlockPos;
+ import net.minecraft.world.entity.Entity;
+-import net.minecraft.world.level.ChunkPos;
+ import net.minecraft.world.level.Level;
+ import net.minecraft.world.level.LevelAccessor;
+ import net.minecraft.world.level.block.Blocks;
+@@ -113,7 +112,7 @@
+ 	@Overwrite
+ 	public BlockState getBlockState(BlockPos pos) {
+ 		int x = pos.getX(), z = pos.getZ();
+-		if (isOutsideBuildHeight(pos.getY()) || !ChunkPos.isValid(x >> 4, z >> 4)) return Blocks.VOID_AIR.defaultBlockState();
++		if (isOutsideBuildHeight(pos.getY())) return Blocks.VOID_AIR.defaultBlockState();
+ 		return getChunk(x >> 4, z >> 4).getBlockState(pos);
+ 	}
+ 
+@@ -124,7 +123,7 @@
+ 	@Overwrite
+ 	public FluidState getFluidState(BlockPos pos) {
+ 		int x = pos.getX(), z = pos.getZ();
+-		if (isOutsideBuildHeight(pos.getY()) || !ChunkPos.isValid(x >> 4, z >> 4)) return Fluids.EMPTY.defaultFluidState();
++		if (isOutsideBuildHeight(pos.getY())) return Fluids.EMPTY.defaultFluidState();
+ 		return getChunk(x >> 4, z >> 4).getFluidState(pos);
+ 	}
+ 
+@@ -135,9 +134,9 @@
+ 	}
+ 
+ 	@Override
+-	public boolean noBlockCollision(Entity e, AABB b, boolean liquids) {
+-		int r = liquids ? -1 : nitrogenium$walls().blocked(e, b);
+-		return r >= 0 ? r == 0 : LevelAccessor.super.noBlockCollision(e, b, liquids);
++	public boolean noBlockCollision(Entity e, AABB b) {
++		int r = nitrogenium$walls().blocked(e, b);
++		return r >= 0 ? r == 0 : LevelAccessor.super.noBlockCollision(e, b);
+ 	}
+ 
+ 	/** Boats and shulkers are rare; without one nearby there is nobody to run into. */

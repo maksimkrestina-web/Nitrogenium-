@@ -1,0 +1,9 @@
+@@ -70,7 +70,7 @@
+ 	@WrapOperation(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/levelgen/NoiseRouter;mapAll(Lnet/minecraft/world/level/levelgen/DensityFunction$Visitor;)Lnet/minecraft/world/level/levelgen/NoiseRouter;"))
+ 	private NoiseRouter nitrogenium$noCopy(NoiseRouter router, DensityFunction.Visitor visitor, Operation<NoiseRouter> original, @Local(argsOnly = true) RandomState random, @Local(argsOnly = true) NoiseGeneratorSettings settings,
+ 			@Local(argsOnly = true) NoiseSettings noise, @Local(argsOnly = true) Blender blender) {
+-		Engine e = blender.isEmpty() ? Engine.of(random, settings) : null;
++		Engine e = blender == Blender.empty() ? Engine.of(random, settings) : null;
+ 		if (e == null || !e.covers(noise)) return original.call(router, visitor);
+ 		nitrogenium$engine = e;
+ 		nitrogenium$bare = true;

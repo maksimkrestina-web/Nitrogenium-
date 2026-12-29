@@ -1,0 +1,121 @@
+@@ -56,8 +56,7 @@
+ 	}
+ 
+ 	/**
+-	 * The one liquid of a place whose twelve middles all hold the same; null if they do not. Then neither distances nor
+-	 * walls count, and nothing flows.
++	 * The one liquid of a place whose twelve middles all hold the same; null if they do not. Then walls do not count.
+ 	 */
+ 	private FluidStatus one(int gx, int gy, int gz) {
+ 		int i = (gy * (sizeZ - 1) + gz) * (sizeX - 1) + gx;
+@@ -67,7 +66,7 @@
+ 			k = 2;
+ 			search:
+ 			for (int a = 0; a <= 1; a++) for (int c = 0; c <= 1; c++) for (int b = -1; b <= 1; b++) {
+-				if (!s.equals(status(well(gx + a, gz + c), gy + b))) {
++				if (!same(s, status(well(gx + a, gz + c), gy + b))) {
+ 					k = 1;
+ 					break search;
+ 				}
+@@ -84,12 +83,37 @@
+ 			for (int gz = z0 - 5 >> 4; gz <= z1 - 5 >> 4; gz++) {
+ 				for (int gx = x0 - 5 >> 4; gx <= x1 - 5 >> 4; gx++) {
+ 					FluidStatus t = one(gx - gridX, gy - gridY, gz - gridZ);
+-					if (t == null || s != null && !s.equals(t)) return null;
++					if (t == null || s != null && !same(s, t)) return null;
+ 					s = t;
+ 				}
+ 			}
+ 		}
+ 		return s;
++	}
++
++	/** The game's liquids of that time cannot be compared by themselves. */
++	private static boolean same(FluidStatus a, FluidStatus b) {
++		return a == b || a.fluidLevel == b.fluidLevel && a.fluidType == b.fluidType;
++	}
++
++	/** This version of the game lets a liquid start to flow wherever two middles are about as far, even if both hold the same. */
++	boolean restless(int x, int y, int z) {
++		int gx = (x - 5 >> 4) - gridX, gy = Math.floorDiv(y + 1, 12) - gridY, gz = (z - 5 >> 4) - gridZ, d0 = Integer.MAX_VALUE, d1 = d0;
++		for (int a = 0; a <= 1; a++) {
++			for (int c = 0; c <= 1; c++) {
++				Wells.Column w = well(gx + a, gz + c);
++				for (int k = gy - 1; k <= gy + 1; k++) {
++					int dx = w.x[k] - x, dy = w.y[k] - y, dz = w.z[k] - z, d = dx * dx + dy * dy + dz * dz;
++					if (d0 >= d) {
++						d1 = d0;
++						d0 = d;
++					} else if (d1 >= d) {
++						d1 = d;
++					}
++				}
++			}
++		}
++		return likeness(d0, d1) >= FLOWS;
+ 	}
+ 
+ 	private static double likeness(int near, int far) {
+@@ -111,8 +135,12 @@
+ 		flows = false;
+ 		if (density > 0.0) return null;
+ 		FluidStatus sea = open.computeFluid(x, y, z);
+-		if (y > calm) return sea.at(y);
+ 		if (sea.at(y).is(Blocks.LAVA)) return Blocks.LAVA.defaultBlockState();
++		if (y > calm) {
++			BlockState r = sea.at(y);
++			flows = !r.getFluidState().isEmpty() && restless(x, y, z);
++			return r;
++		}
+ 		int gx = (x - 5 >> 4) - gridX, gy = Math.floorDiv(y + 1, 12) - gridY, gz = (z - 5 >> 4) - gridZ;
+ 		int d0 = Integer.MAX_VALUE, d1 = d0, d2 = d0, d3 = d0, i0 = 0, i1 = 0, i2 = 0, i3 = 0;
+ 		for (int a = 0; a <= 1; a++) {
+@@ -154,7 +182,7 @@
+ 		double like = likeness(d0, d1);
+ 		BlockState r = s0.at(y);
+ 		if (like <= 0.0) {
+-			flows = like >= FLOWS && !s0.equals(status(gx, gz, i1));
++			flows = like >= FLOWS;
+ 			return r;
+ 		}
+ 		if (r.is(Blocks.WATER) && open.computeFluid(x, y - 1, z).at(y - 1).is(Blocks.LAVA)) {
+@@ -171,8 +199,7 @@
+ 		if (far > 0.0 && density + like * far * pressure(at, s0, s2) > 0.0) return null;
+ 		double second = likeness(d1, d2);
+ 		if (second > 0.0 && density + like * second * pressure(at, s1, s2) > 0.0) return null;
+-		flows = !s0.equals(s1) || second >= FLOWS && !s1.equals(s2) || far >= FLOWS && !s0.equals(s2)
+-				|| far >= FLOWS && likeness(d0, d3) >= FLOWS && !s0.equals(status(gx, gz, i3));
++		flows = true;
+ 		return r;
+ 	}
+ 
+@@ -181,9 +208,9 @@
+ 		int y = at.y;
+ 		BlockState p = a.at(y), q = b.at(y);
+ 		if (p.is(Blocks.LAVA) && q.is(Blocks.WATER) || p.is(Blocks.WATER) && q.is(Blocks.LAVA)) return 2.0;
+-		int gap = Math.abs(a.fluidLevel() - b.fluidLevel());
++		int gap = Math.abs(a.fluidLevel - b.fluidLevel);
+ 		if (gap == 0) return 0.0;
+-		double middle = 0.5 * (a.fluidLevel() + b.fluidLevel()), up = y + 0.5 - middle, in = gap / 2.0 - Math.abs(up), w;
++		double middle = 0.5 * (a.fluidLevel + b.fluidLevel), up = y + 0.5 - middle, in = gap / 2.0 - Math.abs(up), w;
+ 		if (up > 0.0) {
+ 			double v = 0.0 + in;
+ 			w = v > 0.0 ? v / 1.5 : v / 2.5;
+@@ -245,7 +272,7 @@
+ 			full = v - Num.map(close, 1.0, 0.0, -0.3, 0.8);
+ 			some = v - Num.map(close, 1.0, 0.0, -0.8, 0.4);
+ 		}
+-		if (full > 0.0) return sea.fluidLevel();
++		if (full > 0.0) return sea.fluidLevel;
+ 		if (!(some > 0.0)) return DimensionType.WAY_BELOW_MIN_Y;
+ 		int floor = Math.floorDiv(y, 40);
+ 		double d = engine.spread.at(aside.to(Math.floorDiv(x, 16), floor, Math.floorDiv(z, 16))) * 10.0;
+@@ -253,7 +280,7 @@
+ 	}
+ 
+ 	private BlockState liquid(int x, int y, int z, FluidStatus sea, int level) {
+-		BlockState s = sea.fluidType();
++		BlockState s = sea.fluidType;
+ 		if (level <= -10 && level != DimensionType.WAY_BELOW_MIN_Y && s != Blocks.LAVA.defaultBlockState()) {
+ 			double d = engine.lava.at(aside.to(Math.floorDiv(x, 64), Math.floorDiv(y, 40), Math.floorDiv(z, 64)));
+ 			if (Math.abs(d) > 0.3) return Blocks.LAVA.defaultBlockState();

@@ -1,0 +1,18 @@
+@@ -124,7 +124,7 @@
+ 		learn(ore);
+ 		open(world, bx, bz);
+ 		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+-		int low = world.getMinY(), high = low + world.getHeight();
++		int low = world.getMinBuildHeight(), high = low + world.getHeight();
+ 		for (int i = 0; i < size; i++) {
+ 			double r = b[i * 4 + 3];
+ 			if (r < 0.0) continue;
+@@ -201,7 +201,7 @@
+ 		this.world = world;
+ 		cx = (bx >> 4) - 1;
+ 		cz = (bz >> 4) - 1;
+-		bottom = world.getMinY() >> 4;
++		bottom = world.getMinBuildHeight() >> 4;
+ 		floors = world.getHeight() >> 4;
+ 	}
+ 

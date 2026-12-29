@@ -1,0 +1,9 @@
+@@ -192,7 +192,7 @@
+ 
+ 	private boolean open(ChunkAccess c) {
+ 		if (c.getHeightAccessorForGeneration() != c || c.getHeight() > 1024) return false;
+-		minY = c.getMinY();
++		minY = c.getMinBuildHeight();
+ 		if (height != c.getHeight()) {
+ 			height = c.getHeight();
+ 			kinds = new byte[height << 8];

@@ -1,0 +1,30 @@
+@@ -1,8 +1,9 @@
+ package dev.nitrogenium.logic;
+ 
++import net.minecraft.tags.BlockTags;
++import net.minecraft.world.level.block.Blocks;
+ import net.minecraft.world.level.block.LiquidBlock;
+ import net.minecraft.world.level.block.state.BlockState;
+-import net.minecraft.world.level.material.Fluids;
+ 
+ /**
+  * What a block state can mean to a moving body, as bits. A chunk section keeps the union of its blocks, so most
+@@ -20,7 +21,7 @@
+ 	public static final int LARGE = 16;
+ 	/** A liquid; only striders and the like can stand on it. */
+ 	public static final int LIQUID = 32;
+-	/** A liquid that does more to a body than putting out a fire: anything but water. */
++	/** Fire or lava. */
+ 	public static final int BURNS = 64;
+ 	/** Mobs keep away from it when they walk. */
+ 	public static final int HAZARD = 128;
+@@ -58,8 +59,8 @@
+ 		int m = KNOWN;
+ 		if (!state.getFluidState().isEmpty()) {
+ 			m |= FLUID;
+-			if (!state.getFluidState().getType().isSame(Fluids.WATER) || !state.getFluidState().getType().getClass().getName().startsWith("net.minecraft.")) m |= BURNS;
+ 		}
++		if (state.is(BlockTags.FIRE) || state.is(Blocks.LAVA)) m |= BURNS;
+ 		if (Samples.TOUCH.in(state.getBlock().getClass())) m |= TOUCH;
+ 		if (Road.harmful(((Road.Holder) (Object) state).nitrogenium$road())) m |= HAZARD;
+ 		if (form == Form.LIQUID) m |= LIQUID;

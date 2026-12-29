@@ -1,0 +1,9 @@
+@@ -52,7 +52,7 @@
+ 	@Inject(method = "doFill", at = @At("HEAD"), cancellable = true)
+ 	private void nitrogenium$fill(Blender blender, StructureManager structures, RandomState random, ChunkAccess chunk, int minCell, int cells, CallbackInfoReturnable<ChunkAccess> cir) {
+ 		Aquifer.FluidPicker open = globalFluidPicker.get();
+-		if (!blender.isEmpty() || !nitrogenium$plain(open) || SharedConstants.debugVoidTerrain(chunk.getPos())) return;
++		if (blender != Blender.empty() || !nitrogenium$plain(open) || SharedConstants.debugVoidTerrain(chunk.getPos())) return;
+ 		NoiseChunk made = chunk.getOrCreateNoiseChunk(c -> createNoiseChunk(c, structures, blender, random));
+ 		Engine e = ((Made) made).nitrogenium$engine();
+ 		if (e == null || !e.fits(chunk, cells)) return;

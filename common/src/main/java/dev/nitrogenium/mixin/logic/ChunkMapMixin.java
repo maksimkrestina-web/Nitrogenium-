@@ -37,20 +37,23 @@ public abstract class ChunkMapMixin implements Roll {
 	private int nitrogenium$steps;
 	@Unique
 	private int nitrogenium$changes;
+	/** {@link #nitrogenium$changes()} when the lists were made. */
+	@Unique
+	private int nitrogenium$tickingThen;
+	@Unique
+	private int nitrogenium$spawningThen;
 
 	@Shadow
 	protected abstract boolean anyPlayerCloseEnoughForSpawningInternal(ChunkPos pos);
 
 	@Override
 	public void nitrogenium$stale() {
-		nitrogenium$ticking = null;
-		nitrogenium$spawning = null;
 		nitrogenium$changes++;
 	}
 
 	@Override
 	public int nitrogenium$changes() {
-		return nitrogenium$changes;
+		return nitrogenium$changes + ((Players) distanceManager).nitrogenium$moves();
 	}
 
 	/** Adds a ticking chunk to a list; false when it is still being made ready and will tick without further notice. */
@@ -68,7 +71,10 @@ public abstract class ChunkMapMixin implements Roll {
 	private void nitrogenium$listed(Consumer<LevelChunk> to, CallbackInfo ci) {
 		ci.cancel();
 		LevelChunk[] all = nitrogenium$ticking;
-		if (all == null) {
+		int now = nitrogenium$changes();
+		if (all == null || nitrogenium$tickingThen != now) {
+			nitrogenium$tickingThen = now;
+			nitrogenium$ticking = null;
 			List<LevelChunk> list = new ArrayList<>();
 			boolean[] whole = {true};
 			distanceManager.forEachEntityTickingChunk(l -> whole[0] &= nitrogenium$add(l, list));
@@ -82,9 +88,10 @@ public abstract class ChunkMapMixin implements Roll {
 	private void nitrogenium$near(List<LevelChunk> to, CallbackInfo ci) {
 		ci.cancel();
 		LevelChunk[] all = nitrogenium$spawning;
-		int steps = ((Players) distanceManager).nitrogenium$steps();
-		if (all == null || nitrogenium$steps != steps) {
+		int steps = ((Players) distanceManager).nitrogenium$steps(), now = nitrogenium$changes();
+		if (all == null || nitrogenium$steps != steps || nitrogenium$spawningThen != now) {
 			nitrogenium$steps = steps;
+			nitrogenium$spawningThen = now;
 			nitrogenium$spawning = null;
 			List<LevelChunk> list = new ArrayList<>();
 			boolean whole = true;

@@ -1,0 +1,111 @@
+@@ -9,6 +9,8 @@
+ import net.minecraft.core.Direction;
+ import net.minecraft.server.level.ServerLevel;
+ import net.minecraft.world.level.BlockGetter;
++import net.minecraft.world.level.EmptyBlockGetter;
++import net.minecraft.world.level.Level;
+ import net.minecraft.world.level.LevelReader;
+ import net.minecraft.world.level.block.LiquidBlockContainer;
+ import net.minecraft.world.level.block.state.BlockState;
+@@ -54,7 +56,7 @@
+ 	public abstract FluidState getSource(boolean falling);
+ 
+ 	@Shadow
+-	protected abstract boolean canConvertToSource(ServerLevel level);
++	protected abstract boolean canConvertToSource(Level level);
+ 
+ 	@Shadow
+ 	protected abstract int getDropOff(LevelReader level);
+@@ -63,37 +65,29 @@
+ 	protected abstract int getSlopeFindDistance(LevelReader level);
+ 
+ 	@Shadow
+-	private static boolean canPassThroughWall(Direction side, BlockGetter level, BlockPos from, BlockState a, BlockPos to, BlockState b) {
+-		throw new AssertionError();
+-	}
+-
+-	@Shadow
+-	private static boolean canHoldAnyFluid(BlockState state) {
+-		throw new AssertionError();
+-	}
+-
+-	@Shadow
+-	private static boolean canHoldSpecificFluid(BlockGetter level, BlockPos pos, BlockState state, Fluid fluid) {
+-		throw new AssertionError();
+-	}
+-
+-	@Unique
+-	private boolean nitrogenium$own(ServerLevel level) {
++	protected abstract boolean canPassThroughWall(Direction side, BlockGetter level, BlockPos from, BlockState a, BlockPos to, BlockState b);
++
++	@Shadow
++	protected abstract boolean canHoldFluid(BlockGetter level, BlockPos pos, BlockState state, Fluid fluid);
++
++	@Unique
++	private boolean nitrogenium$own(Level any) {
++		if (!(any instanceof ServerLevel level)) return false;
+ 		if (nitrogenium$own == 0) nitrogenium$own = (byte) (getClass().getName().startsWith("net.minecraft.") ? 1 : 2);
+ 		return nitrogenium$own == 1 && level.getServer().isSameThread();
+ 	}
+ 
+ 	@Unique
+-	private static boolean nitrogenium$holds(BlockState s) {
++	private boolean nitrogenium$holds(BlockState s) {
+ 		Runnel.Holder h = (Runnel.Holder) (Object) s;
+ 		byte b = h.nitrogenium$holds();
+-		if (b == 0) h.nitrogenium$holds(b = (byte) (canHoldAnyFluid(s) ? 1 : 2));
++		if (b == 0) h.nitrogenium$holds(b = (byte) (s.getBlock() instanceof LiquidBlockContainer || canHoldFluid(EmptyBlockGetter.INSTANCE, BlockPos.ZERO, s, Fluids.EMPTY) ? 1 : 2));
+ 		return b == 1;
+ 	}
+ 
+ 	/** {@code canPassThroughWall} from one block to the one beside it. */
+ 	@Unique
+-	private static boolean nitrogenium$pass(Direction side, ServerLevel level, int x, int y, int z, BlockState a, BlockState b) {
++	private boolean nitrogenium$pass(Direction side, ServerLevel level, int x, int y, int z, BlockState a, BlockState b) {
+ 		Form f = ((Marks.Holder) (Object) b).nitrogenium$form();
+ 		if (f == Form.FULL) return false;
+ 		Form g = ((Marks.Holder) (Object) a).nitrogenium$form();
+@@ -139,8 +133,8 @@
+ 	}
+ 
+ 	@Inject(method = "getNewLiquid", at = @At("HEAD"), cancellable = true)
+-	private void nitrogenium$new(ServerLevel level, BlockPos pos, BlockState state, CallbackInfoReturnable<FluidState> cir) {
+-		if (nitrogenium$own(level)) cir.setReturnValue(nitrogenium$fresh(level, ((Near) level).nitrogenium$current(), pos.getX(), pos.getY(), pos.getZ(), state));
++	private void nitrogenium$new(Level any, BlockPos pos, BlockState state, CallbackInfoReturnable<FluidState> cir) {
++		if (nitrogenium$own(any) && any instanceof ServerLevel level) cir.setReturnValue(nitrogenium$fresh(level, ((Near) level).nitrogenium$current(), pos.getX(), pos.getY(), pos.getZ(), state));
+ 	}
+ 
+ 	@Unique
+@@ -164,8 +158,8 @@
+ 	}
+ 
+ 	@Unique
+-	private static boolean nitrogenium$takes(ServerLevel level, int x, int y, int z, BlockState s, Fluid fluid) {
+-		return !(s.getBlock() instanceof LiquidBlockContainer) || canHoldSpecificFluid(level, new BlockPos(x, y, z), s, fluid);
++	private boolean nitrogenium$takes(ServerLevel level, int x, int y, int z, BlockState s, Fluid fluid) {
++		return !(s.getBlock() instanceof LiquidBlockContainer) || canHoldFluid(level, new BlockPos(x, y, z), s, fluid);
+ 	}
+ 
+ 	/** {@code getSlopeDistance}: steps from a neighbour of the middle to the nearest hole, 1000 when there is none close by. */
+@@ -199,9 +193,9 @@
+ 	}
+ 
+ 	@Inject(method = "getSpread", at = @At("HEAD"), cancellable = true)
+-	private void nitrogenium$spread(ServerLevel level, BlockPos pos, BlockState state, CallbackInfoReturnable<Map<Direction, FluidState>> cir) {
+-		int limit = getSlopeFindDistance(level);
+-		if (!nitrogenium$own(level) || limit > 7) return;
++	private void nitrogenium$spread(Level any, BlockPos pos, BlockState state, CallbackInfoReturnable<Map<Direction, FluidState>> cir) {
++		int limit = getSlopeFindDistance(any);
++		if (!nitrogenium$own(any) || !(any instanceof ServerLevel level) || limit > 7) return;
+ 		Current near = ((Near) level).nitrogenium$current();
+ 		int x = pos.getX(), y = pos.getY(), z = pos.getZ(), best = 1000;
+ 		Map<Direction, FluidState> out = new EnumMap<>(Direction.class);
+@@ -222,7 +216,7 @@
+ 			int steps = nitrogenium$hole(level, near, x, y, z, start) ? 0 : nitrogenium$slope(level, near, x, y, z, start, limit);
+ 			if (steps < best) out.clear();
+ 			if (steps <= best) {
+-				if (f.canBeReplacedWith(level, new BlockPos(nx, y, nz), fresh.getType(), side)) out.put(side, fresh);
++				out.put(side, fresh);
+ 				best = steps;
+ 			}
+ 		}

@@ -1,0 +1,37 @@
+@@ -5,6 +5,8 @@
+ import net.minecraft.world.level.levelgen.DensityFunctions;
+ import net.minecraft.world.level.levelgen.structure.BoundingBox;
+ import net.minecraft.world.level.levelgen.structure.pools.JigsawJunction;
++import it.unimi.dsi.fastutil.objects.ObjectArrayList;
++import it.unimi.dsi.fastutil.objects.ObjectListIterator;
+ 
+ import java.util.ArrayList;
+ import java.util.List;
+@@ -30,7 +32,17 @@
+ 		if (b == DensityFunctions.BeardifierMarker.INSTANCE) return null;
+ 		if (b.getClass() != Beardifier.class) return new Beard(b, null, null);
+ 		Beardifier k = (Beardifier) b;
+-		return k.affectedBox == null || k.pieces.isEmpty() && k.junctions.isEmpty() ? null : new Beard(b, k.pieces, k.junctions);
++		List<Beardifier.Rigid> pieces = all(k.pieceIterator);
++		List<JigsawJunction> junctions = all(k.junctionIterator);
++		return pieces.isEmpty() && junctions.isEmpty() ? null : new Beard(b, pieces, junctions);
++	}
++
++	/** What is left of the walk, which is all of it between two questions. */
++	private static <T> List<T> all(ObjectListIterator<T> i) {
++		List<T> l = new ArrayList<>();
++		while (i.hasNext()) l.add(i.next());
++		i.back(Integer.MAX_VALUE);
++		return l;
+ 	}
+ 
+ 	/** What reaches a cell; null if nothing does. */
+@@ -52,7 +64,7 @@
+ 			if (j == null) j = new ArrayList<>(4);
+ 			j.add(q);
+ 		}
+-		return p == null && j == null ? null : new Beardifier(p == null ? List.of() : p, j == null ? List.of() : j, ((Beardifier) source).affectedBox);
++		return p == null && j == null ? null : new Beardifier(new ObjectArrayList<>(p == null ? List.<Beardifier.Rigid>of() : p).iterator(), new ObjectArrayList<>(j == null ? List.<JigsawJunction>of() : j).iterator());
+ 	}
+ 
+ 	private static boolean near(int from, int to, int at, int size) {

@@ -1,0 +1,9 @@
+@@ -99,7 +99,7 @@
+ 		List<NoiseChunk.BlockStateFiller> l = new ArrayList<>();
+ 		l.add(c -> water.computeSubstance(c, all.compute(c)));
+ 		if (nitrogenium$engine.hasVeins()) l.add(OreVeinifier.create(r.veinToggle(), r.veinRidged(), r.veinGap(), random.oreRandom()));
+-		blockStateRule = new MaterialRuleList(l.toArray(new NoiseChunk.BlockStateFiller[0]));
++		blockStateRule = new MaterialRuleList(l);
+ 	}
+ 
+ 	@Inject(method = "preliminarySurfaceLevel", at = @At("HEAD"), cancellable = true)

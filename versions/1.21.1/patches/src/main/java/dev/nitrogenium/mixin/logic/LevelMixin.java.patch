@@ -1,0 +1,27 @@
+@@ -62,14 +62,14 @@
+ 	}
+ 
+ 	@Override
+-	public int getMinY() {
++	public int getMinBuildHeight() {
+ 		if (nitrogenium$height == 0) nitrogenium$learn();
+ 		return nitrogenium$bottom;
+ 	}
+ 
+ 	@Override
+-	public int getMaxY() {
+-		return getMinY() + getHeight() - 1;
++	public int getMaxBuildHeight() {
++		return getMinBuildHeight() + getHeight();
+ 	}
+ 
+ 	@Override
+@@ -85,7 +85,7 @@
+ 
+ 	@Override
+ 	public int getSectionIndex(int y) {
+-		return (y >> 4) - (getMinY() >> 4);
++		return (y >> 4) - (getMinBuildHeight() >> 4);
+ 	}
+ 
+ 	@Override

@@ -1,0 +1,9 @@
+@@ -39,7 +39,7 @@
+ 		Object[] c = nitrogenium$columns.get(key);
+ 		if (c != null) return c;
+ 		List<Object> all = null;
+-		for (int y = levelHeightAccessor.getMinSectionY(); y <= levelHeightAccessor.getMaxSectionY(); y++) {
++		for (int y = levelHeightAccessor.getMinSection(); y < levelHeightAccessor.getMaxSection(); y++) {
+ 			Optional<?> o = getOrLoad(SectionPos.asLong(x, y, z));
+ 			if (o.isEmpty()) continue;
+ 			if (all == null) all = new ArrayList<>(4);

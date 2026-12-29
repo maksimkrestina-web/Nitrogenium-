@@ -1,0 +1,37 @@
+@@ -58,7 +58,6 @@
+ accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$Clamp
+ accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$Constant
+ accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$EndIslandDensityFunction
+-accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$FindTopSurface
+ accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$Mapped
+ accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$Mapped$Type
+ accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$Marker
+@@ -94,7 +93,6 @@
+ accessible	field	net/minecraft/world/level/chunk/LevelChunkSection	nonEmptyBlockCount	S
+ accessible	field	net/minecraft/world/level/chunk/LevelChunkSection	tickingBlockCount	S
+ accessible	field	net/minecraft/world/level/chunk/LevelChunkSection	tickingFluidCount	S
+-accessible	field	net/minecraft/world/level/levelgen/Beardifier	affectedBox	Lnet/minecraft/world/level/levelgen/structure/BoundingBox;
+ accessible	method	net/minecraft/world/level/levelgen/OreVeinifier	create	(Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/DensityFunction;Lnet/minecraft/world/level/levelgen/PositionalRandomFactory;)Lnet/minecraft/world/level/levelgen/NoiseChunk$BlockStateFiller;
+ accessible	class	net/minecraft/world/level/levelgen/SurfaceRules$Context
+ accessible	class	net/minecraft/world/level/levelgen/SurfaceRules$SurfaceRule
+@@ -132,10 +130,6 @@
+ accessible	class	net/minecraft/world/level/levelgen/SurfaceRules$WaterConditionSource
+ accessible	class	net/minecraft/world/level/levelgen/SurfaceRules$StoneDepthCheck
+ accessible	field	net/minecraft/world/level/levelgen/SurfaceRules$Context	surfaceDepth	I
+-accessible	field	net/minecraft/world/level/levelgen/Beardifier	pieces	Ljava/util/List;
+-accessible	field	net/minecraft/world/level/levelgen/Beardifier	junctions	Ljava/util/List;
+-accessible	field	net/minecraft/world/level/chunk/PalettedContainer	strategy	Lnet/minecraft/world/level/chunk/Strategy;
+-accessible	method	net/minecraft/world/level/chunk/Strategy	getConfigurationForPaletteSize	(I)Lnet/minecraft/world/level/chunk/Configuration;
+ # logic: collisions and lookups of bodies
+ accessible	field	net/minecraft/world/phys/shapes/VoxelShape	shape	Lnet/minecraft/world/phys/shapes/DiscreteVoxelShape;
+ accessible	class	net/minecraft/world/entity/Entity$Movement
+@@ -154,4 +148,9 @@
+ accessible	method	net/minecraft/world/level/pathfinder/WalkNodeEvaluator	getPathTypeFromState	(Lnet/minecraft/world/level/BlockGetter;Lnet/minecraft/core/BlockPos;)Lnet/minecraft/world/level/pathfinder/PathType;
+ accessible	method	net/minecraft/world/entity/ai/attributes/AttributeSupplier	getAttributeInstance	(Lnet/minecraft/core/Holder;)Lnet/minecraft/world/entity/ai/attributes/AttributeInstance;
+ accessible	class	net/minecraft/server/level/ChunkMap$DistanceManager
++accessible	class	net/minecraft/world/level/chunk/PalettedContainer$Configuration
++accessible	field	net/minecraft/world/level/chunk/PalettedContainer	strategy	Lnet/minecraft/world/level/chunk/PalettedContainer$Strategy;
++accessible	field	net/minecraft/world/level/chunk/PalettedContainer	registry	Lnet/minecraft/core/IdMap;
++accessible	field	net/minecraft/world/level/levelgen/Beardifier	pieceIterator	Lit/unimi/dsi/fastutil/objects/ObjectListIterator;
++accessible	field	net/minecraft/world/level/levelgen/Beardifier	junctionIterator	Lit/unimi/dsi/fastutil/objects/ObjectListIterator;
+ 

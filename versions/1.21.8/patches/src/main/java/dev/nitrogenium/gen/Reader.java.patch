@@ -1,0 +1,8 @@
+@@ -139,7 +139,6 @@
+ 		if (f instanceof DensityFunctions.Spline s) return curve(s.spline(), s.minValue(), s.maxValue());
+ 		if (f instanceof BlendedNoise b) return add(new Fn.Terrain(b, new Smeared(b)));
+ 		if (f instanceof DensityFunctions.EndIslandDensityFunction) return add(new Fn.Foreign(f, true));
+-		if (f instanceof DensityFunctions.FindTopSurface t) return add(new Fn.Top(part(t.density()), part(t.upperBound()), t.lowerBound(), t.cellHeight()));
+ 		return add(new Fn.Foreign(f, false));
+ 	}
+ 

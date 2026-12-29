@@ -1,0 +1,27 @@
+@@ -235,7 +235,7 @@
+ 			if (ox >= DOUBT && oy >= DOUBT && oz >= DOUBT) return true;
+ 			doubt = true;
+ 		}
+-		return doubt && Shapes.joinIsNotEmpty(f.shape.move(new BlockPos(x, y, z)), Shapes.create(new AABB(ax, ay, az, bx, by, bz)), BooleanOp.AND);
++		return doubt && Shapes.joinIsNotEmpty(f.shape.move(x, y, z), Shapes.create(new AABB(ax, ay, az, bx, by, bz)), BooleanOp.AND);
+ 	}
+ 
+ 	/** {@code Shapes.collide} over the list for the current box. */
+@@ -282,7 +282,7 @@
+ 	/** {@code Entity.collideWithShapes} for the listed blocks. */
+ 	private Vec3 slide(Vec3 v, double ax, double ay, double az, double bx, double by, double bz) {
+ 		if (count == 0) return v;
+-		double rx = 0.0, ry = 0.0, rz = 0.0;
++		double rx = v.x, ry = v.y, rz = v.z;
+ 		if (v.y != 0.0) {
+ 			box(ax, ay, az, bx, by, bz);
+ 			ry = stop(1, v.y);
+@@ -374,7 +374,7 @@
+ 		heights(cy, up, (float) r.y);
+ 		for (int i = 0; i < stepCount; i++) {
+ 			Vec3 t = slide(new Vec3(v.x, steps[i], v.z), ax, cy, az, bx, cY, bz);
+-			if (t.horizontalDistanceSqr() > r.horizontalDistanceSqr()) return t.subtract(0.0, ay - cy, 0.0);
++			if (t.horizontalDistanceSqr() > r.horizontalDistanceSqr()) return t.add(0.0, -(ay - cy), 0.0);
+ 		}
+ 		return r;
+ 	}

@@ -1,0 +1,29 @@
+@@ -2,15 +2,16 @@
+ 
+ import dev.nitrogenium.logic.Soil;
+ import net.minecraft.core.BlockPos;
++import net.minecraft.core.Registry;
+ import net.minecraft.world.level.ChunkPos;
+ import net.minecraft.world.level.Level;
+ import net.minecraft.world.level.LevelHeightAccessor;
++import net.minecraft.world.level.biome.Biome;
+ import net.minecraft.world.level.block.Blocks;
+ import net.minecraft.world.level.block.state.BlockState;
+ import net.minecraft.world.level.chunk.ChunkAccess;
+ import net.minecraft.world.level.chunk.LevelChunk;
+ import net.minecraft.world.level.chunk.LevelChunkSection;
+-import net.minecraft.world.level.chunk.PalettedContainerFactory;
+ import net.minecraft.world.level.chunk.UpgradeData;
+ import net.minecraft.world.level.levelgen.blending.BlendingData;
+ import net.minecraft.world.level.levelgen.DebugLevelSource;
+@@ -31,8 +32,8 @@
+ 	@Final
+ 	Level level;
+ 
+-	private LevelChunkMixin(ChunkPos pos, UpgradeData upgrade, LevelHeightAccessor height, PalettedContainerFactory factory, long time, LevelChunkSection[] sections, BlendingData blending) {
+-		super(pos, upgrade, height, factory, time, sections, blending);
++	private LevelChunkMixin(ChunkPos pos, UpgradeData upgrade, LevelHeightAccessor height, Registry<Biome> biomes, long time, LevelChunkSection[] sections, BlendingData blending) {
++		super(pos, upgrade, height, biomes, time, sections, blending);
+ 	}
+ 
+ 	@Override

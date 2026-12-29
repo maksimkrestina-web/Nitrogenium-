@@ -1,0 +1,32 @@
+@@ -112,7 +112,7 @@
+ 			lava = read.read(r.lavaNoise());
+ 			wells = new Wells(random.aquiferRandom(), minY, height);
+ 		}
+-		ground = read.read(r.preliminarySurfaceLevel());
++		ground = read.read(r.initialDensityWithoutJaggedness());
+ 		corners = read.corners.toArray(new Fn[0]);
+ 		kept = read.kept.toArray(new Fn[0]);
+ 		lazy = read.lazy;
+@@ -228,12 +228,21 @@
+ 		return v;
+ 	}
+ 
++	/** From above to the first cell that is mostly rock; none at all is a height of its own for the game. */
++	private int search(Spot s) {
++		for (int y = minY + height; y >= minY; y -= cellH) {
++			s.y = y;
++			if (ground.at(s) > 0.390625) return y;
++		}
++		return Integer.MAX_VALUE;
++	}
++
+ 	/** The rough height of the ground; quarter coordinates. */
+ 	public int ground(int x, int z) {
+ 		Atlas.Place p = atlas.at(x, z);
+ 		int g = p.ground;
+ 		if (g == Integer.MIN_VALUE) {
+-			p.ground = g = Num.floor(ground.at(spot(x, z)));
++			p.ground = g = search(spot(x, z));
+ 		}
+ 		return g;
+ 	}

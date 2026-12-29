@@ -1,0 +1,9 @@
+@@ -61,7 +61,7 @@
+ 			} else if (m instanceof HeightmapPlacement h) {
+ 				int x = at.getX(), z = at.getZ();
+ 				int y = world.getHeight(h.heightmap, x, z);
+-				if (y <= world.getMinY()) return;
++				if (y <= world.getMinBuildHeight()) return;
+ 				at = new BlockPos(x, y, z);
+ 			} else if (m instanceof RandomOffsetPlacement o) {
+ 				int x = at.getX() + o.xzSpread.sample(random);

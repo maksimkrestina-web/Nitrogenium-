@@ -1,0 +1,49 @@
+@@ -117,6 +117,12 @@
+ 		}
+ 	}
+ 
++	/** Where in a layer of the cell a liquid may start to flow. */
++	private void restless(ChunkAccess chunk, int y) {
++		Cell c = cell;
++		for (int x = c.x; x < c.x + c.w; x++) for (int z = c.z; z < c.z + c.w; z++) if (water.restless(x, y, z)) chunk.markPosForPostprocessing(pos.set(x, y, z));
++	}
++
+ 	/** No rock in the whole cell. */
+ 	private void hollow(ChunkAccess chunk) {
+ 		Cell c = cell;
+@@ -126,13 +132,19 @@
+ 		for (int y = c.y + c.h - 1; y >= c.y; y--) {
+ 			BlockState s = sea[y - engine.minY];
+ 			if (water == null || y > water.calm || s.is(Blocks.LAVA)) {
+-				if (s != AIR) layer(y, kind(s));
++				if (s != AIR) {
++					layer(y, kind(s));
++					if (water != null && !s.is(Blocks.LAVA) && !s.getFluidState().isEmpty()) restless(chunk, y);
++				}
+ 				continue;
+ 			}
+ 			if (one != null) {
+ 				s = one.at(y);
+ 				if (!s.is(Blocks.WATER) || y > engine.minY && !sea[y - 1 - engine.minY].is(Blocks.LAVA)) {
+-					if (s != AIR) layer(y, kind(s));
++					if (s != AIR) {
++						layer(y, kind(s));
++						if (!s.getFluidState().isEmpty()) restless(chunk, y);
++					}
+ 					continue;
+ 				}
+ 			}
+@@ -173,11 +185,13 @@
+ 				plain = one.at(y);
+ 				if (plain.is(Blocks.WATER) && (y == engine.minY || sea[y - 1 - engine.minY].is(Blocks.LAVA))) plain = null;
+ 			}
++			boolean wet = water != null && !open.is(Blocks.LAVA) && plain != null && !plain.getFluidState().isEmpty();
+ 			for (int x = c.x; x < c.x + w; x++) {
+ 				for (int z = c.z; z < c.z + w; z++, i++) {
+ 					double d = values[i];
+ 					if (!(d > 0.0) && plain != null) {
+ 						if (plain != AIR) kinds[place(x, y, z)] = (byte) kind(plain);
++						if (wet && water.restless(x, y, z)) chunk.markPosForPostprocessing(pos.set(x, y, z));
+ 					} else {
+ 						put(chunk, x, y, z, d > 0.0 ? null : water.at(x, y, z, d, null, 0), i);
+ 					}

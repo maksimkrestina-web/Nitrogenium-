@@ -1,0 +1,22 @@
+@@ -235,7 +235,7 @@
+ 
+ 		private final class Body extends EntityCollisionContext {
+ 			Body() {
+-				super(false, false, -Double.MAX_VALUE, ItemStack.EMPTY, false, null);
++				super(false, false, -Double.MAX_VALUE, ItemStack.EMPTY, fluid -> false, null);
+ 			}
+ 
+ 			@Override
+@@ -245,12 +245,6 @@
+ 			}
+ 
+ 			@Override
+-			public boolean alwaysCollideWithFluid() {
+-				asked = true;
+-				return false;
+-			}
+-
+-			@Override
+ 			public boolean canStandOnFluid(FluidState above, FluidState fluid) {
+ 				asked = true;
+ 				return false;

@@ -1,0 +1,27 @@
+@@ -22,7 +22,7 @@
+ 
+ 	@Unique
+ 	private int nitrogenium$learn() {
+-		nitrogenium$bottom = levelHeightAccessor.getMinY();
++		nitrogenium$bottom = levelHeightAccessor.getMinBuildHeight();
+ 		return nitrogenium$height = levelHeightAccessor.getHeight();
+ 	}
+ 
+@@ -31,7 +31,7 @@
+ 	 * @reason asked for every block
+ 	 */
+ 	@Overwrite
+-	public int getMinY() {
++	public int getMinBuildHeight() {
+ 		if (nitrogenium$height == 0) nitrogenium$learn();
+ 		return nitrogenium$bottom;
+ 	}
+@@ -54,7 +54,7 @@
+ 
+ 	@Override
+ 	public int getSectionIndex(int y) {
+-		return (y >> 4) - (getMinY() >> 4);
++		return (y >> 4) - (getMinBuildHeight() >> 4);
+ 	}
+ }
+ 

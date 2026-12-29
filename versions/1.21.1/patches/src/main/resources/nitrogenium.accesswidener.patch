@@ -1,0 +1,116 @@
+@@ -2,35 +2,48 @@
+ accessible	class	net/minecraft/client/OptionInstance$ValueSet
+ accessible	class	net/minecraft/client/OptionInstance$SliderableValueSet
+ accessible	class	net/minecraft/client/OptionInstance$CycleableValueSet
+-accessible	class	net/minecraft/client/OptionInstance$SliderableOrCyclableValueSet
+ accessible	class	net/minecraft/client/gui/components/CycleButton$ValueListSupplier
+ accessible	method	net/minecraft/client/OptionInstance	values	()Lnet/minecraft/client/OptionInstance$ValueSet;
+ accessible	field	net/minecraft/client/OptionInstance	caption	Lnet/minecraft/network/chat/Component;
+ accessible	field	net/minecraft/client/OptionInstance	toString	Ljava/util/function/Function;
+-accessible	field	com/mojang/blaze3d/opengl/GlBuffer	handle	I
+-accessible	class	com/mojang/blaze3d/opengl/GlStateManager$BooleanState
+-accessible	field	com/mojang/blaze3d/opengl/GlStateManager$BooleanState	enabled	Z
+-accessible	class	com/mojang/blaze3d/opengl/GlStateManager$BlendState
+-accessible	field	com/mojang/blaze3d/opengl/GlStateManager	BLEND	Lcom/mojang/blaze3d/opengl/GlStateManager$BlendState;
+-accessible	class	com/mojang/blaze3d/opengl/GlStateManager$DepthState
+-accessible	field	com/mojang/blaze3d/opengl/GlStateManager	DEPTH	Lcom/mojang/blaze3d/opengl/GlStateManager$DepthState;
+-accessible	class	com/mojang/blaze3d/opengl/GlStateManager$CullState
+-accessible	field	com/mojang/blaze3d/opengl/GlStateManager	CULL	Lcom/mojang/blaze3d/opengl/GlStateManager$CullState;
+-accessible	class	com/mojang/blaze3d/opengl/GlStateManager$PolygonOffsetState
+-accessible	field	com/mojang/blaze3d/opengl/GlStateManager	POLY_OFFSET	Lcom/mojang/blaze3d/opengl/GlStateManager$PolygonOffsetState;
+-accessible	class	com/mojang/blaze3d/opengl/GlStateManager$ScissorState
+-accessible	field	com/mojang/blaze3d/opengl/GlStateManager	SCISSOR	Lcom/mojang/blaze3d/opengl/GlStateManager$ScissorState;
+-accessible	class	com/mojang/blaze3d/opengl/GlStateManager$ColorMask
+-accessible	field	com/mojang/blaze3d/opengl/GlStateManager	COLOR_MASK	Lcom/mojang/blaze3d/opengl/GlStateManager$ColorMask;
+-accessible	class	com/mojang/blaze3d/opengl/GlStateManager$TextureState
+-accessible	field	com/mojang/blaze3d/opengl/GlStateManager	TEXTURES	[Lcom/mojang/blaze3d/opengl/GlStateManager$TextureState;
+-accessible	field	com/mojang/blaze3d/opengl/GlStateManager	activeTexture	I
+-accessible	field	com/mojang/blaze3d/opengl/GlStateManager	readFbo	I
+-accessible	field	com/mojang/blaze3d/opengl/GlStateManager	writeFbo	I
+-accessible	class	net/minecraft/client/renderer/chunk/SectionCopy
++accessible	class	com/mojang/blaze3d/platform/GlStateManager$BooleanState
++accessible	field	com/mojang/blaze3d/platform/GlStateManager$BooleanState	enabled	Z
++accessible	class	com/mojang/blaze3d/platform/GlStateManager$BlendState
++accessible	field	com/mojang/blaze3d/platform/GlStateManager	BLEND	Lcom/mojang/blaze3d/platform/GlStateManager$BlendState;
++accessible	class	com/mojang/blaze3d/platform/GlStateManager$DepthState
++accessible	field	com/mojang/blaze3d/platform/GlStateManager	DEPTH	Lcom/mojang/blaze3d/platform/GlStateManager$DepthState;
++accessible	class	com/mojang/blaze3d/platform/GlStateManager$CullState
++accessible	field	com/mojang/blaze3d/platform/GlStateManager	CULL	Lcom/mojang/blaze3d/platform/GlStateManager$CullState;
++accessible	class	com/mojang/blaze3d/platform/GlStateManager$PolygonOffsetState
++accessible	field	com/mojang/blaze3d/platform/GlStateManager	POLY_OFFSET	Lcom/mojang/blaze3d/platform/GlStateManager$PolygonOffsetState;
++accessible	class	com/mojang/blaze3d/platform/GlStateManager$ScissorState
++accessible	field	com/mojang/blaze3d/platform/GlStateManager	SCISSOR	Lcom/mojang/blaze3d/platform/GlStateManager$ScissorState;
++accessible	class	com/mojang/blaze3d/platform/GlStateManager$ColorMask
++accessible	field	com/mojang/blaze3d/platform/GlStateManager	COLOR_MASK	Lcom/mojang/blaze3d/platform/GlStateManager$ColorMask;
++accessible	class	com/mojang/blaze3d/platform/GlStateManager$TextureState
++accessible	field	com/mojang/blaze3d/platform/GlStateManager	TEXTURES	[Lcom/mojang/blaze3d/platform/GlStateManager$TextureState;
++accessible	field	com/mojang/blaze3d/platform/GlStateManager	activeTexture	I
+ accessible	field	net/minecraft/client/OptionInstance	initialValue	Ljava/lang/Object;
+-accessible	method	net/minecraft/client/renderer/chunk/RenderSectionRegion	<init>	(Lnet/minecraft/world/level/Level;III[Lnet/minecraft/client/renderer/chunk/SectionCopy;)V
+-accessible	field	net/minecraft/client/renderer/fog/FogRenderer	fogEnabled	Z
++accessible	class	com/mojang/blaze3d/platform/GlStateManager$Viewport
++accessible	field	com/mojang/blaze3d/platform/GlStateManager$Viewport	x	I
++accessible	field	com/mojang/blaze3d/platform/GlStateManager$Viewport	y	I
++accessible	field	com/mojang/blaze3d/platform/GlStateManager$Viewport	width	I
++accessible	field	com/mojang/blaze3d/platform/GlStateManager$Viewport	height	I
++accessible	field	net/minecraft/client/renderer/ShaderInstance	lastProgramId	I
++accessible	field	net/minecraft/client/renderer/ShaderInstance	lastAppliedShader	Lnet/minecraft/client/renderer/ShaderInstance;
++accessible	field	net/minecraft/client/renderer/EffectInstance	lastProgramId	I
++accessible	field	net/minecraft/client/renderer/EffectInstance	lastAppliedEffect	Lnet/minecraft/client/renderer/EffectInstance;
++accessible	class	net/minecraft/client/renderer/chunk/RenderChunk
++accessible	class	net/minecraft/client/OptionInstance$SliderableOrCyclableValueSet
++accessible	field	com/mojang/blaze3d/platform/GlStateManager$BlendState	srcRgb	I
++accessible	field	com/mojang/blaze3d/platform/GlStateManager$BlendState	dstRgb	I
++accessible	field	com/mojang/blaze3d/platform/GlStateManager$BlendState	srcAlpha	I
++accessible	field	com/mojang/blaze3d/platform/GlStateManager$BlendState	dstAlpha	I
++accessible	method	net/minecraft/client/renderer/GameRenderer	reloadShaders	(Lnet/minecraft/server/packs/resources/ResourceProvider;)V
++accessible	field	net/minecraft/client/renderer/FogRenderer	fogRed	F
++accessible	field	net/minecraft/client/renderer/FogRenderer	fogGreen	F
++accessible	field	net/minecraft/client/renderer/FogRenderer	fogBlue	F
++accessible	method	net/minecraft/client/renderer/chunk/RenderChunkRegion	<init>	(Lnet/minecraft/world/level/Level;II[Lnet/minecraft/client/renderer/chunk/RenderChunk;)V
+ accessible	class	net/minecraft/world/level/chunk/PalettedContainer$Data
+ accessible	field	net/minecraft/world/level/chunk/PalettedContainer	data	Lnet/minecraft/world/level/chunk/PalettedContainer$Data;
+ accessible	field	net/minecraft/world/level/lighting/LightEngine	storage	Lnet/minecraft/world/level/lighting/LayerLightSectionStorage;
+@@ -38,18 +51,20 @@
+ accessible	class	net/minecraft/world/level/lighting/SkyLightSectionStorage$SkyDataLayerStorageMap
+ accessible	field	net/minecraft/world/level/lighting/SkyLightSectionStorage$SkyDataLayerStorageMap	currentLowestY	I
+ accessible	field	net/minecraft/world/level/lighting/SkyLightSectionStorage$SkyDataLayerStorageMap	topSections	Lit/unimi/dsi/fastutil/longs/Long2IntOpenHashMap;
+-accessible	field	net/minecraft/client/resources/model/WeightedVariants	list	Lnet/minecraft/util/random/WeightedList;
+-accessible	field	net/minecraft/client/renderer/block/model/multipart/MultiPartModel	models	Ljava/util/List;
+ accessible	field	net/minecraft/client/renderer/block/BlockRenderDispatcher	liquidBlockRenderer	Lnet/minecraft/client/renderer/block/LiquidBlockRenderer;
+ accessible	field	net/minecraft/client/renderer/block/LiquidBlockRenderer	waterOverlay	Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+ accessible	field	net/minecraft/world/level/biome/BiomeManager	biomeZoomSeed	J
+ accessible	field	net/minecraft/client/renderer/block/LiquidBlockRenderer	waterIcons	[Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
+ accessible	field	net/minecraft/client/renderer/block/LiquidBlockRenderer	lavaIcons	[Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;
++accessible	field	net/minecraft/client/resources/model/WeightedBakedModel	list	Ljava/util/List;
++accessible	field	net/minecraft/client/resources/model/MultiPartBakedModel	selectors	Ljava/util/List;
+ accessible	field	net/minecraft/client/renderer/texture/TextureAtlas	texturesByName	Ljava/util/Map;
+ accessible	field	net/minecraft/client/renderer/texture/SpriteContents	originalImage	Lcom/mojang/blaze3d/platform/NativeImage;
++accessible	field	com/mojang/blaze3d/platform/NativeImage	pixels	J
+ accessible	field	net/minecraft/client/renderer/texture/SpriteContents	byMipLevel	[Lcom/mojang/blaze3d/platform/NativeImage;
+ accessible	field	net/minecraft/client/renderer/texture/TextureManager	byPath	Ljava/util/Map;
+ accessible	class	net/minecraft/client/gui/components/AbstractSelectionList$Entry
++accessible	field	net/minecraft/client/renderer/LightTexture	lightTexture	Lnet/minecraft/client/renderer/texture/DynamicTexture;
+ accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$Ap2
+ accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$BlendAlpha
+ accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$BlendDensity
+@@ -130,12 +145,9 @@
+ accessible	class	net/minecraft/world/level/levelgen/SurfaceRules$WaterConditionSource
+ accessible	class	net/minecraft/world/level/levelgen/SurfaceRules$StoneDepthCheck
+ accessible	field	net/minecraft/world/level/levelgen/SurfaceRules$Context	surfaceDepth	I
+-# logic: collisions and lookups of bodies
+ accessible	field	net/minecraft/world/phys/shapes/VoxelShape	shape	Lnet/minecraft/world/phys/shapes/DiscreteVoxelShape;
+-accessible	class	net/minecraft/world/entity/Entity$Movement
+ accessible	field	net/minecraft/world/level/entity/LevelEntityGetterAdapter	sectionStorage	Lnet/minecraft/world/level/entity/EntitySectionStorage;
+ accessible	method	net/minecraft/world/level/Level	getEntities	()Lnet/minecraft/world/level/entity/LevelEntityGetter;
+-# gen: placing features without streams
+ accessible	method	net/minecraft/world/level/levelgen/placement/PlacementFilter	shouldPlace	(Lnet/minecraft/world/level/levelgen/placement/PlacementContext;Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos;)Z
+ accessible	method	net/minecraft/world/level/levelgen/placement/RepeatingPlacement	count	(Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos;)I
+ accessible	field	net/minecraft/world/level/levelgen/placement/HeightRangePlacement	height	Lnet/minecraft/world/level/levelgen/heightproviders/HeightProvider;
+@@ -153,4 +165,6 @@
+ accessible	field	net/minecraft/world/level/chunk/PalettedContainer	registry	Lnet/minecraft/core/IdMap;
+ accessible	field	net/minecraft/world/level/levelgen/Beardifier	pieceIterator	Lit/unimi/dsi/fastutil/objects/ObjectListIterator;
+ accessible	field	net/minecraft/world/level/levelgen/Beardifier	junctionIterator	Lit/unimi/dsi/fastutil/objects/ObjectListIterator;
++accessible	field	net/minecraft/world/level/levelgen/Aquifer$FluidStatus	fluidLevel	I
++accessible	field	net/minecraft/world/level/levelgen/Aquifer$FluidStatus	fluidType	Lnet/minecraft/world/level/block/state/BlockState;
+ 
