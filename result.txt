@@ -1,0 +1,45 @@
+commit: 6de4579698b972f5c9f6de9aeb63194e7b2bdefd
+model name	: AMD EPYC 7763 64-Core Processor
+[Logic] lithium for 26.3: lithium-fabric-0.26.6%2Bmc26.3.jar
+[Logic] c2me-fabric for 26.3: c2me-fabric-mc26.3-0.4.2-alpha.0.134.jar
+[Logic] noisium for 26.3: 
+[Logic] scalablelux for 26.3: ScalableLux-fabric-mc26.3-0.3.0-alpha.0.7-all.jar
+[Logic] ferrite-core for 26.3: ferritecore-9.0.0-fabric.jar
+BUILD SUCCESSFUL in 49s
+4 actionable tasks: 4 executed
+[17:29:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | signs public static net.fabricmc.fabric.api.registry.LandPathTypeRegistry$PathTypeProvider net.fabricmc.fabric.api.registry.LandPathTypeRegistry.getPathTypeProvider(net.minecraft.world.level.block.Block)
+[17:29:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | started after 13.3 s
+[17:29:10] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | memory after start 132 MB
+[17:29:11] [bench/INFO] (Minecraft) [STDOUT]: java.util.concurrent.CompletionException: java.lang.RuntimeException: java.lang.RuntimeException: java.lang.NoSuchFieldException: ENTITY_COUNTER
+[17:29:11] [bench/INFO] (Minecraft) [STDOUT]: 	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+[17:29:11] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.RuntimeException: java.lang.RuntimeException: java.lang.NoSuchFieldException: ENTITY_COUNTER
+[17:29:11] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.RuntimeException: java.lang.NoSuchFieldException: ENTITY_COUNTER
+[17:29:11] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.NoSuchFieldException: ENTITY_COUNTER
+[17:29:11] [bench/INFO] (Minecraft) [STDOUT]: [Logic] FAILED java.util.concurrent.CompletionException: java.lang.RuntimeException: java.lang.RuntimeException: java.lang.NoSuchFieldException: ENTITY_COUNTER
+[17:29:26] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | signs public static net.fabricmc.fabric.api.registry.LandPathTypeRegistry$PathTypeProvider net.fabricmc.fabric.api.registry.LandPathTypeRegistry.getPathTypeProvider(net.minecraft.world.level.block.Block)
+[17:29:26] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | started after 13.2 s
+[17:29:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | memory after start 164 MB
+[17:29:27] [bench/INFO] (Minecraft) [STDOUT]: java.util.concurrent.CompletionException: java.lang.RuntimeException: java.lang.RuntimeException: java.lang.NoSuchFieldException: ENTITY_COUNTER
+[17:29:27] [bench/INFO] (Minecraft) [STDOUT]: 	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+[17:29:27] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.RuntimeException: java.lang.RuntimeException: java.lang.NoSuchFieldException: ENTITY_COUNTER
+[17:29:27] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.RuntimeException: java.lang.NoSuchFieldException: ENTITY_COUNTER
+[17:29:27] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.NoSuchFieldException: ENTITY_COUNTER
+[17:29:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] FAILED java.util.concurrent.CompletionException: java.lang.RuntimeException: java.lang.RuntimeException: java.lang.NoSuchFieldException: ENTITY_COUNTER
+[17:29:42] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | signs public static net.fabricmc.fabric.api.registry.LandPathTypeRegistry$PathTypeProvider net.fabricmc.fabric.api.registry.LandPathTypeRegistry.getPathTypeProvider(net.minecraft.world.level.block.Block)
+[17:29:42] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | started after 13.3 s
+[17:29:43] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | memory after start 142 MB
+[17:29:43] [bench/INFO] (Minecraft) [STDOUT]: java.util.concurrent.CompletionException: java.lang.RuntimeException: java.lang.RuntimeException: java.lang.NoSuchFieldException: ENTITY_COUNTER
+[17:29:43] [bench/INFO] (Minecraft) [STDOUT]: 	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+[17:29:43] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.RuntimeException: java.lang.RuntimeException: java.lang.NoSuchFieldException: ENTITY_COUNTER
+[17:29:43] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.RuntimeException: java.lang.NoSuchFieldException: ENTITY_COUNTER
+[17:29:43] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.NoSuchFieldException: ENTITY_COUNTER
+[17:29:43] [bench/INFO] (Minecraft) [STDOUT]: [Logic] FAILED java.util.concurrent.CompletionException: java.lang.RuntimeException: java.lang.RuntimeException: java.lang.NoSuchFieldException: ENTITY_COUNTER
+[17:29:59] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours3 | signs public static net.fabricmc.fabric.api.registry.LandPathTypeRegistry$PathTypeProvider net.fabricmc.fabric.api.registry.LandPathTypeRegistry.getPathTypeProvider(net.minecraft.world.level.block.Block)
+[17:29:59] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours3 | started after 13.5 s
+[17:30:00] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours3 | memory after start 156 MB
+[17:30:00] [bench/INFO] (Minecraft) [STDOUT]: java.util.concurrent.CompletionException: java.lang.RuntimeException: java.lang.RuntimeException: java.lang.NoSuchFieldException: ENTITY_COUNTER
+[17:30:00] [bench/INFO] (Minecraft) [STDOUT]: 	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+[17:30:00] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.RuntimeException: java.lang.RuntimeException: java.lang.NoSuchFieldException: ENTITY_COUNTER
+[17:30:00] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.RuntimeException: java.lang.NoSuchFieldException: ENTITY_COUNTER
+[17:30:00] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.NoSuchFieldException: ENTITY_COUNTER
+[17:30:00] [bench/INFO] (Minecraft) [STDOUT]: [Logic] FAILED java.util.concurrent.CompletionException: java.lang.RuntimeException: java.lang.RuntimeException: java.lang.NoSuchFieldException: ENTITY_COUNTER
