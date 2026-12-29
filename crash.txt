@@ -1,0 +1,405 @@
+==== none
+# Problematic frame:
+# C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x712e84]
+#
+# Core dump will be written. Default location: Determined by the following: "/usr/lib/systemd/systemd-coredump %P %u %g %s %t 9223372036854775808 %h %d" (alternatively, falling back to /home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/build/run/clientGameTest/core.3291)
+#
+# JFR recording file will be written. Location: /home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/build/run/clientGameTest/hs_err_pid3291.jfr
+#
+# If you would like to submit a bug report, please visit:
+#   https://github.com/adoptium/adoptium-support/issues
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Dfabric.client.gametest.disableNetworkSynchronizer=true -Dfabric.dli.config=/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/.gradle/loom-cache/launch.cfg -Dfabric.dli.env=client -Dfabric.client.gametest -Dfabric.client.gametest.testModResourcesPath=/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/src/gametest/resources -Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotClient -XX:StartFlightRecording=filename=nitrogenium.jfr,settings=profile,dumponexit=true -Dnitrogenium.allocMonitor=true -Dnitrogenium.benchTurn=2 -Dframe.who=none -Dnitrogenium.safeMode=true -Xmx3G -XX:+UnlockDiagnosticVMOptions -XX:NativeMemoryTracking=summary -XX:+DebugNonSafepoints -XX:FlightRecorderOptions=stackdepth=256 net.fabricmc.devlaunchinjector.Main
+
+Host: AMD EPYC 7763 64-Core Processor, 4 cores, 15G, Ubuntu 24.04.5 LTS
+Time: Tue Dec 29 20:51:47 2026 UTC elapsed time: 295.306652 seconds (0d 0h 4m 55s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00007fe15c032fc0):  JavaThread "Render thread"        [_thread_in_native, id=3292, stack(0x00007fe160e17000,0x00007fe160f17000) (1024K)]
+
+Stack: [0x00007fe160e17000,0x00007fe160f17000],  sp=0x00007fe160f14e80,  free space=1015k
+Stack: [0x00007fe160e17000,0x00007fe160f17000],  sp=0x00007fe160f14e80,  free space=1015k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x712e84]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x712e84]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x7130d5]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x7130d5]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x189597]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x189597]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x18aeb0]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x18aeb0]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0xf167b]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0xf167b]
+C  [libGLX_mesa.so.0+0x1e162]
+C  [libGLX_mesa.so.0+0x1e162]
+C  [libGLX_mesa.so.0+0x207e1]
+C  [libGLX_mesa.so.0+0x207e1]
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+J 13558  org.lwjgl.system.JNI.invokePV(JJ)V (0 bytes) @ 0x00007fe14cdbc6fc [0x00007fe14cdbc6a0+0x000000000000005c]
+J 13558  org.lwjgl.system.JNI.invokePV(JJ)V (0 bytes) @ 0x00007fe14cdbc6fc [0x00007fe14cdbc6a0+0x000000000000005c]
+j  org.lwjgl.glfw.GLFW.glfwDestroyWindow(J)V+6
+j  org.lwjgl.glfw.GLFW.glfwDestroyWindow(J)V+6
+j  com.mojang.blaze3d.platform.Window.close()V+21
+j  com.mojang.blaze3d.platform.Window.close()V+21
+j  net.minecraft.client.Minecraft.close()V+136
+j  net.minecraft.client.Minecraft.close()V+136
+j  net.minecraft.client.Minecraft.destroy()V+72
+j  net.minecraft.client.Minecraft.destroy()V+72
+j  net.minecraft.client.main.Main.main([Ljava/lang/String;)V+1498
+j  net.minecraft.client.main.Main.main([Ljava/lang/String;)V+1498
+j  java.lang.invoke.LambdaForm$DMH+0x00007fe0e40dc400.invokeStaticInit(Ljava/lang/Object;Ljava/lang/Object;)V+10 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$DMH+0x00007fe0e40dc400.invokeStaticInit(Ljava/lang/Object;Ljava/lang/Object;)V+10 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$MH+0x00007fe0e40c0000.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V+19 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$MH+0x00007fe0e40c0000.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V+19 java.base@21.0.13.1
+j  net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(Ljava/lang/ClassLoader;)V+74
+j  net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(Ljava/lang/ClassLoader;)V+74
+j  net.fabricmc.loader.impl.launch.knot.Knot.launch([Ljava/lang/String;Lnet/fabricmc/api/EnvType;)V+40
+j  net.fabricmc.loader.impl.launch.knot.Knot.launch([Ljava/lang/String;Lnet/fabricmc/api/EnvType;)V+40
+j  net.fabricmc.loader.impl.launch.knot.KnotClient.main([Ljava/lang/String;)V+4
+j  net.fabricmc.loader.impl.launch.knot.KnotClient.main([Ljava/lang/String;)V+4
+j  java.lang.invoke.LambdaForm$DMH+0x00007fe0e4001000.invokeStatic(Ljava/lang/Object;Ljava/lang/Object;)V+10 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$DMH+0x00007fe0e4001000.invokeStatic(Ljava/lang/Object;Ljava/lang/Object;)V+10 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$MH+0x00007fe0e40c0000.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V+19 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$MH+0x00007fe0e40c0000.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V+19 java.base@21.0.13.1
+j  net.fabricmc.devlaunchinjector.Main.main([Ljava/lang/String;)V+307
+j  net.fabricmc.devlaunchinjector.Main.main([Ljava/lang/String;)V+307
+v  ~StubRoutines::call_stub 0x00007fe14bd37cc6
+v  ~StubRoutines::call_stub 0x00007fe14bd37cc6
+
+
+siginfo: si_signo: 11 (SIGSEGV), si_code: 1 (SEGV_MAPERR), si_addr: 0x0000000000000000
+siginfo: si_signo: 11 (SIGSEGV), si_code: 1 (SEGV_MAPERR), si_addr: 0x0000000000000000
+
+Registers:
+==== ours
+# Problematic frame:
+# C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x712e84]
+#
+# Core dump will be written. Default location: Determined by the following: "/usr/lib/systemd/systemd-coredump %P %u %g %s %t 9223372036854775808 %h %d" (alternatively, falling back to /home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/build/run/clientGameTest/core.3615)
+#
+# JFR recording file will be written. Location: /home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/build/run/clientGameTest/hs_err_pid3615.jfr
+#
+# If you would like to submit a bug report, please visit:
+#   https://github.com/adoptium/adoptium-support/issues
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Dfabric.client.gametest.disableNetworkSynchronizer=true -Dfabric.dli.config=/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/.gradle/loom-cache/launch.cfg -Dfabric.dli.env=client -Dfabric.client.gametest -Dfabric.client.gametest.testModResourcesPath=/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/src/gametest/resources -Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotClient -XX:StartFlightRecording=filename=nitrogenium.jfr,settings=profile,dumponexit=true -Dnitrogenium.allocMonitor=true -Dnitrogenium.benchTurn=2 -Dframe.who=ours -Xmx3G -XX:+UnlockDiagnosticVMOptions -XX:NativeMemoryTracking=summary -XX:+DebugNonSafepoints -XX:FlightRecorderOptions=stackdepth=256 net.fabricmc.devlaunchinjector.Main
+
+Host: AMD EPYC 7763 64-Core Processor, 4 cores, 15G, Ubuntu 24.04.5 LTS
+Time: Tue Dec 29 20:57:06 2026 UTC elapsed time: 291.227607 seconds (0d 0h 4m 51s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00007f6348032e90):  JavaThread "Render thread"        [_thread_in_native, id=3616, stack(0x00007f6350c21000,0x00007f6350d21000) (1024K)]
+
+Stack: [0x00007f6350c21000,0x00007f6350d21000],  sp=0x00007f6350d1ee80,  free space=1015k
+Stack: [0x00007f6350c21000,0x00007f6350d21000],  sp=0x00007f6350d1ee80,  free space=1015k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x712e84]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x712e84]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x7130d5]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x7130d5]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x189597]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x189597]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x18aeb0]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x18aeb0]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0xf167b]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0xf167b]
+C  [libGLX_mesa.so.0+0x1e162]
+C  [libGLX_mesa.so.0+0x1e162]
+C  [libGLX_mesa.so.0+0x207e1]
+C  [libGLX_mesa.so.0+0x207e1]
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+J 12354  org.lwjgl.system.JNI.invokePV(JJ)V (0 bytes) @ 0x00007f6338c3927c [0x00007f6338c39220+0x000000000000005c]
+J 12354  org.lwjgl.system.JNI.invokePV(JJ)V (0 bytes) @ 0x00007f6338c3927c [0x00007f6338c39220+0x000000000000005c]
+j  org.lwjgl.glfw.GLFW.glfwDestroyWindow(J)V+6
+j  org.lwjgl.glfw.GLFW.glfwDestroyWindow(J)V+6
+j  com.mojang.blaze3d.platform.Window.close()V+21
+j  com.mojang.blaze3d.platform.Window.close()V+21
+j  net.minecraft.client.Minecraft.close()V+136
+j  net.minecraft.client.Minecraft.close()V+136
+j  net.minecraft.client.Minecraft.destroy()V+72
+j  net.minecraft.client.Minecraft.destroy()V+72
+j  net.minecraft.client.main.Main.main([Ljava/lang/String;)V+1498
+j  net.minecraft.client.main.Main.main([Ljava/lang/String;)V+1498
+j  java.lang.invoke.LambdaForm$DMH+0x00007f62d00dc400.invokeStaticInit(Ljava/lang/Object;Ljava/lang/Object;)V+10 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$DMH+0x00007f62d00dc400.invokeStaticInit(Ljava/lang/Object;Ljava/lang/Object;)V+10 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$MH+0x00007f62d00c0000.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V+19 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$MH+0x00007f62d00c0000.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V+19 java.base@21.0.13.1
+j  net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(Ljava/lang/ClassLoader;)V+74
+j  net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(Ljava/lang/ClassLoader;)V+74
+j  net.fabricmc.loader.impl.launch.knot.Knot.launch([Ljava/lang/String;Lnet/fabricmc/api/EnvType;)V+40
+j  net.fabricmc.loader.impl.launch.knot.Knot.launch([Ljava/lang/String;Lnet/fabricmc/api/EnvType;)V+40
+j  net.fabricmc.loader.impl.launch.knot.KnotClient.main([Ljava/lang/String;)V+4
+j  net.fabricmc.loader.impl.launch.knot.KnotClient.main([Ljava/lang/String;)V+4
+j  java.lang.invoke.LambdaForm$DMH+0x00007f62d0001000.invokeStatic(Ljava/lang/Object;Ljava/lang/Object;)V+10 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$DMH+0x00007f62d0001000.invokeStatic(Ljava/lang/Object;Ljava/lang/Object;)V+10 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$MH+0x00007f62d00c0000.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V+19 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$MH+0x00007f62d00c0000.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V+19 java.base@21.0.13.1
+j  net.fabricmc.devlaunchinjector.Main.main([Ljava/lang/String;)V+307
+j  net.fabricmc.devlaunchinjector.Main.main([Ljava/lang/String;)V+307
+v  ~StubRoutines::call_stub 0x00007f6337d37cc6
+v  ~StubRoutines::call_stub 0x00007f6337d37cc6
+
+
+siginfo: si_signo: 11 (SIGSEGV), si_code: 1 (SEGV_MAPERR), si_addr: 0x0000000000000000
+siginfo: si_signo: 11 (SIGSEGV), si_code: 1 (SEGV_MAPERR), si_addr: 0x0000000000000000
+
+Registers:
+==== sodium
+# Problematic frame:
+# C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x712e84]
+#
+# Core dump will be written. Default location: Determined by the following: "/usr/lib/systemd/systemd-coredump %P %u %g %s %t 9223372036854775808 %h %d" (alternatively, falling back to /home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/build/run/clientGameTest/core.4003)
+#
+# JFR recording file will be written. Location: /home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/build/run/clientGameTest/hs_err_pid4003.jfr
+#
+# If you would like to submit a bug report, please visit:
+#   https://github.com/adoptium/adoptium-support/issues
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Dfabric.client.gametest.disableNetworkSynchronizer=true -Dfabric.dli.config=/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/.gradle/loom-cache/launch.cfg -Dfabric.dli.env=client -Dfabric.client.gametest -Dfabric.client.gametest.testModResourcesPath=/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/src/gametest/resources -Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotClient -XX:StartFlightRecording=filename=nitrogenium.jfr,settings=profile,dumponexit=true -Dnitrogenium.allocMonitor=true -Dnitrogenium.benchTurn=2 -Dframe.who=sodium -Dnitrogenium.safeMode=true -Xmx3G -XX:+UnlockDiagnosticVMOptions -XX:NativeMemoryTracking=summary -XX:+DebugNonSafepoints -XX:FlightRecorderOptions=stackdepth=256 net.fabricmc.devlaunchinjector.Main
+
+Host: AMD EPYC 7763 64-Core Processor, 4 cores, 15G, Ubuntu 24.04.5 LTS
+Time: Tue Dec 29 21:02:23 2026 UTC elapsed time: 301.535792 seconds (0d 0h 5m 1s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00007fb180032fc0):  JavaThread "Render thread"        [_thread_in_native, id=4004, stack(0x00007fb187900000,0x00007fb187a00000) (1024K)]
+
+Stack: [0x00007fb187900000,0x00007fb187a00000],  sp=0x00007fb1879fde80,  free space=1015k
+Stack: [0x00007fb187900000,0x00007fb187a00000],  sp=0x00007fb1879fde80,  free space=1015k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x712e84]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x712e84]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x7130d5]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x7130d5]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x189597]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x189597]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x18aeb0]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x18aeb0]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0xf167b]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0xf167b]
+C  [libGLX_mesa.so.0+0x1e162]
+C  [libGLX_mesa.so.0+0x1e162]
+C  [libGLX_mesa.so.0+0x207e1]
+C  [libGLX_mesa.so.0+0x207e1]
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+J 14687  org.lwjgl.system.JNI.invokePV(JJ)V (0 bytes) @ 0x00007fb170f39efc [0x00007fb170f39ea0+0x000000000000005c]
+J 14687  org.lwjgl.system.JNI.invokePV(JJ)V (0 bytes) @ 0x00007fb170f39efc [0x00007fb170f39ea0+0x000000000000005c]
+j  org.lwjgl.glfw.GLFW.glfwDestroyWindow(J)V+6
+j  org.lwjgl.glfw.GLFW.glfwDestroyWindow(J)V+6
+j  com.mojang.blaze3d.platform.Window.close()V+21
+j  com.mojang.blaze3d.platform.Window.close()V+21
+j  net.minecraft.client.Minecraft.close()V+136
+j  net.minecraft.client.Minecraft.close()V+136
+j  net.minecraft.client.Minecraft.destroy()V+72
+j  net.minecraft.client.Minecraft.destroy()V+72
+j  net.minecraft.client.main.Main.main([Ljava/lang/String;)V+1498
+j  net.minecraft.client.main.Main.main([Ljava/lang/String;)V+1498
+j  java.lang.invoke.LambdaForm$DMH+0x00007fb1100dc400.invokeStaticInit(Ljava/lang/Object;Ljava/lang/Object;)V+10 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$DMH+0x00007fb1100dc400.invokeStaticInit(Ljava/lang/Object;Ljava/lang/Object;)V+10 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$MH+0x00007fb1100c0000.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V+19 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$MH+0x00007fb1100c0000.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V+19 java.base@21.0.13.1
+j  net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(Ljava/lang/ClassLoader;)V+74
+j  net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(Ljava/lang/ClassLoader;)V+74
+j  net.fabricmc.loader.impl.launch.knot.Knot.launch([Ljava/lang/String;Lnet/fabricmc/api/EnvType;)V+40
+j  net.fabricmc.loader.impl.launch.knot.Knot.launch([Ljava/lang/String;Lnet/fabricmc/api/EnvType;)V+40
+j  net.fabricmc.loader.impl.launch.knot.KnotClient.main([Ljava/lang/String;)V+4
+j  net.fabricmc.loader.impl.launch.knot.KnotClient.main([Ljava/lang/String;)V+4
+j  java.lang.invoke.LambdaForm$DMH+0x00007fb110001000.invokeStatic(Ljava/lang/Object;Ljava/lang/Object;)V+10 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$DMH+0x00007fb110001000.invokeStatic(Ljava/lang/Object;Ljava/lang/Object;)V+10 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$MH+0x00007fb1100c0000.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V+19 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$MH+0x00007fb1100c0000.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V+19 java.base@21.0.13.1
+j  net.fabricmc.devlaunchinjector.Main.main([Ljava/lang/String;)V+307
+j  net.fabricmc.devlaunchinjector.Main.main([Ljava/lang/String;)V+307
+v  ~StubRoutines::call_stub 0x00007fb16fd37cc6
+v  ~StubRoutines::call_stub 0x00007fb16fd37cc6
+
+
+siginfo: si_signo: 11 (SIGSEGV), si_code: 1 (SEGV_MAPERR), si_addr: 0x0000000000000000
+siginfo: si_signo: 11 (SIGSEGV), si_code: 1 (SEGV_MAPERR), si_addr: 0x0000000000000000
+
+Registers:
+==== ours2
+# Problematic frame:
+# C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x712e84]
+#
+# Core dump will be written. Default location: Determined by the following: "/usr/lib/systemd/systemd-coredump %P %u %g %s %t 9223372036854775808 %h %d" (alternatively, falling back to /home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/build/run/clientGameTest/core.4304)
+#
+# JFR recording file will be written. Location: /home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/build/run/clientGameTest/hs_err_pid4304.jfr
+#
+# If you would like to submit a bug report, please visit:
+#   https://github.com/adoptium/adoptium-support/issues
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Dfabric.client.gametest.disableNetworkSynchronizer=true -Dfabric.dli.config=/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/.gradle/loom-cache/launch.cfg -Dfabric.dli.env=client -Dfabric.client.gametest -Dfabric.client.gametest.testModResourcesPath=/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/src/gametest/resources -Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotClient -XX:StartFlightRecording=filename=nitrogenium.jfr,settings=profile,dumponexit=true -Dnitrogenium.allocMonitor=true -Dnitrogenium.benchTurn=2 -Dframe.who=ours2 -Xmx3G -XX:+UnlockDiagnosticVMOptions -XX:NativeMemoryTracking=summary -XX:+DebugNonSafepoints -XX:FlightRecorderOptions=stackdepth=256 net.fabricmc.devlaunchinjector.Main
+
+Host: AMD EPYC 7763 64-Core Processor, 4 cores, 15G, Ubuntu 24.04.5 LTS
+Time: Tue Dec 29 21:07:32 2026 UTC elapsed time: 289.944072 seconds (0d 0h 4m 49s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00007f1a38032e90):  JavaThread "Render thread"        [_thread_in_native, id=4305, stack(0x00007f1a3f817000,0x00007f1a3f917000) (1024K)]
+
+Stack: [0x00007f1a3f817000,0x00007f1a3f917000],  sp=0x00007f1a3f914e80,  free space=1015k
+Stack: [0x00007f1a3f817000,0x00007f1a3f917000],  sp=0x00007f1a3f914e80,  free space=1015k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x712e84]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x712e84]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x7130d5]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x7130d5]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x189597]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x189597]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x18aeb0]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x18aeb0]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0xf167b]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0xf167b]
+C  [libGLX_mesa.so.0+0x1e162]
+C  [libGLX_mesa.so.0+0x1e162]
+C  [libGLX_mesa.so.0+0x207e1]
+C  [libGLX_mesa.so.0+0x207e1]
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+J 12223  org.lwjgl.system.JNI.invokePV(JJ)V (0 bytes) @ 0x00007f1a28c8cafc [0x00007f1a28c8caa0+0x000000000000005c]
+J 12223  org.lwjgl.system.JNI.invokePV(JJ)V (0 bytes) @ 0x00007f1a28c8cafc [0x00007f1a28c8caa0+0x000000000000005c]
+j  org.lwjgl.glfw.GLFW.glfwDestroyWindow(J)V+6
+j  org.lwjgl.glfw.GLFW.glfwDestroyWindow(J)V+6
+j  com.mojang.blaze3d.platform.Window.close()V+21
+j  com.mojang.blaze3d.platform.Window.close()V+21
+j  net.minecraft.client.Minecraft.close()V+136
+j  net.minecraft.client.Minecraft.close()V+136
+j  net.minecraft.client.Minecraft.destroy()V+72
+j  net.minecraft.client.Minecraft.destroy()V+72
+j  net.minecraft.client.main.Main.main([Ljava/lang/String;)V+1498
+j  net.minecraft.client.main.Main.main([Ljava/lang/String;)V+1498
+j  java.lang.invoke.LambdaForm$DMH+0x00007f19c80dc400.invokeStaticInit(Ljava/lang/Object;Ljava/lang/Object;)V+10 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$DMH+0x00007f19c80dc400.invokeStaticInit(Ljava/lang/Object;Ljava/lang/Object;)V+10 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$MH+0x00007f19c80c0000.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V+19 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$MH+0x00007f19c80c0000.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V+19 java.base@21.0.13.1
+j  net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(Ljava/lang/ClassLoader;)V+74
+j  net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(Ljava/lang/ClassLoader;)V+74
+j  net.fabricmc.loader.impl.launch.knot.Knot.launch([Ljava/lang/String;Lnet/fabricmc/api/EnvType;)V+40
+j  net.fabricmc.loader.impl.launch.knot.Knot.launch([Ljava/lang/String;Lnet/fabricmc/api/EnvType;)V+40
+j  net.fabricmc.loader.impl.launch.knot.KnotClient.main([Ljava/lang/String;)V+4
+j  net.fabricmc.loader.impl.launch.knot.KnotClient.main([Ljava/lang/String;)V+4
+j  java.lang.invoke.LambdaForm$DMH+0x00007f19c8001000.invokeStatic(Ljava/lang/Object;Ljava/lang/Object;)V+10 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$DMH+0x00007f19c8001000.invokeStatic(Ljava/lang/Object;Ljava/lang/Object;)V+10 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$MH+0x00007f19c80c0000.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V+19 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$MH+0x00007f19c80c0000.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V+19 java.base@21.0.13.1
+j  net.fabricmc.devlaunchinjector.Main.main([Ljava/lang/String;)V+307
+j  net.fabricmc.devlaunchinjector.Main.main([Ljava/lang/String;)V+307
+v  ~StubRoutines::call_stub 0x00007f1a27d37cc6
+v  ~StubRoutines::call_stub 0x00007f1a27d37cc6
+
+
+siginfo: si_signo: 11 (SIGSEGV), si_code: 1 (SEGV_MAPERR), si_addr: 0x0000000000000000
+siginfo: si_signo: 11 (SIGSEGV), si_code: 1 (SEGV_MAPERR), si_addr: 0x0000000000000000
+
+Registers:
+==== check
+# Problematic frame:
+# C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x712e84]
+#
+# Core dump will be written. Default location: Determined by the following: "/usr/lib/systemd/systemd-coredump %P %u %g %s %t 9223372036854775808 %h %d" (alternatively, falling back to /home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/build/run/clientGameTest/core.4589)
+#
+# JFR recording file will be written. Location: /home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/build/run/clientGameTest/hs_err_pid4589.jfr
+#
+# If you would like to submit a bug report, please visit:
+#   https://github.com/adoptium/adoptium-support/issues
+# The crash happened outside the Java Virtual Machine in native code.
+# See problematic frame for where to report the bug.
+#
+
+---------------  S U M M A R Y ------------
+
+Command Line: -Dfabric.client.gametest.disableNetworkSynchronizer=true -Dfabric.dli.config=/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/.gradle/loom-cache/launch.cfg -Dfabric.dli.env=client -Dfabric.client.gametest -Dfabric.client.gametest.testModResourcesPath=/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.11/src/gametest/resources -Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotClient -XX:StartFlightRecording=filename=nitrogenium.jfr,settings=profile,dumponexit=true -Dnitrogenium.allocMonitor=true -Dnitrogenium.benchTurn=2 -Dframe.who=check -Dframe.only=nothing -Dframe.check=true -Xmx3G -XX:+UnlockDiagnosticVMOptions -XX:NativeMemoryTracking=summary -XX:+DebugNonSafepoints -XX:FlightRecorderOptions=stackdepth=256 net.fabricmc.devlaunchinjector.Main
+
+Host: AMD EPYC 7763 64-Core Processor, 4 cores, 15G, Ubuntu 24.04.5 LTS
+Time: Tue Dec 29 21:08:42 2026 UTC elapsed time: 54.287913 seconds (0d 0h 0m 54s)
+
+---------------  T H R E A D  ---------------
+
+Current thread (0x00007f90500330c0):  JavaThread "Render thread"        [_thread_in_native, id=4590, stack(0x00007f9057817000,0x00007f9057917000) (1024K)]
+
+Stack: [0x00007f9057817000,0x00007f9057917000],  sp=0x00007f9057914e80,  free space=1015k
+Stack: [0x00007f9057817000,0x00007f9057917000],  sp=0x00007f9057914e80,  free space=1015k
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+Native frames: (J=compiled Java code, j=interpreted, Vv=VM code, C=native code)
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x712e84]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x712e84]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x7130d5]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x7130d5]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x189597]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x189597]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x18aeb0]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0x18aeb0]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0xf167b]
+C  [libgallium-25.2.8-0ubuntu0.24.04.5.so+0xf167b]
+C  [libGLX_mesa.so.0+0x1e162]
+C  [libGLX_mesa.so.0+0x1e162]
+C  [libGLX_mesa.so.0+0x207e1]
+C  [libGLX_mesa.so.0+0x207e1]
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+Java frames: (J=compiled Java code, j=interpreted, Vv=VM code)
+J 12356  org.lwjgl.system.JNI.invokePV(JJ)V (0 bytes) @ 0x00007f9040c51f7c [0x00007f9040c51f20+0x000000000000005c]
+J 12356  org.lwjgl.system.JNI.invokePV(JJ)V (0 bytes) @ 0x00007f9040c51f7c [0x00007f9040c51f20+0x000000000000005c]
+j  org.lwjgl.glfw.GLFW.glfwDestroyWindow(J)V+6
+j  org.lwjgl.glfw.GLFW.glfwDestroyWindow(J)V+6
+j  com.mojang.blaze3d.platform.Window.close()V+21
+j  com.mojang.blaze3d.platform.Window.close()V+21
+j  net.minecraft.client.Minecraft.close()V+136
+j  net.minecraft.client.Minecraft.close()V+136
+j  net.minecraft.client.Minecraft.destroy()V+72
+j  net.minecraft.client.Minecraft.destroy()V+72
+j  net.minecraft.client.main.Main.main([Ljava/lang/String;)V+1498
+j  net.minecraft.client.main.Main.main([Ljava/lang/String;)V+1498
+j  java.lang.invoke.LambdaForm$DMH+0x00007f8fe00dc400.invokeStaticInit(Ljava/lang/Object;Ljava/lang/Object;)V+10 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$DMH+0x00007f8fe00dc400.invokeStaticInit(Ljava/lang/Object;Ljava/lang/Object;)V+10 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$MH+0x00007f8fe00c0000.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V+19 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$MH+0x00007f8fe00c0000.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V+19 java.base@21.0.13.1
+j  net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(Ljava/lang/ClassLoader;)V+74
+j  net.fabricmc.loader.impl.game.minecraft.MinecraftGameProvider.launch(Ljava/lang/ClassLoader;)V+74
+j  net.fabricmc.loader.impl.launch.knot.Knot.launch([Ljava/lang/String;Lnet/fabricmc/api/EnvType;)V+40
+j  net.fabricmc.loader.impl.launch.knot.Knot.launch([Ljava/lang/String;Lnet/fabricmc/api/EnvType;)V+40
+j  net.fabricmc.loader.impl.launch.knot.KnotClient.main([Ljava/lang/String;)V+4
+j  net.fabricmc.loader.impl.launch.knot.KnotClient.main([Ljava/lang/String;)V+4
+j  java.lang.invoke.LambdaForm$DMH+0x00007f8fe0001000.invokeStatic(Ljava/lang/Object;Ljava/lang/Object;)V+10 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$DMH+0x00007f8fe0001000.invokeStatic(Ljava/lang/Object;Ljava/lang/Object;)V+10 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$MH+0x00007f8fe00c0000.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V+19 java.base@21.0.13.1
+j  java.lang.invoke.LambdaForm$MH+0x00007f8fe00c0000.invokeExact_MT(Ljava/lang/Object;Ljava/lang/Object;Ljava/lang/Object;)V+19 java.base@21.0.13.1
+j  net.fabricmc.devlaunchinjector.Main.main([Ljava/lang/String;)V+307
+j  net.fabricmc.devlaunchinjector.Main.main([Ljava/lang/String;)V+307
+v  ~StubRoutines::call_stub 0x00007f903fd37cc6
+v  ~StubRoutines::call_stub 0x00007f903fd37cc6
+
+
+siginfo: si_signo: 11 (SIGSEGV), si_code: 1 (SEGV_MAPERR), si_addr: 0x0000000000000000
+siginfo: si_signo: 11 (SIGSEGV), si_code: 1 (SEGV_MAPERR), si_addr: 0x0000000000000000
+
+Registers:
