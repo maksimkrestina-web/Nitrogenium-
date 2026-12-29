@@ -1,0 +1,80 @@
+commit: c5f6d3de56f803f8b9b990a010bac8bad73f1b63
+model name	: Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+BUILD SUCCESSFUL in 57s
+4 actionable tasks: 4 executed
+[23:15:12] [main/INFO] (Minecraft) [STDOUT]: [Logic] arguments [-Dold.make=true, -Dnitrogenium.safeMode=true, -Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotServer, net.fabricmc.devlaunchinjector.Main] []
+[23:16:05] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+[23:16:06] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+16M	build/run/logic/world
+none: [23:17:16] [main/INFO] (Minecraft) [STDOUT]: [Logic] arguments [-XX:+DebugNonSafepoints, -Dnitrogenium.safeMode=true, -Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotServer, net.fabricmc.devlaunchinjector.Main] []
+none: [23:17:24] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] opened after 17469 ms
+none: [23:17:26] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+none2: [23:17:37] [main/INFO] (Minecraft) [STDOUT]: [Logic] arguments [-XX:+DebugNonSafepoints, -Dnitrogenium.safeMode=true, -Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotServer, net.fabricmc.devlaunchinjector.Main] []
+none2: [23:17:46] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] opened after 18202 ms
+none2: [23:17:47] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+ours: [23:17:57] [main/INFO] (Minecraft) [STDOUT]: [Logic] arguments [-XX:+UnlockDiagnosticVMOptions, -XX:+DebugNonSafepoints, -Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotServer, net.fabricmc.devlaunchinjector.Main] []
+ours: [23:18:05] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] opened after 15491 ms
+ours: [23:18:06] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+ours2: [23:18:15] [main/INFO] (Minecraft) [STDOUT]: [Logic] arguments [-XX:+UnlockDiagnosticVMOptions, -XX:+DebugNonSafepoints, -Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotServer, net.fabricmc.devlaunchinjector.Main] []
+ours2: [23:18:23] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] opened after 15045 ms
+ours2: [23:18:23] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+[Logic] ==== none and none2
+[Logic] only in one: poi/r.-1.0.mca (first)
+[Logic] only in one: poi/r.0.-1.mca (first)
+[Logic] containers with the same content in another order: 0; versions: entities 3955: 29/29, poi 3955: 0/6, poi 4440: 6/0, region 3955: 3325/3365, region 4440: 121/81
+[Logic] compared 37 files, 3481 chunks: 15 kinds of differences
+[Logic]      40 x region.CarvingMasks | ('region/r.-1.-1.mca:957', '-', "{'LIQUID': ('L', b''), 'AIR': ('L', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x")
+[Logic]      40 x region.carving_mask | ('region/r.-1.-1.mca:957', "('L', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00", '-')
+[Logic]      40 x region.DataVersion | ('region/r.-1.-1.mca:957', '4440', '3955')
+[Logic]      40 x region.blending_data | ('region/r.-1.-1.mca:957', "{'max_section': 20, 'min_section': -4}", '-')
+[Logic]      16 x region.sections[].SkyLight | ('region/r.-1.-1.mca:957', '-', "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00")
+[Logic]      13 x region.sections[].BlockLight | ('region/r.-1.-1.mca:989', '-', "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00")
+[Logic]      10 x poi.Sections.7.Records[].pos | ('poi/r.0.0.mca:0', "('I', b'\\x00\\x00\\x00\\x04\\x00\\x00\\x00w\\x00\\x00\\x00\\x08')", "('I', b'\\x00\\x00\\x00\\x07\\x00\\x00\\x00w\\x00\\x00\\x00\\x08')")
+[Logic]      10 x poi.Sections.7.Records[].free_tickets | ('poi/r.0.0.mca:0', '0', '1')
+[Logic]      10 x poi.Sections.7.Records[].type | ('poi/r.0.0.mca:0', 'minecraft:beehive', 'minecraft:leatherworker')
+[Logic]       6 x poi.DataVersion | ('poi/r.0.0.mca:0', '4440', '3955')
+[Logic]       4 x region.entities[].attributes[].id | ('region/r.0.0.mca:231', 'minecraft:knockback_resistance', 'minecraft:generic.knockback_resistance')
+[Logic]       1 x region.entities[].fall_distance | ('region/r.0.0.mca:231', '0.0', '-')
+[Logic]       1 x region.entities[].ArmorDropChances | ('region/r.0.0.mca:231', '-', '[0.08500000089406967, 0.08500000089406967, 0.08500000089406967, 0.08500000089406')
+[Logic]       1 x region.entities[].FallDistance | ('region/r.0.0.mca:231', '-', '0.0')
+[Logic]       1 x region.entities[].HandDropChances | ('region/r.0.0.mca:231', '-', '[0.08500000089406967, 0.08500000089406967]')
+[Logic] ==== none and ours
+[Logic] only in one: poi/r.-1.0.mca (first)
+[Logic] only in one: poi/r.0.-1.mca (first)
+[Logic] containers with the same content in another order: 0; versions: entities 3955: 29/29, poi 3955: 0/6, poi 4440: 6/0, region 3955: 3325/3365, region 4440: 121/81
+[Logic] compared 37 files, 3481 chunks: 15 kinds of differences
+[Logic]      40 x region.DataVersion | ('region/r.-1.-1.mca:957', '4440', '3955')
+[Logic]      40 x region.blending_data | ('region/r.-1.-1.mca:957', "{'max_section': 20, 'min_section': -4}", '-')
+[Logic]      40 x region.CarvingMasks | ('region/r.-1.-1.mca:957', '-', "{'LIQUID': ('L', b''), 'AIR': ('L', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x")
+[Logic]      40 x region.carving_mask | ('region/r.-1.-1.mca:957', "('L', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00", '-')
+[Logic]      16 x region.sections[].SkyLight | ('region/r.-1.-1.mca:957', '-', "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00")
+[Logic]      13 x region.sections[].BlockLight | ('region/r.-1.-1.mca:989', '-', "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00")
+[Logic]      10 x poi.Sections.7.Records[].pos | ('poi/r.0.0.mca:0', "('I', b'\\x00\\x00\\x00\\x04\\x00\\x00\\x00w\\x00\\x00\\x00\\x08')", "('I', b'\\x00\\x00\\x00\\x07\\x00\\x00\\x00w\\x00\\x00\\x00\\x08')")
+[Logic]      10 x poi.Sections.7.Records[].type | ('poi/r.0.0.mca:0', 'minecraft:beehive', 'minecraft:leatherworker')
+[Logic]      10 x poi.Sections.7.Records[].free_tickets | ('poi/r.0.0.mca:0', '0', '1')
+[Logic]       6 x poi.DataVersion | ('poi/r.0.0.mca:0', '4440', '3955')
+[Logic]       4 x region.entities[].attributes[].id | ('region/r.0.0.mca:231', 'minecraft:knockback_resistance', 'minecraft:generic.knockback_resistance')
+[Logic]       1 x region.entities[].ArmorDropChances | ('region/r.0.0.mca:231', '-', '[0.08500000089406967, 0.08500000089406967, 0.08500000089406967, 0.08500000089406')
+[Logic]       1 x region.entities[].fall_distance | ('region/r.0.0.mca:231', '0.0', '-')
+[Logic]       1 x region.entities[].FallDistance | ('region/r.0.0.mca:231', '-', '0.0')
+[Logic]       1 x region.entities[].HandDropChances | ('region/r.0.0.mca:231', '-', '[0.08500000089406967, 0.08500000089406967]')
+[Logic] ==== none and ours2
+[Logic] only in one: poi/r.-1.0.mca (first)
+[Logic] only in one: poi/r.0.-1.mca (first)
+[Logic] containers with the same content in another order: 0; versions: entities 3955: 29/29, poi 3955: 0/6, poi 4440: 6/0, region 3955: 3325/3365, region 4440: 121/81
+[Logic] compared 37 files, 3481 chunks: 15 kinds of differences
+[Logic]      40 x region.carving_mask | ('region/r.-1.-1.mca:957', "('L', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00", '-')
+[Logic]      40 x region.CarvingMasks | ('region/r.-1.-1.mca:957', '-', "{'LIQUID': ('L', b''), 'AIR': ('L', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x")
+[Logic]      40 x region.blending_data | ('region/r.-1.-1.mca:957', "{'max_section': 20, 'min_section': -4}", '-')
+[Logic]      40 x region.DataVersion | ('region/r.-1.-1.mca:957', '4440', '3955')
+[Logic]      16 x region.sections[].SkyLight | ('region/r.-1.-1.mca:957', '-', "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00")
+[Logic]      13 x region.sections[].BlockLight | ('region/r.-1.-1.mca:989', '-', "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00")
+[Logic]      10 x poi.Sections.7.Records[].pos | ('poi/r.0.0.mca:0', "('I', b'\\x00\\x00\\x00\\x04\\x00\\x00\\x00w\\x00\\x00\\x00\\x08')", "('I', b'\\x00\\x00\\x00\\x07\\x00\\x00\\x00w\\x00\\x00\\x00\\x08')")
+[Logic]      10 x poi.Sections.7.Records[].free_tickets | ('poi/r.0.0.mca:0', '0', '1')
+[Logic]      10 x poi.Sections.7.Records[].type | ('poi/r.0.0.mca:0', 'minecraft:beehive', 'minecraft:leatherworker')
+[Logic]       6 x poi.DataVersion | ('poi/r.0.0.mca:0', '4440', '3955')
+[Logic]       4 x region.entities[].attributes[].id | ('region/r.0.0.mca:231', 'minecraft:knockback_resistance', 'minecraft:generic.knockback_resistance')
+[Logic]       1 x region.entities[].FallDistance | ('region/r.0.0.mca:231', '-', '0.0')
+[Logic]       1 x region.entities[].HandDropChances | ('region/r.0.0.mca:231', '-', '[0.08500000089406967, 0.08500000089406967]')
+[Logic]       1 x region.entities[].ArmorDropChances | ('region/r.0.0.mca:231', '-', '[0.08500000089406967, 0.08500000089406967, 0.08500000089406967, 0.08500000089406')
+[Logic]       1 x region.entities[].fall_distance | ('region/r.0.0.mca:231', '0.0', '-')
