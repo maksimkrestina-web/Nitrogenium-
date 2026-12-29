@@ -1,0 +1,77 @@
+commit: c5f6d3de56f803f8b9b990a010bac8bad73f1b63
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+BUILD SUCCESSFUL in 52s
+4 actionable tasks: 4 executed
+[23:15:15] [main/INFO] (Minecraft) [STDOUT]: [Logic] arguments [-Dold.make=true, -Dnitrogenium.safeMode=true, -Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotServer, net.fabricmc.devlaunchinjector.Main] []
+[23:16:10] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+[23:16:12] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+16M	build/run/logic/world
+none: [23:17:16] [main/INFO] (Minecraft) [STDOUT]: [Logic] arguments [net.fabricmc.devlaunchinjector.Main, nogui, --forceUpgrade, --nogui] [--forceUpgrade, , nogui, --nogui]
+none: [23:17:17] [main/INFO] (Minecraft) Starting upgrade for world "world"
+none: [23:17:17] [main/INFO] (Minecraft) Upgrading progress: 2%
+none: [23:17:18] [main/INFO] (Minecraft) Upgrade done for world "world"
+none: [23:17:20] [main/INFO] (Minecraft) Forcing world upgrade!
+none: [23:17:20] [pool-3-thread-1/INFO] (Minecraft) Upgrading entities
+none: [23:17:21] [main/INFO] (Minecraft) Upgrading all entities...
+none: [23:17:21] [pool-3-thread-1/INFO] (Minecraft) Upgrading POIs
+none: [23:17:21] [pool-3-thread-1/INFO] (Minecraft) Upgrading blocks
+none: [23:17:22] [main/INFO] (Minecraft) Upgrading all chunks...
+none: [23:17:30] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] opened after 22095 ms
+none: [23:17:30] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+none2: [23:17:40] [main/INFO] (Minecraft) [STDOUT]: [Logic] arguments [net.fabricmc.devlaunchinjector.Main, nogui, --forceUpgrade, --nogui] [--forceUpgrade, , nogui, --nogui]
+none2: [23:17:41] [main/INFO] (Minecraft) Starting upgrade for world "world"
+none2: [23:17:41] [main/INFO] (Minecraft) Upgrading progress: 2%
+none2: [23:17:41] [main/INFO] (Minecraft) Upgrade done for world "world"
+none2: [23:17:43] [main/INFO] (Minecraft) Forcing world upgrade!
+none2: [23:17:43] [pool-3-thread-1/INFO] (Minecraft) Upgrading entities
+none2: [23:17:44] [main/INFO] (Minecraft) Upgrading all entities...
+none2: [23:17:45] [pool-3-thread-1/INFO] (Minecraft) Upgrading POIs
+none2: [23:17:45] [pool-3-thread-1/INFO] (Minecraft) Upgrading blocks
+none2: [23:17:45] [main/INFO] (Minecraft) Upgrading all chunks...
+none2: [23:17:53] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] opened after 21468 ms
+none2: [23:17:53] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+ours: [23:18:03] [main/INFO] (Minecraft) [STDOUT]: [Logic] arguments [net.fabricmc.devlaunchinjector.Main, nogui, --forceUpgrade, --nogui] [--forceUpgrade, , nogui, --nogui]
+ours: [23:18:03] [main/INFO] (Minecraft) Starting upgrade for world "world"
+ours: [23:18:04] [main/INFO] (Minecraft) Upgrading progress: 2%
+ours: [23:18:04] [main/INFO] (Minecraft) Upgrade done for world "world"
+ours: [23:18:06] [main/INFO] (Minecraft) Forcing world upgrade!
+ours: [23:18:06] [pool-3-thread-1/INFO] (Minecraft) Upgrading entities
+ours: [23:18:07] [main/INFO] (Minecraft) Upgrading all entities...
+ours: [23:18:07] [pool-3-thread-1/INFO] (Minecraft) Upgrading POIs
+ours: [23:18:07] [pool-3-thread-1/INFO] (Minecraft) Upgrading blocks
+ours: [23:18:08] [main/INFO] (Minecraft) Upgrading all chunks...
+ours: [23:18:15] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] opened after 20619 ms
+ours: [23:18:16] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+ours2: [23:18:25] [main/INFO] (Minecraft) [STDOUT]: [Logic] arguments [net.fabricmc.devlaunchinjector.Main, nogui, --forceUpgrade, --nogui] [--forceUpgrade, , nogui, --nogui]
+ours2: [23:18:25] [main/INFO] (Minecraft) Starting upgrade for world "world"
+ours2: [23:18:25] [main/INFO] (Minecraft) Upgrading progress: 2%
+ours2: [23:18:26] [main/INFO] (Minecraft) Upgrade done for world "world"
+ours2: [23:18:28] [main/INFO] (Minecraft) Forcing world upgrade!
+ours2: [23:18:28] [pool-3-thread-1/INFO] (Minecraft) Upgrading entities
+ours2: [23:18:29] [main/INFO] (Minecraft) Upgrading all entities...
+ours2: [23:18:29] [pool-3-thread-1/INFO] (Minecraft) Upgrading POIs
+ours2: [23:18:29] [pool-3-thread-1/INFO] (Minecraft) Upgrading blocks
+ours2: [23:18:30] [main/INFO] (Minecraft) Upgrading all chunks...
+ours2: [23:18:38] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] opened after 20752 ms
+ours2: [23:18:38] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+[Logic] ==== none and none2
+[Logic] containers with the same content in another order: 0; versions: entities 3955: 1/1, entities 4790: 30/30, poi 4790: 6/6, region 3955: 1/0, region 4790: 3445/3446
+[Logic] compared 59 files, 3483 chunks: 2 kinds of differences
+[Logic]       1 x region.DataVersion | ('dimensions/minecraft/the_end/region/r.0.0.mca:495', '3955', '4790')
+[Logic]       1 x region.CarvingMasks | ('dimensions/minecraft/the_end/region/r.0.0.mca:495', '{}', '-')
+[Logic] ==== none and ours
+[Logic] containers with the same content in another order: 0; versions: entities 3955: 1/2, entities 4790: 30/29, poi 4790: 6/6, region 3955: 1/0, region 4790: 3445/3446
+[Logic] compared 59 files, 3483 chunks: 5 kinds of differences
+[Logic]       1 x entities.DataVersion | ('dimensions/minecraft/the_end/entities/r.0.0.mca:34', '4790', '3955')
+[Logic]       1 x entities.Entities[].fall_distance | ('dimensions/minecraft/the_end/entities/r.0.0.mca:34', '0.0', '-')
+[Logic]       1 x entities.Entities[].FallDistance | ('dimensions/minecraft/the_end/entities/r.0.0.mca:34', '-', '0.0')
+[Logic]       1 x region.CarvingMasks | ('dimensions/minecraft/the_end/region/r.0.0.mca:495', '{}', '-')
+[Logic]       1 x region.DataVersion | ('dimensions/minecraft/the_end/region/r.0.0.mca:495', '3955', '4790')
+[Logic] ==== none and ours2
+[Logic] containers with the same content in another order: 0; versions: entities 3955: 1/2, entities 4790: 30/29, poi 4790: 6/6, region 3955: 1/0, region 4790: 3445/3446
+[Logic] compared 59 files, 3483 chunks: 5 kinds of differences
+[Logic]       1 x entities.DataVersion | ('dimensions/minecraft/the_end/entities/r.0.0.mca:34', '4790', '3955')
+[Logic]       1 x entities.Entities[].fall_distance | ('dimensions/minecraft/the_end/entities/r.0.0.mca:34', '0.0', '-')
+[Logic]       1 x entities.Entities[].FallDistance | ('dimensions/minecraft/the_end/entities/r.0.0.mca:34', '-', '0.0')
+[Logic]       1 x region.CarvingMasks | ('dimensions/minecraft/the_end/region/r.0.0.mca:495', '{}', '-')
+[Logic]       1 x region.DataVersion | ('dimensions/minecraft/the_end/region/r.0.0.mca:495', '3955', '4790')
