@@ -139,6 +139,7 @@ public final class NitrogeniumClient implements ClientModInitializer {
 		dev.nitrogenium.film.Film.leave(client);
 		dev.nitrogenium.egg.Cuprum.leave();
 		dev.nitrogenium.film.Stay.forget();
+		dev.nitrogenium.render.LightMemo.leave();
 		dev.nitrogenium.far.Far.leave();
 		dev.nitrogenium.util.map.MapTiles.clear();
 		dev.nitrogenium.util.map.Minimap.reset();

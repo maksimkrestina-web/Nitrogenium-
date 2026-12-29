@@ -15,9 +15,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 
 import java.util.ArrayList;
-import java.util.IdentityHashMap;
 import java.util.List;
-import java.util.Map;
 
 /**
  * Models of blocks that are drawn as things: the frames of pictures, a block in the hand of an enderman. The game picks
@@ -26,14 +24,12 @@ import java.util.Map;
  */
 public final class PlainModels {
 	private static final List<BakedQuad> NOT_OURS = new ArrayList<>();
-	private static final Map<BlockStateModel, List<BakedQuad>> KNOWN = new IdentityHashMap<>();
+	/** Those that were asked for lately. After the game has loaded its models anew the old ones give way by and by. */
+	private static final BlockStateModel[] MODELS = new BlockStateModel[256];
+	@SuppressWarnings("unchecked")
+	private static final List<BakedQuad>[] SIDES = new List[MODELS.length];
 
 	private PlainModels() {
-	}
-
-	/** The models were loaded anew. */
-	public static void forget() {
-		KNOWN.clear();
 	}
 
 	/** Whether a model is one of the game's own kinds: everything it is made of lies in lists. */
@@ -42,11 +38,11 @@ public final class PlainModels {
 	}
 
 	private static List<BakedQuad> of(BlockStateModel model) {
-		List<BakedQuad> quads = KNOWN.get(model);
-		if (quads == null) {
-			if (KNOWN.size() > 4096) KNOWN.clear();
-			KNOWN.put(model, quads = gather(model));
-		}
+		int h = System.identityHashCode(model), i = (h ^ h >>> 8) & MODELS.length - 1;
+		if (MODELS[i] == model) return SIDES[i];
+		List<BakedQuad> quads = gather(model);
+		MODELS[i] = model;
+		SIDES[i] = quads;
 		return quads;
 	}
 

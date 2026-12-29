@@ -29,6 +29,11 @@ public final class LightMemo {
 		}
 	}
 
+	/** The world is gone. */
+	public static void leave() {
+		world = null;
+	}
+
 	/** Changes with every tick; what was asked at the same number still holds. Never 0. */
 	public static int now() {
 		return now;

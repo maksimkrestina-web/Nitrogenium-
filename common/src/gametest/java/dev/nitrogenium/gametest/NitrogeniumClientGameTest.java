@@ -660,8 +660,12 @@ public class NitrogeniumClientGameTest implements FabricClientGameTest {
 		var server = world.getServer();
 		server.runCommand("tick unfreeze");
 		server.runCommand("time set 6000");
-		server.runCommand("tp @a 60.5 -56 58.5 0 32");
+		server.runCommand("tp @a 60.5 -56 59.5 0 32");
 		context.waitTicks(40);
+		server.runCommand("fill 44 -60 54 78 -44 76 minecraft:air");
+		server.runCommand("kill @e[type=!player,x=44,y=-64,z=54,dx=34,dy=24,dz=22]");
+		server.runCommand("setblock 60 -58 59 minecraft:barrier");
+		server.runCommand("tp @a 60.5 -57 59.5 0 32");
 		server.runCommand("fill 48 -61 60 73 -61 76 minecraft:stone");
 		server.runCommand("fill 48 -60 72 73 -50 72 minecraft:stone");
 		String[] things = {"diamond_sword", "stone", "oak_stairs", "apple", "torch", "iron_chestplate", "bow", "chest", "red_wool", "ender_pearl", "red_stained_glass", "grass_block", "potion", "leather_helmet", "slime_block", "ice",
