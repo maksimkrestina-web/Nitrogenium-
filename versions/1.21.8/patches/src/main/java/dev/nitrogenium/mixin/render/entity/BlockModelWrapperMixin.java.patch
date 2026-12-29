@@ -1,0 +1,18 @@
+@@ -11,7 +11,7 @@
+ import net.minecraft.client.renderer.item.ItemModelResolver;
+ import net.minecraft.client.renderer.item.ItemStackRenderState;
+ import net.minecraft.client.renderer.item.ModelRenderProperties;
+-import net.minecraft.world.entity.ItemOwner;
++import net.minecraft.world.entity.LivingEntity;
+ import net.minecraft.world.item.ItemDisplayContext;
+ import net.minecraft.world.item.ItemStack;
+ import org.joml.Vector3f;
+@@ -55,7 +55,7 @@
+ 	private PackedQuads nitrogenium$quads;
+ 
+ 	@Inject(method = "update", at = @At("HEAD"), cancellable = true)
+-	private void nitrogenium$same(ItemStackRenderState to, ItemStack stack, ItemModelResolver resolver, ItemDisplayContext way, ClientLevel level, ItemOwner owner, int seed, CallbackInfo ci) {
++	private void nitrogenium$same(ItemStackRenderState to, ItemStack stack, ItemModelResolver resolver, ItemDisplayContext way, ClientLevel level, LivingEntity owner, int seed, CallbackInfo ci) {
+ 		// a model without sides may have been given others by the loader's rendering API
+ 		if (!tints.isEmpty() || quads.isEmpty() || stack.hasFoil() || way.ordinal() >= NITROGENIUM$WAYS.length || NITROGENIUM$WAYS[way.ordinal()] != way) return;
+ 		RenderType type = ItemBlockRenderTypes.getRenderType(stack);

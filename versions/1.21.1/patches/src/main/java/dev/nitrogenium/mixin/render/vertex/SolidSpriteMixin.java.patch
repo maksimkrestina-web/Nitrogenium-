@@ -1,0 +1,9 @@
+@@ -34,7 +34,7 @@
+ 		try {
+ 			for (int y = 0; y < originalImage.getHeight(); y++) {
+ 				for (int x = 0; x < originalImage.getWidth(); x++) {
+-					int a = originalImage.getPixel(x, y) >>> 24;
++					int a = originalImage.getPixelRGBA(x, y) >>> 24;
+ 					if (a != 0 && a != 255) return false;
+ 				}
+ 			}

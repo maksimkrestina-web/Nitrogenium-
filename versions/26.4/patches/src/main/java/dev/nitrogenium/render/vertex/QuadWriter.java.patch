@@ -1,12 +1,12 @@
-@@ -7,6 +7,7 @@
- import dev.nitrogenium.render.light.EntityCapture;
- import net.minecraft.client.model.geom.builders.UVPair;
+@@ -12,6 +12,7 @@
+ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
  import net.minecraft.client.resources.model.geometry.BakedQuad;
+ import net.minecraft.core.Direction;
 +import net.minecraft.util.ARGB;
+ import net.minecraft.util.LightCoordsUtil;
  import org.joml.Matrix4f;
  import org.joml.Vector3f;
- import org.joml.Vector3fc;
-@@ -40,7 +41,7 @@
+@@ -166,7 +167,7 @@
  			MemoryUtil.memPutFloat(p, m00 * x + (m10 * y + (m20 * z + m30)));
  			MemoryUtil.memPutFloat(p + 4, m01 * x + (m11 * y + (m21 * z + m31)));
  			MemoryUtil.memPutFloat(p + 8, m02 * x + (m12 * y + (m22 * z + m32)));

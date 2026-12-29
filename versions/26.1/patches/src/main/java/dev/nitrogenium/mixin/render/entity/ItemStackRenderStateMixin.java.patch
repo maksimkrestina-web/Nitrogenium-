@@ -1,4 +1,4 @@
-@@ -8,6 +8,7 @@
+@@ -9,6 +9,7 @@
  import net.minecraft.client.renderer.item.ItemStackRenderState;
  import net.minecraft.world.item.ItemDisplayContext;
  import net.minecraft.world.phys.AABB;
@@ -6,7 +6,7 @@
  import org.spongepowered.asm.mixin.Mixin;
  import org.spongepowered.asm.mixin.Shadow;
  import org.spongepowered.asm.mixin.Unique;
-@@ -52,9 +53,9 @@
+@@ -57,9 +58,9 @@
  		if (cachedModelBoundingBox != null || activeLayerCount != 1) return measure.call();
  		ItemStackRenderState.LayerRenderState layer = layers[0];
  		boolean left = displayContext.leftHand();

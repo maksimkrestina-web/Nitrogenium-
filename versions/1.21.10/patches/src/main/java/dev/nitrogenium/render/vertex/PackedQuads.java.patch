@@ -1,0 +1,33 @@
+@@ -3,7 +3,6 @@
+ import net.minecraft.client.renderer.block.model.BakedQuad;
+ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+ import net.minecraft.core.Direction;
+-import org.joml.Vector3fc;
+ 
+ import java.util.AbstractList;
+ import java.util.LinkedHashSet;
+@@ -57,6 +56,8 @@
+ 	boolean ready() {
+ 		if (place != null) return true;
+ 		if (++drawn < SOON) return false;
++		// other mods may keep more in a side than the game does
++		for (BakedQuad q : quads) if (q.vertices().length != 32) return false;
+ 		pack();
+ 		return true;
+ 	}
+@@ -76,12 +77,9 @@
+ 		for (int q = 0; q < n; q++) {
+ 			BakedQuad quad = quads.get(q);
+ 			for (int c = 0; c < 4; c++) {
+-				Vector3fc v = quad.position(c);
+-				at[q * 12 + c * 3] = v.x();
+-				at[q * 12 + c * 3 + 1] = v.y();
+-				at[q * 12 + c * 3 + 2] = v.z();
+-				long uv = quad.packedUV(c);
+-				picture[q * 4 + c] = uv >>> 32 | uv << 32;
++				int[] from = quad.vertices();
++				for (int i = 0; i < 3; i++) at[q * 12 + c * 3 + i] = Float.intBitsToFloat(from[c * 8 + i]);
++				picture[q * 4 + c] = from[c * 8 + 4] & 0xFFFFFFFFL | (long) from[c * 8 + 5] << 32;
+ 			}
+ 			Direction d = quad.direction();
+ 			side[q] = (byte) d.ordinal();

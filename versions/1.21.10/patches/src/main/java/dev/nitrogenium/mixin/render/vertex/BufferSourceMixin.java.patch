@@ -1,9 +1,23 @@
-@@ -18,7 +18,7 @@
+@@ -12,8 +12,8 @@
+ import dev.nitrogenium.render.vertex.QuadOrder;
+ import dev.nitrogenium.render.vertex.VertexRoom;
+ import net.minecraft.client.renderer.MultiBufferSource;
++import net.minecraft.client.renderer.RenderType;
+ import net.minecraft.client.renderer.Sheets;
+-import net.minecraft.client.renderer.rendertype.RenderType;
+ import org.lwjgl.system.MemoryUtil;
+ import org.spongepowered.asm.mixin.Mixin;
+ import org.spongepowered.asm.mixin.injection.At;
+@@ -23,10 +23,10 @@
  /** See-through sides of things (text, items, slimes) are put in order where they lie, see {@link QuadOrder#of}. */
  @Mixin(MultiBufferSource.BufferSource.class)
  public abstract class BufferSourceMixin {
 -	@WrapOperation(method = "endBatch(Lnet/minecraft/client/renderer/rendertype/RenderType;Lcom/mojang/blaze3d/vertex/BufferBuilder;)V", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/MeshData;sortQuads(Lcom/mojang/blaze3d/vertex/ByteBufferBuilder;Lcom/mojang/blaze3d/vertex/VertexSorting;)Lcom/mojang/blaze3d/vertex/MeshData$SortState;"))
 +	@WrapOperation(method = "endBatch(Lnet/minecraft/client/renderer/RenderType;Lcom/mojang/blaze3d/vertex/BufferBuilder;)V", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/vertex/MeshData;sortQuads(Lcom/mojang/blaze3d/vertex/ByteBufferBuilder;Lcom/mojang/blaze3d/vertex/VertexSorting;)Lcom/mojang/blaze3d/vertex/MeshData$SortState;"))
- 	private MeshData.SortState nitrogenium$order(MeshData mesh, ByteBufferBuilder memory, VertexSorting by, Operation<MeshData.SortState> sort) {
+ 	private MeshData.SortState nitrogenium$order(MeshData mesh, ByteBufferBuilder memory, VertexSorting by, Operation<MeshData.SortState> sort, @Local(argsOnly = true) RenderType type, @Local(argsOnly = true) BufferBuilder from) {
+ 		// items are there or not at every point: whatever lies behind is hidden, in any order
+-		if ((type == Sheets.translucentItemSheet() || type == Sheets.translucentBlockItemSheet()) && ((VertexRoom) from).nitrogenium$allSolid()) return null;
++		if (type == Sheets.translucentItemSheet() && ((VertexRoom) from).nitrogenium$allSolid()) return null;
  		boolean flat = by == VertexSorting.ORTHOGRAPHIC_Z;
  		MeshData.DrawState d = mesh.drawState();
+ 		if (!flat && by != VertexSorting.DISTANCE_TO_ORIGIN || d.mode() != VertexFormat.Mode.QUADS || d.format().getOffset(VertexFormatElement.POSITION) != 0 || ByteOrder.nativeOrder() != ByteOrder.LITTLE_ENDIAN) return sort.call(mesh, memory, by);

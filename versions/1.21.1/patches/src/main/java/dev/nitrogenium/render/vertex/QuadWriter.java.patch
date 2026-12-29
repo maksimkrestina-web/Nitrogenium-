@@ -1,0 +1,129 @@
+@@ -1,17 +1,16 @@
+ package dev.nitrogenium.render.vertex;
+ 
+-import com.mojang.blaze3d.ProjectionType;
+ import com.mojang.blaze3d.systems.RenderSystem;
+ import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+ import com.mojang.blaze3d.vertex.PoseStack;
+ import com.mojang.blaze3d.vertex.VertexConsumer;
++import com.mojang.blaze3d.vertex.VertexSorting;
+ import dev.nitrogenium.anim.Animations;
+ import dev.nitrogenium.render.light.EntityCapture;
+-import net.minecraft.client.renderer.LightTexture;
+ import net.minecraft.client.renderer.block.model.BakedQuad;
+ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+ import net.minecraft.core.Direction;
+-import net.minecraft.util.ARGB;
++import net.minecraft.util.FastColor;
+ import org.joml.Matrix4f;
+ import org.joml.Vector3f;
+ import org.lwjgl.system.MemoryUtil;
+@@ -33,7 +32,7 @@
+ 	private static final Direction[] SIDES = Direction.values();
+ 
+ 	static {
+-		for (int i = 0; i < 256; i++) BACK[i] = ARGB.as8BitChannel(i / 255.0F);
++		for (int i = 0; i < 256; i++) BACK[i] = FastColor.as8BitChannel(i / 255.0F);
+ 	}
+ 
+ 	/** The eye can be so far from where the world is drawn from while the player walks (the picture sways). */
+@@ -57,7 +56,7 @@
+ 		int n = quads.size();
+ 		if (n == 0) return true;
+ 		if (quads instanceof PackedQuads packed && packed.ready()) return write(room, pose, packed, tints, tint, light, overlay);
+-		for (int q = 0; q < n; q++) if (quads.get(q).vertices().length != 32) return false;
++		for (int q = 0; q < n; q++) if (quads.get(q).getVertices().length != 32) return false;
+ 		long p = room.nitrogenium$room(n * 4, DefaultVertexFormat.NEW_ENTITY);
+ 		if (p == 0L) return false;
+ 		Matrix4f m = pose.pose();
+@@ -67,15 +66,15 @@
+ 		TextureAtlasSprite last = null;
+ 		for (int q = 0; q < n; q++) {
+ 			BakedQuad quad = quads.get(q);
+-			int d = quad.direction().ordinal(), number = quad.tintIndex(), abgr = -1;
++			int d = quad.getDirection().ordinal(), number = quad.getTintIndex(), abgr = -1;
+ 			if ((known & 1 << d) == 0) {
+ 				known |= 1 << d;
+ 				normal(pose, d);
+ 			}
+ 			if (number != -1) abgr = colour(number, tints, tint);
+-			int normal = NORMAL[d], glow = quad.lightEmission();
+-			long lights = overlay & 0xFFFFFFFFL | (long) (glow == 0 ? light : LightTexture.lightCoordsWithEmission(light, glow)) << 32;
+-			TextureAtlasSprite sprite = quad.sprite();
++			int normal = NORMAL[d];
++			long lights = overlay & 0xFFFFFFFFL | (long) light << 32;
++			TextureAtlasSprite sprite = quad.getSprite();
+ 			if (sprite != last) {
+ 				last = sprite;
+ 				Animations.used(sprite);
+@@ -91,7 +90,7 @@
+ 	}
+ 
+ 	private static void normal(PoseStack.Pose pose, int d) {
+-		Vector3f v = pose.transformNormal(SIDES[d].getUnitVec3f(), DIRECTION);
++		Vector3f v = pose.transformNormal(SIDES[d].step(), DIRECTION);
+ 		NORMAL[d] = Shape.pack(v.x * 127f, v.y * 127f, v.z * 127f);
+ 	}
+ 
+@@ -126,11 +125,9 @@
+ 		int abgr = -1;
+ 		for (int i = 0; i < count; i++) {
+ 			int q = pick == null ? i : pick[i], normal = NORMAL[from.side[q]], at = q * 12;
+-			long there = lights;
+ 			if (!plain) {
+-				int number = from.tint[q], glow = from.glow[q];
++				int number = from.tint[q];
+ 				abgr = number == -1 ? -1 : colour(number, tints, tint);
+-				if (glow != 0) there = overlay & 0xFFFFFFFFL | (long) LightTexture.lightCoordsWithEmission(light, glow) << 32;
+ 				solid &= abgr >>> 24 == 255;
+ 			}
+ 			long first = p;
+@@ -141,7 +138,7 @@
+ 				MemoryUtil.memPutFloat(p + 8, m02 * x + (m12 * y + (m22 * z + m32)));
+ 				MemoryUtil.memPutInt(p + 12, abgr);
+ 				MemoryUtil.memPutLong(p + 16, picture[q * 4 + c]);
+-				MemoryUtil.memPutLong(p + 24, there);
++				MemoryUtil.memPutLong(p + 24, lights);
+ 				MemoryUtil.memPutInt(p + 32, normal);
+ 			}
+ 			if (shadow && abgr >>> 24 == 255) EntityCapture.add(first, 4);
+@@ -152,7 +149,7 @@
+ 
+ 	/** Whether everything is drawn around the eye, near things larger: not so in the inventory. */
+ 	private static boolean eyeIsHere() {
+-		if (RenderSystem.getProjectionType() != ProjectionType.PERSPECTIVE) return false;
++		if (RenderSystem.getVertexSorting() != VertexSorting.DISTANCE_TO_ORIGIN) return false;
+ 		Matrix4f view = RenderSystem.getModelViewMatrix();
+ 		return view.m30() == 0F && view.m31() == 0F && view.m32() == 0F;
+ 	}
+@@ -198,7 +195,7 @@
+ 	private static final float[] AWAY = new float[6], STEP = new float[6];
+ 
+ 	private static void side(long p, BakedQuad quad, float m00, float m01, float m02, float m10, float m11, float m12, float m20, float m21, float m22, float m30, float m31, float m32, int abgr, long lights, int normal) {
+-		int[] from = quad.vertices();
++		int[] from = quad.getVertices();
+ 		corner(p, from, 0, m00, m01, m02, m10, m11, m12, m20, m21, m22, m30, m31, m32, abgr, lights, normal);
+ 		corner(p + Shape.VERTEX, from, 8, m00, m01, m02, m10, m11, m12, m20, m21, m22, m30, m31, m32, abgr, lights, normal);
+ 		corner(p + Shape.VERTEX * 2L, from, 16, m00, m01, m02, m10, m11, m12, m20, m21, m22, m30, m31, m32, abgr, lights, normal);
+@@ -218,16 +215,16 @@
+ 
+ 	/** One side with one light and one colour. False if the game has to do it. */
+ 	public static boolean write(VertexRoom room, PoseStack.Pose pose, BakedQuad quad, float r, float g, float b, float a, int light, int overlay) {
+-		int[] from = quad.vertices();
++		int[] from = quad.getVertices();
+ 		if (!POSSIBLE || from.length != 32) return false;
+ 		long p = room.nitrogenium$room(4, DefaultVertexFormat.NEW_ENTITY);
+ 		if (p == 0L) return false;
+ 		Matrix4f m = pose.pose();
+-		Vector3f n = pose.transformNormal(quad.direction().getUnitVec3f(), new Vector3f());
+-		int normal = Shape.pack(n.x * 127f, n.y * 127f, n.z * 127f), argb = ARGB.colorFromFloat(a, r, g, b), abgr = argb & 0xFF00FF00 | (argb & 0xFF0000) >>> 16 | (argb & 0xFF) << 16;
+-		long lights = overlay & 0xFFFFFFFFL | (long) LightTexture.lightCoordsWithEmission(light, quad.lightEmission()) << 32;
++		Vector3f n = pose.transformNormal(quad.getDirection().step(), new Vector3f());
++		int normal = Shape.pack(n.x * 127f, n.y * 127f, n.z * 127f), argb = FastColor.ARGB32.colorFromFloat(a, r, g, b), abgr = argb & 0xFF00FF00 | (argb & 0xFF0000) >>> 16 | (argb & 0xFF) << 16;
++		long lights = overlay & 0xFFFFFFFFL | (long) light << 32;
+ 		float m00 = m.m00(), m01 = m.m01(), m02 = m.m02(), m10 = m.m10(), m11 = m.m11(), m12 = m.m12(), m20 = m.m20(), m21 = m.m21(), m22 = m.m22(), m30 = m.m30(), m31 = m.m31(), m32 = m.m32();
+-		Animations.used(quad.sprite());
++		Animations.used(quad.getSprite());
+ 		long first = p;
+ 		for (int i = 0; i < 4; i++, p += Shape.VERTEX) {
+ 			int k = i * 8;

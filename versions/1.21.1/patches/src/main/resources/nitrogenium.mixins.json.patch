@@ -1,4 +1,4 @@
-@@ -46,25 +46,31 @@
+@@ -46,27 +46,31 @@
  		"gui.LoadingOverlayMixin",
  		"gui.ReloadableTextureMixin",
  		"gui.SelectionListMixin",
@@ -20,10 +20,12 @@
 +		"render.draw.TextureFilterMixin",
 +		"render.draw.UniformMixin",
  		"render.entity.BlockEntityRenderDispatcherMixin",
+-		"render.entity.BlockModelWrapperMixin",
  		"render.entity.BufferSourceMixin",
  		"render.entity.CreaturesMixin",
  		"render.entity.EntityRenderDispatcherMixin",
 -		"render.entity.ItemStackRenderStateMixin",
+-		"render.entity.LayerRenderStateMixin",
 -		"render.pass.CommandEncoderMixin",
 +		"render.gl.GlStateManagerMixin",
  		"render.pass.FirstClearMixin",
@@ -34,7 +36,7 @@
  		"render.shader.ProgramUniformsMixin",
  		"render.shader.ShaderLoaderMixin",
  		"render.shader.TaaJitterMixin",
-@@ -72,12 +78,11 @@
+@@ -74,12 +78,11 @@
  		"render.shader.WorldRendererCloudsMixin",
  		"render.shader.WorldRendererEntitiesMixin",
  		"render.terrain.BlockStateMixin",
@@ -48,7 +50,7 @@
  		"render.terrain.SectionCompilerMixin",
  		"render.terrain.SectionOcclusionGraphMixin",
  		"render.terrain.SectionRenderDispatcherMixin",
-@@ -85,12 +90,10 @@
+@@ -87,7 +90,6 @@
  		"render.terrain.VisibilitySetAccessor",
  		"render.vertex.BufferBuilderMixin",
  		"render.vertex.BufferSourceMixin",
@@ -56,12 +58,7 @@
  		"render.vertex.MeshDataAccessor",
  		"render.vertex.ModelCubeMixin",
  		"render.vertex.ModelPartMixin",
- 		"render.vertex.ParticleQuadMixin",
--		"render.vertex.QuadListMixin",
- 		"render.vertex.SortStateMixin",
- 		"render.vertex.SpriteCoordinateExpanderAccessor",
- 		"start.CodepointMapMixin",
-@@ -107,8 +110,6 @@
+@@ -110,8 +112,6 @@
  		"util.EffectIconsMixin",
  		"util.FramebufferOverrideMixin",
  		"util.GameRendererUtilMixin",
@@ -70,7 +67,7 @@
  		"util.LightmapMixin",
  		"util.MouseMixin",
  		"util.PickupMixin",
-@@ -145,12 +146,12 @@
+@@ -148,12 +148,12 @@
  		"logic.BrainMixin",
  		"logic.ChunkAccessMixin",
  		"logic.ChunkMapMixin",
@@ -84,7 +81,7 @@
  		"logic.FlowingFluidMixin",
  		"logic.GoalSelectorMixin",
  		"logic.LevelChunkMixin",
-@@ -165,16 +166,14 @@
+@@ -168,16 +168,14 @@
  		"logic.PalettedContainerMixin",
  		"logic.PathfindingContextMixin",
  		"logic.PoiManagerMixin",

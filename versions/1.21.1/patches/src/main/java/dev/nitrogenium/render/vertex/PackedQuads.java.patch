@@ -1,0 +1,85 @@
+@@ -29,17 +29,25 @@
+ 	/** Where on its axis a side lies. */
+ 	float[] depth;
+ 	int[] tint;
+-	byte[] glow;
+ 	TextureAtlasSprite[] sprites;
+ 	/** Directions that occur, one bit each. */
+ 	int sides;
+ 	/** No picture has half see-through points. */
+ 	boolean solid;
+-	/** No side has a colour or a glow of its own. */
++	/** No side has a colour of its own. */
+ 	boolean plain;
++
++	/** Numbers of the colours that sides ask for, one bit each; -1 if there are more than the game ever has. */
++	public final int colours;
+ 
+ 	public PackedQuads(List<BakedQuad> quads) {
+ 		this.quads = quads;
++		int all = 0;
++		for (BakedQuad q : quads) {
++			int t = q.getTintIndex();
++			if (t != -1) all |= t >= 0 && t < 31 ? 1 << t : -1;
++		}
++		colours = all;
+ 	}
+ 
+ 	@Override
+@@ -52,12 +60,23 @@
+ 		return quads.size();
+ 	}
+ 
++	private static final PackedQuads[] KNOWN = new PackedQuads[1 << 11];
++
++	/** The same sides as before, if this very list came before: models here give out the same lists every time. */
++	public static PackedQuads of(List<BakedQuad> quads) {
++		if (quads instanceof PackedQuads p) return p;
++		int h = System.identityHashCode(quads), i = (h ^ h >>> 11) & KNOWN.length - 1;
++		PackedQuads p = KNOWN[i];
++		if (p == null || p.quads != quads) KNOWN[i] = p = new PackedQuads(quads);
++		return p;
++	}
++
+ 	/** Whether the rows are there. */
+ 	boolean ready() {
+ 		if (place != null) return true;
+ 		if (++drawn < SOON) return false;
+ 		// other mods may keep more in a side than the game does
+-		for (BakedQuad q : quads) if (q.vertices().length != 32) return false;
++		for (BakedQuad q : quads) if (q.getVertices().length != 32) return false;
+ 		pack();
+ 		return true;
+ 	}
+@@ -70,26 +89,24 @@
+ 		across = new byte[n];
+ 		depth = new float[n];
+ 		tint = new int[n];
+-		glow = new byte[n];
+ 		solid = plain = true;
+ 		sides = 0;
+ 		Set<TextureAtlasSprite> all = new LinkedHashSet<>();
+ 		for (int q = 0; q < n; q++) {
+ 			BakedQuad quad = quads.get(q);
+ 			for (int c = 0; c < 4; c++) {
+-				int[] from = quad.vertices();
++				int[] from = quad.getVertices();
+ 				for (int i = 0; i < 3; i++) at[q * 12 + c * 3 + i] = Float.intBitsToFloat(from[c * 8 + i]);
+ 				picture[q * 4 + c] = from[c * 8 + 4] & 0xFFFFFFFFL | (long) from[c * 8 + 5] << 32;
+ 			}
+-			Direction d = quad.direction();
++			Direction d = quad.getDirection();
+ 			side[q] = (byte) d.ordinal();
+ 			sides |= 1 << d.ordinal();
+ 			across[q] = across(at, q * 12, d) ? side[q] : -1;
+ 			depth[q] = at[q * 12 + d.getAxis().ordinal()];
+-			tint[q] = quad.tintIndex();
+-			glow[q] = (byte) quad.lightEmission();
+-			plain &= tint[q] == -1 && glow[q] == 0;
+-			if (all.add(quad.sprite())) solid &= ((SolidSprite) quad.sprite().contents()).nitrogenium$solid();
++			tint[q] = quad.getTintIndex();
++			plain &= tint[q] == -1;
++			if (all.add(quad.getSprite())) solid &= ((SolidSprite) quad.getSprite().contents()).nitrogenium$solid();
+ 		}
+ 		sprites = all.toArray(new TextureAtlasSprite[0]);
+ 		place = at;

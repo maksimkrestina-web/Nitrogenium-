@@ -1,0 +1,9 @@
+@@ -19,7 +19,7 @@
+ 		// the lists of an item are the same in every frame here
+ 		PackedQuads quads = PackedQuads.of(item.quads());
+ 		if (!quads.ready() || quads.type() == null) return;
+-		QuadWriter.backs(!quads.type().pipeline().isCull());
++		QuadWriter.backs(!quads.type().nonOitPipeline.isCull());
+ 		boolean done = QuadWriter.write(getVertexBuilder(quads.type()), item.pose(), quads, item.tintLayers(), item.lightCoords(), item.overlayCoords());
+ 		QuadWriter.backs(true);
+ 		if (done) ci.cancel();

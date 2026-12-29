@@ -1,0 +1,55 @@
+@@ -4,16 +4,17 @@
+ import dev.nitrogenium.render.vertex.SharedLayer;
+ import net.minecraft.client.color.item.ItemTintSource;
+ import net.minecraft.client.multiplayer.ClientLevel;
++import net.minecraft.client.renderer.ItemBlockRenderTypes;
++import net.minecraft.client.renderer.RenderType;
+ import net.minecraft.client.renderer.block.model.BakedQuad;
+ import net.minecraft.client.renderer.item.BlockModelWrapper;
+ import net.minecraft.client.renderer.item.ItemModelResolver;
+ import net.minecraft.client.renderer.item.ItemStackRenderState;
+ import net.minecraft.client.renderer.item.ModelRenderProperties;
+-import net.minecraft.client.renderer.rendertype.RenderType;
+ import net.minecraft.world.entity.ItemOwner;
+ import net.minecraft.world.item.ItemDisplayContext;
+ import net.minecraft.world.item.ItemStack;
+-import org.joml.Vector3fc;
++import org.joml.Vector3f;
+ import org.spongepowered.asm.mixin.Final;
+ import org.spongepowered.asm.mixin.Mixin;
+ import org.spongepowered.asm.mixin.Shadow;
+@@ -23,7 +24,6 @@
+ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+ 
+ import java.util.List;
+-import java.util.function.Function;
+ import java.util.function.Supplier;
+ 
+ /**
+@@ -42,16 +42,13 @@
+ 	private List<BakedQuad> quads;
+ 	@Shadow
+ 	@Final
+-	private Supplier<Vector3fc[]> extents;
++	private Supplier<Vector3f[]> extents;
+ 	@Shadow
+ 	@Final
+ 	private ModelRenderProperties properties;
+ 	@Shadow
+ 	@Final
+ 	private boolean animated;
+-	@Shadow
+-	@Final
+-	private Function<ItemStack, RenderType> renderType;
+ 	@Unique
+ 	private SharedLayer[] nitrogenium$layers;
+ 	@Unique
+@@ -61,7 +58,7 @@
+ 	private void nitrogenium$same(ItemStackRenderState to, ItemStack stack, ItemModelResolver resolver, ItemDisplayContext way, ClientLevel level, ItemOwner owner, int seed, CallbackInfo ci) {
+ 		// a model without sides may have been given others by the loader's rendering API
+ 		if (!tints.isEmpty() || quads.isEmpty() || stack.hasFoil() || way.ordinal() >= NITROGENIUM$WAYS.length || NITROGENIUM$WAYS[way.ordinal()] != way) return;
+-		RenderType type = renderType.apply(stack);
++		RenderType type = ItemBlockRenderTypes.getRenderType(stack);
+ 		if (nitrogenium$layers == null) nitrogenium$layers = new SharedLayer[NITROGENIUM$WAYS.length];
+ 		SharedLayer layer = nitrogenium$layers[way.ordinal()];
+ 		if (layer == null || layer.nitrogenium$type() != type) nitrogenium$layers[way.ordinal()] = layer = nitrogenium$make(type, way);

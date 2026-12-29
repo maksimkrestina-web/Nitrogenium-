@@ -1,11 +1,12 @@
-@@ -5,14 +5,12 @@
+@@ -7,7 +7,6 @@
  import com.mojang.blaze3d.vertex.VertexConsumer;
  import dev.nitrogenium.anim.Animations;
  import dev.nitrogenium.render.light.EntityCapture;
 -import net.minecraft.client.model.geom.builders.UVPair;
  import net.minecraft.client.renderer.LightTexture;
  import net.minecraft.client.renderer.block.model.BakedQuad;
- import net.minecraft.core.Direction;
+ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+@@ -15,7 +14,6 @@
  import net.minecraft.util.ARGB;
  import org.joml.Matrix4f;
  import org.joml.Vector3f;
@@ -13,31 +14,33 @@
  import org.lwjgl.system.MemoryUtil;
  
  import java.nio.ByteOrder;
-@@ -45,6 +43,7 @@
- 		if (!POSSIBLE || !(out instanceof VertexRoom room)) return false;
+@@ -59,6 +57,7 @@
  		int n = quads.size();
  		if (n == 0) return true;
+ 		if (quads instanceof PackedQuads packed && packed.ready()) return write(room, pose, packed, tints, tint, light, overlay);
 +		for (int q = 0; q < n; q++) if (quads.get(q).vertices().length != 32) return false;
  		long p = room.nitrogenium$room(n * 4, DefaultVertexFormat.NEW_ENTITY);
  		if (p == 0L) return false;
  		Matrix4f m = pose.pose();
-@@ -79,27 +78,28 @@
- 	}
+@@ -199,27 +198,28 @@
+ 	private static final float[] AWAY = new float[6], STEP = new float[6];
  
  	private static void side(long p, BakedQuad quad, float m00, float m01, float m02, float m10, float m11, float m12, float m20, float m21, float m22, float m30, float m31, float m32, int abgr, long lights, int normal) {
 -		corner(p, quad.position0(), quad.packedUV0(), m00, m01, m02, m10, m11, m12, m20, m21, m22, m30, m31, m32, abgr, lights, normal);
 -		corner(p + Shape.VERTEX, quad.position1(), quad.packedUV1(), m00, m01, m02, m10, m11, m12, m20, m21, m22, m30, m31, m32, abgr, lights, normal);
 -		corner(p + Shape.VERTEX * 2L, quad.position2(), quad.packedUV2(), m00, m01, m02, m10, m11, m12, m20, m21, m22, m30, m31, m32, abgr, lights, normal);
 -		corner(p + Shape.VERTEX * 3L, quad.position3(), quad.packedUV3(), m00, m01, m02, m10, m11, m12, m20, m21, m22, m30, m31, m32, abgr, lights, normal);
+-	}
+-
+-	private static void corner(long p, Vector3fc at, long uv, float m00, float m01, float m02, float m10, float m11, float m12, float m20, float m21, float m22, float m30, float m31, float m32, int abgr, long lights, int normal) {
+-		float x = at.x(), y = at.y(), z = at.z();
 +		int[] from = quad.vertices();
 +		corner(p, from, 0, m00, m01, m02, m10, m11, m12, m20, m21, m22, m30, m31, m32, abgr, lights, normal);
 +		corner(p + Shape.VERTEX, from, 8, m00, m01, m02, m10, m11, m12, m20, m21, m22, m30, m31, m32, abgr, lights, normal);
 +		corner(p + Shape.VERTEX * 2L, from, 16, m00, m01, m02, m10, m11, m12, m20, m21, m22, m30, m31, m32, abgr, lights, normal);
 +		corner(p + Shape.VERTEX * 3L, from, 24, m00, m01, m02, m10, m11, m12, m20, m21, m22, m30, m31, m32, abgr, lights, normal);
- 	}
- 
--	private static void corner(long p, Vector3fc at, long uv, float m00, float m01, float m02, float m10, float m11, float m12, float m20, float m21, float m22, float m30, float m31, float m32, int abgr, long lights, int normal) {
--		float x = at.x(), y = at.y(), z = at.z();
++	}
++
 +	private static void corner(long p, int[] from, int k, float m00, float m01, float m02, float m10, float m11, float m12, float m20, float m21, float m22, float m30, float m31, float m32, int abgr, long lights, int normal) {
 +		float x = Float.intBitsToFloat(from[k]), y = Float.intBitsToFloat(from[k + 1]), z = Float.intBitsToFloat(from[k + 2]);
  		MemoryUtil.memPutFloat(p, m00 * x + (m10 * y + (m20 * z + m30)));
@@ -59,7 +62,7 @@
  		long p = room.nitrogenium$room(4, DefaultVertexFormat.NEW_ENTITY);
  		if (p == 0L) return false;
  		Matrix4f m = pose.pose();
-@@ -110,15 +110,13 @@
+@@ -230,15 +230,13 @@
  		Animations.used(quad.sprite());
  		long first = p;
  		for (int i = 0; i < 4; i++, p += Shape.VERTEX) {

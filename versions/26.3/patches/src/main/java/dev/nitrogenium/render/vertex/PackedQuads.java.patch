@@ -1,0 +1,18 @@
+@@ -57,6 +57,17 @@
+ 	/** What all sides are drawn with, if it is the same for all of them. Known as soon as they are {@link #ready}. */
+ 	public RenderType type() {
+ 		return type;
++	}
++
++	private static final PackedQuads[] KNOWN = new PackedQuads[1 << 11];
++
++	/** The same sides as before, if this very list came before. */
++	public static PackedQuads of(List<BakedQuad> quads) {
++		if (quads instanceof PackedQuads p) return p;
++		int h = System.identityHashCode(quads), i = (h ^ h >>> 11) & KNOWN.length - 1;
++		PackedQuads p = KNOWN[i];
++		if (p == null || p.quads != quads) KNOWN[i] = p = new PackedQuads(quads);
++		return p;
+ 	}
+ 
+ 	/** Whether the rows are there. */

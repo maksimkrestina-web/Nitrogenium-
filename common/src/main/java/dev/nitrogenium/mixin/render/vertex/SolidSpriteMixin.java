@@ -19,7 +19,7 @@ public abstract class SolidSpriteMixin implements SolidSprite {
 	private byte nitrogenium$solid;
 
 	@Shadow
-	public abstract boolean isAnimated();
+	protected abstract int getFrameCount();
 
 	@Override
 	public boolean nitrogenium$solid() {
@@ -30,7 +30,7 @@ public abstract class SolidSpriteMixin implements SolidSprite {
 	@Unique
 	private boolean nitrogenium$look() {
 		// a moving picture may be blended from two
-		if (isAnimated()) return false;
+		if (getFrameCount() > 1) return false;
 		try {
 			for (int y = 0; y < originalImage.getHeight(); y++) {
 				for (int x = 0; x < originalImage.getWidth(); x++) {

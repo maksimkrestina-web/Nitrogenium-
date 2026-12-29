@@ -1,0 +1,9 @@
+@@ -103,7 +103,7 @@
+ 	/** Whether everything is drawn around the eye, near things larger: not so in the inventory. */
+ 	private static boolean eyeIsHere() {
+ 		if (RenderSystem.getProjectionType() != ProjectionType.PERSPECTIVE) return false;
+-		Matrix4f view = RenderSystem.getModelViewMatrix();
++		Matrix4f view = RenderSystem.getModelViewStack();
+ 		return view.m30() == 0F && view.m31() == 0F && view.m32() == 0F;
+ 	}
+ 

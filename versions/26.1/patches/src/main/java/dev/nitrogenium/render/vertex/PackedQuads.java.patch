@@ -1,0 +1,72 @@
+@@ -1,7 +1,9 @@
+ package dev.nitrogenium.render.vertex;
+ 
+-import net.minecraft.client.renderer.block.model.BakedQuad;
++import net.minecraft.client.model.geom.builders.UVPair;
++import net.minecraft.client.renderer.rendertype.RenderType;
+ import net.minecraft.client.renderer.texture.TextureAtlasSprite;
++import net.minecraft.client.resources.model.geometry.BakedQuad;
+ import net.minecraft.core.Direction;
+ import org.joml.Vector3fc;
+ 
+@@ -34,10 +36,9 @@
+ 	TextureAtlasSprite[] sprites;
+ 	/** Directions that occur, one bit each. */
+ 	int sides;
+-	/** No picture has half see-through points. */
+-	boolean solid;
+ 	/** No side has a colour or a glow of its own. */
+ 	boolean plain;
++	private RenderType type;
+ 
+ 	public PackedQuads(List<BakedQuad> quads) {
+ 		this.quads = quads;
+@@ -53,8 +54,13 @@
+ 		return quads.size();
+ 	}
+ 
++	/** What all sides are drawn with, if it is the same for all of them. Known as soon as they are {@link #ready}. */
++	public RenderType type() {
++		return type;
++	}
++
+ 	/** Whether the rows are there. */
+-	boolean ready() {
++	public boolean ready() {
+ 		if (place != null) return true;
+ 		if (++drawn < SOON) return false;
+ 		pack();
+@@ -70,7 +76,8 @@
+ 		depth = new float[n];
+ 		tint = new int[n];
+ 		glow = new byte[n];
+-		solid = plain = true;
++		plain = true;
++		type = n == 0 ? null : quads.get(0).materialInfo().itemRenderType();
+ 		sides = 0;
+ 		Set<TextureAtlasSprite> all = new LinkedHashSet<>();
+ 		for (int q = 0; q < n; q++) {
+@@ -81,17 +88,19 @@
+ 				at[q * 12 + c * 3 + 1] = v.y();
+ 				at[q * 12 + c * 3 + 2] = v.z();
+ 				long uv = quad.packedUV(c);
+-				picture[q * 4 + c] = uv >>> 32 | uv << 32;
++				picture[q * 4 + c] = Float.floatToRawIntBits(UVPair.unpackU(uv)) & 0xFFFFFFFFL | (long) Float.floatToRawIntBits(UVPair.unpackV(uv)) << 32;
+ 			}
+ 			Direction d = quad.direction();
+ 			side[q] = (byte) d.ordinal();
+ 			sides |= 1 << d.ordinal();
+ 			across[q] = across(at, q * 12, d) ? side[q] : -1;
+ 			depth[q] = at[q * 12 + d.getAxis().ordinal()];
+-			tint[q] = quad.tintIndex();
+-			glow[q] = (byte) quad.lightEmission();
++			BakedQuad.MaterialInfo material = quad.materialInfo();
++			if (material.itemRenderType() != type) type = null;
++			tint[q] = material.tintIndex();
++			glow[q] = (byte) material.lightEmission();
+ 			plain &= tint[q] == -1 && glow[q] == 0;
+-			if (all.add(quad.sprite())) solid &= ((SolidSprite) quad.sprite().contents()).nitrogenium$solid();
++			all.add(material.sprite());
+ 		}
+ 		sprites = all.toArray(new TextureAtlasSprite[0]);
+ 		place = at;

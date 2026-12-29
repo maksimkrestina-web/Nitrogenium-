@@ -1,0 +1,32 @@
+@@ -2,9 +2,8 @@
+ 
+ import dev.nitrogenium.render.vertex.PackedQuads;
+ import dev.nitrogenium.render.vertex.SharedLayer;
+-import net.minecraft.client.renderer.block.model.BakedQuad;
+ import net.minecraft.client.renderer.item.ItemStackRenderState;
+-import net.minecraft.client.renderer.rendertype.RenderType;
++import net.minecraft.client.resources.model.geometry.BakedQuad;
+ import org.spongepowered.asm.mixin.Final;
+ import org.spongepowered.asm.mixin.Mixin;
+ import org.spongepowered.asm.mixin.Mutable;
+@@ -23,8 +22,6 @@
+ 	@Final
+ 	@Mutable
+ 	private List<BakedQuad> quads;
+-	@Shadow
+-	private RenderType renderType;
+ 	@Unique
+ 	private boolean nitrogenium$shared;
+ 
+@@ -39,11 +36,6 @@
+ 		nitrogenium$shared = true;
+ 	}
+ 
+-	@Override
+-	public RenderType nitrogenium$type() {
+-		return renderType;
+-	}
+-
+ 	@Inject(method = "clear", at = @At("HEAD"), cancellable = true)
+ 	private void nitrogenium$stay(CallbackInfo ci) {
+ 		if (nitrogenium$shared) ci.cancel();

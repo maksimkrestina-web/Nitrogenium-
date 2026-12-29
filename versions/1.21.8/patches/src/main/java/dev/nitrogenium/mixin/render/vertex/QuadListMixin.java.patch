@@ -1,0 +1,17 @@
+@@ -8,6 +8,7 @@
+ import net.minecraft.client.renderer.entity.ItemRenderer;
+ import net.minecraft.client.renderer.item.ItemStackRenderState;
+ import net.minecraft.client.renderer.RenderType;
++import net.minecraft.client.renderer.Sheets;
+ import net.minecraft.world.item.ItemDisplayContext;
+ import org.spongepowered.asm.mixin.Mixin;
+ import org.spongepowered.asm.mixin.injection.At;
+@@ -21,7 +22,7 @@
+ public abstract class QuadListMixin {
+ 	@Inject(method = "renderItem", at = @At("HEAD"))
+ 	private static void nitrogenium$backs(ItemDisplayContext how, PoseStack poses, MultiBufferSource to, int light, int overlay, int[] tints, List<BakedQuad> quads, RenderType type, ItemStackRenderState.FoilType foil, CallbackInfo ci) {
+-		QuadWriter.backs(!type.pipeline().isCull());
++		QuadWriter.backs(type != Sheets.cutoutBlockSheet() && type != Sheets.translucentItemSheet());
+ 	}
+ 
+ 	@Inject(method = "renderQuadList", at = @At("HEAD"), cancellable = true)
