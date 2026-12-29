@@ -1,0 +1,29 @@
+commit: c5f6d3de56f803f8b9b990a010bac8bad73f1b63
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+BUILD SUCCESSFUL in 50s
+4 actionable tasks: 4 executed
+[23:15:04] [main/INFO] (Minecraft) [STDOUT]: [Logic] arguments [-Dold.make=true, -Dnitrogenium.safeMode=true, -Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotServer, net.fabricmc.devlaunchinjector.Main] []
+[23:15:57] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+[23:15:58] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+16M	build/run/logic/world
+none: [23:17:01] [main/INFO] (Minecraft) [STDOUT]: [Logic] arguments [-XX:+DebugNonSafepoints, -Dnitrogenium.safeMode=true, -Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotServer, net.fabricmc.devlaunchinjector.Main] []
+none: [23:17:11] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] opened after 18089 ms
+none: [23:17:11] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+none2: [23:17:22] [main/INFO] (Minecraft) [STDOUT]: [Logic] arguments [-XX:+DebugNonSafepoints, -Dnitrogenium.safeMode=true, -Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotServer, net.fabricmc.devlaunchinjector.Main] []
+none2: [23:17:30] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] opened after 16589 ms
+none2: [23:17:32] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+ours: [23:17:42] [main/INFO] (Minecraft) [STDOUT]: [Logic] arguments [-XX:+UnlockDiagnosticVMOptions, -XX:+DebugNonSafepoints, -Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotServer, net.fabricmc.devlaunchinjector.Main] []
+ours: [23:17:51] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] opened after 17096 ms
+ours: [23:17:52] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+ours2: [23:18:02] [main/INFO] (Minecraft) [STDOUT]: [Logic] arguments [-XX:+UnlockDiagnosticVMOptions, -XX:+DebugNonSafepoints, -Dfabric.dli.main=net.fabricmc.loader.impl.launch.knot.KnotServer, net.fabricmc.devlaunchinjector.Main] []
+ours2: [23:18:11] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] opened after 16992 ms
+ours2: [23:18:12] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+[Logic] ==== none and none2
+[Logic] containers with the same content in another order: 0; versions: entities 3955: 32/32, poi 4556: 6/6, region 3955: 3163/3163, region 4556: 283/283
+[Logic] compared 50 files, 3484 chunks: 0 kinds of differences
+[Logic] ==== none and ours
+[Logic] containers with the same content in another order: 0; versions: entities 3955: 32/32, poi 4556: 6/6, region 3955: 3163/3163, region 4556: 283/283
+[Logic] compared 50 files, 3484 chunks: 0 kinds of differences
+[Logic] ==== none and ours2
+[Logic] containers with the same content in another order: 0; versions: entities 3955: 32/32, poi 4556: 6/6, region 3955: 3163/3163, region 4556: 283/283
+[Logic] compared 50 files, 3484 chunks: 0 kinds of differences
