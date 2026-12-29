@@ -29,7 +29,7 @@ public abstract class PalettedContainerMixin {
 	@Inject(method = "pack", at = @At("HEAD"), cancellable = true)
 	private void nitrogenium$pack(Strategy strategy, CallbackInfoReturnable<PalettedContainerRO.PackedData> cir) {
 		PalettedContainer.Data<?> d = ((PalettedContainer<?>) (Object) this).data;
-		Packer.Packed p = Packer.pack(d.storage(), d.palette());
+		Packer.Packed p = Packer.pack(d.storage(), d.palette(), n -> strategy.getConfigurationForPaletteSize(n).bitsInStorage());
 		if (p != null) cir.setReturnValue(new PalettedContainerRO.PackedData(p.names(), p.data() == null ? Optional.empty() : Optional.of(Arrays.stream(p.data())), p.bits()));
 	}
 

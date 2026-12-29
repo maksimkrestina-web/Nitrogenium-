@@ -1,0 +1,29 @@
+@@ -4,13 +4,13 @@
+ import com.mojang.serialization.Codec;
+ import dev.nitrogenium.disk.Packer;
+ import dev.nitrogenium.gen.StateMemo;
++import net.minecraft.core.IdMap;
+ import net.minecraft.util.SimpleBitStorage;
+ import net.minecraft.world.level.chunk.HashMapPalette;
+ import net.minecraft.world.level.chunk.LinearPalette;
+ import net.minecraft.world.level.chunk.Palette;
+ import net.minecraft.world.level.chunk.PalettedContainer;
+ import net.minecraft.world.level.chunk.PalettedContainerRO;
+-import net.minecraft.world.level.chunk.Strategy;
+ import org.spongepowered.asm.mixin.Mixin;
+ import org.spongepowered.asm.mixin.injection.At;
+ import org.spongepowered.asm.mixin.injection.Inject;
+@@ -27,10 +27,10 @@
+ 	/** See {@link Packer}. */
+ 	@SuppressWarnings({"unchecked", "rawtypes"})
+ 	@Inject(method = "pack", at = @At("HEAD"), cancellable = true)
+-	private void nitrogenium$pack(Strategy strategy, CallbackInfoReturnable<PalettedContainerRO.PackedData> cir) {
++	private void nitrogenium$pack(IdMap known, PalettedContainer.Strategy strategy, CallbackInfoReturnable<PalettedContainerRO.PackedData> cir) {
+ 		PalettedContainer.Data<?> d = ((PalettedContainer<?>) (Object) this).data;
+-		Packer.Packed p = Packer.pack(d.storage(), d.palette(), n -> strategy.getConfigurationForPaletteSize(n).bitsInStorage());
+-		if (p != null) cir.setReturnValue(new PalettedContainerRO.PackedData(p.names(), p.data() == null ? Optional.empty() : Optional.of(Arrays.stream(p.data())), p.bits()));
++		Packer.Packed p = Packer.pack(d.storage(), d.palette(), n -> strategy.calculateBitsForSerialization(known, n));
++		if (p != null) cir.setReturnValue(new PalettedContainerRO.PackedData(p.names(), p.data() == null ? Optional.empty() : Optional.of(Arrays.stream(p.data()))));
+ 	}
+ 
+ 	/** Names of blocks in saved chunks are remembered. */

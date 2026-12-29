@@ -11,7 +11,7 @@ import java.util.zip.DeflaterOutputStream;
  * The files are the same kind, any game reads them.
  */
 public final class Press extends DeflaterOutputStream {
-	private static final int LEVEL = Integer.getInteger("nitrogenium.press", 2);
+	private static final int LEVEL = Integer.getInteger("nitrogenium.press", 4);
 	/** Setting one up takes a quarter of a megabyte; each thread keeps its own. */
 	private static final ThreadLocal<Deflater> OWN = new ThreadLocal<>();
 	private boolean done;

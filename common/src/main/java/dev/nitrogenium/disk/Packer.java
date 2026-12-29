@@ -9,6 +9,7 @@ import net.minecraft.world.level.chunk.SingleValuePalette;
 
 import java.util.Arrays;
 import java.util.List;
+import java.util.function.IntUnaryOperator;
 
 /**
  * A section of a chunk on its way to the disk. The game unpacks the 4096 blocks into numbers, looks every one of them
@@ -25,14 +26,8 @@ public final class Packer {
 	private Packer() {
 	}
 
-	/** How many bits a number takes in the file; the same in every version of the game. */
-	private static int bits(int size, int names) {
-		int b = names <= 1 ? 0 : 32 - Integer.numberOfLeadingZeros(names - 1);
-		return size == 4096 && b > 0 && b < 4 ? 4 : b;
-	}
-
-	/** Null: a kind of section this does not know. */
-	public static Packed pack(BitStorage from, Palette<?> palette) {
+	/** Null: a kind of section this does not know. The last argument is the game's own answer to how many bits a number takes in the file when there are so many kinds. */
+	public static Packed pack(BitStorage from, Palette<?> palette, IntUnaryOperator width) {
 		int size = from.getSize();
 		if (size != 4096 && size != 64) return null;
 		if (palette instanceof SingleValuePalette<?>) return new Packed(List.of(palette.valueFor(0)), null, 0);
@@ -50,7 +45,8 @@ public final class Packer {
 			used++;
 		}
 		Object[] names = new Object[used];
-		int to = bits(size, used);
+		int to = width.applyAsInt(used);
+		if (used > 1 << to) return null;
 		if (used == known && to == bits) {
 			for (int i = 0; i < used; i++) names[i] = palette.valueFor(i);
 			return new Packed(Arrays.asList(names), raw, bits);
@@ -60,7 +56,7 @@ public final class Packer {
 			names[n] = palette.valueFor(i);
 			table[i] = (byte) n++;
 		}
-		if (used == 1) return new Packed(Arrays.asList(names), null, 0);
+		if (to == 0) return new Packed(Arrays.asList(names), null, 0);
 		int per = 64 / to, at = 0, shift = 0;
 		long[] out = new long[(size + per - 1) / per];
 		long w = 0;
