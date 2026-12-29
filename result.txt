@@ -1,0 +1,35 @@
+commit: 10ad767bbafc24dc15b96f12f5076f3cda544379
+model name	: AMD EPYC 9V74 80-Core Processor
+[Logic] lithium for 1.21.11: lithium-fabric-0.21.4%2Bmc1.21.11.jar
+[Logic] c2me-fabric for 1.21.11: c2me-fabric-mc1.21.11-0.4.0-alpha.0.28.jar
+[Logic] noisium for 1.21.11: 
+[Logic] scalablelux for 1.21.11: ScalableLux-fabric-0.3.0-alpha.0.3-all.jar
+[Logic] ferrite-core for 1.21.11: ferritecore-8.2.0-fabric.jar
+BUILD SUCCESSFUL in 1m 4s
+4 actionable tasks: 4 executed
+[12:55:57] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | started after 18.1 s
+[12:55:58] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | memory after start 190 MB
+[12:56:14] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | gen 0 | 256 chunks: wall 14.90 s | cpu: AWT-EventQueue 0.04 s, IO-Worker 0.20 s, Server thread 0.81 s, Worker-Main 28.16 s, 
+[12:56:26] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | gen 1 | 256 chunks: wall 12.29 s | cpu: AWT-EventQueue 0.03 s, IO-Worker 0.14 s, Server thread 0.66 s, Worker-Main 23.30 s, 
+[12:56:41] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | gen 2 | 256 chunks: wall 14.62 s | cpu: AWT-EventQueue 0.03 s, IO-Worker 0.90 s, Server thread 0.84 s, Worker-Main 25.84 s, 
+[12:56:45] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | save all | 3.89 s
+[12:56:51] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | load 0 | 512 chunks: wall 5.19 s | cpu: IO-Worker 0.43 s, Server thread 0.86 s, Worker-Main 9.12 s, 
+[12:56:54] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | load 1 | 512 chunks: wall 1.16 s | cpu: IO-Worker 0.09 s, Server thread 0.18 s, Worker-Main 2.21 s, 
+[12:56:56] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | load 2 | 512 chunks: wall 1.19 s | cpu: IO-Worker 0.56 s, Server thread 0.28 s, Worker-Main 2.04 s, 
+[12:56:57] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | memory at the end 437 MB
+[12:56:57] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | done
+[12:57:10] [main/WARN] (FabricLoader/Mixin) Error loading class: ca/spottedleaf/starlight/common/thread/SchedulingUtil (java.lang.ClassNotFoundException: ca/spottedleaf/starlight/common/thread/SchedulingUtil)
+[12:57:11] [main/WARN] (FabricLoader/Mixin) Error loading class: ca/spottedleaf/starlight/common/integration/v0/ChunkSystemHooks (java.lang.ClassNotFoundException: ca/spottedleaf/starlight/common/integration/v0/ChunkSystemHooks)
+[12:57:24] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | started after 21.3 s
+[12:57:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | memory after start 253 MB
+[12:57:35] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | gen 0 | 256 chunks: wall 9.50 s | cpu: C2ME Storage 0.06 s, Server thread 0.52 s, Worker-Main 0.05 s, c2me-worker 17.70 s, minecraft_overworld - Light 0.52 s, 
+[12:57:43] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | gen 1 | 256 chunks: wall 8.29 s | cpu: C2ME Storage 0.10 s, Server thread 0.81 s, c2me-worker 14.95 s, minecraft_overworld - Light 0.58 s, 
+[12:57:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | gen 2 | 256 chunks: wall 8.43 s | cpu: C2ME Storage 0.10 s, Server thread 0.95 s, c2me-worker 15.85 s, minecraft_overworld - Light 0.64 s, 
+[12:57:54] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | save all | 1.86 s
+[12:57:56] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | load 0 | 512 chunks: wall 1.91 s | cpu: C2ME Storage 0.27 s, Server thread 0.25 s, c2me-worker 2.56 s, minecraft_overworld - Light 0.20 s, 
+[12:58:00] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | load 1 | 512 chunks: wall 2.54 s | cpu: C2ME Storage 0.39 s, ForkJoinPool-3-worker 0.04 s, Server thread 0.30 s, c2me-worker 3.57 s, minecraft_overworld - Light 0.16 s, 
+[12:58:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | load 2 | 512 chunks: wall 1.58 s | cpu: C2ME Storage 0.16 s, Server thread 0.20 s, c2me-worker 2.68 s, minecraft_overworld - Light 0.10 s, 
+[12:58:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | memory at the end 508 MB
+[12:58:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | done
+net.fabricmc.loader.impl.FormattedException: Some of your mods are incompatible with the game or each other!
+	at net.fabricmc.loader.impl.FormattedException.ofLocalized(FormattedException.java:51)
