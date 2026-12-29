@@ -30,6 +30,7 @@ public final class NitrogeniumMixinPlugin implements IMixinConfigPlugin {
 	/** package prefix -> mod ids that make the package redundant */
 	private static final Map<String, String[]> OVERLAPS = Map.of(
 			"world.", new String[]{"lithium", "c2me"},
+			"gen.", new String[]{"c2me", "noisium", "noisiumforked", "noisiumed", "fastnoise", "zfastnoise"},
 			"cull.Entity", new String[]{"entityculling"},
 			"cull.BlockEntity", new String[]{"entityculling"},
 			"cull.LeavesBlock", new String[]{"moreculling"},
@@ -38,7 +39,7 @@ public final class NitrogeniumMixinPlugin implements IMixinConfigPlugin {
 			"anim.", new String[]{"sodium-extra"});
 
 	/** Everything that changes rendering or game behaviour; safe mode leaves all of these out. */
-	static final String[] MODULES = {"cull.", "render.terrain.", "render.shader.", "render.entity.", "render.vertex.", "render.pass.", "render.draw.", "anim.", "util.", "world.", "inv."};
+	static final String[] MODULES = {"cull.", "render.terrain.", "render.shader.", "render.entity.", "render.vertex.", "render.pass.", "render.draw.", "anim.", "util.", "world.", "inv.", "gen."};
 
 	/**
 	 * Packages that must never load next to these mods, whatever yieldToOtherMods says: both would
@@ -93,7 +94,7 @@ public final class NitrogeniumMixinPlugin implements IMixinConfigPlugin {
 	 */
 	private static void applyWorkerThreadBudget(NitrogeniumConfig cfg) {
 		try {
-			if (!cfg.limitWorkerThreads || System.getProperty("max.bg.threads") != null) return;
+			if (!cfg.limitWorkerThreads || System.getProperty("max.bg.threads") != null || FabricLoader.getInstance().getEnvironmentType() == net.fabricmc.api.EnvType.SERVER) return;
 			dev.nitrogenium.core.detect.EnvironmentInfo env = dev.nitrogenium.core.detect.EnvironmentDetector.detectEarly();
 			int workers = dev.nitrogenium.cpu.threading.SmartThreads.pool(cfg, env);
 			System.setProperty("max.bg.threads", Integer.toString(workers));

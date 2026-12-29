@@ -104,6 +104,14 @@
 		"defaultRequire": 1
 	},
 	"mixins": [
-		"world.PalettedContainerMixin"
+		"gen.ChunkAccessMixin",
+    "gen.EndIslandsMixin",
+    "gen.MultiNoiseBiomeSourceMixin",
+    "gen.NoiseBasedChunkGeneratorMixin",
+    "gen.NoiseChunkMixin",
+    "gen.ParameterListMixin",
+    "gen.RandomStateMixin",
+    "gen.SurfaceSystemMixin",
+    "world.PalettedContainerMixin"
 	]
 }
