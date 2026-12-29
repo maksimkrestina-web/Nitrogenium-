@@ -4,6 +4,7 @@ import com.mojang.blaze3d.platform.NativeImage;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import dev.nitrogenium.gfx.Pic;
+import dev.nitrogenium.render.vertex.QuadWriter;
 import dev.nitrogenium.util.Ui;
 import net.minecraft.client.renderer.rendertype.RenderType;
 import net.minecraft.client.renderer.rendertype.RenderTypes;
@@ -68,7 +69,7 @@ public final class MapSheet {
 
 	/** Where the map with this name lies, or null. */
 	public static Place at(Object map) {
-		return PLACES.get(map);
+		return QuadWriter.gamesWay ? null : PLACES.get(map);
 	}
 
 	/** A map was painted, for the first time or anew. */

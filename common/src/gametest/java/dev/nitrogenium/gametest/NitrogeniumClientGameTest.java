@@ -674,6 +674,14 @@ public class NitrogeniumClientGameTest implements FabricClientGameTest {
 			server.runCommand(String.format("summon item %d.5 -59.9 %d.5 {Item:{id:\"minecraft:%s\",count:%d},Age:-32768s,PickupDelay:32767s}", 56 + i % 11, 63 + i / 11 * 2, things[i], 1 + i % 4 * 15));
 		for (int i = 0; i < things.length; i++)
 			server.runCommand(String.format("summon %s %d %d 71 {Facing:2b,Item:{id:\"minecraft:%s\",count:1}}", i % 2 == 0 ? "item_frame" : "glow_item_frame", 53 + i % 16, -59 + i / 16 * 2, things[i]));
+		server.runOnServer(s -> {
+			for (int n = 0; n < 12; n++) {
+				var paper = net.minecraft.world.level.saveddata.maps.MapItemSavedData.createFresh(0, 0, (byte) 0, false, false, net.minecraft.world.level.Level.OVERWORLD);
+				for (int i = 0; i < paper.colors.length; i++) paper.colors[i] = (byte) (4 + (i / 128 / 16 * 8 + i % 128 / 16 + n) * 4 % 200);
+				s.overworld().setMapData(new net.minecraft.world.level.saveddata.maps.MapId(900 + n), paper);
+			}
+		});
+		for (int i = 0; i < 12; i++) server.runCommand(String.format("summon item_frame %d -55 71 {Facing:2b,Item:{id:\"minecraft:filled_map\",count:1,components:{\"minecraft:map_id\":%d}}}", 54 + i, 900 + i));
 		String[] who = {"zombie", "skeleton", "armor_stand", "cow", "piglin_brute", "creeper", "horse", "chicken"};
 		for (int i = 0; i < who.length; i++) {
 			server.runCommand(String.format("summon %s %d.5 -60 69.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,NoGravity:1b,Tags:[\"thing%d\"],Rotation:[%df,0f]}", who[i], 53 + i * 2, i, i * 50));
