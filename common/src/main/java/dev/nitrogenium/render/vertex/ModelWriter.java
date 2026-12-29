@@ -48,7 +48,7 @@ public final class ModelWriter {
 
 	/** A model with all its parts. False if the game has to do it. */
 	public static boolean write(ModelPart root, PoseStack poses, VertexConsumer out, int light, int overlay, int color) {
-		if (!POSSIBLE || !RenderSystem.isOnRenderThread()) return false;
+		if (!POSSIBLE || QuadWriter.gamesWay || !RenderSystem.isOnRenderThread()) return false;
 		u = v = 0f;
 		du = dv = 1f;
 		if (out instanceof SpriteCoordinateExpander inAtlas) {

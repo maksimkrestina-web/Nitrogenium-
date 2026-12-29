@@ -24,6 +24,9 @@ import java.nio.ByteOrder;
 public final class QuadWriter {
 	private static final boolean POSSIBLE = ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN;
 
+	/** For the tests: the game writes everything itself, so that both pictures can be laid on each other. */
+	public static boolean gamesWay;
+
 	private QuadWriter() {
 	}
 
@@ -53,7 +56,7 @@ public final class QuadWriter {
 	 * @return false if the game has to do it
 	 */
 	public static boolean write(VertexConsumer out, PoseStack.Pose pose, PackedQuads from, int[] tints, int light, int overlay) {
-		if (!POSSIBLE || !(out instanceof VertexRoom room) || !room.nitrogenium$takes(DefaultVertexFormat.ENTITY)) return false;
+		if (!POSSIBLE || gamesWay || !(out instanceof VertexRoom room) || !room.nitrogenium$takes(DefaultVertexFormat.ENTITY)) return false;
 		Matrix4f m = pose.pose();
 		float m00 = m.m00(), m01 = m.m01(), m02 = m.m02(), m10 = m.m10(), m11 = m.m11(), m12 = m.m12(), m20 = m.m20(), m21 = m.m21(), m22 = m.m22(), m30 = m.m30(), m31 = m.m31(), m32 = m.m32();
 		boolean shadow = EntityCapture.capturing();
@@ -149,7 +152,7 @@ public final class QuadWriter {
 
 	/** One side with the colours and lights of its corners. False if the game has to do it. */
 	public static boolean write(VertexRoom room, PoseStack.Pose pose, BakedQuad quad, QuadInstance corners) {
-		if (!POSSIBLE) return false;
+		if (!POSSIBLE || gamesWay) return false;
 		long p = room.nitrogenium$room(4, DefaultVertexFormat.ENTITY);
 		if (p == 0L) return false;
 		Matrix4f m = pose.pose();

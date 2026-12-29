@@ -607,6 +607,8 @@ public class NitrogeniumClientGameTest implements FabricClientGameTest {
 				throw new AssertionError("Entity culling misbehaves");
 			}
 
+			if (!companion) testThings(context, world);
+
 			// 2b) Full bright at night, info panel.
 			world.getServer().runCommand("time set 18000");
 			context.runOnClient(client -> client.options.hideGui = true);
@@ -650,6 +652,62 @@ public class NitrogeniumClientGameTest implements FabricClientGameTest {
 			context.waitTicks(60);
 			waitForTerrain(context, "streamed");
 			context.takeScreenshot("nitrogenium-terrain-streamed");
+		}
+	}
+
+	/** Items on the ground, in frames, worn and held, and those who hold them: written by us and by the game itself they look the same. */
+	private static void testThings(ClientGameTestContext context, TestSingleplayerContext world) {
+		var server = world.getServer();
+		server.runCommand("tick unfreeze");
+		server.runCommand("time set 6000");
+		server.runCommand("tp @a 60.5 -56 58.5 0 32");
+		context.waitTicks(40);
+		server.runCommand("fill 48 -61 60 73 -61 76 minecraft:stone");
+		server.runCommand("fill 48 -60 72 73 -50 72 minecraft:stone");
+		String[] things = {"diamond_sword", "stone", "oak_stairs", "apple", "torch", "iron_chestplate", "bow", "chest", "red_wool", "ender_pearl", "red_stained_glass", "grass_block", "potion", "leather_helmet", "slime_block", "ice",
+				"oak_sapling", "ladder", "iron_bars", "glass", "lever", "rail", "diamond", "bucket", "oak_fence", "cactus", "anvil", "honey_block", "white_bed", "shield", "trident", "skeleton_skull"};
+		for (int i = 0; i < things.length; i++)
+			server.runCommand(String.format("summon item %d.5 -59.9 %d.5 {Item:{id:\"minecraft:%s\",count:%d},Age:-32768s,PickupDelay:32767s}", 56 + i % 11, 63 + i / 11 * 2, things[i], 1 + i % 4 * 15));
+		for (int i = 0; i < things.length; i++)
+			server.runCommand(String.format("summon %s %d %d 71 {Facing:2b,Item:{id:\"minecraft:%s\",count:1}}", i % 2 == 0 ? "item_frame" : "glow_item_frame", 53 + i % 16, -59 + i / 16 * 2, things[i]));
+		String[] who = {"zombie", "skeleton", "armor_stand", "cow", "piglin_brute", "creeper", "horse", "chicken"};
+		for (int i = 0; i < who.length; i++) {
+			server.runCommand(String.format("summon %s %d.5 -60 69.5 {NoAI:1b,Silent:1b,PersistenceRequired:1b,NoGravity:1b,Tags:[\"thing%d\"],Rotation:[%df,0f]}", who[i], 53 + i * 2, i, i * 50));
+			if (i == 3 || i > 4) continue;
+			for (String[] w : new String[][]{{"weapon.mainhand", things[i]}, {"weapon.offhand", "shield"}, {"armor.head", "golden_helmet"}, {"armor.chest", "diamond_chestplate"}, {"armor.legs", "iron_leggings"}, {"armor.feet", "leather_boots"}})
+				server.runCommand("item replace entity @e[tag=thing" + i + "] " + w[0] + " with minecraft:" + w[1]);
+		}
+		context.waitTicks(60);
+		server.runCommand("tick freeze");
+		context.runOnClient(client -> client.options.hideGui = true);
+		context.waitTicks(30);
+		Path ours = context.takeScreenshot("nitrogenium-things");
+		context.runOnClient(client -> dev.nitrogenium.render.vertex.QuadWriter.gamesWay = true);
+		context.waitTicks(10);
+		Path game = context.takeScreenshot("nitrogenium-things-game");
+		context.runOnClient(client -> dev.nitrogenium.render.vertex.QuadWriter.gamesWay = false);
+		context.waitTicks(10);
+		Path again = context.takeScreenshot("nitrogenium-things-again");
+		int apart = apart(ours, game), still = apart(ours, again);
+		Nitrogenium.LOGGER.info("[Nitrogenium-Test] things: {} points differ from the game's own way, {} between two pictures of ours", apart, still);
+		if (apart > still + 60) throw new AssertionError("Items or creatures look different: " + apart + " points");
+		server.runCommand("kill @e[type=!player,x=48,y=-64,z=60,dx=30,dy=20,dz=16]");
+	}
+
+	/** Points that differ at all between two pictures of one size. */
+	private static int apart(Path a, Path b) {
+		try {
+			BufferedImage ia = ImageIO.read(a.toFile()), ib = ImageIO.read(b.toFile());
+			int n = 0;
+			for (int y = 0; y < ia.getHeight(); y++) {
+				for (int x = 0; x < ia.getWidth(); x++) {
+					int p = ia.getRGB(x, y), q = ib.getRGB(x, y);
+					if (Math.abs((p >> 16 & 255) - (q >> 16 & 255)) > 2 || Math.abs((p >> 8 & 255) - (q >> 8 & 255)) > 2 || Math.abs((p & 255) - (q & 255)) > 2) n++;
+				}
+			}
+			return n;
+		} catch (IOException e) {
+			throw new AssertionError("Could not read screenshots", e);
 		}
 	}
 

@@ -84,7 +84,7 @@
  			context.waitTicks(40);
  			boolean[] hidden = context.computeOnClient(client -> occlusionState(client));
  			Path wallOn = context.takeScreenshot("nitrogenium-entity-culling-wall");
-@@ -611,7 +629,7 @@
+@@ -613,7 +631,7 @@
  
  			// 2b) Full bright at night, info panel.
  			world.getServer().runCommand("time set 18000");
@@ -93,7 +93,7 @@
  			context.waitTicks(20);
  			Path night = context.takeScreenshot("nitrogenium-night");
  			context.runOnClient(client -> NitrogeniumConfig.get().fullbright = true);
-@@ -626,7 +644,7 @@
+@@ -628,7 +646,7 @@
  				NitrogeniumConfig.get().infoHud = true;
  				NitrogeniumConfig.get().lookAtHud = true;
  				NitrogeniumConfig.get().durabilityHud = true;
@@ -102,7 +102,7 @@
  			});
  			world.getServer().runCommand("time set 6000");
  			world.getServer().runCommand("tp @a -24 -60 31 -90 30");
-@@ -653,6 +671,40 @@
+@@ -655,6 +673,40 @@
  			waitForTerrain(context, "streamed");
  			context.takeScreenshot("nitrogenium-terrain-streamed");
  		}
@@ -142,8 +142,17 @@
 +		context.waitTicks(20);
  	}
  
- 	private static String tuned(net.minecraft.client.Minecraft client) {
-@@ -876,11 +928,11 @@
+ 	/** Items on the ground, in frames, worn and held, and those who hold them: written by us and by the game itself they look the same. */
+@@ -681,7 +733,7 @@
+ 		}
+ 		context.waitTicks(60);
+ 		server.runCommand("tick freeze");
+-		context.runOnClient(client -> client.options.hideGui = true);
++		context.runOnClient(client -> ((dev.nitrogenium.mixin.client.HudAccessor) client.gui.hud).nitrogenium$setHidden(true));
+ 		context.waitTicks(30);
+ 		Path ours = context.takeScreenshot("nitrogenium-things");
+ 		context.runOnClient(client -> dev.nitrogenium.render.vertex.QuadWriter.gamesWay = true);
+@@ -934,11 +986,11 @@
  		}
  		int before = -1;
  		for (int second = 0; second <= 90; second += 5) {

@@ -25,6 +25,9 @@ import java.util.List;
 public final class QuadWriter {
 	private static final boolean POSSIBLE = ByteOrder.nativeOrder() == ByteOrder.LITTLE_ENDIAN;
 
+	/** For the tests: the game writes everything itself, so that both pictures can be laid on each other. */
+	public static boolean gamesWay;
+
 	private QuadWriter() {
 	}
 
@@ -55,7 +58,7 @@ public final class QuadWriter {
 	 * @return false if the game has to do it
 	 */
 	public static boolean write(VertexConsumer out, PoseStack.Pose pose, List<BakedQuad> quads, int[] tints, int tint, int light, int overlay) {
-		if (!POSSIBLE || !(out instanceof VertexRoom room)) return false;
+		if (!POSSIBLE || gamesWay || !(out instanceof VertexRoom room)) return false;
 		int n = quads.size();
 		if (n == 0) return true;
 		if (quads instanceof PackedQuads packed && packed.ready()) return write(room, pose, packed, tints, tint, light, overlay);
@@ -219,7 +222,7 @@ public final class QuadWriter {
 
 	/** One side with one light and one colour. False if the game has to do it. */
 	public static boolean write(VertexRoom room, PoseStack.Pose pose, BakedQuad quad, float r, float g, float b, float a, int light, int overlay) {
-		if (!POSSIBLE) return false;
+		if (!POSSIBLE || gamesWay) return false;
 		long p = room.nitrogenium$room(4, DefaultVertexFormat.NEW_ENTITY);
 		if (p == 0L) return false;
 		Matrix4f m = pose.pose();

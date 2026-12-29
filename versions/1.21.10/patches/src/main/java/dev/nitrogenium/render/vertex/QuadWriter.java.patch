@@ -56,9 +56,9 @@
  
  	/** One side with one light and one colour. False if the game has to do it. */
  	public static boolean write(VertexRoom room, PoseStack.Pose pose, BakedQuad quad, float r, float g, float b, float a, int light, int overlay) {
--		if (!POSSIBLE) return false;
+-		if (!POSSIBLE || gamesWay) return false;
 +		int[] from = quad.vertices();
-+		if (!POSSIBLE || from.length != 32) return false;
++		if (!POSSIBLE || gamesWay || from.length != 32) return false;
  		long p = room.nitrogenium$room(4, DefaultVertexFormat.NEW_ENTITY);
  		if (p == 0L) return false;
  		Matrix4f m = pose.pose();
