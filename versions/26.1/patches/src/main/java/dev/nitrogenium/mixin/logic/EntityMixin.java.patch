@@ -1,0 +1,74 @@
+@@ -5,16 +5,13 @@
+ import dev.nitrogenium.logic.Marks;
+ import dev.nitrogenium.logic.Resident;
+ import dev.nitrogenium.logic.Walls;
+-import it.unimi.dsi.fastutil.objects.Object2DoubleMap;
+ import net.minecraft.core.BlockPos;
+-import net.minecraft.tags.TagKey;
+ import net.minecraft.util.Mth;
+ import net.minecraft.world.entity.Entity;
+ import net.minecraft.world.entity.EntityDimensions;
+ import net.minecraft.world.entity.InsideBlockEffectApplier;
+ import net.minecraft.world.level.Level;
+ import net.minecraft.world.level.block.state.BlockState;
+-import net.minecraft.world.level.material.Fluid;
+ import net.minecraft.world.phys.AABB;
+ import net.minecraft.world.phys.Vec3;
+ import net.minecraft.world.phys.shapes.BooleanOp;
+@@ -30,8 +27,8 @@
+ import java.util.List;
+ 
+ /**
+- * Moving, touching blocks and swimming, with what is known about the surroundings: a mob on dry land does not look for
+- * water in the blocks around it, and one with nothing to touch nearby does not walk through its own box every tick.
++ * Moving and touching blocks, with what is known about the surroundings: a mob with nothing to touch nearby does not
++ * walk through its own box every tick.
+  */
+ @Mixin(Entity.class)
+ public abstract class EntityMixin implements Resident {
+@@ -41,11 +38,6 @@
+ 	private Folk nitrogenium$home;
+ 	@Unique
+ 	private int nitrogenium$place;
+-	/** The box that was just found dry: the game asks for lava and then for water. */
+-	@Unique
+-	private AABB nitrogenium$dryBox;
+-	@Unique
+-	private long nitrogenium$dryAt;
+ 
+ 	@Shadow
+ 	private Level level;
+@@ -57,8 +49,6 @@
+ 	private EntityDimensions dimensions;
+ 	@Shadow
+ 	public boolean noPhysics;
+-	@Shadow
+-	protected Object2DoubleMap<TagKey<Fluid>> fluidHeight;
+ 
+ 	@Shadow
+ 	public abstract double getEyeY();
+@@ -132,24 +122,6 @@
+ 		if (m >= 0 && (m & matters) == 0) ci.cancel();
+ 	}
+ 
+-	@Inject(method = "updateFluidHeightAndDoFluidPushing", at = @At("HEAD"), cancellable = true)
+-	private void nitrogenium$dry(TagKey<Fluid> kind, double push, CallbackInfoReturnable<Boolean> cir) {
+-		AABB b = bb;
+-		long now = level.getGameTime();
+-		if (nitrogenium$dryBox == b && nitrogenium$dryAt == now) {
+-			nitrogenium$dryBox = null;
+-		} else {
+-			Walls w = Walls.of(level);
+-			int m = w.marks(b.minX, b.minY, b.minZ, b.maxX, b.maxY, b.maxZ);
+-			if (m > 0 && (m & Marks.FLUID) != 0) m = w.marksIn(b.minX, b.minY, b.minZ, b.maxX, b.maxY, b.maxZ);
+-			if (m < 0 || (m & Marks.FLUID) != 0) return;
+-			nitrogenium$dryBox = b;
+-			nitrogenium$dryAt = now;
+-		}
+-		fluidHeight.put(kind, 0.0);
+-		cir.setReturnValue(false);
+-	}
+-
+ 	/** The same question as the game's, asked with three loops instead of a stream. */
+ 	@Inject(method = "isInWall", at = @At("HEAD"), cancellable = true)
+ 	private void nitrogenium$inWall(CallbackInfoReturnable<Boolean> cir) {

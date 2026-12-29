@@ -1,0 +1,9 @@
+@@ -32,7 +32,7 @@
+ 	@Overwrite
+ 	public ChunkAccess getChunk(int x, int z) {
+ 		ChunkPos c = center.getPos();
+-		int i = x - c.x + 2, j = z - c.z + 2;
++		int i = x - c.x() + 2, j = z - c.z() + 2;
+ 		if (i < 0 || j < 0 || i > 4 || j > 4) return getChunk(x, z, ChunkStatus.EMPTY, true);
+ 		ChunkAccess a = nitrogenium$near[i * 5 + j];
+ 		return a != null ? a : (nitrogenium$near[i * 5 + j] = getChunk(x, z, ChunkStatus.EMPTY, true));

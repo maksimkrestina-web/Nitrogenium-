@@ -1,0 +1,35 @@
+@@ -18,7 +18,7 @@
+ import net.minecraft.world.level.chunk.LevelChunk;
+ import net.minecraft.world.level.chunk.LevelChunkSection;
+ import net.minecraft.world.level.material.FluidState;
+-import net.minecraft.world.level.storage.DimensionDataStorage;
++import net.minecraft.world.level.storage.SavedDataStorage;
+ import org.spongepowered.asm.mixin.Final;
+ import org.spongepowered.asm.mixin.Mixin;
+ import org.spongepowered.asm.mixin.Shadow;
+@@ -116,7 +116,7 @@
+ 	}
+ 
+ 	@Unique
+-	private DimensionDataStorage nitrogenium$borderIn;
++	private SavedDataStorage nitrogenium$borderIn;
+ 	@Unique
+ 	private WorldBorder nitrogenium$border;
+ 	@Unique
+@@ -125,7 +125,7 @@
+ 	/** The border is asked for at every move; the game searches the saved data of the world for it. */
+ 	@WrapMethod(method = "getWorldBorder")
+ 	private WorldBorder nitrogenium$border(Operation<WorldBorder> original) {
+-		DimensionDataStorage s = getDataStorage();
++		SavedDataStorage s = getDataStorage();
+ 		if (nitrogenium$border != null && s == nitrogenium$borderIn && nitrogenium$borderThen == Kept.changes) return nitrogenium$border;
+ 		WorldBorder b = original.call();
+ 		nitrogenium$borderIn = s;
+@@ -134,6 +134,6 @@
+ 	}
+ 
+ 	@Shadow
+-	public abstract DimensionDataStorage getDataStorage();
++	public abstract SavedDataStorage getDataStorage();
+ }
+ 

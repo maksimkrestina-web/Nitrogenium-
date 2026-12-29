@@ -1,0 +1,79 @@
+@@ -2,7 +2,6 @@
+ 
+ import net.minecraft.core.BlockPos;
+ import net.minecraft.core.Holder;
+-import net.minecraft.core.Registry;
+ import net.minecraft.world.level.biome.Biome;
+ import net.minecraft.world.level.biome.BiomeManager;
+ import net.minecraft.world.level.biome.Biomes;
+@@ -22,13 +21,12 @@
+ import java.util.EnumSet;
+ import java.util.IdentityHashMap;
+ import java.util.Map;
+-import java.util.function.Supplier;
+ 
+ /**
+  * Grass, sand, deepslate and the rest of what lies on the rock. The game's own rules decide, but they are only asked
+  * where the answer is open, with the rules of other biomes taken out, and on a plain array instead of the chunk.
+  */
+-public final class Ground implements BlockColumn, Supplier<Holder<Biome>> {
++public final class Ground implements BlockColumn {
+ 	private static final BlockState AIR = Blocks.AIR.defaultBlockState(), OUTSIDE = Blocks.VOID_AIR.defaultBlockState();
+ 	private static final int MOST = 120;
+ 
+@@ -60,13 +58,13 @@
+ 	private final Map<Holder<Biome>, SurfaceRules.SurfaceRule> rules = new IdentityHashMap<>();
+ 
+ 	/** false: nothing has been done, the game has to do it. */
+-	public boolean build(Rules plan, SurfaceSystem system, RandomState random, BiomeManager biomes, Registry<Biome> registry, boolean legacy, WorldGenerationContext heights, ChunkAccess chunk, NoiseChunk noise) {
++	public boolean build(Rules plan, SurfaceSystem system, RandomState random, BiomeManager biomes, boolean legacy, WorldGenerationContext heights, ChunkAccess chunk, NoiseChunk noise) {
+ 		if (!open(chunk)) return false;
+ 		Shapes shapes = (Shapes) system;
+ 		BlockState rock = shapes.nitrogenium$rock();
+ 		int x0 = chunk.getPos().getMinBlockX(), z0 = chunk.getPos().getMinBlockZ();
+ 		zoom.open(biomes, x0, minY, z0, height);
+-		SurfaceRules.Context context = new SurfaceRules.Context(system, random, chunk, noise, p -> zoom.at(p.getX(), p.getY(), p.getZ()), registry, heights);
++		SurfaceRules.Context context = new SurfaceRules.Context(system, random, chunk, noise, p -> zoom.at(p.getX(), p.getY(), p.getZ()), heights, null);
+ 		BlockPos.MutableBlockPos spare = new BlockPos.MutableBlockPos();
+ 		Heightmap surface = chunk.getOrCreateHeightmapUnprimed(Heightmap.Types.WORLD_SURFACE_WG);
+ 		int stone = kind(rock);
+@@ -126,7 +124,7 @@
+ 				SurfaceRules.SurfaceRule rule = rule(plan, context);
+ 				if (rule == null) continue;
+ 				context.lastUpdateY++;
+-				context.biome = this;
++				context.biome = biome;
+ 				context.blockY = y;
+ 				context.waterHeight = water;
+ 				context.stoneDepthBelow = y - floor + 1;
+@@ -144,7 +142,7 @@
+ 				set(y, n);
+ 				low = lowest();
+ 			}
+-			if (fluid[n]) chunk.markPosForPostprocessing(pos.set(x, y, z));
++			if (fluid[n]) chunk.markPosForPostProcessing(pos.set(x, y, z));
+ 		}
+ 	}
+ 
+@@ -156,12 +154,6 @@
+ 			rules.put(biome, r);
+ 		}
+ 		return r;
+-	}
+-
+-	/** The biome of the block the rules are looking at. */
+-	@Override
+-	public Holder<Biome> get() {
+-		return biome;
+ 	}
+ 
+ 	private boolean solid(int y) {
+@@ -276,7 +268,7 @@
+ 		if (y < minY || y >= minY + height) return;
+ 		int k = kind(s);
+ 		set(y, k);
+-		if (!s.getFluidState().isEmpty()) chunk.markPosForPostprocessing(pos.set(x, y, z));
++		if (!s.getFluidState().isEmpty()) chunk.markPosForPostProcessing(pos.set(x, y, z));
+ 	}
+ }
+ 

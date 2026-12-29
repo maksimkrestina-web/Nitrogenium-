@@ -1,0 +1,9 @@
+@@ -80,7 +80,7 @@
+ 	@WrapOperation(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/levelgen/Aquifer;create(Lnet/minecraft/world/level/levelgen/NoiseChunk;Lnet/minecraft/world/level/ChunkPos;Lnet/minecraft/world/level/levelgen/NoiseRouter;Lnet/minecraft/world/level/levelgen/PositionalRandomFactory;IILnet/minecraft/world/level/levelgen/Aquifer$FluidPicker;)Lnet/minecraft/world/level/levelgen/Aquifer;"))
+ 	private Aquifer nitrogenium$water(NoiseChunk self, ChunkPos pos, NoiseRouter router, PositionalRandomFactory random, int minY, int height, Aquifer.FluidPicker open, Operation<Aquifer> original) {
+ 		Engine e = nitrogenium$engine;
+-		return e == null ? original.call(self, pos, router, random, minY, height, open) : new Water(e, pos.x, pos.z, firstNoiseX, firstNoiseZ, noiseSizeXZ + 1, open);
++		return e == null ? original.call(self, pos, router, random, minY, height, open) : new Water(e, pos.x(), pos.z(), firstNoiseX, firstNoiseZ, noiseSizeXZ + 1, open);
+ 	}
+ 
+ 	@WrapOperation(method = "<init>", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/levelgen/DensityFunction;mapAll(Lnet/minecraft/world/level/levelgen/DensityFunction$Visitor;)Lnet/minecraft/world/level/levelgen/DensityFunction;"))

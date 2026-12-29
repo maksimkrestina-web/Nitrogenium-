@@ -1,0 +1,22 @@
+@@ -1,8 +1,6 @@
+ package dev.nitrogenium.gen;
+ 
+ import dev.nitrogenium.Nitrogenium;
+-import net.minecraft.core.Registry;
+-import net.minecraft.world.level.biome.Biome;
+ import net.minecraft.world.level.biome.BiomeManager;
+ import net.minecraft.world.level.biome.Climate;
+ import net.minecraft.world.level.chunk.ChunkAccess;
+@@ -192,10 +190,10 @@
+ 	}
+ 
+ 	/** Covers the rock of a chunk; false if the game has to do it. */
+-	public boolean cover(SurfaceSystem system, BiomeManager biomes, Registry<Biome> registry, boolean legacy, WorldGenerationContext heights, ChunkAccess chunk, NoiseChunk noise, SurfaceRules.RuleSource source) {
++	public boolean cover(SurfaceSystem system, BiomeManager biomes, boolean legacy, WorldGenerationContext heights, ChunkAccess chunk, NoiseChunk noise, SurfaceRules.RuleSource source) {
+ 		Rules r = rules;
+ 		if (r == null || r.source != source || r.minY != chunk.getMinY() || r.table[0].length != chunk.getHeight()) rules = r = new Rules(source, heights, chunk.getMinY(), chunk.getHeight());
+-		return grounds.get().build(r, system, random, biomes, registry, legacy, heights, chunk, noise);
++		return grounds.get().build(r, system, random, biomes, legacy, heights, chunk, noise);
+ 	}
+ 
+ 	/** The filler of this thread. */

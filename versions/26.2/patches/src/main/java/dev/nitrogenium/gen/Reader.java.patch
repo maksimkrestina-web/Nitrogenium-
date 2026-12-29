@@ -1,0 +1,52 @@
+@@ -109,7 +109,6 @@
+ 				default -> in;
+ 			};
+ 		}
+-		if (f instanceof DensityFunctions.BlendDensity b) return read(b.input());
+ 		if (f == DensityFunctions.BlendAlpha.INSTANCE) return add(new Fn.Const(1.0));
+ 		if (f == DensityFunctions.BlendOffset.INSTANCE || f == DensityFunctions.BeardifierMarker.INSTANCE) return add(new Fn.Const(0.0));
+ 		if (f instanceof DensityFunctions.Constant c) return add(new Fn.Const(c.value()));
+@@ -131,10 +130,10 @@
+ 			Normal k = noise(n.offsetNoise());
+ 			return add(k == null ? new Fn.Const(0.0) : new Fn.Shift(n.offsetNoise().noise(), k, n instanceof DensityFunctions.Shift ? 0 : n instanceof DensityFunctions.ShiftA ? 1 : 2));
+ 		}
+-		if (f instanceof DensityFunctions.WeirdScaledSampler w) {
+-			Normal k = noise(w.noise());
+-			if (k == null) return add(new Fn.Foreign(f, false));
+-			return add(new Fn.Rare(w.noise().noise(), part(w.input()), k, w.rarityValueMapper() == DensityFunctions.WeirdScaledSampler.RarityValueMapper.TYPE2));
++		if (f instanceof DensityFunctions.IntervalSelect s) {
++			Fn[] of = new Fn[s.functions().size()];
++			for (int i = 0; i < of.length; i++) of[i] = part(s.functions().get(i));
++			return add(new Pick(part(s.input()), s.thresholds().toDoubleArray(), of));
+ 		}
+ 		if (f instanceof DensityFunctions.Spline s) return curve(s.spline(), s.minValue(), s.maxValue());
+ 		if (f instanceof BlendedNoise b) return add(new Fn.Terrain(b, new Smeared(b)));
+@@ -143,15 +142,15 @@
+ 		return add(new Fn.Foreign(f, false));
+ 	}
+ 
+-	private Fn curve(CubicSpline<DensityFunctions.Spline.Point, DensityFunctions.Spline.Coordinate> s, double lo, double hi) {
+-		if (s instanceof CubicSpline.Constant<DensityFunctions.Spline.Point, DensityFunctions.Spline.Coordinate> c) return add(new Fn.Const(c.value()));
+-		if (!(s instanceof CubicSpline.Multipoint<DensityFunctions.Spline.Point, DensityFunctions.Spline.Coordinate> m)) throw new Unfit("an unknown spline");
++	private Fn curve(CubicSpline<DensityFunctions.Spline.Coordinate> s, double lo, double hi) {
++		if (s instanceof CubicSpline.Constant<DensityFunctions.Spline.Coordinate> c) return add(new Fn.Const(c.value()));
++		if (!(s instanceof CubicSpline.Multipoint<DensityFunctions.Spline.Coordinate> m)) throw new Unfit("an unknown spline");
+ 		Fn[] v = new Fn[m.values().size()];
+ 		for (int i = 0; i < v.length; i++) {
+-			CubicSpline<DensityFunctions.Spline.Point, DensityFunctions.Spline.Coordinate> k = m.values().get(i);
++			CubicSpline<DensityFunctions.Spline.Coordinate> k = m.values().get(i);
+ 			v[i] = curve(k, k.minValue(), k.maxValue());
+ 		}
+-		return add(new Fn.Curve(part(m.coordinate().function().value()), m.locations(), v, m.derivatives(), lo - 1.0E-3 * (1.0 + Math.abs(lo)), hi + 1.0E-3 * (1.0 + Math.abs(hi))));
++		return add(new Fn.Curve(part(m.coordinate().function()), m.locations(), v, m.derivatives(), lo - 1.0E-3 * (1.0 + Math.abs(lo)), hi + 1.0E-3 * (1.0 + Math.abs(hi))));
+ 	}
+ 
+ 	/** The same tree seen from inside a cell: what is interpolated comes from its corners. */
+@@ -172,7 +171,6 @@
+ 			if (type.equals("flat_cache") || type.equals("cache_2d")) return new CellFn.At(read(f));
+ 			return cell(m.wrapped());
+ 		}
+-		if (f instanceof DensityFunctions.BlendDensity b) return cell(b.input());
+ 		if (f instanceof DensityFunctions.MulOrAdd m) return new CellFn.Linear(m.specificType() == DensityFunctions.MulOrAdd.Type.MUL, m.argument(), cell(m.input()));
+ 		if (f instanceof DensityFunctions.Ap2 a) return new CellFn.Two(two(a.type().getSerializedName()), cell(a.argument1()), cell(a.argument2()), a.argument2().minValue(), a.argument2().maxValue());
+ 		if (f instanceof DensityFunctions.Mapped m) return new CellFn.Unary(unary(m.type().getSerializedName()), cell(m.input()));

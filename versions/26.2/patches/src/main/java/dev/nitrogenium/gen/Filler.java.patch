@@ -1,0 +1,9 @@
+@@ -194,7 +194,7 @@
+ 		}
+ 		if (s == AIR) return;
+ 		kinds[place(x, y, z)] = (byte) kind(s);
+-		if (water != null && water.shouldScheduleFluidUpdate() && !s.getFluidState().isEmpty()) chunk.markPosForPostprocessing(pos.set(x, y, z));
++		if (water != null && water.shouldScheduleFluidUpdate() && !s.getFluidState().isEmpty()) chunk.markPosForPostProcessing(pos.set(x, y, z));
+ 	}
+ 
+ 	/** The density of one block of the cell, exact; the whole cell is worked out at the first question. */

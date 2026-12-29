@@ -1,0 +1,18 @@
+@@ -41,7 +41,7 @@
+ 		LevelChunk c = nitrogenium$near[x & 31 | (z & 31) << 5];
+ 		if (c == null || Thread.currentThread() != mainThread) return null;
+ 		ChunkPos p = c.getPos();
+-		return p.x == x && p.z == z ? c : null;
++		return p.x() == x && p.z() == z ? c : null;
+ 	}
+ 
+ 	@Inject(method = "clearCache", at = @At("HEAD"))
+@@ -55,7 +55,7 @@
+ 	private void nitrogenium$remember(long at, ChunkAccess chunk, ChunkStatus status, CallbackInfo ci) {
+ 		if (status == ChunkStatus.FULL && chunk instanceof LevelChunk c) {
+ 			ChunkPos p = c.getPos();
+-			nitrogenium$near[p.x & 31 | (p.z & 31) << 5] = c;
++			nitrogenium$near[p.x() & 31 | (p.z() & 31) << 5] = c;
+ 			nitrogenium$any = true;
+ 		}
+ 	}

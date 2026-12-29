@@ -27,3 +27,34 @@
  accessible	field	net/minecraft/client/renderer/fog/FogRenderer	fogEnabled	Z
  accessible	class	net/minecraft/world/level/chunk/PalettedContainer$Data
  accessible	field	net/minecraft/world/level/chunk/PalettedContainer	data	Lnet/minecraft/world/level/chunk/PalettedContainer$Data;
+@@ -51,7 +53,6 @@
+ accessible	field	net/minecraft/client/Camera	depthFar	F
+ accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$Ap2
+ accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$BlendAlpha
+-accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$BlendDensity
+ accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$BlendOffset
+ accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$BeardifierMarker
+ accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$Clamp
+@@ -72,7 +73,7 @@
+ accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$ShiftNoise
+ accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$ShiftedNoise
+ accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$TwoArgumentSimpleFunction
+-accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$WeirdScaledSampler
++accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$IntervalSelect
+ accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$YClampedGradient
+ accessible	field	net/minecraft/world/level/levelgen/synth/ImprovedNoise	p	[B
+ accessible	field	net/minecraft/world/level/levelgen/synth/PerlinNoise	noiseLevels	[Lnet/minecraft/world/level/levelgen/synth/ImprovedNoise;
+@@ -109,12 +110,11 @@
+ accessible	method	net/minecraft/world/level/levelgen/SurfaceRules$Context	updateXZ	(II)V
+ accessible	method	net/minecraft/world/level/levelgen/SurfaceRules$Context	getMinSurfaceLevel	()I
+ accessible	field	net/minecraft/world/level/levelgen/SurfaceRules$Context	lastUpdateY	J
+-accessible	field	net/minecraft/world/level/levelgen/SurfaceRules$Context	biome	Ljava/util/function/Supplier;
++accessible	field	net/minecraft/world/level/levelgen/SurfaceRules$Context	biome	Lnet/minecraft/core/Holder;
+ accessible	field	net/minecraft/world/level/levelgen/SurfaceRules$Context	blockY	I
+ accessible	field	net/minecraft/world/level/levelgen/SurfaceRules$Context	waterHeight	I
+ accessible	field	net/minecraft/world/level/levelgen/SurfaceRules$Context	stoneDepthBelow	I
+ accessible	field	net/minecraft/world/level/levelgen/SurfaceRules$Context	stoneDepthAbove	I
+-accessible	field	net/minecraft/world/level/levelgen/SurfaceRules$BiomeConditionSource	biomeNameTest	Ljava/util/function/Predicate;
+ accessible	field	net/minecraft/world/level/biome/BiomeManager	noiseBiomeSource	Lnet/minecraft/world/level/biome/BiomeManager$NoiseBiomeSource;
+ accessible	method	net/minecraft/world/level/levelgen/Heightmap	setHeight	(III)V
+ accessible	field	net/minecraft/world/level/chunk/LevelChunkSection	biomes	Lnet/minecraft/world/level/chunk/PalettedContainerRO;

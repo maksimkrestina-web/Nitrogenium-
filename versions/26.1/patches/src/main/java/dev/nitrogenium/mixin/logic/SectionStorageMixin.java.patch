@@ -1,0 +1,18 @@
+@@ -35,7 +35,7 @@
+ 
+ 	@Override
+ 	public Object[] nitrogenium$column(int x, int z) {
+-		long key = ChunkPos.asLong(x, z);
++		long key = ChunkPos.pack(x, z);
+ 		Object[] c = nitrogenium$columns.get(key);
+ 		if (c != null) return c;
+ 		List<Object> all = null;
+@@ -52,7 +52,7 @@
+ 
+ 	@WrapOperation(method = "*", at = @At(value = "INVOKE", target = "Lit/unimi/dsi/fastutil/longs/Long2ObjectMap;put(JLjava/lang/Object;)Ljava/lang/Object;", remap = false))
+ 	private Object nitrogenium$put(Long2ObjectMap<Object> map, long section, Object value, Operation<Object> original) {
+-		nitrogenium$columns.remove(ChunkPos.asLong(SectionPos.x(section), SectionPos.z(section)));
++		nitrogenium$columns.remove(ChunkPos.pack(SectionPos.x(section), SectionPos.z(section)));
+ 		return original.call(map, section, value);
+ 	}
+ }

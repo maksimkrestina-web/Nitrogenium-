@@ -38,7 +38,7 @@ public abstract class ServerExplosionMixin {
 	@Inject(method = "calculateExplodedPositions", at = @At("HEAD"), cancellable = true)
 	private void nitrogenium$positions(CallbackInfoReturnable<List<BlockPos>> cir) {
 		if (!level.getServer().isSameThread()) return;
-		List<BlockPos> l = Blast.positions((Explosion) this, level, ((Near) level).nitrogenium$current(), damageCalculator, center, radius, level.random);
+		List<BlockPos> l = Blast.positions((Explosion) this, level, ((Near) level).nitrogenium$current(), damageCalculator, center, radius, level.getRandom());
 		if (l != null) cir.setReturnValue(l);
 	}
 

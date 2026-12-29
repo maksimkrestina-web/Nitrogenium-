@@ -1,0 +1,9 @@
+@@ -131,7 +131,7 @@
+ 
+ 	private static int test(SurfaceRules.ConditionSource c, Holder<Biome> biome) {
+ 		if (c instanceof SurfaceRules.NotConditionSource n) return -test(n.target(), biome);
+-		return c instanceof SurfaceRules.BiomeConditionSource b ? biome.is(b.biomeNameTest) ? 1 : -1 : 0;
++		return c instanceof SurfaceRules.BiomeConditionSource b ? b.biomes().contains(biome) ? 1 : -1 : 0;
+ 	}
+ }
+ 

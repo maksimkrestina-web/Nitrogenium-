@@ -1,0 +1,9 @@
+@@ -127,7 +127,7 @@
+ 	}
+ 
+ 	static boolean harmful(PathType t) {
+-		return t == null || t == PathType.DAMAGE_OTHER || t == PathType.DAMAGE_FIRE || t == PathType.LAVA || t == PathType.WATER || t == PathType.DAMAGE_CAUTIOUS;
++		return t == null || t == PathType.DAMAGING || t == PathType.FIRE || t == PathType.LAVA || t == PathType.WATER || t == PathType.DAMAGE_CAUTIOUS;
+ 	}
+ 
+ 	/** Fabric API lets mods give a block a kind of their own; its registry has had several names. */
