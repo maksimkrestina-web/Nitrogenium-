@@ -1,9 +1,12 @@
 package dev.nitrogenium.mixin.logic;
 
 import dev.nitrogenium.logic.Loaded;
+import dev.nitrogenium.logic.Kept;
 import dev.nitrogenium.logic.Near;
+import dev.nitrogenium.logic.Roll;
 import dev.nitrogenium.logic.Soil;
 import dev.nitrogenium.logic.Ticking;
+import com.llamalad7.mixinextras.injector.wrapmethod.WrapMethod;
 import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
 import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import net.minecraft.core.BlockPos;
@@ -11,9 +14,11 @@ import net.minecraft.server.level.ServerChunkCache;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.border.WorldBorder;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.level.storage.DimensionDataStorage;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -91,4 +96,43 @@ public abstract class ServerLevelMixin extends Level implements Near {
 		if (block) state.randomTick((ServerLevel) (Object) this, p, random);
 		if (liquid) fluid.randomTick((ServerLevel) (Object) this, p, random);
 	}
+
+	/** Block entities of one chunk come one after another. */
+	@Unique
+	private long nitrogenium$chunk;
+	@Unique
+	private int nitrogenium$chunkThen = -1;
+	@Unique
+	private boolean nitrogenium$chunkTicks;
+
+	@WrapMethod(method = "shouldTickBlocksAt(J)Z")
+	private boolean nitrogenium$ticks(long chunk, Operation<Boolean> original) {
+		int now = ((Roll) chunkSource.chunkMap).nitrogenium$changes();
+		if (chunk == nitrogenium$chunk && now == nitrogenium$chunkThen) return nitrogenium$chunkTicks;
+		boolean r = original.call(chunk);
+		nitrogenium$chunk = chunk;
+		nitrogenium$chunkThen = now;
+		return nitrogenium$chunkTicks = r;
+	}
+
+	@Unique
+	private DimensionDataStorage nitrogenium$borderIn;
+	@Unique
+	private WorldBorder nitrogenium$border;
+	@Unique
+	private int nitrogenium$borderThen;
+
+	/** The border is asked for at every move; the game searches the saved data of the world for it. */
+	@WrapMethod(method = "getWorldBorder")
+	private WorldBorder nitrogenium$border(Operation<WorldBorder> original) {
+		DimensionDataStorage s = getDataStorage();
+		if (nitrogenium$border != null && s == nitrogenium$borderIn && nitrogenium$borderThen == Kept.changes) return nitrogenium$border;
+		WorldBorder b = original.call();
+		nitrogenium$borderIn = s;
+		nitrogenium$borderThen = Kept.changes;
+		return nitrogenium$border = b;
+	}
+
+	@Shadow
+	public abstract DimensionDataStorage getDataStorage();
 }

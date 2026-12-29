@@ -62,7 +62,8 @@ public abstract class ServerChunkCacheMixin implements Loaded {
 
 	@Inject(method = "getChunk(IILnet/minecraft/world/level/chunk/status/ChunkStatus;Z)Lnet/minecraft/world/level/chunk/ChunkAccess;", at = @At("HEAD"), cancellable = true)
 	private void nitrogenium$known(int x, int z, ChunkStatus status, boolean load, CallbackInfoReturnable<ChunkAccess> cir) {
-		if (status != ChunkStatus.FULL) return;
+		// biomes of a finished chunk are asked for by that name
+		if (status != ChunkStatus.FULL && status != ChunkStatus.BIOMES) return;
 		LevelChunk c = nitrogenium$loaded(x, z);
 		if (c != null) cir.setReturnValue(c);
 	}

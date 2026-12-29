@@ -2,8 +2,11 @@ package dev.nitrogenium.mixin.logic;
 
 import dev.nitrogenium.logic.Roll;
 import it.unimi.dsi.fastutil.longs.Long2ObjectLinkedOpenHashMap;
+import it.unimi.dsi.fastutil.longs.LongIterator;
 import net.minecraft.server.level.ChunkHolder;
+import net.minecraft.server.level.ChunkLevel;
 import net.minecraft.server.level.ChunkMap;
+import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.chunk.LevelChunk;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
@@ -27,10 +30,38 @@ public abstract class ChunkMapMixin implements Roll {
 	private ChunkMap.DistanceManager distanceManager;
 	@Unique
 	private LevelChunk[] nitrogenium$ticking;
+	/** Those near enough to a player for monsters to appear. */
+	@Unique
+	private LevelChunk[] nitrogenium$spawning;
+	@Unique
+	private int nitrogenium$steps;
+	@Unique
+	private int nitrogenium$changes;
+
+	@Shadow
+	protected abstract boolean anyPlayerCloseEnoughForSpawningInternal(ChunkPos pos);
 
 	@Override
 	public void nitrogenium$stale() {
 		nitrogenium$ticking = null;
+		nitrogenium$spawning = null;
+		nitrogenium$changes++;
+	}
+
+	@Override
+	public int nitrogenium$changes() {
+		return nitrogenium$changes;
+	}
+
+	/** Adds a ticking chunk to a list; false when it is still being made ready and will tick without further notice. */
+	@Unique
+	private boolean nitrogenium$add(long at, List<LevelChunk> list) {
+		ChunkHolder h = visibleChunkMap.get(at);
+		if (h == null) return true;
+		LevelChunk c = h.getTickingChunk();
+		if (c == null) return !ChunkLevel.isBlockTicking(h.getTicketLevel());
+		list.add(c);
+		return true;
 	}
 
 	@Inject(method = "forEachBlockTickingChunk", at = @At("HEAD"), cancellable = true)
@@ -39,17 +70,28 @@ public abstract class ChunkMapMixin implements Roll {
 		LevelChunk[] all = nitrogenium$ticking;
 		if (all == null) {
 			List<LevelChunk> list = new ArrayList<>();
-			boolean[] missing = {false};
-			distanceManager.forEachEntityTickingChunk(l -> {
-				ChunkHolder h = visibleChunkMap.get(l);
-				LevelChunk c = h == null ? null : h.getTickingChunk();
-				if (c == null) missing[0] = true;
-				else list.add(c);
-			});
+			boolean[] whole = {true};
+			distanceManager.forEachEntityTickingChunk(l -> whole[0] &= nitrogenium$add(l, list));
 			all = list.toArray(new LevelChunk[0]);
-			// those that are still being made ready would be left out for good
-			if (!missing[0]) nitrogenium$ticking = all;
+			if (whole[0]) nitrogenium$ticking = all;
 		}
 		for (LevelChunk c : all) to.accept(c);
+	}
+
+	@Inject(method = "collectSpawningChunks", at = @At("HEAD"), cancellable = true)
+	private void nitrogenium$near(List<LevelChunk> to, CallbackInfo ci) {
+		ci.cancel();
+		LevelChunk[] all = nitrogenium$spawning;
+		int steps = ((Players) distanceManager).nitrogenium$steps();
+		if (all == null || nitrogenium$steps != steps) {
+			nitrogenium$steps = steps;
+			nitrogenium$spawning = null;
+			List<LevelChunk> list = new ArrayList<>();
+			boolean whole = true;
+			for (LongIterator i = distanceManager.getSpawnCandidateChunks(); i.hasNext(); ) whole &= nitrogenium$add(i.nextLong(), list);
+			all = list.toArray(new LevelChunk[0]);
+			if (whole) nitrogenium$spawning = all;
+		}
+		for (LevelChunk c : all) if (anyPlayerCloseEnoughForSpawningInternal(c.getPos())) to.add(c);
 	}
 }

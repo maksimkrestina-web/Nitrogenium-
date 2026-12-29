@@ -54,6 +54,15 @@ public final class Walls {
 	private double x1;
 	private double y1;
 	private double z1;
+	/** For whom and in what box the list was made, and {@link Circuit#structure} then. */
+	private Entity heldBy;
+	private int heldAt;
+	private double hx0;
+	private double hy0;
+	private double hz0;
+	private double hx1;
+	private double hy1;
+	private double hz1;
 	private final float[] steps = new float[64];
 	private int stepCount;
 
@@ -156,6 +165,7 @@ public final class Walls {
 	/** Lists the blocks a box reaches in the game's order. False: only the game can tell. */
 	private boolean gather(boolean floats, double ax, double ay, double az, double bx, double by, double bz) {
 		count = 0;
+		heldBy = null;
 		int i = Mth.floor(ax - EDGE), j = Mth.floor(bx + EDGE);
 		int k = Mth.floor(ay - EDGE), l = Mth.floor(by + EDGE);
 		int m = Mth.floor(az - EDGE), n = Mth.floor(bz + EDGE);
@@ -299,6 +309,38 @@ public final class Walls {
 		return new Vec3(rx, ry, rz);
 	}
 
+	private void hold(Entity e, double ax, double ay, double az, double bx, double by, double bz) {
+		heldBy = e;
+		heldAt = Circuit.structure;
+		hx0 = ax;
+		hy0 = ay;
+		hz0 = az;
+		hx1 = bx;
+		hy1 = by;
+		hz1 = bz;
+	}
+
+	/** After a move the ground is looked for under the new place: mostly among the blocks that were just gathered. */
+	private boolean thin(Entity e, AABB b) {
+		if (heldBy != e || heldAt != Circuit.structure || b.minX < hx0 || b.minY < hy0 || b.minZ < hz0 || b.maxX > hx1 || b.maxY > hy1 || b.maxZ > hz1) return false;
+		int n = 0;
+		for (int a = 0; a < count; a++) {
+			Form f = forms[a];
+			int x = places[a * 3], y = places[a * 3 + 1], z = places[a * 3 + 2];
+			boolean in = f == Form.FULL ? b.minX < x + 1.0 && b.maxX > x && b.minY < y + 1.0 && b.maxY > y && b.minZ < z + 1.0 && b.maxZ > z
+					: meets(f, x, y, z, b.minX, b.minY, b.minZ, b.maxX, b.maxY, b.maxZ);
+			if (!in) continue;
+			forms[n] = f;
+			places[n * 3] = x;
+			places[n * 3 + 1] = y;
+			places[n * 3 + 2] = z;
+			n++;
+		}
+		count = n;
+		heldBy = null;
+		return true;
+	}
+
 	/** {@code Entity.collide}; null when the game has to do it. */
 	public Vec3 collide(Entity e, Vec3 v) {
 		if (v.lengthSqr() == 0.0) return v;
@@ -313,6 +355,7 @@ public final class Walls {
 		if (border(e, qX - qx, qZ - qz)) return null;
 		boolean floats = (kin & Kin.FLOATS) != 0;
 		if (!gather(floats, qx, qy, qz, qX, qY, qZ)) return null;
+		hold(e, qx, qy, qz, qX, qY, qZ);
 		Vec3 r = slide(v, ax, ay, az, bx, by, bz);
 		boolean hitX = v.x != r.x, hitY = v.y != r.y, hitZ = v.z != r.z;
 		boolean landed = hitY && v.y < 0.0;
@@ -327,6 +370,7 @@ public final class Walls {
 		if (!landed) uy += -1.0E-5F;
 		if (border(e, uX - ux, uZ - uz)) return null;
 		if (!gather(floats, ux, uy, uz, uX, uY, uZ)) return null;
+		hold(e, ux, uy, uz, uX, uY, uZ);
 		heights(cy, up, (float) r.y);
 		for (int i = 0; i < stepCount; i++) {
 			Vec3 t = slide(new Vec3(v.x, steps[i], v.z), ax, cy, az, bx, cY, bz);
@@ -372,7 +416,7 @@ public final class Walls {
 	public Optional<BlockPos> support(Entity e, AABB b, Optional<BlockPos> before) {
 		int kin = ((Resident) e).nitrogenium$kin();
 		if ((kin & Kin.PICKY) != 0) return null;
-		if (!gather((kin & Kin.FLOATS) != 0, b.minX, b.minY, b.minZ, b.maxX, b.maxY, b.maxZ)) return null;
+		if (!thin(e, b) && !gather((kin & Kin.FLOATS) != 0, b.minX, b.minY, b.minZ, b.maxX, b.maxY, b.maxZ)) return null;
 		if (count == 0) return Optional.empty();
 		int best = -1;
 		double least = Double.MAX_VALUE;
