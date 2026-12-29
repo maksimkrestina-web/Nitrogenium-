@@ -29,6 +29,11 @@ public final class LightMemo {
 		}
 	}
 
+	/** Changes with every tick; what was asked at the same number still holds. Never 0. */
+	public static int now() {
+		return now;
+	}
+
 	/** Block light and sky light as the game packs them; nothing where there is no chunk. */
 	public static int at(Level level, int x, int y, int z) {
 		if (world != level) {

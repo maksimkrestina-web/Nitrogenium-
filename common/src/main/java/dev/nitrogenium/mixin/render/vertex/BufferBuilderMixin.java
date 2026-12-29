@@ -11,6 +11,7 @@ import net.minecraft.client.renderer.block.model.BakedQuad;
 import org.spongepowered.asm.mixin.Final;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
+import org.spongepowered.asm.mixin.Unique;
 
 /** Lends room for whole boxes and sides, see {@link VertexRoom}. */
 @Mixin(BufferBuilder.class)
@@ -32,6 +33,8 @@ public abstract class BufferBuilderMixin implements VertexConsumer, VertexRoom {
 	private int elementsToFill;
 	@Shadow
 	private boolean building;
+	@Unique
+	private int nitrogenium$solid;
 
 	@Override
 	public boolean nitrogenium$takes(VertexFormat wanted) {
@@ -45,6 +48,16 @@ public abstract class BufferBuilderMixin implements VertexConsumer, VertexRoom {
 		long at = buffer.reserve(n * vertexSize);
 		vertexPointer = at + (n - 1) * (long) vertexSize;
 		return at;
+	}
+
+	@Override
+	public void nitrogenium$solid(int n) {
+		nitrogenium$solid += n;
+	}
+
+	@Override
+	public boolean nitrogenium$allSolid() {
+		return nitrogenium$solid == vertices;
 	}
 
 	@Override
