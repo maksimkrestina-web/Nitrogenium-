@@ -30,6 +30,7 @@ public final class NitrogeniumMixinPlugin implements IMixinConfigPlugin {
 	/** package prefix -> mod ids that make the package redundant */
 	private static final Map<String, String[]> OVERLAPS = Map.of(
 			"world.", new String[]{"lithium", "c2me"},
+			"logic.", new String[]{"lithium", "radium", "canary"},
 			"gen.", new String[]{"c2me", "noisium", "noisiumforked", "noisiumed", "fastnoise", "zfastnoise"},
 			"cull.Entity", new String[]{"entityculling"},
 			"cull.BlockEntity", new String[]{"entityculling"},
@@ -39,7 +40,7 @@ public final class NitrogeniumMixinPlugin implements IMixinConfigPlugin {
 			"anim.", new String[]{"sodium-extra"});
 
 	/** Everything that changes rendering or game behaviour; safe mode leaves all of these out. */
-	static final String[] MODULES = {"cull.", "render.terrain.", "render.shader.", "render.entity.", "render.vertex.", "render.pass.", "render.draw.", "anim.", "util.", "world.", "inv.", "gen."};
+	static final String[] MODULES = {"cull.", "render.terrain.", "render.shader.", "render.entity.", "render.vertex.", "render.pass.", "render.draw.", "anim.", "util.", "world.", "inv.", "gen.", "logic."};
 
 	/**
 	 * Packages that must never load next to these mods, whatever yieldToOtherMods says: both would
