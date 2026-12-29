@@ -1,0 +1,201 @@
+commit: ce37e3374a46a66a55f70514f8c5de1089e66869
+model name	: AMD EPYC 7763 64-Core Processor
+[Logic] lithium for 26.4.1: lithium-fabric-0.27.1%2Bmc26.4.jar
+[Logic] c2me-fabric for 26.4.1: c2me-fabric-mc26.4.1-0.4.2-alpha.0.175.jar
+[Logic] noisium for 26.4.1: 
+[Logic] scalablelux for 26.4.1: ScalableLux-fabric-mc26.4.1-0.3.0-alpha.0.11-all.jar
+[Logic] ferrite-core for 26.4.1: ferritecore-9.0.0-fabric.jar
+BUILD SUCCESSFUL in 49s
+4 actionable tasks: 4 executed
+[13:10:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | started after 17.1 s
+[13:10:19] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | memory after start 180 MB
+[13:10:30] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | gen 0 | 256 chunks: wall 10.33 s | cpu: IO-Worker 0.22 s, Server thread 0.54 s, Worker-Main 19.88 s, 
+[13:10:37] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | gen 1 | 256 chunks: wall 6.73 s | cpu: IO-Worker 0.17 s, Server thread 0.38 s, Worker-Main 15.11 s, 
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P gen | Worker-Main | 2620 samples, 7781 MB
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   self: 5.5% world.level.levelgen.Aquifer$NoiseBasedAquifer.computeSubstance; 3.6% util.Mth.lerp; 3.6% world.level.levelgen.material.MaterialRuleContext$LazyYCondition.test; 2.8% world.level.levelgen.material.rule.SequenceRule.lambda$compile$0; 2.5% world.level.levelgen.synth.SmearedPerlinNoise.addToVolume; 2.5% world.level.biome.Climate$RTree$Node.distance; 2.4% world.level.levelgen.material.rule.ConditionRule.lambda$compile$0; 2.4% world.level.levelgen.densityfunction.op.upscale.$MonomorphicDelegate$PolymorphicUpscaler.0x0000000014249000.fillCellY; 2.3% world.level.levelgen.densityfunction.DensityBuffer.addTo; 1.9% world.level.chunk.PalettedContainer.get; 1.9% world.level.biome.Climate$Parameter.distance; 1.6% world.level.levelgen.material.rule.ConditionRule$$Lambda.0x0000000014265320.tryApply; 1.5% world.level.levelgen.synth.GradientNoise$Gradient.dotXz; 1.4% world.level.levelgen.material.rule.OreVeinRule.lambda$compile$0; 1.3% world.level.levelgen.densityfunction.DensityVolume.indexOfBlock; 1.3% world.level.levelgen.synth.GradientNoise.permute; 1.3% util.Mth.smoothstep; 1.3% world.level.biome.CachedChunkBiomeResolver.getBiome; 1.3% world.level.block.state.BlockBehaviour$BlockStateBase.getBlock; 1.2% world.level.levelgen.synth.GradientNoise$Gradient.dot; 1.2% world.level.chunk.Strategy.getIndex; 1.1% world.level.levelgen.densityfunction.op.upscale.Upscaler$Coefficients$Linear.multiply; 1.0% world.level.levelgen.synth.PerlinNoise.addToVolume; 1.0% world.level.levelgen.densityfunction.DensityBuffer.get; 1.0% java.util.Arrays.fill; 1.0% world.level.levelgen.densityfunction.op.RangeChoiceFunction$Sampler.isInRange; 0.8% world.level.levelgen.NoiseChunk.prepareColumn; 0.8% world.level.levelgen.feature.OreFeature.doPlace; 0.8% world.level.levelgen.material.rule.OreVeinRule$$Lambda.0x00000000142662d8.tryApply; 0.8% world.level.chunk.LinearPalette.idFor; 0.7% world.level.levelgen.synth.NoiseStack$Perlin.get; 0.7% java.util.BitSet.get; 0.6% java.util.HashMap.getNode; 0.6% world.level.levelgen.densityfunction.op.upscale.$MonomorphicDelegate$PolymorphicUpscaler.0x0000000014249000.fillCellZy; 0.6% world.level.chunk.LinearPalette.valueFor; 0.6% world.level.Level.dimensionType; 0.6% world.level.chunk.PalettedContainer.reencodeContents; 0.6% world.level.chunk.PalettedContainer.getAndSet; 0.6% world.level.chunk.LevelChunkSection.setBlockState; 0.6% world.level.levelgen.Aquifer$NoiseBasedAquifer.getIndex; 0.6% world.level.levelgen.feature.GeodeFeature.place; 0.5% world.level.levelgen.densityfunction.op.BinaryFunction$MaxSampler.sampleVolume; 0.5% world.level.levelgen.material.rule.SequenceRule$$Lambda.0x00000000142676f8.tryApply; 0.5% world.level.levelgen.synth.GradientNoise.wrap; 
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T 100.0 ForkJoinWorkerThread.run > ForkJoinTask.doExec
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .78.7 CompletableFuture$AsyncSupply.exec > CompletableFuture$AsyncSupply.run
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..63.9 0x000000001425f5f8.get > NoiseBasedChunkGenerator.buildTerrain
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...36.6 ChunkTerrainBuilder.fillChunk
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....32.3 ChunkTerrainBuilder.fillColumn [own 0.5]
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....24.4 0x00000000142676f8.tryApply > SequenceRule.lambda$compile$0 [own 2.1]
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......11.3 0x00000000142676f8.tryApply > ConditionRule.lambda$compile$0 [own 1.2]
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......4.8 0x00000000142676f8.tryApply > ConditionRule.lambda$compile$0
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........4.4 0x0000000014267280.test > PerlinNoise.get
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........2.7 PerlinNoise.sampleAndLerp
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......3.9 MaterialRuleContext$LazyYCondition.test [own 1.4]
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........1.8 BiomeCondition$1.compute
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........1.5 MaterialRuleContext.getBiome > ChunkAccess.getBiome
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......6.0 0x0000000014265320.tryApply > ConditionRule.lambda$compile$0
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......3.2 0x00000000142676f8.tryApply > ConditionRule.lambda$compile$0
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........1.5 0x00000000142676f8.tryApply > ConditionRule.lambda$compile$0
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.5 MaterialRuleContext$LazyYCondition.test > XoroshiroRandomSource.<init>
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......4.8 0x00000000142662d8.tryApply > MaterialRuleContext$PrefillableDensityGetter.get
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.6 DensityVolume.indexOfBlock > DensityVolume.indexUnchecked
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....4.6 ChunkTerrainBuilder.setBlock
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......3.8 LevelChunkSection.setBlockState [own 0.5]
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......2.3 PalettedContainer.getAndSetUnchecked
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........1.6 PalettedContainer.getAndSet
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....4.0 NoiseChunk.prepareColumn [own 0.8]
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....2.3 Aquifer$NoiseBasedAquifer.computeSubstance [own 1.2]
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...24.2 NoiseBasedChunkGenerator.createNoiseChunk > NoiseChunk.<init>
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....17.3 DensitySampler$Bound.sampleVolume > BinaryFunction$AddSampler.sampleVolume
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....17.0 BinaryFunction$MinSampler.sampleVolume
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......11.9 UnaryFunction$SqueezeSampler.sampleVolume
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......11.7 UpscaleFunction$Sampler.sampleVolume > UpscaleFunction$Sampler.sampleAndUpscale
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........10.8 BinaryFunction$ConstMulSampler.sampleVolume > RangeChoiceFunction$Sampler.sampleVolume
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........6.3 CachingDensitySampler.sampleVolume > BinaryFunction$AddSampler.sampleVolume
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........6.0 LerpFunction$Sampler.sampleVolume
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........4.9 NoiseFunction$Sampler.sampleVolume > SmearedPerlinNoise.addToVolume [own 2.0]
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........4.5 BinaryFunction$MaxSampler.sampleVolume
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........3.9 BinaryFunction$MinSampler.sampleVolume
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........3.1 BinaryFunction$MinSampler.sampleVolume
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............1.6 CachingDensitySampler.sampleVolume > BinaryFunction$AddSampler.sampleVolume
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............1.5 BinaryFunction$AddSampler.sampleVolume
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............1.3 BinaryFunction$AddSampler.sampleVolume > PerlinNoise.addToVolume
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......4.7 RangeChoiceFunction$Sampler.sampleVolume
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......3.5 BinaryFunction$AddSampler.sampleVolume
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........2.6 BinaryFunction$ConstMulSampler.sampleVolume > BinaryFunction$MaxSampler.sampleVolume [own 0.4]
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........2.1 UnaryFunction$AbsSampler.sampleVolume
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........2.1 UpscaleFunction$Sampler.sampleVolume
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........2.0 UpscaleFunction$Sampler.sampleAndUpscale
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............1.7 Upscaler.upscale > 0x0000000014249000.fillCellZy
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....6.0 NoiseChunk.findColumnMaxY
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....5.4 Aquifer$NoiseBasedAquifer.computeSubstance [own 3.9]
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...2.3 ChunkTerrainBuilder.<init> > SequenceRule.compile
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....2.3 MaterialRule$HolderHolder.compile > MaterialRuleContext$PrefillableDensityGetter.prefillIfNeeded
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....2.0 DensitySampler$Bound.sampleVolume > RangeChoiceFunction$Sampler.sampleVolume
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.7 RangeChoiceFunction$Sampler.sampleVolume
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..6.0 0x0000000014259598.get > ChunkGenerator.doCreateNoiseBiomes
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...5.7 ProtoChunk.fillNoiseBiomesFromNoise > PalettedContainer.fromInitializer
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....5.5 0x000000001425e000.get > MultiNoiseBiomeSource.lambda$createResolverForChunk$0
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....5.3 MultiNoiseBiomeSource.getNoiseBiome > Climate$RTree.search
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......4.7 Climate$RTree$SubTree.search
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......4.4 Climate$RTree$SubTree.search
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........3.3 Climate$RTree$SubTree.search
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........1.8 Climate$RTree$SubTree.search > Climate$RTree$Node.distance [own 0.9]
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........1.4 0x000000001420da68.distance > Climate$Parameter.distance [own 0.7]
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..4.2 0x000000001425ed18.get > ChunkGenerator.lambda$createBiomes$0
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...3.2 ChunkAccess.fillBiomes > CachedChunkBiomeResolver.fillSection
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....3.0 CachedChunkBiomeResolver.fillUpscaledBiomes
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....2.4 CachedChunkBiomeResolver.fillWithQuery
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......2.1 CachedChunkBiomeResolver.getBiome [own 1.3]
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..2.9 0x000000001422c400.get > Structure.generate
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...2.7 Structure$GenerationStub.getPiecesBuilder > JigsawPlacement$Placer.tryPlacingChildren
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .21.2 ForkJoinTask$InterruptibleTask.exec > Util.runNamed
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..17.3 0x0000000014226240.run > ChunkGenerationTask.scheduleChunkInLayer
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...16.7 GenerationChunkHolder.applyStep > ChunkStep.apply
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....15.4 0x00000000141d2260.doWork > ChunkGenerator.applyBiomeDecoration
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....14.7 FeaturePlacer.placeWithBiomeCheck > FeaturePlacer.place [own 0.5]
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......5.4 RandomSelectorFeature.place
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......4.7 WeightedPlacedFeature.place > FeaturePlacer.place
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........4.6 TreeFeature.place
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........2.2 Optional.map > TreeFeature.lambda$place$4
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........1.8 StructureTemplate.updateShapeAtEdge
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........1.8 DiscreteVoxelShape.forAllFaces > DiscreteVoxelShape.forAllAxisFaces
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............1.6 0x000000001428aef8.consume > StructureTemplate.lambda$updateShapeAtEdge$0
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............1.3 BlockBehaviour$BlockStateBase.updateShape
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........2.0 TreeFeature.doPlace
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........1.7 ArrayList.forEach > FoliagePlacer.createFoliage
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........1.7 RandomSpreadFoliagePlacer.createFoliage
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............1.4 FoliagePlacer.tryPlaceLeaf
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......3.2 OreFeature.place
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......2.7 OreFeature.doPlace [own 0.8]
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.4 GeodeFeature.place [own 0.6]
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..3.9 0x000000001427fbf8.run > ThreadedLevelLightEngine.runUpdate
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...3.3 LevelLightEngine.runLightUpdates > LightEngine.runLightUpdates
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....3.1 LightEngine.propagateIncreases
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....2.6 SkyLightEngine.propagateIncrease
+[13:10:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   alloc: 75.4% PalettedContainer.reencodeContents < PalettedContainer.pack < PalettedContainer.lambda$codec$2; 2.0% DensityBuffer.<init> < DensityBuffer.createUnpooled < MaterialRuleContext$PrefillableDensityGetter.prefillIfNeeded; 1.9% SkyLightSectionStorage$SkyDataLayerStorageMap.copy < SkyLightSectionStorage$SkyDataLayerStorageMap.copy < LayerLightSectionStorage.swapSectionMap; 1.7% BlockLightSectionStorage$BlockDataLayerStorageMap.copy < BlockLightSectionStorage$BlockDataLayerStorageMap.copy < LayerLightSectionStorage.swapSectionMap; 1.5% OreFeature.doPlace < OreFeature.place < FeaturePlacer.place; 1.1% XoroshiroRandomSource.<init> < XoroshiroRandomSource$XoroshiroPositionalRandomFactory.at < VerticalGradientCondition$1.compute; 0.9% DensityBuffer.<init> < ScopedDensityBuffer.<init> < DensityBufferPool.acquire; 0.8% CachedChunkBiomeResolver.<init> < ChunkGenerator.lambda$createBiomes$0 < 0x000000001425ed18.get; 0.8% Climate$TargetPoint.toParameterArray < Climate$RTree.search < Climate$ParameterList.findValueIndex; 0.8% DataResult.success < DataResult.success < DataResult$Instance.point; 0.8% EnvironmentAttributeSystem.lambda$addBiomeLayer$0 < 0x0000000014211ad0.apply < EnvironmentAttributeSystem.addBiomeLayer; 0.6% XoroshiroRandomSource$XoroshiroPositionalRandomFactory.at < VerticalGradientCondition$1.compute < MaterialRuleContext$LazyYCondition.test; 0.5% FeaturePlacer.place < FeaturePlacer.placeWithBiomeCheck < ChunkGenerator.applyBiomeDecoration; 0.5% Aquifer$NoiseBasedAquifer.computeSubstance < NoiseChunk.findColumnMaxY < NoiseChunk.<init>; 0.5% StructureTemplate$JigsawBlockInfo.withInfo < StructureTemplate.getJigsaws < SinglePoolElement.getShuffledJigsawBlocks; 0.4% BlockPos$MutableBlockPos.immutable < BlockPos$MutableBlockPos.offset < BlockPos.offset; 
+[13:10:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | save all | 4.62 s
+[13:10:56] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | load 0 | 512 chunks: wall 2.87 s | cpu: IO-Worker 0.57 s, Server thread 0.70 s, Worker-Main 4.70 s, 
+[13:10:59] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | load 1 | 512 chunks: wall 1.45 s | cpu: IO-Worker 1.05 s, Server thread 0.21 s, Worker-Main 2.39 s, 
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P load | Worker-Main | 405 samples, 16222 MB
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   self: 5.2% world.level.levelgen.feature.OreFeature.doPlace; 4.7% world.level.levelgen.Aquifer$NoiseBasedAquifer.computeSubstance; 3.2% world.level.levelgen.synth.SmearedPerlinNoise.addToVolume; 3.0% it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap.addTo; 3.0% util.Mth.lerp; 2.7% world.level.levelgen.material.MaterialRuleContext$LazyYCondition.test; 2.0% world.level.levelgen.synth.GradientNoise$Gradient.dotXz; 1.7% world.level.levelgen.densityfunction.DensityBuffer.addTo; 1.7% world.level.levelgen.material.rule.SequenceRule.lambda$compile$0; 1.7% world.level.chunk.PalettedContainer.reencodeContents; 1.7% world.level.levelgen.material.rule.ConditionRule$$Lambda.0x0000000014265320.tryApply; 1.5% world.level.biome.Climate$RTree$Node.distance; 1.5% util.SimpleBitStorage.getAll; 1.2% world.level.levelgen.densityfunction.op.upscale.$MonomorphicDelegate$PolymorphicUpscaler.0x0000000014249000.fillCellY; 1.2% java.lang.Object.clone; 1.2% world.level.levelgen.carver.CaveWorldCarver.createTunnel; 1.2% java.util.ImmutableCollections$AbstractImmutableList.iterator; 1.2% java.util.BitSet.get; 1.2% world.level.levelgen.material.rule.ConditionRule.lambda$compile$0; 1.0% world.phys.shapes.VoxelShape.isEmpty; 1.0% it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap.addToValue; 1.0% world.level.levelgen.NoiseChunk.prepareColumn; 1.0% java.util.Arrays.fill; 1.0% world.level.chunk.PalettedContainer.get; 1.0% world.level.levelgen.placement.FeaturePlacer.place; 1.0% com.mojang.serialization.DataResult$Success.setLifecycle; 1.0% world.level.Level.dimensionType; 0.7% world.level.levelgen.densityfunction.DensityVolume.indexOfBlock; 0.7% util.SimpleBitStorage.cellIndex; 0.7% world.level.levelgen.XoroshiroRandomSource.<init>; 0.7% world.level.levelgen.material.rule.OreVeinRule.lambda$compile$0; 0.7% world.level.levelgen.densityfunction.op.RangeChoiceFunction$Sampler.isInRange; 0.7% java.util.stream.Nodes$LongArrayNode.<init>; 0.7% world.level.levelgen.structure.structures.OceanMonumentPieces$OceanMonumentPiece.generateWaterBox; 0.7% world.level.levelgen.material.rule.SequenceRule$$Lambda.0x00000000142676f8.tryApply; 0.7% world.level.block.state.BlockBehaviour$BlockStateBase.getBlock; 0.7% com.mojang.datafixers.util.Pair.of; 0.7% world.level.levelgen.XoroshiroRandomSource$XoroshiroPositionalRandomFactory.at; 0.7% world.level.levelgen.densityfunction.DensityBuffer.get; 
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T 100.0 ForkJoinWorkerThread.run > ForkJoinTask.doExec
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .54.3 CompletableFuture$AsyncSupply.exec > CompletableFuture$AsyncSupply.run
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..45.9 0x000000001425f5f8.get > NoiseBasedChunkGenerator.buildTerrain
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...25.9 ChunkTerrainBuilder.fillChunk
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....19.0 ChunkTerrainBuilder.fillColumn
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....12.6 0x00000000142676f8.tryApply > SequenceRule.lambda$compile$0 [own 1.2]
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......4.7 0x0000000014265320.tryApply > ConditionRule.lambda$compile$0
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......2.7 0x00000000142676f8.tryApply > ConditionRule.lambda$compile$0
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........1.2 MaterialRuleContext$LazyYCondition.test > StoneDepthCondition$1.compute
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......4.2 0x00000000142676f8.tryApply > MaterialRuleContext$LazyYCondition.test [own 1.0]
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......2.5 0x00000000142662d8.tryApply > MaterialRuleContext$PrefillableDensityGetter.get
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....3.2 ChunkTerrainBuilder.setBlock
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.7 LevelChunkSection.setBlockState
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.2 PalettedContainer.getAndSetUnchecked
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.2 CarvingMask$Column.isCarved > BitSet.get [own 1.2]
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....6.9 NoiseChunk.prepareColumn [own 1.0]
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....4.7 Aquifer$NoiseBasedAquifer.computeSubstance [own 3.2]
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...16.5 NoiseBasedChunkGenerator.createNoiseChunk > NoiseChunk.<init>
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....13.8 DensitySampler$Bound.sampleVolume > BinaryFunction$MinSampler.sampleVolume
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....10.1 UnaryFunction$SqueezeSampler.sampleVolume > RangeChoiceFunction$Sampler.sampleVolume
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......7.4 CachingDensitySampler.sampleVolume > BinaryFunction$AddSampler.sampleVolume
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......6.7 LerpFunction$Sampler.sampleVolume
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........4.9 NoiseFunction$Sampler.sampleVolume > SmearedPerlinNoise.addToVolume [own 2.7]
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........1.2 Mth.lerp3 > Mth.lerp [own 1.2]
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........1.7 ClampFunction$Sampler.sampleVolume > SmearedPerlinNoise.addToVolume [own 0.5]
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......2.7 BinaryFunction$MaxSampler.sampleVolume
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......2.2 BinaryFunction$MinSampler.sampleVolume
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........2.0 BinaryFunction$MinSampler.sampleVolume
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........1.2 CachingDensitySampler.sampleVolume > BinaryFunction$AddSampler.sampleVolume
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....3.7 RangeChoiceFunction$Sampler.sampleVolume
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......3.0 BinaryFunction$AddSampler.sampleVolume
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......2.2 BinaryFunction$ConstMulSampler.sampleVolume > BinaryFunction$MaxSampler.sampleVolume
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........1.5 UnaryFunction$AbsSampler.sampleVolume
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........1.2 UpscaleFunction$Sampler.sampleVolume > UpscaleFunction$Sampler.sampleAndUpscale
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....2.2 NoiseChunk.findColumnMaxY > Aquifer$NoiseBasedAquifer.computeSubstance [own 1.0]
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...2.0 NoiseBasedChunkGenerator.generateCarvingMask
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.5 CaveWorldCarver.carve > WorldCarver.carveEllipsoid
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.5 ChunkTerrainBuilder.<init> > SequenceRule.compile
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.2 MaterialRule$HolderHolder.compile > RangeChoiceFunction$Sampler.sampleVolume
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..3.0 0x00000000143018f8.get > PalettedContainer.pack
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...2.7 PalettedContainer.reencodeContents [own 1.7]
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..3.0 0x0000000014259598.get > ChunkGenerator.doCreateNoiseBiomes
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...2.5 ProtoChunk.fillNoiseBiomesFromNoise > MultiNoiseBiomeSource.lambda$createResolverForChunk$0
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....2.2 MultiNoiseBiomeSource.getNoiseBiome > Climate$RTree$SubTree.search
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.2 Climate$RTree$SubTree.search
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..2.0 0x000000001425ed18.get > ChunkGenerator.lambda$createBiomes$0
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.7 ChunkAccess.fillBiomes > CachedChunkBiomeResolver.fillWithQuery
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .28.4 ForkJoinTask$InterruptibleTask.exec > Util.runNamed
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..21.2 0x0000000014226240.run > ChunkGenerationTask.scheduleChunkInLayer
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...20.2 GenerationChunkHolder.applyStep > ChunkStep.apply
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....18.0 0x00000000141d2260.doWork > ChunkStatusTasks.generateFeatures
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....17.3 ChunkGenerator.applyBiomeDecoration
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......14.6 FeaturePlacer.placeWithBiomeCheck > FeaturePlacer.place [own 0.7]
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......9.6 OreFeature.place
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........8.9 OreFeature.doPlace [own 5.2]
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......2.2 ImmutableList.forEach > StructureStart.placeInChunk
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......2.0 OceanMonumentPieces$MonumentBuilding.postProcess > OceanMonumentPieces$OceanMonumentPiece.generateWaterBox [own 0.7]
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.5 0x00000000141d0800.doWork > ChunkSkyLightSources.fillFrom
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.2 ChunkSkyLightSources.findLowestSourceY
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..6.9 0x000000001427fbf8.run > ThreadedLevelLightEngine.runUpdate
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...5.4 LevelLightEngine.runLightUpdates > LightEngine.runLightUpdates
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....3.2 LightEngine.propagateIncreases
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....2.0 SkyLightEngine.propagateIncrease
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.7 LayerLightSectionStorage.swapSectionMap
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.2 0x000000001427eed8.run > LayerLightSectionStorage.updateSectionStatus
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .16.8 CompletableFuture$Completion.exec > SerializableChunkData.parse [own 0.5]
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..7.7 Optional.map
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...5.9 0x00000000144a9b18.apply > Decoder$1.decode
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....5.2 MapCodec$MapCodecCodec.decode > ListCodec.lambda$decode$0
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....4.7 0x00000000142cd0c8.accept > Iterable.forEach
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......4.4 0x0000000013e96970.accept > ListCodec$DecoderState.accept
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......3.2 Codec$4.decode > EitherCodec.decode
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........2.0 Codec$2.decode > Codec$4.decode
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........1.7 Codec$2.decode > Decoder$1.decode
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........1.2 Codec$1.decode > Decoder$1.decode
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........1.2 Codec$1.decode > KeyDispatchCodec.decode
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.7 0x00000000144aa8c8.apply > FieldDecoder.decode
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.5 Decoder.parse > ListCodec.lambda$decode$0
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.2 0x00000000142cd0c8.accept > Iterable.forEach
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..5.9 LevelChunkSection.<init> > PalettedContainer.count
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...5.7 SimpleBitStorage.getAll > Int2IntOpenHashMap.addToValue [own 1.0]
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..2.0 CompoundTag.read > ListCodec.lambda$decode$0
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.7 0x00000000142cd0c8.accept > MapCodec$MapCodecCodec.decode
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.5 MapDecoder.compressedDecode > RecordCodecBuilder$Instance$7.decode
+[13:11:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   alloc: 96.3% PalettedContainer.reencodeContents < PalettedContainer.pack < PalettedContainer.lambda$codec$2; 0.6% SkyLightSectionStorage$SkyDataLayerStorageMap.copy < SkyLightSectionStorage$SkyDataLayerStorageMap.copy < LayerLightSectionStorage.swapSectionMap; 0.6% BlockLightSectionStorage$BlockDataLayerStorageMap.copy < BlockLightSectionStorage$BlockDataLayerStorageMap.copy < LayerLightSectionStorage.swapSectionMap; 0.5% BlockPos$MutableBlockPos.immutable < BlockPos$MutableBlockPos.offset < BlockPos.offset; 0.2% DensityBuffer.<init> < DensityBuffer.createUnpooled < MaterialRuleContext$PrefillableDensityGetter.prefillIfNeeded; 0.1% CachedChunkBiomeResolver.<init> < ChunkGenerator.lambda$createBiomes$0 < 0x000000001425ed18.get; 0.1% Aquifer$NoiseBasedAquifer.computeSubstance < NoiseChunk.prepareColumn < ChunkTerrainBuilder.fillChunk; 0.1% StructurePiece.getWorldPos < StructurePiece.placeBlock < OceanMonumentPieces$OceanMonumentPiece.generateWaterBox; 0.1% XoroshiroRandomSource.<init> < XoroshiroRandomSource$XoroshiroPositionalRandomFactory.at < VerticalGradientCondition$1.compute; 0.1% ServerChunkCache.onLightUpdate < LayerLightSectionStorage.swapSectionMap < LightEngine.runLightUpdates; 0.1% BulkSectionAccess.<init> < OreFeature.doPlace < OreFeature.place; 0.1% PalettedContainer.unpack < 0x00000000141b6e50.read < PalettedContainer.lambda$codec$1; 0.1% Identifier.bySeparator < Identifier.parse < Identifier.read; 0.1% Registry.lambda$referenceHolderWithLifecycle$0 < 0x000000001345cf70.apply < Decoder$1.lambda$decode$0; 0.1% DataResult$Instance.ap2 < DataResult.apply2stable < ListCodec$DecoderState.accept; 0.1% OreFeature.doPlace < OreFeature.place < FeaturePlacer.place; 
+[13:11:03] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | memory at the end 368 MB
+[13:11:03] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | done
