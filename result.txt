@@ -1,0 +1,40 @@
+commit: d1f9b8fe844a0d7be93d0a8aac4dd0ec125b1775
+model name	: AMD EPYC 7763 64-Core Processor
+[Logic] lithium for 1.21.11: lithium-fabric-0.21.4%2Bmc1.21.11.jar
+[Logic] c2me-fabric for 1.21.11: c2me-fabric-mc1.21.11-0.4.0-alpha.0.28.jar
+[Logic] noisium for 1.21.11: 
+[Logic] scalablelux for 1.21.11: ScalableLux-fabric-0.3.0-alpha.0.3-all.jar
+[Logic] ferrite-core for 1.21.11: ferritecore-8.2.0-fabric.jar
+BUILD SUCCESSFUL in 1m 10s
+4 actionable tasks: 4 executed
+[13:59:11] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen overworld | round 0 | 288 chunks | game: biomes 7.18 noise 17.95 surface 71.38 ms | ours: 2.55 4.74 2.52 ms
+[14:00:07] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen overworld | round 2 | 288 chunks | game: biomes 4.93 noise 14.34 surface 68.29 ms | ours: 1.34 4.07 2.12 ms
+[14:00:07] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld | 9 of 864 chunks differ, 0 ties of biomes | chunk 2004 -1700: 17: block 3 67 2: Block{minecraft:stone}, ours Block{minecraft:sandstone}; block 3 68 2: Block{minecraft:stone}, ours Block{minecraft:sandstone}; block 4 68 2: Block{minecraft:stone}, ours Block{minecraft:sandstone}; block 4 68 3: Block{minecraft:stone}, ours Block{minecraft:sandstone}; block 5 68 3: Block{minecraft:stone}, ours Block{minecraft:sandstone}; block 4 68 4: Block{minecraft:stone}, ours Block{minecraft:sandstone};
+[14:00:10] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld heights | 0 of 800 differ | game 4036.7 us, ours 421.2 us
+[14:00:16] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen nether | round 0 | 108 chunks | game: biomes 0.79 noise 2.92 surface 25.84 ms | ours: 0.30 0.95 15.00 ms
+[14:00:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen nether | round 2 | 108 chunks | game: biomes 0.66 noise 2.48 surface 24.09 ms | ours: 0.19 0.81 14.00 ms
+[14:00:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same nether | 0 of 324 chunks differ, 0 ties of biomes
+[14:00:28] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen end | round 0 | 144 chunks | game: biomes 0.30 noise 3.86 surface 2.79 ms | ours: 7.48 0.42 2.79 ms
+[14:00:30] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen end | round 1 | 144 chunks | game: biomes 0.18 noise 3.54 surface 2.43 ms | ours: 7.27 0.32 2.41 ms
+[14:00:30] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same end | 0 of 288 chunks differ, 0 ties of biomes
+[14:00:48] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen amplified | round 0 | 108 chunks | game: biomes 7.36 noise 13.25 surface 130.65 ms | ours: 1.45 3.20 3.23 ms
+[14:01:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen amplified | round 1 | 108 chunks | game: biomes 4.78 noise 13.27 surface 129.22 ms | ours: 1.02 3.04 3.14 ms
+[14:01:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same amplified | 0 of 216 chunks differ, 0 ties of biomes
+[14:01:14] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen large biomes | round 0 | 108 chunks | game: biomes 4.82 noise 13.36 surface 66.12 ms | ours: 1.12 3.80 2.07 ms
+[14:01:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen large biomes | round 1 | 108 chunks | game: biomes 5.16 noise 13.70 surface 66.45 ms | ours: 1.03 3.85 2.12 ms
+[14:01:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same large biomes | 0 of 216 chunks differ, 0 ties of biomes
+[14:01:29] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen caves | round 0 | 72 chunks | game: biomes 1.05 noise 4.18 surface 39.05 ms | ours: 0.22 1.26 21.54 ms
+[14:01:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen caves | round 1 | 72 chunks | game: biomes 0.94 noise 3.75 surface 38.45 ms | ours: 0.20 1.15 21.29 ms
+[14:01:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same caves | 0 of 144 chunks differ, 0 ties of biomes
+[14:01:38] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen islands | round 0 | 72 chunks | game: biomes 1.02 noise 4.16 surface 31.83 ms | ours: 0.27 0.92 17.44 ms
+[14:01:43] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen islands | round 1 | 72 chunks | game: biomes 1.04 noise 4.50 surface 31.95 ms | ours: 0.25 0.98 17.52 ms
+[14:01:43] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same islands | 0 of 144 chunks differ, 0 ties of biomes
+[14:01:49] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 1 | round 0 | 72 chunks | game: biomes 7.28 noise 16.71 surface 56.67 ms | ours: 1.44 7.70 2.32 ms
+[14:01:49] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 1 | 1 of 72 chunks differ, 0 ties of biomes | chunk -695 1300: 27: block 5 54 11: Block{minecraft:sandstone}, ours Block{minecraft:stone}; block 5 54 12: Block{minecraft:sandstone}, ours Block{minecraft:stone}; block 5 55 10: Block{minecraft:sandstone}, ours Block{minecraft:stone}; block 4 55 11: Block{minecraft:sandstone}, ours Block{minecraft:stone}; block 5 55 11: Block{minecraft:sandstone}, ours Block{minecraft:stone}; block 4 55 12: Block{minecraft:sand}, ours Block{minecraft:dirt};
+[14:01:56] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 2 | round 0 | 72 chunks | game: biomes 4.47 noise 17.75 surface 54.72 ms | ours: 0.92 8.19 1.95 ms
+[14:01:56] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 2 | 0 of 72 chunks differ, 0 ties of biomes
+[14:02:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 3 | round 0 | 72 chunks | game: biomes 4.52 noise 17.69 surface 53.86 ms | ours: 0.88 7.91 1.98 ms
+[14:02:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 3 | 1 of 72 chunks differ, 0 ties of biomes | chunk 5 5: 7: block 7 50 10: Block{minecraft:gravel}, ours Block{minecraft:sand}; block 7 51 11: Block{minecraft:gravel}, ours Block{minecraft:sand}; block 6 51 12: Block{minecraft:gravel}, ours Block{minecraft:sand}; block 7 51 12: Block{minecraft:gravel}, ours Block{minecraft:sand}; block 6 51 13: Block{minecraft:gravel}, ours Block{minecraft:sand}; block 7 51 13: Block{minecraft:gravel}, ours Block{minecraft:sand};
+[14:02:08] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 4 | round 0 | 72 chunks | game: biomes 4.72 noise 16.75 surface 56.01 ms | ours: 1.03 7.36 1.93 ms
+[14:02:08] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 4 | 0 of 72 chunks differ, 0 ties of biomes
+[14:02:08] [bench/INFO] (Minecraft) [STDOUT]: [Logic] done
