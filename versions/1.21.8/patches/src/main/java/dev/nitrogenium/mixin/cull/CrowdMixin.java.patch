@@ -1,0 +1,9 @@
+@@ -19,7 +19,7 @@
+ 	@Shadow
+ 	private ClientLevel level;
+ 
+-	@ModifyExpressionValue(method = "extractVisibleEntities", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;entitiesForRendering()Ljava/lang/Iterable;"))
++	@ModifyExpressionValue(method = "collectVisibleEntities", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/multiplayer/ClientLevel;entitiesForRendering()Ljava/lang/Iterable;"))
+ 	private Iterable<Entity> nitrogenium$inView(Iterable<Entity> all, @Local(argsOnly = true) Camera camera, @Local(argsOnly = true) Frustum view) {
+ 		Vec3 at = camera.position();
+ 		ViewAccessor v = (ViewAccessor) view;

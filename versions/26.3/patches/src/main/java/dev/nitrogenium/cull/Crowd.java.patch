@@ -1,0 +1,18 @@
+@@ -186,7 +186,7 @@
+ 		}
+ 
+ 		@Override
+-		public boolean shouldRender(Entity e, Frustum view, double x, double y, double z) {
++		public boolean shouldRender(Entity e, Frustum view, double x, double y, double z, float part) {
+ 			return true;
+ 		}
+ 	}
+@@ -208,7 +208,7 @@
+ 		}
+ 
+ 		@Override
+-		protected AABB getBoundingBoxForCulling(Entity e) {
++		protected AABB getBoundingBoxForCulling(Entity e, float part) {
+ 			return null;
+ 		}
+ 	}

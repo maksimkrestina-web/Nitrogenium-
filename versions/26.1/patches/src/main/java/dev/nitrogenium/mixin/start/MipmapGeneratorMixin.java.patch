@@ -1,0 +1,32 @@
+@@ -1,12 +1,12 @@
+ package dev.nitrogenium.mixin.start;
+ 
+ import com.mojang.blaze3d.platform.NativeImage;
++import com.mojang.blaze3d.platform.Transparency;
+ import dev.nitrogenium.start.Mips;
+ import net.minecraft.client.renderer.texture.MipmapGenerator;
+ import net.minecraft.client.renderer.texture.MipmapStrategy;
+ import net.minecraft.resources.Identifier;
+ import org.spongepowered.asm.mixin.Mixin;
+-import org.spongepowered.asm.mixin.Shadow;
+ import org.spongepowered.asm.mixin.injection.At;
+ import org.spongepowered.asm.mixin.injection.Inject;
+ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
+@@ -15,15 +15,10 @@
+ /** The smaller copies of block and item pictures are worked out by {@link Mips}, to the same result. */
+ @Mixin(MipmapGenerator.class)
+ public abstract class MipmapGeneratorMixin {
+-	@Shadow
+-	private static boolean hasTransparentPixel(NativeImage image) {
+-		throw new AssertionError();
+-	}
+-
+ 	@Inject(method = "generateMipLevels", at = @At("HEAD"), cancellable = true)
+-	private static void nitrogenium$levels(Identifier name, NativeImage[] have, int levels, MipmapStrategy how, float more, CallbackInfoReturnable<NativeImage[]> cir) {
++	private static void nitrogenium$levels(Identifier name, NativeImage[] have, int levels, MipmapStrategy how, float more, Transparency holes, CallbackInfoReturnable<NativeImage[]> cir) {
+ 		if (how == MipmapStrategy.DARK_CUTOUT) return;
+-		if (how == MipmapStrategy.AUTO) how = hasTransparentPixel(have[0]) ? MipmapStrategy.CUTOUT : MipmapStrategy.MEAN;
++		if (how == MipmapStrategy.AUTO) how = holes.hasTransparent() ? MipmapStrategy.CUTOUT : MipmapStrategy.MEAN;
+ 		boolean cut = how == MipmapStrategy.CUTOUT || how == MipmapStrategy.STRICT_CUTOUT;
+ 		if (cut && have.length == 1 && !name.getPath().startsWith("item/")) Mips.solidify(have[0]);
+ 		if (levels + 1 <= have.length) {

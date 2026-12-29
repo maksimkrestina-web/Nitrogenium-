@@ -1,0 +1,9 @@
+@@ -92,7 +92,7 @@
+ 			atY[i] = y;
+ 			atZ[i] = z;
+ 		}
+-		if (kind[i] != 0) light[i] = LevelRenderer.getLightColor(level, pos.set(x, Math.max(y, g), z));
++		if (kind[i] != 0) light[i] = LevelRenderer.getLightCoords(level, pos.set(x, Math.max(y, g), z));
+ 	}
+ }
+ 

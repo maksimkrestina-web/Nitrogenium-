@@ -1,0 +1,9 @@
+@@ -44,7 +44,7 @@
+ 		ci.cancel();
+ 		to.intensity = level.getRainLevel(part);
+ 		if (to.intensity <= 0.0F || Lighting.hidesWeather()) return;
+-		to.radius = Minecraft.getInstance().options.weatherRadius().get();
++		to.radius = Minecraft.useFancyGraphics() ? 10 : 5;
+ 		nitrogenium$rain.columns(level, ticks, part, ticks + part, Mth.floor(camera.x), Mth.floor(camera.y), Mth.floor(camera.z), to.radius, this::getPrecipitationAt,
+ 				(snow, x, z, bottom, top, u, v, light) -> (snow ? to.snowColumns : to.rainColumns).add(new WeatherEffectRenderer.ColumnInstance(x, z, bottom, top, u, v, light)));
+ 	}

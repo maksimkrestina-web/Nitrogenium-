@@ -1,0 +1,17 @@
+@@ -21,11 +21,16 @@
+ 	@Final
+ 	@Mutable
+ 	private boolean[] faceSturdy;
++	@Shadow
++	@Final
++	@Mutable
++	private VoxelShape[] occlusionShapes;
+ 
+ 	@Inject(method = "<init>", at = @At("RETURN"))
+ 	private void nitrogenium$same(CallbackInfo ci) {
+ 		collisionShape = Pool.same(collisionShape);
+ 		faceSturdy = Pool.same(faceSturdy);
++		occlusionShapes = Pool.same(occlusionShapes);
+ 	}
+ }
+ 

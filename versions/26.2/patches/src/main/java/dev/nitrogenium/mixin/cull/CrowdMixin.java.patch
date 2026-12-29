@@ -1,0 +1,18 @@
+@@ -5,7 +5,7 @@
+ import dev.nitrogenium.cull.Crowd;
+ import net.minecraft.client.Camera;
+ import net.minecraft.client.multiplayer.ClientLevel;
+-import net.minecraft.client.renderer.LevelRenderer;
++import net.minecraft.client.renderer.extract.LevelExtractor;
+ import net.minecraft.client.renderer.culling.Frustum;
+ import net.minecraft.world.entity.Entity;
+ import net.minecraft.world.phys.Vec3;
+@@ -14,7 +14,7 @@
+ import org.spongepowered.asm.mixin.injection.At;
+ 
+ /** Only bodies that can be in view are asked whether they are, see {@link Crowd}. */
+-@Mixin(LevelRenderer.class)
++@Mixin(LevelExtractor.class)
+ public abstract class CrowdMixin {
+ 	@Shadow
+ 	private ClientLevel level;

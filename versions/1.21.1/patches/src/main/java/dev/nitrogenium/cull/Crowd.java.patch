@@ -1,0 +1,77 @@
+@@ -7,8 +7,6 @@
+ import net.minecraft.client.renderer.entity.EntityRenderDispatcher;
+ import net.minecraft.client.renderer.entity.EntityRenderer;
+ import net.minecraft.client.renderer.entity.EntityRendererProvider;
+-import net.minecraft.client.renderer.entity.LivingEntityRenderer;
+-import net.minecraft.client.renderer.entity.state.EntityRenderState;
+ import net.minecraft.world.entity.Entity;
+ import net.minecraft.world.entity.EntityType;
+ import net.minecraft.world.entity.EquipmentSlot;
+@@ -33,7 +31,7 @@
+ 	/** Half a block like the game, and what a body may have moved since the tick. */
+ 	private static final double LOOSE = 0.75;
+ 	private static final Own DISTANCE = new Own(Distance.class, Entity.class), FAR = new Own(Far.class, Entity.class);
+-	private static final Own SHOWN = new Own(Shown.class, EntityRenderer.class), CULLED = new Own(Culled.class, EntityRenderer.class), BOX = new Own(Box.class, EntityRenderer.class), LIVING_BOX = new Own(Box.class, LivingEntityRenderer.class);
++	private static final Own SHOWN = new Own(Shown.class, EntityRenderer.class), BOX = new Own(Box.class, Entity.class), LIVING_BOX = new Own(Box.class, LivingEntity.class);
+ 	private static final Crowd ONE = new Crowd();
+ 	private static final boolean TRUSTED = !FabricLoader.getInstance().isModLoaded("sodium");
+ 	/** The body the game is asking about now, if there is no doubt that it is in view. */
+@@ -124,12 +122,12 @@
+ 	}
+ 
+ 	/** Whether nothing but its box and its place decides if a body is drawn. */
+-	private static boolean plain(Entity e, EntityRenderer<?, ?> renderer) {
++	private static boolean plain(Entity e, EntityRenderer<?> renderer) {
+ 		Class<?> kind = e.getClass(), drawn = renderer.getClass();
+-		if (DISTANCE.in(kind) || FAR.in(kind) || SHOWN.in(drawn) || CULLED.in(drawn)) return false;
+-		if (e instanceof LivingEntity l && renderer instanceof LivingEntityRenderer<?, ?, ?>) {
+-			if (LIVING_BOX.in(drawn) || l.getItemBySlot(EquipmentSlot.HEAD).is(Items.DRAGON_HEAD)) return false;
+-		} else if (BOX.in(drawn)) {
++		if (e.noCulling || DISTANCE.in(kind) || FAR.in(kind) || SHOWN.in(drawn)) return false;
++		if (e instanceof LivingEntity l) {
++			if (LIVING_BOX.in(kind) || l.getItemBySlot(EquipmentSlot.HEAD).is(Items.DRAGON_HEAD)) return false;
++		} else if (BOX.in(kind)) {
+ 			return false;
+ 		}
+ 		return e.getPassengers().isEmpty() && !(e instanceof Leashable l && l.getLeashHolder() != null);
+@@ -178,7 +176,7 @@
+ 		}
+ 	}
+ 
+-	private abstract static class Shown extends EntityRenderer<Entity, EntityRenderState> {
++	private abstract static class Shown extends EntityRenderer<Entity> {
+ 		Shown(EntityRendererProvider.Context context) {
+ 			super(context);
+ 		}
+@@ -189,24 +187,13 @@
+ 		}
+ 	}
+ 
+-	private abstract static class Culled extends EntityRenderer<Entity, EntityRenderState> {
+-		Culled(EntityRendererProvider.Context context) {
+-			super(context);
+-		}
+-
+-		@Override
+-		protected boolean affectedByCulling(Entity e) {
+-			return true;
+-		}
+-	}
+-
+-	private abstract static class Box extends EntityRenderer<Entity, EntityRenderState> {
+-		Box(EntityRendererProvider.Context context) {
+-			super(context);
+-		}
+-
+-		@Override
+-		protected AABB getBoundingBoxForCulling(Entity e) {
++	private abstract static class Box extends Entity {
++		Box(EntityType<?> type, Level level) {
++			super(type, level);
++		}
++
++		@Override
++		public AABB getBoundingBoxForCulling() {
+ 			return null;
+ 		}
+ 	}

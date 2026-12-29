@@ -1,0 +1,9 @@
+@@ -43,7 +43,7 @@
+ 				(snow, x, z, bottom, top, u, v, light) -> (snow ? to.snowColumns : to.rainColumns).add(new WeatherEffectRenderer.ColumnInstance(x, z, bottom, top, u, v, light)));
+ 	}
+ 
+-	@Inject(method = "renderInstances", at = @At("HEAD"), cancellable = true)
++	@Inject(method = "prepareInstances", at = @At("HEAD"), cancellable = true)
+ 	private void nitrogenium$sheets(VertexConsumer out, List<WeatherEffectRenderer.ColumnInstance> columns, Vec3 camera, float near, int radius, float strength, CallbackInfo ci) {
+ 		if (Sheets.write(out, columns, camera, near, radius, strength, columnSizeX, columnSizeZ)) ci.cancel();
+ 	}

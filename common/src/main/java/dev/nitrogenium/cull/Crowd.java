@@ -106,12 +106,14 @@ public final class Crowd implements Iterable<Entity>, Iterator<Entity> {
 			boolean p = plain[n] = size > 0 && e != camera && e != client.player && plain(e, renderers.getRenderer(e));
 			if (p) {
 				int k = n * 10;
-				at[k] = b.minX - LOOSE;
-				at[k + 1] = b.minY - LOOSE;
-				at[k + 2] = b.minZ - LOOSE;
-				at[k + 3] = b.maxX + LOOSE;
-				at[k + 4] = b.maxY + LOOSE;
-				at[k + 5] = b.maxZ + LOOSE;
+				// between two ticks it is drawn somewhere between its last place and this one
+				double lx = e.xo - e.getX(), ly = e.yo - e.getY(), lz = e.zo - e.getZ();
+				at[k] = b.minX + Math.min(0, lx) - LOOSE;
+				at[k + 1] = b.minY + Math.min(0, ly) - LOOSE;
+				at[k + 2] = b.minZ + Math.min(0, lz) - LOOSE;
+				at[k + 3] = b.maxX + Math.max(0, lx) + LOOSE;
+				at[k + 4] = b.maxY + Math.max(0, ly) + LOOSE;
+				at[k + 5] = b.maxZ + Math.max(0, lz) + LOOSE;
 				at[k + 6] = e.getX();
 				at[k + 7] = e.getY();
 				at[k + 8] = e.getZ();

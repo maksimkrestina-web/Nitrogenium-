@@ -42,7 +42,8 @@ public final class NitrogeniumMixinPlugin implements IMixinConfigPlugin {
 			Map.entry("memory.State", new String[]{"ferritecore", "modernfix"}),
 			Map.entry("memory.BlockState", new String[]{"ferritecore"}),
 			Map.entry("memory.Voxel", new String[]{"ferritecore"}),
-			Map.entry("start.DataFixers", new String[]{"modernfix", "lazydfu", "lazyfix"}));
+			Map.entry("start.DataFixers", new String[]{"modernfix", "lazydfu", "lazyfix"}),
+			Map.entry("start.Util", new String[]{"modernfix", "lazydfu", "lazyfix"}));
 
 	/** Everything that changes rendering or game behaviour; safe mode leaves all of these out. */
 	static final String[] MODULES = {"cull.", "render.terrain.", "render.shader.", "render.entity.", "render.vertex.", "render.pass.", "render.draw.", "anim.", "util.", "world.", "inv.", "gen.", "logic.", "memory.", "start."};

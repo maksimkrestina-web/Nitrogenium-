@@ -1,0 +1,28 @@
+@@ -17,6 +17,7 @@
+ 
+ import java.util.Collection;
+ import java.util.Map;
++import java.util.Optional;
+ 
+ /** The values and the neighbours of a state out of one table for the whole block, see {@link States}. */
+ @Mixin(StateHolder.class)
+@@ -73,7 +74,7 @@
+ 	 * @reason one table for the whole block
+ 	 */
+ 	@Overwrite
+-	public boolean hasProperty(Property<?> key) {
++	public <T extends Comparable<T>> boolean hasProperty(Property<T> key) {
+ 		return nitrogenium$get(key) != null;
+ 	}
+ 
+@@ -95,8 +96,8 @@
+ 	 */
+ 	@SuppressWarnings("unchecked")
+ 	@Overwrite
+-	private <T extends Comparable<T>> T getNullableValue(Property<T> key) {
+-		return (T) nitrogenium$get(key);
++	public <T extends Comparable<T>> Optional<T> getOptionalValue(Property<T> key) {
++		return Optional.ofNullable((T) nitrogenium$get(key));
+ 	}
+ 
+ 	@Inject(method = "setValue", at = @At("HEAD"), cancellable = true)

@@ -1,4 +1,4 @@
-@@ -39,23 +39,29 @@
+@@ -46,24 +46,30 @@
  		"gui.LoadingOverlayMixin",
  		"gui.ReloadableTextureMixin",
  		"gui.SelectionListMixin",
@@ -10,9 +10,11 @@
  		"inv.HandledScreenAccessor",
  		"inv.HandledScreenMixin",
  		"inv.ItemStackTooltipMixin",
+-		"render.draw.WeatherEffectRendererMixin",
 +		"render.draw.BufferUploaderMixin",
 +		"render.draw.GuiBarsMixin",
 +		"render.draw.GuiSpritesMixin",
++		"render.draw.RainMixin",
 +		"render.draw.ShaderInstanceMixin",
 +		"render.draw.TextureFilterMixin",
 +		"render.draw.UniformMixin",
@@ -31,7 +33,7 @@
  		"render.shader.ProgramUniformsMixin",
  		"render.shader.ShaderLoaderMixin",
  		"render.shader.TaaJitterMixin",
-@@ -63,12 +69,11 @@
+@@ -71,12 +77,11 @@
  		"render.shader.WorldRendererCloudsMixin",
  		"render.shader.WorldRendererEntitiesMixin",
  		"render.terrain.BlockStateMixin",
@@ -45,7 +47,7 @@
  		"render.terrain.SectionCompilerMixin",
  		"render.terrain.SectionOcclusionGraphMixin",
  		"render.terrain.SectionRenderDispatcherMixin",
-@@ -91,8 +96,6 @@
+@@ -102,8 +107,6 @@
  		"util.EffectIconsMixin",
  		"util.FramebufferOverrideMixin",
  		"util.GameRendererUtilMixin",
@@ -54,7 +56,7 @@
  		"util.LightmapMixin",
  		"util.MouseMixin",
  		"util.PickupMixin",
-@@ -130,10 +133,11 @@
+@@ -140,12 +143,12 @@
  		"logic.BrainMixin",
  		"logic.ChunkAccessMixin",
  		"logic.ChunkMapMixin",
@@ -62,16 +64,18 @@
  		"logic.DimensionDataStorageMixin",
  		"logic.DistanceManagerMixin",
  		"logic.EntityMixin",
-+		"logic.ExplosionMixin",
-+		"logic.RedStoneWireBlockMixin",
  		"logic.EntitySectionMixin",
  		"logic.EntitySectionStorageMixin",
++		"logic.ExplosionMixin",
  		"logic.FlowingFluidMixin",
-@@ -149,16 +153,13 @@
+ 		"logic.GoalSelectorMixin",
+ 		"logic.LevelChunkMixin",
+@@ -159,16 +162,14 @@
  		"logic.PalettedContainerMixin",
  		"logic.PathfindingContextMixin",
  		"logic.PoiManagerMixin",
 -		"logic.ProfilerMixin",
++		"logic.RedStoneWireBlockMixin",
  		"logic.SecondaryPoiSensorMixin",
  		"logic.SectionStorageMixin",
  		"logic.ServerChunkCacheMixin",
@@ -83,5 +87,5 @@
 -		"logic.StepBasedCollectorMixin",
 +		"logic.TickingTrackerMixin",
  		"logic.WalkNodeEvaluatorMixin",
- 		"world.PalettedContainerMixin"
- 	]
+ 		"memory.BlockStateBaseMixin",
+ 		"memory.PalettedContainerMixin",

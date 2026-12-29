@@ -1,0 +1,9 @@
+@@ -14,7 +14,7 @@
+ @Mixin(EntityRenderDispatcher.class)
+ public abstract class CrowdDispatcherMixin {
+ 	@WrapOperation(method = "shouldRender", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/entity/EntityRenderer;shouldRender(Lnet/minecraft/world/entity/Entity;Lnet/minecraft/client/renderer/culling/Frustum;DDD)Z"))
+-	private boolean nitrogenium$seen(EntityRenderer<?, ?> renderer, Entity e, Frustum view, double x, double y, double z, Operation<Boolean> ask) {
++	private boolean nitrogenium$seen(EntityRenderer<?> renderer, Entity e, Frustum view, double x, double y, double z, Operation<Boolean> ask) {
+ 		return Crowd.sees(e) || ask.call(renderer, e, view, x, y, z);
+ 	}
+ }
