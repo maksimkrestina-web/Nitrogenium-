@@ -1,0 +1,43 @@
+@@ -34,7 +34,6 @@
+ 	private final Thread owner = Thread.currentThread();
+ 	private final int bottom;
+ 	private final int floors;
+-	private final boolean debug;
+ 
+ 	private int count;
+ 	private int[] places = new int[3 * 64];
+@@ -71,7 +70,6 @@
+ 		this.near = (Near) level;
+ 		this.bottom = level.getMinY() >> 4;
+ 		this.floors = level.getHeight() >> 4;
+-		this.debug = level.isDebug();
+ 	}
+ 
+ 	public static Walls of(Level level) {
+@@ -125,7 +123,7 @@
+ 	public int marks(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
+ 		int cx0 = Mth.floor(minX) >> 4, cx1 = Mth.floor(maxX) >> 4, cz0 = Mth.floor(minZ) >> 4, cz1 = Mth.floor(maxZ) >> 4;
+ 		int s0 = Math.max((Mth.floor(minY) >> 4) - bottom, 0), s1 = Math.min((Mth.floor(maxY) >> 4) - bottom, floors - 1);
+-		if (debug || (long) (cx1 - cx0 + 1) * (cz1 - cz0 + 1) > 16) return -1;
++		if ((long) (cx1 - cx0 + 1) * (cz1 - cz0 + 1) > 16) return -1;
+ 		int m = 0;
+ 		for (int cz = cz0; cz <= cz1; cz++) {
+ 			for (int cx = cx0; cx <= cx1; cx++) {
+@@ -143,7 +141,7 @@
+ 	/** The union of the marks of the single blocks a small box reaches, -1 when it is not small or a chunk is missing. */
+ 	public int marksIn(double minX, double minY, double minZ, double maxX, double maxY, double maxZ) {
+ 		int ax = Mth.floor(minX), ay = Mth.floor(minY), az = Mth.floor(minZ), bx = Mth.floor(maxX), by = Mth.floor(maxY), bz = Mth.floor(maxZ);
+-		if (debug || bx - ax > 7 || by - ay > 7 || bz - az > 7) return -1;
++		if (bx - ax > 7 || by - ay > 7 || bz - az > 7) return -1;
+ 		int m = 0;
+ 		for (int cz = az >> 4; cz <= bz >> 4; cz++) {
+ 			for (int cx = ax >> 4; cx <= bx >> 4; cx++) {
+@@ -169,7 +167,7 @@
+ 		int i = Mth.floor(ax - EDGE), j = Mth.floor(bx + EDGE);
+ 		int k = Mth.floor(ay - EDGE), l = Mth.floor(by + EDGE);
+ 		int m = Mth.floor(az - EDGE), n = Mth.floor(bz + EDGE);
+-		if (debug || (long) (j - i + 3) * (l - k + 3) * (n - m + 3) > 1 << 20) return false;
++		if ((long) (j - i + 3) * (l - k + 3) * (n - m + 3) > 1 << 20) return false;
+ 		enter(i - 1, k - 1, m - 1, j + 1, l + 1, n + 1);
+ 		if ((marks & (floats ? Marks.SOLID | Marks.LIQUID : Marks.SOLID)) == 0) {
+ 			leave();

@@ -1,0 +1,25 @@
+@@ -21,7 +21,6 @@
+ 	private final Level level;
+ 	private final int bottom;
+ 	private final int floors;
+-	private final boolean debug;
+ 	/** The section that was read last. */
+ 	private LevelChunk chunk;
+ 	private LevelChunkSection section;
+@@ -39,7 +38,6 @@
+ 		this.level = level;
+ 		this.bottom = level.getMinY() >> 4;
+ 		this.floors = level.getHeight() >> 4;
+-		this.debug = level.isDebug();
+ 	}
+ 
+ 	/** To be called before a row of questions: chunks may have come and gone since the last one. */
+@@ -53,7 +51,7 @@
+ 		LevelChunk c = chunk;
+ 		if (c == null || cx != sx || cz != sz) c = f < 0 || f >= floors ? null : level.getChunk(cx, cz);
+ 		chunk = c;
+-		section = c == null || f < 0 || f >= floors || debug ? null : c.getSection(f);
++		section = c == null || f < 0 || f >= floors ? null : c.getSection(f);
+ 		board = section == null ? null : ((Circuit.Board) section).nitrogenium$board();
+ 		sx = cx;
+ 		sy = cy;

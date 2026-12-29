@@ -1,0 +1,31 @@
+@@ -32,7 +32,7 @@
+ 	/** n: how often each kind is in the section. */
+ 	static void section(LevelChunkSection section, byte[] kinds, int from, BlockState[] states, int[] n, int count) {
+ 		PalettedContainer<BlockState> all = section.getStates();
+-		int blocks = 0, ticking = 0, fluids = 0;
++		int blocks = 0, ticking = 0, fluids = 0, flowing = 0;
+ 		long[] id = new long[count];
+ 		List<BlockState> palette = new ArrayList<>(8);
+ 		for (int k = 0; k < count; k++) {
+@@ -44,7 +44,10 @@
+ 				blocks += n[k];
+ 				if (s.isRandomlyTicking()) ticking += n[k];
+ 			}
+-			if (!s.getFluidState().isEmpty()) fluids += n[k];
++			if (!s.getFluidState().isEmpty()) {
++				fluids += n[k];
++				if (s.getFluidState().isRandomlyTicking()) flowing += n[k];
++			}
+ 		}
+ 		long[] raw = Palettes.renew(all, palette);
+ 		if (raw != null) {
+@@ -57,7 +60,8 @@
+ 		}
+ 		section.nonEmptyBlockCount = (short) blocks;
+ 		section.tickingBlockCount = (short) ticking;
+-		section.tickingFluidCount = (short) fluids;
++		section.fluidCount = (short) fluids;
++		section.tickingFluidCount = (short) flowing;
+ 	}
+ 
+ 	private static void heights(ChunkAccess chunk, Engine e, byte[] kinds, BlockState[] states, int count, int top) {

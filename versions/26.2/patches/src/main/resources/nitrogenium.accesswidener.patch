@@ -44,7 +44,12 @@
  accessible	class	net/minecraft/world/level/levelgen/DensityFunctions$YClampedGradient
  accessible	field	net/minecraft/world/level/levelgen/synth/ImprovedNoise	p	[B
  accessible	field	net/minecraft/world/level/levelgen/synth/PerlinNoise	noiseLevels	[Lnet/minecraft/world/level/levelgen/synth/ImprovedNoise;
-@@ -109,12 +110,11 @@
+@@ -106,16 +107,15 @@
+ accessible	class	net/minecraft/world/level/levelgen/SurfaceRules$YConditionSource
+ accessible	class	net/minecraft/world/level/levelgen/SurfaceRules$BiomeConditionSource
+ accessible	class	net/minecraft/world/level/levelgen/SurfaceRules$AbovePreliminarySurface
+-accessible	method	net/minecraft/world/level/levelgen/SurfaceRules$Context	<init>	(Lnet/minecraft/world/level/levelgen/SurfaceSystem;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/NoiseChunk;Ljava/util/function/Function;Lnet/minecraft/core/Registry;Lnet/minecraft/world/level/levelgen/WorldGenerationContext;)V
++accessible	method	net/minecraft/world/level/levelgen/SurfaceRules$Context	<init>	(Lnet/minecraft/world/level/levelgen/SurfaceSystem;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/chunk/ChunkAccess;Lnet/minecraft/world/level/levelgen/NoiseChunk;Ljava/util/function/Function;Lnet/minecraft/world/level/levelgen/WorldGenerationContext;Ljava/util/Set;)V
  accessible	method	net/minecraft/world/level/levelgen/SurfaceRules$Context	updateXZ	(II)V
  accessible	method	net/minecraft/world/level/levelgen/SurfaceRules$Context	getMinSurfaceLevel	()I
  accessible	field	net/minecraft/world/level/levelgen/SurfaceRules$Context	lastUpdateY	J

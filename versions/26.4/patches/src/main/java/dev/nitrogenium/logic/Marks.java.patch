@@ -1,0 +1,9 @@
+@@ -58,7 +58,7 @@
+ 		int m = KNOWN;
+ 		if (!state.getFluidState().isEmpty()) {
+ 			m |= FLUID;
+-			if (!state.getFluidState().getType().isSame(Fluids.WATER) || !state.getFluidState().getType().getClass().getName().startsWith("net.minecraft.")) m |= BURNS;
++			if (!state.getFluidState().is(Fluids.WATER) || !state.getFluidState().getType().getClass().getName().startsWith("net.minecraft.")) m |= BURNS;
+ 		}
+ 		if (Samples.TOUCH.in(state.getBlock().getClass())) m |= TOUCH;
+ 		if (Road.harmful(((Road.Holder) (Object) state).nitrogenium$road())) m |= HAZARD;

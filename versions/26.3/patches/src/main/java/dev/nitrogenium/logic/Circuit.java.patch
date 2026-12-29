@@ -1,0 +1,29 @@
+@@ -4,7 +4,7 @@
+ import net.minecraft.core.Direction;
+ import net.minecraft.world.level.Level;
+ import net.minecraft.world.level.block.Blocks;
+-import net.minecraft.world.level.block.RedStoneWireBlock;
++import net.minecraft.world.level.block.RedstoneWireBlock;
+ import net.minecraft.world.level.block.state.BlockBehaviour;
+ import net.minecraft.world.level.block.state.BlockState;
+ 
+@@ -64,7 +64,7 @@
+ 		Class<?> type = s.getBlock().getClass();
+ 		hears = HEARS.in(type);
+ 		shapes = SHAPES.in(type);
+-		wire = s.getBlock() instanceof RedStoneWireBlock;
++		wire = s.getBlock() instanceof RedstoneWireBlock;
+ 		byte c = ASK;
+ 		try {
+ 			Form.Probe p = new Form.Probe();
+@@ -90,8 +90,8 @@
+ 		strong = d;
+ 		source = w != null;
+ 		boolean dust = s.getBlock() == Blocks.REDSTONE_WIRE;
+-		links = dust ? (byte) (((s.getValue(RedStoneWireBlock.NORTH).ordinal() * 3 + s.getValue(RedStoneWireBlock.EAST).ordinal()) * 3 + s.getValue(RedStoneWireBlock.SOUTH).ordinal()) * 3 + s.getValue(RedStoneWireBlock.WEST).ordinal()) : -1;
+-		if (dust) fact = (byte) (0x80 | HEARS_BIT << 1 | s.getValue(RedStoneWireBlock.POWER));
++		links = dust ? (byte) (((s.getValue(RedstoneWireBlock.NORTH).ordinal() * 3 + s.getValue(RedstoneWireBlock.EAST).ordinal()) * 3 + s.getValue(RedstoneWireBlock.SOUTH).ordinal()) * 3 + s.getValue(RedstoneWireBlock.WEST).ordinal()) : -1;
++		if (dust) fact = (byte) (0x80 | HEARS_BIT << 1 | s.getValue(RedstoneWireBlock.POWER));
+ 		else fact = (byte) ((conducts == 1 ? CONDUCTS : conducts == 0 ? 0 : ASKS) | (source || wire ? SOURCE : 0) | (hears ? HEARS_BIT : 0));
+ 	}
+ 

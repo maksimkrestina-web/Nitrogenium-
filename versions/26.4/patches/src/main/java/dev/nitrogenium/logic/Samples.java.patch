@@ -1,0 +1,18 @@
+@@ -18,6 +18,8 @@
+ import net.minecraft.world.level.redstone.Orientation;
+ import net.minecraft.world.phys.AABB;
+ import net.minecraft.world.phys.Vec3;
++
++import java.util.function.BooleanSupplier;
+ 
+ /** One class per method we ask {@link Own} about; none of them is ever made. */
+ public final class Samples {
+@@ -118,7 +120,7 @@
+ 		}
+ 
+ 		@Override
+-		protected void onInsideBlock(BlockState state) {
++		protected void onInsideBlock(BlockState state, BooleanSupplier middle) {
+ 		}
+ 	}
+ 
