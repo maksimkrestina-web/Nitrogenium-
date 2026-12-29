@@ -1,0 +1,737 @@
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir UP-TO-DATE
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig
+> Task :generateRemapClasspath
+> Task :generateDLIConfig
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[19:57:39] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.8 with Fabric Loader 0.18.4
+[19:57:40] [main/INFO] (FabricLoader) Loading 43 mods:
+	- fabric-api 0.136.1+1.21.8
+	- fabric-api-base 0.5.0+cd8c0daa2c
+	- fabric-api-lookup-api-v1 1.6.101+946bf4c32c
+	- fabric-biome-api-v1 16.1.0+c21d71cc2c
+	- fabric-block-api-v1 1.1.3+946bf4c32c
+	- fabric-block-view-api-v2 1.0.31+946bf4c32c
+	- fabric-command-api-v2 2.3.1+52fff9ec2c
+	- fabric-content-registries-v0 10.1.0+c75de69d2c
+	- fabric-convention-tags-v1 2.1.41+7f945d5b2c
+	- fabric-convention-tags-v2 2.15.6+eb5df52f2c
+	- fabric-crash-report-info-v1 0.3.15+946bf4c32c
+	- fabric-data-attachment-api-v1 1.8.14+97214db32c
+	- fabric-data-generation-api-v1 23.2.8+2e1c6d322c
+	- fabric-dimensions-v1 4.0.20+948fc79a2c
+	- fabric-entity-events-v1 2.1.2+c9e472732c
+	- fabric-events-interaction-v0 4.0.26+946bf4c32c
+	- fabric-game-rule-api-v1 1.0.73+c64c9c5b2c
+	- fabric-gametest-api-v1 3.1.10+39ce47f52c
+	- fabric-item-api-v1 11.5.0+02ce13f42c
+	- fabric-item-group-api-v1 4.2.14+c5f9bbc12c
+	- fabric-lifecycle-events-v1 2.6.4+db4dfd852c
+	- fabric-loot-api-v2 3.0.56+3f89f5a52c
+	- fabric-loot-api-v3 2.0.3+946bf4c32c
+	- fabric-message-api-v1 6.1.2+946bf4c32c
+	- fabric-networking-api-v1 5.1.0+57cb96dd2c
+	- fabric-object-builder-api-v1 21.1.10+946bf4c32c
+	- fabric-particles-v1 4.1.10+946bf4c32c
+	- fabric-recipe-api-v1 8.1.17+946bf4c32c
+	- fabric-registry-sync-v0 6.1.30+946bf4c32c
+	- fabric-rendering-fluids-v1 3.1.31+fa6cb72b2c
+	- fabric-resource-conditions-api-v1 5.0.25+98e6d6db2c
+	- fabric-resource-loader-v0 3.1.12+020423442c
+	- fabric-screen-handler-api-v1 1.3.139+946bf4c32c
+	- fabric-serialization-api-v1 1.0.0+fc0e5aba2c
+	- fabric-tag-api-v1 1.2.2+946bf4c32c
+	- fabric-transfer-api-v1 6.0.6+946bf4c32c
+	- fabric-transitive-access-wideners-v1 6.5.0+c847ce762c
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.8
+	- mixinextras 0.5.0
+	- nitrogenium 3.1.0-alpha.9
+	- nitrogenium-gametest 1.0.0
+[19:57:40] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[19:57:40] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[19:57:40] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[19:57:40] [main/WARN] (Nitrogenium) [Nitrogenium] Safe mode: all optimization modules are disabled for this session
+[19:57:40] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[19:57:46] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[19:57:47] [main/INFO] (Minecraft) No existing world data, creating new world
+[19:57:47] [main/ERROR] (Minecraft) No key layers in MapLike[{}]
+[19:57:48] [main/INFO] (Minecraft) Loaded 1407 recipes
+[19:57:48] [main/INFO] (Minecraft) Loaded 1520 advancements
+[19:57:48] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 65 new biomes in 1.192 ms
+[19:57:51] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.8
+[19:57:51] [Server thread/INFO] (Minecraft) Loading properties
+[19:57:51] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[19:57:51] [Server thread/INFO] (Minecraft) Generating keypair
+[19:57:51] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[19:57:51] [Server thread/INFO] (Minecraft) Using epoll channel type
+[19:57:51] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[19:57:51] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[19:57:51] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[19:57:51] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[19:57:51] [Server thread/INFO] (Minecraft) Preparing level "world"
+[19:57:51] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[19:57:51] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[19:57:52] [Server thread/INFO] (Minecraft) Time elapsed: 217 ms
+[19:57:52] [Server thread/INFO] (Minecraft) Done (0.746s)! For help, type "help"
+[19:57:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | signs public static net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$PathNodeTypeProvider net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry.getPathNodeTypeProvider(net.minecraft.world.level.block.Block)
+[19:57:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | started after 13.0 s
+[19:57:53] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | memory after start 191 MB
+[19:57:53] [Server thread/INFO] (Minecraft) bench[embedded] logged in with entity id 1 at (8.5, -60.0, 1.5)
+[19:57:53] [Server thread/INFO] (Minecraft) bench joined the game
+[19:57:59] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 1027ms or 10270 ticks behind
+[19:58:01] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none | mobs | bodies | bea74541 b19c0565 1549573e dd987029 ea88fa7f ceb6fec0 648a303b a6ade73d e52c524f b319b510 66fd37e0 a292c117 3b7dfb58 907badd aecebcbc ef002b2d 28233dea fbe5ce7a 25a1a164 6e0faae fcab3174 2e4325a2 1e2d579d 59491632 669773e8 fa768d8e f4f1207b 35ef161c 91d16e11 fef4f5ba fc7dd61f 691b7abc 1f242ef 111de307 d78db81c 9990f52 18443712 f4a40263 66de2f34 f53d9540 8e115a4f be701b94 b3c044c1 8391a027 f4a31496 4f1d0fab 808c1175 20dc1f21 ae72f7d4 6034bf02 6fe82962 d489bd70 9ab6d6a6 446d339f ee1a18e0 e5ed7af5 78695ba6 e1fc2975 62cef52a d3a504a1 
+[19:58:01] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none | mobs | blocks | d3c2e8f0 59ea596a 88ad3590 891ecee7 6a90258b c484c67c 
+[19:58:01] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none | mobs | stores | 207d4bc2 f9a5084b f9a5084b 
+[19:58:07] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none | villagers | bodies | e9f2a112 d5b12958 e018c918 824edfeb 8e5a490a 3e372b1f 631254c0 384a5d70 c0dbea90 1e1935cf ecfe2bf9 2d6ccfdc 29ac1d88 1e50e999 20d98d61 51e0e4a5 73b2eb64 c7ee21a5 5e418dfb 96eb24b7 f8016ae0 ba91c63a fd652de2 5b8b5875 402834ea aafa2b4a dc10bf06 358ffc65 8480a682 c5a6a4ad 201a6918 b40f53d8 12b2269a a5b9d4ca 6260f0d2 6a176e6f 8bf332ab 1dcf4a68 aafec1f6 3d81b4ab 83c8679d 57ab538d 6b90964b 743b7e76 1abee008 3a02a4f c6d7dee5 3cc96f4d 5087d0a6 dac6476b 16feba49 a2db15de 72d4d2bd f9dfe3ff 95f735a6 db0ae40d 799cc316 a3d292bc bb91627e 8f571714 
+[19:58:07] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none | villagers | blocks | 23d8e301 23d8e301 23d8e301 23d8e301 23d8e301 23d8e301 
+[19:58:07] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none | villagers | stores | 538129d6 538129d6 538129d6 
+[19:58:12] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 1012ms or 10123 ticks behind
+[19:58:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none | items | bodies | cba9db41 b20a9e22 df2b0577 24ceefc5 92ba5a50 dbd4336c a8e07ffe 9bafc0e 34bac661 8b6bf0a8 7e9f935c 7f185464 4931368f 3896e449 fcddd65a 87398f58 6cdf6a3c 42ba8992 b19d4947 67872041 368c6fcf 3ba7cf83 8fd4bddb 29a174aa 199f36f4 64a66a01 4ddb699f 439a657c 97a73696 130f29c5 1cfa2d73 6c1acc4f 8f469789 b9daaaf1 20389ca4 f189db33 1ba8e497 9cefd1c4 f09aff6b 34c151a1 5a35f41 38f984fb acc4fcbd 2023092e e1fd8128 72867467 813ab1a5 953112be f0f8bfa e41eddf6 20d96c8a 92fdac5b e97dc79 df6cea36 8513e024 8c96d7aa fa8df8ae fc9116e3 87663b62 8f6b2ac9 
+[19:58:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none | items | blocks | bb91d15f 56de61e5 f3726cba 166492d9 28cabd94 28cabd94 
+[19:58:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none | items | stores | ecb6a3a6 b161fcdf b161fcdf 
+[19:58:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | memory at the end 688 MB
+[19:58:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | done
+[19:58:13] [Server thread/INFO] (Minecraft) Stopping server
+[19:58:13] [Server thread/INFO] (Minecraft) Saving players
+[19:58:13] [Server thread/INFO] (Minecraft) bench lost connection: Server closed
+[19:58:13] [Server thread/INFO] (Minecraft) bench left the game
+[19:58:13] [Server thread/INFO] (Minecraft) Saving worlds
+[19:58:14] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[19:58:14] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[19:58:14] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[19:58:14] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[19:58:14] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:58:14] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:58:14] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798574257242.json
+
+BUILD SUCCESSFUL in 39s
+10 actionable tasks: 5 executed, 5 up-to-date
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateRemapClasspath UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[19:58:18] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.8 with Fabric Loader 0.18.4
+[19:58:18] [main/INFO] (FabricLoader) Loading 43 mods:
+	- fabric-api 0.136.1+1.21.8
+	- fabric-api-base 0.5.0+cd8c0daa2c
+	- fabric-api-lookup-api-v1 1.6.101+946bf4c32c
+	- fabric-biome-api-v1 16.1.0+c21d71cc2c
+	- fabric-block-api-v1 1.1.3+946bf4c32c
+	- fabric-block-view-api-v2 1.0.31+946bf4c32c
+	- fabric-command-api-v2 2.3.1+52fff9ec2c
+	- fabric-content-registries-v0 10.1.0+c75de69d2c
+	- fabric-convention-tags-v1 2.1.41+7f945d5b2c
+	- fabric-convention-tags-v2 2.15.6+eb5df52f2c
+	- fabric-crash-report-info-v1 0.3.15+946bf4c32c
+	- fabric-data-attachment-api-v1 1.8.14+97214db32c
+	- fabric-data-generation-api-v1 23.2.8+2e1c6d322c
+	- fabric-dimensions-v1 4.0.20+948fc79a2c
+	- fabric-entity-events-v1 2.1.2+c9e472732c
+	- fabric-events-interaction-v0 4.0.26+946bf4c32c
+	- fabric-game-rule-api-v1 1.0.73+c64c9c5b2c
+	- fabric-gametest-api-v1 3.1.10+39ce47f52c
+	- fabric-item-api-v1 11.5.0+02ce13f42c
+	- fabric-item-group-api-v1 4.2.14+c5f9bbc12c
+	- fabric-lifecycle-events-v1 2.6.4+db4dfd852c
+	- fabric-loot-api-v2 3.0.56+3f89f5a52c
+	- fabric-loot-api-v3 2.0.3+946bf4c32c
+	- fabric-message-api-v1 6.1.2+946bf4c32c
+	- fabric-networking-api-v1 5.1.0+57cb96dd2c
+	- fabric-object-builder-api-v1 21.1.10+946bf4c32c
+	- fabric-particles-v1 4.1.10+946bf4c32c
+	- fabric-recipe-api-v1 8.1.17+946bf4c32c
+	- fabric-registry-sync-v0 6.1.30+946bf4c32c
+	- fabric-rendering-fluids-v1 3.1.31+fa6cb72b2c
+	- fabric-resource-conditions-api-v1 5.0.25+98e6d6db2c
+	- fabric-resource-loader-v0 3.1.12+020423442c
+	- fabric-screen-handler-api-v1 1.3.139+946bf4c32c
+	- fabric-serialization-api-v1 1.0.0+fc0e5aba2c
+	- fabric-tag-api-v1 1.2.2+946bf4c32c
+	- fabric-transfer-api-v1 6.0.6+946bf4c32c
+	- fabric-transitive-access-wideners-v1 6.5.0+c847ce762c
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.8
+	- mixinextras 0.5.0
+	- nitrogenium 3.1.0-alpha.9
+	- nitrogenium-gametest 1.0.0
+[19:58:18] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[19:58:18] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[19:58:18] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[19:58:19] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[19:58:24] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[19:58:25] [main/INFO] (Minecraft) No existing world data, creating new world
+[19:58:25] [main/ERROR] (Minecraft) No key layers in MapLike[{}]
+[19:58:25] [main/INFO] (Minecraft) Loaded 1407 recipes
+[19:58:25] [main/INFO] (Minecraft) Loaded 1520 advancements
+[19:58:26] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 65 new biomes in 1.693 ms
+[19:58:26] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.8
+[19:58:26] [Server thread/INFO] (Minecraft) Loading properties
+[19:58:26] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[19:58:26] [Server thread/INFO] (Minecraft) Generating keypair
+[19:58:26] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[19:58:26] [Server thread/INFO] (Minecraft) Using epoll channel type
+[19:58:26] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[19:58:26] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[19:58:26] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[19:58:26] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[19:58:26] [Server thread/INFO] (Minecraft) Preparing level "world"
+[19:58:27] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[19:58:27] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[19:58:27] [Server thread/INFO] (Minecraft) Time elapsed: 244 ms
+[19:58:27] [Server thread/INFO] (Minecraft) Done (0.893s)! For help, type "help"
+[19:58:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | signs public static net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$PathNodeTypeProvider net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry.getPathNodeTypeProvider(net.minecraft.world.level.block.Block)
+[19:58:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | started after 9.8 s
+[19:58:28] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | memory after start 166 MB
+[19:58:28] [Server thread/INFO] (Minecraft) bench[embedded] logged in with entity id 1 at (1.5, -60.0, 9.5)
+[19:58:28] [Server thread/INFO] (Minecraft) bench joined the game
+[19:58:35] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 1018ms or 10187 ticks behind
+[19:58:36] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours | mobs | bodies | bea74541 b19c0565 1549573e dd987029 ea88fa7f ceb6fec0 648a303b a6ade73d e52c524f b319b510 66fd37e0 a292c117 3b7dfb58 907badd aecebcbc ef002b2d 28233dea fbe5ce7a 25a1a164 6e0faae fcab3174 2e4325a2 1e2d579d 59491632 669773e8 fa768d8e f4f1207b 35ef161c 91d16e11 fef4f5ba fc7dd61f 691b7abc 1f242ef 111de307 d78db81c 9990f52 18443712 f4a40263 66de2f34 f53d9540 8e115a4f be701b94 b3c044c1 8391a027 f4a31496 4f1d0fab 808c1175 20dc1f21 ae72f7d4 6034bf02 6fe82962 d489bd70 9ab6d6a6 446d339f ee1a18e0 e5ed7af5 78695ba6 e1fc2975 62cef52a d3a504a1 
+[19:58:36] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours | mobs | blocks | d3c2e8f0 59ea596a 88ad3590 891ecee7 6a90258b c484c67c 
+[19:58:36] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours | mobs | stores | 207d4bc2 f9a5084b f9a5084b 
+[19:58:41] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours | villagers | bodies | e9f2a112 d5b12958 e018c918 824edfeb 8e5a490a 3e372b1f 631254c0 384a5d70 c0dbea90 1e1935cf ecfe2bf9 2d6ccfdc 29ac1d88 1e50e999 20d98d61 51e0e4a5 73b2eb64 c7ee21a5 5e418dfb 96eb24b7 f8016ae0 ba91c63a fd652de2 5b8b5875 402834ea aafa2b4a dc10bf06 358ffc65 8480a682 c5a6a4ad 201a6918 b40f53d8 12b2269a a5b9d4ca 6260f0d2 6a176e6f 8bf332ab 1dcf4a68 aafec1f6 3d81b4ab 83c8679d 57ab538d 6b90964b 743b7e76 1abee008 3a02a4f c6d7dee5 3cc96f4d 5087d0a6 dac6476b 16feba49 a2db15de 72d4d2bd f9dfe3ff 95f735a6 db0ae40d 799cc316 a3d292bc bb91627e 8f571714 
+[19:58:41] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours | villagers | blocks | 23d8e301 23d8e301 23d8e301 23d8e301 23d8e301 23d8e301 
+[19:58:41] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours | villagers | stores | 538129d6 538129d6 538129d6 
+[19:58:46] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours | items | bodies | cba9db41 b20a9e22 df2b0577 24ceefc5 92ba5a50 dbd4336c a8e07ffe 9bafc0e 34bac661 8b6bf0a8 7e9f935c 7f185464 4931368f 3896e449 fcddd65a 87398f58 6cdf6a3c 42ba8992 b19d4947 67872041 368c6fcf 3ba7cf83 8fd4bddb 29a174aa 199f36f4 64a66a01 4ddb699f 439a657c 97a73696 130f29c5 1cfa2d73 6c1acc4f 8f469789 b9daaaf1 20389ca4 f189db33 1ba8e497 9cefd1c4 f09aff6b 34c151a1 5a35f41 38f984fb acc4fcbd 2023092e e1fd8128 72867467 813ab1a5 953112be f0f8bfa e41eddf6 20d96c8a 92fdac5b e97dc79 df6cea36 8513e024 8c96d7aa fa8df8ae fc9116e3 87663b62 8f6b2ac9 
+[19:58:46] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours | items | blocks | bb91d15f 56de61e5 f3726cba 166492d9 28cabd94 28cabd94 
+[19:58:46] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours | items | stores | ecb6a3a6 b161fcdf b161fcdf 
+[19:58:46] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 1095ms or 10954 ticks behind
+[19:58:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | memory at the end 593 MB
+[19:58:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | done
+[19:58:47] [Server thread/INFO] (Minecraft) Stopping server
+[19:58:47] [Server thread/INFO] (Minecraft) Saving players
+[19:58:47] [Server thread/INFO] (Minecraft) bench lost connection: Server closed
+[19:58:47] [Server thread/INFO] (Minecraft) bench left the game
+[19:58:47] [Server thread/INFO] (Minecraft) Saving worlds
+[19:58:47] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[19:58:48] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[19:58:48] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[19:58:48] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[19:58:48] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:58:48] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:58:48] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798574297192.json
+
+BUILD SUCCESSFUL in 33s
+10 actionable tasks: 3 executed, 7 up-to-date
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateRemapClasspath UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[19:58:52] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.8 with Fabric Loader 0.18.4
+[19:58:52] [main/INFO] (FabricLoader) Loading 43 mods:
+	- fabric-api 0.136.1+1.21.8
+	- fabric-api-base 0.5.0+cd8c0daa2c
+	- fabric-api-lookup-api-v1 1.6.101+946bf4c32c
+	- fabric-biome-api-v1 16.1.0+c21d71cc2c
+	- fabric-block-api-v1 1.1.3+946bf4c32c
+	- fabric-block-view-api-v2 1.0.31+946bf4c32c
+	- fabric-command-api-v2 2.3.1+52fff9ec2c
+	- fabric-content-registries-v0 10.1.0+c75de69d2c
+	- fabric-convention-tags-v1 2.1.41+7f945d5b2c
+	- fabric-convention-tags-v2 2.15.6+eb5df52f2c
+	- fabric-crash-report-info-v1 0.3.15+946bf4c32c
+	- fabric-data-attachment-api-v1 1.8.14+97214db32c
+	- fabric-data-generation-api-v1 23.2.8+2e1c6d322c
+	- fabric-dimensions-v1 4.0.20+948fc79a2c
+	- fabric-entity-events-v1 2.1.2+c9e472732c
+	- fabric-events-interaction-v0 4.0.26+946bf4c32c
+	- fabric-game-rule-api-v1 1.0.73+c64c9c5b2c
+	- fabric-gametest-api-v1 3.1.10+39ce47f52c
+	- fabric-item-api-v1 11.5.0+02ce13f42c
+	- fabric-item-group-api-v1 4.2.14+c5f9bbc12c
+	- fabric-lifecycle-events-v1 2.6.4+db4dfd852c
+	- fabric-loot-api-v2 3.0.56+3f89f5a52c
+	- fabric-loot-api-v3 2.0.3+946bf4c32c
+	- fabric-message-api-v1 6.1.2+946bf4c32c
+	- fabric-networking-api-v1 5.1.0+57cb96dd2c
+	- fabric-object-builder-api-v1 21.1.10+946bf4c32c
+	- fabric-particles-v1 4.1.10+946bf4c32c
+	- fabric-recipe-api-v1 8.1.17+946bf4c32c
+	- fabric-registry-sync-v0 6.1.30+946bf4c32c
+	- fabric-rendering-fluids-v1 3.1.31+fa6cb72b2c
+	- fabric-resource-conditions-api-v1 5.0.25+98e6d6db2c
+	- fabric-resource-loader-v0 3.1.12+020423442c
+	- fabric-screen-handler-api-v1 1.3.139+946bf4c32c
+	- fabric-serialization-api-v1 1.0.0+fc0e5aba2c
+	- fabric-tag-api-v1 1.2.2+946bf4c32c
+	- fabric-transfer-api-v1 6.0.6+946bf4c32c
+	- fabric-transitive-access-wideners-v1 6.5.0+c847ce762c
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.8
+	- mixinextras 0.5.0
+	- nitrogenium 3.1.0-alpha.9
+	- nitrogenium-gametest 1.0.0
+[19:58:52] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[19:58:52] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[19:58:52] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[19:58:52] [main/WARN] (Nitrogenium) [Nitrogenium] Safe mode: all optimization modules are disabled for this session
+[19:58:52] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[19:58:58] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[19:58:59] [main/INFO] (Minecraft) No existing world data, creating new world
+[19:58:59] [main/ERROR] (Minecraft) No key layers in MapLike[{}]
+[19:59:00] [main/INFO] (Minecraft) Loaded 1407 recipes
+[19:59:00] [main/INFO] (Minecraft) Loaded 1520 advancements
+[19:59:00] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 65 new biomes in 1.186 ms
+[19:59:00] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.8
+[19:59:00] [Server thread/INFO] (Minecraft) Loading properties
+[19:59:00] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[19:59:00] [Server thread/INFO] (Minecraft) Generating keypair
+[19:59:00] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[19:59:00] [Server thread/INFO] (Minecraft) Using epoll channel type
+[19:59:00] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[19:59:00] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[19:59:00] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[19:59:00] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[19:59:01] [Server thread/INFO] (Minecraft) Preparing level "world"
+[19:59:01] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[19:59:01] [Worker-Main-2/INFO] (Minecraft) Preparing spawn area: 2%
+[19:59:01] [Server thread/INFO] (Minecraft) Time elapsed: 276 ms
+[19:59:01] [Server thread/INFO] (Minecraft) Done (0.883s)! For help, type "help"
+[19:59:01] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none2 | signs public static net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$PathNodeTypeProvider net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry.getPathNodeTypeProvider(net.minecraft.world.level.block.Block)
+[19:59:01] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none2 | started after 10.7 s
+[19:59:03] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none2 | memory after start 191 MB
+[19:59:03] [Server thread/INFO] (Minecraft) bench[embedded] logged in with entity id 1 at (-5.5, -60.0, -6.5)
+[19:59:03] [Server thread/INFO] (Minecraft) bench joined the game
+[19:59:04] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 1058ms or 10581 ticks behind
+[19:59:11] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none2 | mobs | bodies | bea74541 8927cacf aace03b2 a3973b86 ea88fa7f 114b8b8f 88e24e9b 76840302 c2d16f88 6448cbb6 6fe978ce b9e68a73 b7517615 8b97689a 43e2c9b7 ccfb815d ccb0c7f8 fc382526 3ff43fb5 c7902663 2db1e784 792dfb9f 820d1e16 7d4c86ef a471b851 e3b02d17 abf41892 68386dc8 c84c0084 4358fee ce2bd588 b4907cf9 f28cafd1 10ff6688 a35b4a47 cc5e0205 b07e44e6 fcd3cc53 16214998 2300d590 dea543cc 240a1e02 e7adf370 16e94288 da23aabc fc7795d1 5966635b 5e4afb7 da584ad1 f22c3767 61ad3d83 135015ad 2587d093 fb269648 d603f13e 6a10d393 a9c1c14 f6e001e4 15528132 c2c9140e 
+[19:59:11] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none2 | mobs | blocks | b9edbab7 756340d0 79bd1dee eba38c61 94decd8c 46c14f3c 
+[19:59:11] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none2 | mobs | stores | 207d4bc2 f9a5084b e13ceacf 
+[19:59:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none2 | villagers | bodies | e9f2a112 7e135a5c d8691917 80682eaf 4285a38e 8d64352b 2a9b8bc 2529e982 ff14b2e0 2279b59c bf6e7dd1 3716e02a a8122298 81109eee 989672b9 70866850 152ed16f 98530d95 172b9df 24d80972 c08a3e95 87b81ece 501817cc 678a1a3d 4e9f54fc 45138b84 968fe563 6557d403 587c89d3 8758a76b ad4f20a5 951ef936 f62b4a2e aa433949 e9883c0b b240eade 4777d92d b3543dcf 98a797f a70df9ea b91ec3ee aec45c52 25a05df6 340d5b7c fc6d478 7b0e570 48741b58 af0323f7 37a92aa8 29f8307c 1768dc88 a55d388e df35885 1c4c87a1 e642e108 ae4f45fe e9db8fb4 1bcd7b1e 97e8ab42 e19688b0 
+[19:59:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none2 | villagers | blocks | 23d8e301 23d8e301 23d8e301 23d8e301 23d8e301 23d8e301 
+[19:59:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none2 | villagers | stores | 538129d6 538129d6 538129d6 
+[19:59:17] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 1178ms or 11786 ticks behind
+[19:59:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none2 | items | bodies | cba9db41 b20a9e22 df2b0577 24ceefc5 92ba5a50 dbd4336c a8e07ffe 9bafc0e e7b9339e ef7330ef ba62f775 57619b68 5f2e3b9e 8a224f0c 9760229e b86214d3 ec114f3f efe0cbfd ba075213 2c4ad945 f932213c 56e2c6d6 dca3e2a8 a4d07af0 3ed15a17 bc536f37 8bcdf899 ef085536 886cd040 3a209eb1 7f74842c 1a5b72ff fdd0a667 a5902349 98a03a28 69b43ea4 c6155960 ee275fd8 b3ef69c6 c0683c77 b91728a5 54c36372 40c2eba8 48f4e4d b32fad2c e27cf315 dc5f0cb4 aa21324 602e75cb 26b9442a 2aff846f bff09f58 f1f58d81 77e8a048 e8711aa0 95e83c5b 7ef4ac2c 5376f12d 8d397808 769799b9 
+[19:59:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none2 | items | blocks | bb91d15f 56de61e5 f3726cba 410c7f73 2b88683c 2b88683c 
+[19:59:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none2 | items | stores | ecb6a3a6 b161fcdf b161fcdf 
+[19:59:24] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none2 | memory at the end 698 MB
+[19:59:24] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none2 | done
+[19:59:24] [Server thread/INFO] (Minecraft) Stopping server
+[19:59:24] [Server thread/INFO] (Minecraft) Saving players
+[19:59:24] [Server thread/INFO] (Minecraft) bench lost connection: Server closed
+[19:59:24] [Server thread/INFO] (Minecraft) bench left the game
+[19:59:24] [Server thread/INFO] (Minecraft) Saving worlds
+[19:59:24] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[19:59:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[19:59:26] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[19:59:26] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[19:59:26] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:59:26] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:59:26] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798574330687.json
+
+BUILD SUCCESSFUL in 37s
+10 actionable tasks: 3 executed, 7 up-to-date
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateRemapClasspath UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[19:59:29] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.8 with Fabric Loader 0.18.4
+[19:59:29] [main/INFO] (FabricLoader) Loading 43 mods:
+	- fabric-api 0.136.1+1.21.8
+	- fabric-api-base 0.5.0+cd8c0daa2c
+	- fabric-api-lookup-api-v1 1.6.101+946bf4c32c
+	- fabric-biome-api-v1 16.1.0+c21d71cc2c
+	- fabric-block-api-v1 1.1.3+946bf4c32c
+	- fabric-block-view-api-v2 1.0.31+946bf4c32c
+	- fabric-command-api-v2 2.3.1+52fff9ec2c
+	- fabric-content-registries-v0 10.1.0+c75de69d2c
+	- fabric-convention-tags-v1 2.1.41+7f945d5b2c
+	- fabric-convention-tags-v2 2.15.6+eb5df52f2c
+	- fabric-crash-report-info-v1 0.3.15+946bf4c32c
+	- fabric-data-attachment-api-v1 1.8.14+97214db32c
+	- fabric-data-generation-api-v1 23.2.8+2e1c6d322c
+	- fabric-dimensions-v1 4.0.20+948fc79a2c
+	- fabric-entity-events-v1 2.1.2+c9e472732c
+	- fabric-events-interaction-v0 4.0.26+946bf4c32c
+	- fabric-game-rule-api-v1 1.0.73+c64c9c5b2c
+	- fabric-gametest-api-v1 3.1.10+39ce47f52c
+	- fabric-item-api-v1 11.5.0+02ce13f42c
+	- fabric-item-group-api-v1 4.2.14+c5f9bbc12c
+	- fabric-lifecycle-events-v1 2.6.4+db4dfd852c
+	- fabric-loot-api-v2 3.0.56+3f89f5a52c
+	- fabric-loot-api-v3 2.0.3+946bf4c32c
+	- fabric-message-api-v1 6.1.2+946bf4c32c
+	- fabric-networking-api-v1 5.1.0+57cb96dd2c
+	- fabric-object-builder-api-v1 21.1.10+946bf4c32c
+	- fabric-particles-v1 4.1.10+946bf4c32c
+	- fabric-recipe-api-v1 8.1.17+946bf4c32c
+	- fabric-registry-sync-v0 6.1.30+946bf4c32c
+	- fabric-rendering-fluids-v1 3.1.31+fa6cb72b2c
+	- fabric-resource-conditions-api-v1 5.0.25+98e6d6db2c
+	- fabric-resource-loader-v0 3.1.12+020423442c
+	- fabric-screen-handler-api-v1 1.3.139+946bf4c32c
+	- fabric-serialization-api-v1 1.0.0+fc0e5aba2c
+	- fabric-tag-api-v1 1.2.2+946bf4c32c
+	- fabric-transfer-api-v1 6.0.6+946bf4c32c
+	- fabric-transitive-access-wideners-v1 6.5.0+c847ce762c
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.8
+	- mixinextras 0.5.0
+	- nitrogenium 3.1.0-alpha.9
+	- nitrogenium-gametest 1.0.0
+[19:59:29] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[19:59:30] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[19:59:30] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[19:59:30] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[19:59:35] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[19:59:36] [main/INFO] (Minecraft) No existing world data, creating new world
+[19:59:36] [main/ERROR] (Minecraft) No key layers in MapLike[{}]
+[19:59:36] [main/INFO] (Minecraft) Loaded 1407 recipes
+[19:59:36] [main/INFO] (Minecraft) Loaded 1520 advancements
+[19:59:37] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 65 new biomes in 1.333 ms
+[19:59:37] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.8
+[19:59:37] [Server thread/INFO] (Minecraft) Loading properties
+[19:59:37] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[19:59:37] [Server thread/INFO] (Minecraft) Generating keypair
+[19:59:37] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[19:59:37] [Server thread/INFO] (Minecraft) Using epoll channel type
+[19:59:37] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[19:59:37] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[19:59:37] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[19:59:37] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[19:59:37] [Server thread/INFO] (Minecraft) Preparing level "world"
+[19:59:38] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[19:59:38] [Worker-Main-2/INFO] (Minecraft) Preparing spawn area: 2%
+[19:59:38] [Server thread/INFO] (Minecraft) Time elapsed: 245 ms
+[19:59:38] [Server thread/INFO] (Minecraft) Done (0.819s)! For help, type "help"
+[19:59:38] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | signs public static net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$PathNodeTypeProvider net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry.getPathNodeTypeProvider(net.minecraft.world.level.block.Block)
+[19:59:38] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | started after 9.5 s
+[19:59:39] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | memory after start 166 MB
+[19:59:39] [Server thread/INFO] (Minecraft) bench[embedded] logged in with entity id 1 at (-5.5, -60.0, -0.5)
+[19:59:39] [Server thread/INFO] (Minecraft) bench joined the game
+[19:59:46] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 1010ms or 10109 ticks behind
+[19:59:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours2 | mobs | bodies | bea74541 8927cacf aace03b2 a3973b86 ea88fa7f 114b8b8f 88e24e9b 76840302 c2d16f88 6448cbb6 6fe978ce b9e68a73 b7517615 8b97689a 43e2c9b7 ccfb815d ccb0c7f8 fc382526 3ff43fb5 c7902663 2db1e784 792dfb9f 820d1e16 7d4c86ef a471b851 e3b02d17 abf41892 68386dc8 c84c0084 4358fee ce2bd588 b4907cf9 f28cafd1 10ff6688 a35b4a47 cc5e0205 b07e44e6 fcd3cc53 16214998 2300d590 dea543cc 240a1e02 e7adf370 16e94288 da23aabc fc7795d1 5966635b 5e4afb7 da584ad1 f22c3767 61ad3d83 135015ad 2587d093 fb269648 d603f13e 6a10d393 a9c1c14 f6e001e4 15528132 c2c9140e 
+[19:59:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours2 | mobs | blocks | b9edbab7 756340d0 79bd1dee eba38c61 94decd8c 46c14f3c 
+[19:59:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours2 | mobs | stores | 207d4bc2 f9a5084b e13ceacf 
+[19:59:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours2 | villagers | bodies | e9f2a112 7e135a5c d8691917 80682eaf 4285a38e 8d64352b 2a9b8bc 2529e982 ff14b2e0 2279b59c bf6e7dd1 3716e02a a8122298 81109eee 989672b9 70866850 152ed16f 98530d95 172b9df 24d80972 c08a3e95 87b81ece 501817cc 678a1a3d 4e9f54fc 45138b84 968fe563 6557d403 587c89d3 8758a76b ad4f20a5 951ef936 f62b4a2e aa433949 e9883c0b b240eade 4777d92d b3543dcf 98a797f a70df9ea b91ec3ee aec45c52 25a05df6 340d5b7c fc6d478 7b0e570 48741b58 af0323f7 37a92aa8 29f8307c 1768dc88 a55d388e df35885 1c4c87a1 e642e108 ae4f45fe e9db8fb4 1bcd7b1e 97e8ab42 e19688b0 
+[19:59:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours2 | villagers | blocks | 23d8e301 23d8e301 23d8e301 23d8e301 23d8e301 23d8e301 
+[19:59:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours2 | villagers | stores | 538129d6 538129d6 538129d6 
+[19:59:57] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 1007ms or 10077 ticks behind
+[19:59:57] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours2 | items | bodies | cba9db41 b20a9e22 df2b0577 24ceefc5 92ba5a50 dbd4336c a8e07ffe 9bafc0e e7b9339e ef7330ef ba62f775 57619b68 5f2e3b9e 8a224f0c 9760229e b86214d3 ec114f3f efe0cbfd ba075213 2c4ad945 f932213c 56e2c6d6 dca3e2a8 a4d07af0 3ed15a17 bc536f37 8bcdf899 ef085536 886cd040 3a209eb1 7f74842c 1a5b72ff fdd0a667 a5902349 98a03a28 69b43ea4 c6155960 ee275fd8 b3ef69c6 c0683c77 b91728a5 54c36372 40c2eba8 48f4e4d b32fad2c e27cf315 dc5f0cb4 aa21324 602e75cb 26b9442a 2aff846f bff09f58 f1f58d81 77e8a048 e8711aa0 95e83c5b 7ef4ac2c 5376f12d 8d397808 769799b9 
+[19:59:57] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours2 | items | blocks | bb91d15f 56de61e5 f3726cba 410c7f73 2b88683c 2b88683c 
+[19:59:57] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours2 | items | stores | ecb6a3a6 b161fcdf b161fcdf 
+[19:59:58] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | memory at the end 651 MB
+[19:59:58] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | done
+[19:59:58] [Server thread/INFO] (Minecraft) Stopping server
+[19:59:58] [Server thread/INFO] (Minecraft) Saving players
+[19:59:59] [Server thread/INFO] (Minecraft) bench lost connection: Server closed
+[19:59:59] [Server thread/INFO] (Minecraft) bench left the game
+[19:59:59] [Server thread/INFO] (Minecraft) Saving worlds
+[19:59:59] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[19:59:59] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[19:59:59] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[19:59:59] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[19:59:59] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[19:59:59] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[19:59:59] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798574368569.json
+
+BUILD SUCCESSFUL in 33s
+10 actionable tasks: 3 executed, 7 up-to-date
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateRemapClasspath UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[20:00:03] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.8 with Fabric Loader 0.18.4
+[20:00:03] [main/INFO] (FabricLoader) Loading 43 mods:
+	- fabric-api 0.136.1+1.21.8
+	- fabric-api-base 0.5.0+cd8c0daa2c
+	- fabric-api-lookup-api-v1 1.6.101+946bf4c32c
+	- fabric-biome-api-v1 16.1.0+c21d71cc2c
+	- fabric-block-api-v1 1.1.3+946bf4c32c
+	- fabric-block-view-api-v2 1.0.31+946bf4c32c
+	- fabric-command-api-v2 2.3.1+52fff9ec2c
+	- fabric-content-registries-v0 10.1.0+c75de69d2c
+	- fabric-convention-tags-v1 2.1.41+7f945d5b2c
+	- fabric-convention-tags-v2 2.15.6+eb5df52f2c
+	- fabric-crash-report-info-v1 0.3.15+946bf4c32c
+	- fabric-data-attachment-api-v1 1.8.14+97214db32c
+	- fabric-data-generation-api-v1 23.2.8+2e1c6d322c
+	- fabric-dimensions-v1 4.0.20+948fc79a2c
+	- fabric-entity-events-v1 2.1.2+c9e472732c
+	- fabric-events-interaction-v0 4.0.26+946bf4c32c
+	- fabric-game-rule-api-v1 1.0.73+c64c9c5b2c
+	- fabric-gametest-api-v1 3.1.10+39ce47f52c
+	- fabric-item-api-v1 11.5.0+02ce13f42c
+	- fabric-item-group-api-v1 4.2.14+c5f9bbc12c
+	- fabric-lifecycle-events-v1 2.6.4+db4dfd852c
+	- fabric-loot-api-v2 3.0.56+3f89f5a52c
+	- fabric-loot-api-v3 2.0.3+946bf4c32c
+	- fabric-message-api-v1 6.1.2+946bf4c32c
+	- fabric-networking-api-v1 5.1.0+57cb96dd2c
+	- fabric-object-builder-api-v1 21.1.10+946bf4c32c
+	- fabric-particles-v1 4.1.10+946bf4c32c
+	- fabric-recipe-api-v1 8.1.17+946bf4c32c
+	- fabric-registry-sync-v0 6.1.30+946bf4c32c
+	- fabric-rendering-fluids-v1 3.1.31+fa6cb72b2c
+	- fabric-resource-conditions-api-v1 5.0.25+98e6d6db2c
+	- fabric-resource-loader-v0 3.1.12+020423442c
+	- fabric-screen-handler-api-v1 1.3.139+946bf4c32c
+	- fabric-serialization-api-v1 1.0.0+fc0e5aba2c
+	- fabric-tag-api-v1 1.2.2+946bf4c32c
+	- fabric-transfer-api-v1 6.0.6+946bf4c32c
+	- fabric-transitive-access-wideners-v1 6.5.0+c847ce762c
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.8
+	- mixinextras 0.5.0
+	- nitrogenium 3.1.0-alpha.9
+	- nitrogenium-gametest 1.0.0
+[20:00:03] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[20:00:03] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[20:00:03] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[20:00:03] [main/WARN] (Nitrogenium) [Nitrogenium] Safe mode: all optimization modules are disabled for this session
+[20:00:03] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[20:00:09] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[20:00:10] [main/INFO] (Minecraft) No existing world data, creating new world
+[20:00:10] [main/ERROR] (Minecraft) No key layers in MapLike[{}]
+[20:00:11] [main/INFO] (Minecraft) Loaded 1407 recipes
+[20:00:11] [main/INFO] (Minecraft) Loaded 1520 advancements
+[20:00:11] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 65 new biomes in 1.362 ms
+[20:00:11] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.8
+[20:00:11] [Server thread/INFO] (Minecraft) Loading properties
+[20:00:11] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[20:00:11] [Server thread/INFO] (Minecraft) Generating keypair
+[20:00:11] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[20:00:11] [Server thread/INFO] (Minecraft) Using epoll channel type
+[20:00:11] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[20:00:11] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[20:00:11] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[20:00:11] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[20:00:11] [Server thread/INFO] (Minecraft) Preparing level "world"
+[20:00:12] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[20:00:12] [Worker-Main-2/INFO] (Minecraft) Preparing spawn area: 2%
+[20:00:12] [Server thread/INFO] (Minecraft) Time elapsed: 274 ms
+[20:00:12] [Server thread/INFO] (Minecraft) Done (0.756s)! For help, type "help"
+[20:00:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none3 | signs public static net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$PathNodeTypeProvider net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry.getPathNodeTypeProvider(net.minecraft.world.level.block.Block)
+[20:00:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none3 | started after 10.7 s
+[20:00:15] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none3 | static 27946 states: neighbours 17709bb81b54e18d values e7424ceb18214af3 sides 7649e50de8ec5803 shapes 24c032d830fea8f8 light 52d45b52ada9e95f texts 627a48870815b733
+[20:00:16] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none3 | memory after start 192 MB
+[20:00:16] [Server thread/INFO] (Minecraft) bench[embedded] logged in with entity id 1 at (-0.5, -60.0, 4.5)
+[20:00:17] [Server thread/INFO] (Minecraft) bench joined the game
+[20:00:23] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 1021ms or 10214 ticks behind
+[20:00:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none3 | mobs | bodies | 1cc72013 8927cacf 941bb578 4ff3107d 439370d0 5c4c4f73 2ae67518 590585d6 8a796706 be8886b4 e82243b9 f9b1acf dbb6294e 5183c76c efd39118 d6722167 69d92dc0 aaec8cf8 e3e1b371 842e5968 4931d02a 6c472c58 63c81b22 8bce4452 3afc48cf 19bd94f8 a0fb8cac 2f76fd75 74fe9019 7919a39f c1f8279c 4caf24e7 b8d84030 4cc51447 a2baf4ca 57e8074d fca797ac 2827139e 7fb36622 c5935600 2cf1a55e 7cda3555 ce681c29 236b6572 62eb255e c18c6dc2 d6d74a8d c157e9d9 dc71d2a1 4189c428 467c29b4 5d39f90b 6eb2a5db bb2c0145 cba9ee93 9617a151 b0e369b1 776702c4 b712733 98ac381a 
+[20:00:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none3 | mobs | blocks | 80083513 fa3cdde 7438eff6 3162d981 72221a90 e714bdf 
+[20:00:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none3 | mobs | stores | 207d4bc2 2c50fcfd e13ceacf 
+[20:00:30] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none3 | villagers | bodies | 88f6fbe4 b314584a 94b95d2c e276f4e3 c2d39b6e c6f0d34 ad750e5d 5d2c7b9c 6f26e5d5 9e831b5 55ce2682 2e2a6f49 97b5ad15 b044117b f13595fd 61f333fb 3ec34eec d71955f3 a1e2e093 4f006632 e4801ee9 ac1d8138 8f938b06 ac49bc5b 1333806f 6443b8d9 ee3a1c36 bf85a304 70f9b313 c2d1e36b ecb4e641 4621cca9 20974a7f f0132c23 e3814283 fe961305 f6e93af8 ee5eabf3 2c3515bd 1c409a29 d26a17b0 32bc2c22 a3df7ef5 ef78c7fc d9fac58e 8ab2a42 2126b8e1 2e6884f3 867edc35 b59df2b6 bb3e6d8e 1ba366b6 dfc04558 248d8f8f 1e9340b4 43d47901 a02f34af b0beb450 a6386b8 2d5abd49 
+[20:00:30] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none3 | villagers | blocks | 23d8e301 23d8e301 23d8e301 23d8e301 23d8e301 23d8e301 
+[20:00:30] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none3 | villagers | stores | 538129d6 538129d6 538129d6 
+[20:00:35] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 1006ms or 10069 ticks behind
+[20:00:35] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none3 | items | bodies | cba9db41 b20a9e22 df2b0577 24ceefc5 92ba5a50 dbd4336c a8e07ffe 9bafc0e 34bac661 8b6bf0a8 7e9f935c 7f185464 4931368f 3896e449 fcddd65a 87398f58 6cdf6a3c 42ba8992 b19d4947 67872041 4f4b9b67 a2533d3c 262b282c a5bd6d32 3cb3d130 21f00166 467783b9 2d569aa1 ed47ae71 29ae08d0 65c27e90 ad410c1e 599f9033 fd4587a3 c801dbba 51d4a99f d8dfad04 280af954 9275c2fc 67af841a 163ad4c8 47dfdb90 a6521b5f 34429267 89a0a225 f15c5562 179dd26f a15f128f 36f6817b 5cb2cf44 63c65c9a 4352211b 86e69b4c 4419c6d c2187957 1853a2bd 6aeab97c 66d68c07 2f85344e 83b5eb 
+[20:00:35] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none3 | items | blocks | bb91d15f 56de61e5 f3726cba 410c7f73 2b88683c 99803d55 
+[20:00:35] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none3 | items | stores | ecb6a3a6 b161fcdf b161fcdf 
+[20:00:37] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none3 | memory at the end 691 MB
+[20:00:37] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none3 | done
+[20:00:37] [Server thread/INFO] (Minecraft) Stopping server
+[20:00:37] [Server thread/INFO] (Minecraft) Saving players
+[20:00:37] [Server thread/INFO] (Minecraft) bench lost connection: Server closed
+[20:00:37] [Server thread/INFO] (Minecraft) bench left the game
+[20:00:37] [Server thread/INFO] (Minecraft) Saving worlds
+[20:00:37] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[20:00:38] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[20:00:38] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[20:00:38] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[20:00:38] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[20:00:38] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[20:00:38] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798574401777.json
+
+BUILD SUCCESSFUL in 39s
+10 actionable tasks: 3 executed, 7 up-to-date
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateRemapClasspath UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[20:00:42] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.8 with Fabric Loader 0.18.4
+[20:00:42] [main/INFO] (FabricLoader) Loading 43 mods:
+	- fabric-api 0.136.1+1.21.8
+	- fabric-api-base 0.5.0+cd8c0daa2c
+	- fabric-api-lookup-api-v1 1.6.101+946bf4c32c
+	- fabric-biome-api-v1 16.1.0+c21d71cc2c
+	- fabric-block-api-v1 1.1.3+946bf4c32c
+	- fabric-block-view-api-v2 1.0.31+946bf4c32c
+	- fabric-command-api-v2 2.3.1+52fff9ec2c
+	- fabric-content-registries-v0 10.1.0+c75de69d2c
+	- fabric-convention-tags-v1 2.1.41+7f945d5b2c
+	- fabric-convention-tags-v2 2.15.6+eb5df52f2c
+	- fabric-crash-report-info-v1 0.3.15+946bf4c32c
+	- fabric-data-attachment-api-v1 1.8.14+97214db32c
+	- fabric-data-generation-api-v1 23.2.8+2e1c6d322c
+	- fabric-dimensions-v1 4.0.20+948fc79a2c
+	- fabric-entity-events-v1 2.1.2+c9e472732c
+	- fabric-events-interaction-v0 4.0.26+946bf4c32c
+	- fabric-game-rule-api-v1 1.0.73+c64c9c5b2c
+	- fabric-gametest-api-v1 3.1.10+39ce47f52c
+	- fabric-item-api-v1 11.5.0+02ce13f42c
+	- fabric-item-group-api-v1 4.2.14+c5f9bbc12c
+	- fabric-lifecycle-events-v1 2.6.4+db4dfd852c
+	- fabric-loot-api-v2 3.0.56+3f89f5a52c
+	- fabric-loot-api-v3 2.0.3+946bf4c32c
+	- fabric-message-api-v1 6.1.2+946bf4c32c
+	- fabric-networking-api-v1 5.1.0+57cb96dd2c
+	- fabric-object-builder-api-v1 21.1.10+946bf4c32c
+	- fabric-particles-v1 4.1.10+946bf4c32c
+	- fabric-recipe-api-v1 8.1.17+946bf4c32c
+	- fabric-registry-sync-v0 6.1.30+946bf4c32c
+	- fabric-rendering-fluids-v1 3.1.31+fa6cb72b2c
+	- fabric-resource-conditions-api-v1 5.0.25+98e6d6db2c
+	- fabric-resource-loader-v0 3.1.12+020423442c
+	- fabric-screen-handler-api-v1 1.3.139+946bf4c32c
+	- fabric-serialization-api-v1 1.0.0+fc0e5aba2c
+	- fabric-tag-api-v1 1.2.2+946bf4c32c
+	- fabric-transfer-api-v1 6.0.6+946bf4c32c
+	- fabric-transitive-access-wideners-v1 6.5.0+c847ce762c
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.8
+	- mixinextras 0.5.0
+	- nitrogenium 3.1.0-alpha.9
+	- nitrogenium-gametest 1.0.0
+[20:00:42] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[20:00:42] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[20:00:42] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[20:00:42] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[20:00:47] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[20:00:48] [main/INFO] (Minecraft) No existing world data, creating new world
+[20:00:48] [main/ERROR] (Minecraft) No key layers in MapLike[{}]
+[20:00:49] [main/INFO] (Minecraft) Loaded 1407 recipes
+[20:00:49] [main/INFO] (Minecraft) Loaded 1520 advancements
+[20:00:49] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 65 new biomes in 1.341 ms
+[20:00:49] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.8
+[20:00:49] [Server thread/INFO] (Minecraft) Loading properties
+[20:00:49] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[20:00:49] [Server thread/INFO] (Minecraft) Generating keypair
+[20:00:50] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[20:00:50] [Server thread/INFO] (Minecraft) Using epoll channel type
+[20:00:50] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[20:00:50] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[20:00:50] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[20:00:50] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[20:00:50] [Server thread/INFO] (Minecraft) Preparing level "world"
+[20:00:50] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[20:00:50] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[20:00:51] [Server thread/INFO] (Minecraft) Time elapsed: 230 ms
+[20:00:51] [Server thread/INFO] (Minecraft) Done (0.785s)! For help, type "help"
+[20:00:51] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours3 | signs public static net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$PathNodeTypeProvider net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry.getPathNodeTypeProvider(net.minecraft.world.level.block.Block)
+[20:00:51] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours3 | started after 9.9 s
+[20:00:53] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours3 | static 27946 states: neighbours 17709bb81b54e18d values e7424ceb18214af3 sides 7649e50de8ec5803 shapes 24c032d830fea8f8 light 52d45b52ada9e95f texts 2d321ef8f37eecbb
+[20:00:54] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours3 | memory after start 166 MB
+[20:00:54] [Server thread/INFO] (Minecraft) bench[embedded] logged in with entity id 1 at (5.5, -60.0, 8.5)
+[20:00:54] [Server thread/INFO] (Minecraft) bench joined the game
+[20:01:00] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 1006ms or 10067 ticks behind
+[20:01:01] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours3 | mobs | bodies | bea74541 b19c0565 1549573e dd987029 ea88fa7f ceb6fec0 648a303b a6ade73d e52c524f b319b510 66fd37e0 a292c117 3b7dfb58 907badd aecebcbc ef002b2d 28233dea fbe5ce7a 25a1a164 6e0faae fcab3174 2e4325a2 1e2d579d 59491632 669773e8 fa768d8e f4f1207b 35ef161c 91d16e11 fef4f5ba fc7dd61f 691b7abc 1f242ef 111de307 d78db81c 9990f52 18443712 f4a40263 66de2f34 f53d9540 8e115a4f be701b94 b3c044c1 8391a027 f4a31496 4f1d0fab 808c1175 20dc1f21 ae72f7d4 6034bf02 6fe82962 d489bd70 9ab6d6a6 446d339f ee1a18e0 e5ed7af5 78695ba6 e1fc2975 62cef52a d3a504a1 
+[20:01:01] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours3 | mobs | blocks | d3c2e8f0 59ea596a 88ad3590 891ecee7 6a90258b c484c67c 
+[20:01:01] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours3 | mobs | stores | 207d4bc2 f9a5084b f9a5084b 
+[20:01:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours3 | villagers | bodies | e9f2a112 d5b12958 e018c918 824edfeb 8e5a490a 3e372b1f 631254c0 384a5d70 c0dbea90 1e1935cf ecfe2bf9 2d6ccfdc 29ac1d88 1e50e999 20d98d61 51e0e4a5 73b2eb64 c7ee21a5 5e418dfb 96eb24b7 f8016ae0 ba91c63a fd652de2 5b8b5875 402834ea aafa2b4a dc10bf06 358ffc65 8480a682 c5a6a4ad 201a6918 b40f53d8 12b2269a a5b9d4ca 6260f0d2 6a176e6f 8bf332ab 1dcf4a68 aafec1f6 3d81b4ab 83c8679d 57ab538d 6b90964b 743b7e76 1abee008 3a02a4f c6d7dee5 3cc96f4d 5087d0a6 dac6476b 16feba49 a2db15de 72d4d2bd f9dfe3ff 95f735a6 db0ae40d 799cc316 a3d292bc bb91627e 8f571714 
+[20:01:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours3 | villagers | blocks | 23d8e301 23d8e301 23d8e301 23d8e301 23d8e301 23d8e301 
+[20:01:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours3 | villagers | stores | 538129d6 538129d6 538129d6 
+[20:01:11] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours3 | items | bodies | cba9db41 b20a9e22 df2b0577 24ceefc5 92ba5a50 dbd4336c a8e07ffe 9bafc0e 34bac661 8b6bf0a8 7e9f935c 7f185464 4931368f 3896e449 fcddd65a 87398f58 6cdf6a3c 42ba8992 b19d4947 67872041 368c6fcf 3ba7cf83 8fd4bddb 29a174aa 199f36f4 64a66a01 4ddb699f 439a657c 97a73696 130f29c5 1cfa2d73 6c1acc4f 8f469789 b9daaaf1 20389ca4 f189db33 1ba8e497 9cefd1c4 f09aff6b 34c151a1 5a35f41 38f984fb acc4fcbd 2023092e e1fd8128 72867467 813ab1a5 953112be f0f8bfa e41eddf6 20d96c8a 92fdac5b e97dc79 df6cea36 8513e024 8c96d7aa fa8df8ae fc9116e3 87663b62 8f6b2ac9 
+[20:01:11] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours3 | items | blocks | bb91d15f 56de61e5 f3726cba 166492d9 28cabd94 28cabd94 
+[20:01:11] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours3 | items | stores | ecb6a3a6 b161fcdf b161fcdf 
+[20:01:12] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 1002ms or 10020 ticks behind
+[20:01:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours3 | memory at the end 634 MB
+[20:01:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours3 | done
+[20:01:13] [Server thread/INFO] (Minecraft) Stopping server
+[20:01:13] [Server thread/INFO] (Minecraft) Saving players
+[20:01:13] [Server thread/INFO] (Minecraft) bench lost connection: Server closed
+[20:01:13] [Server thread/INFO] (Minecraft) bench left the game
+[20:01:13] [Server thread/INFO] (Minecraft) Saving worlds
+[20:01:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[20:01:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[20:01:13] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[20:01:13] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[20:01:13] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[20:01:13] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[20:01:13] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798574440927.json
+
+BUILD SUCCESSFUL in 34s
+10 actionable tasks: 3 executed, 7 up-to-date
