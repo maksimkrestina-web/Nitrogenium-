@@ -1,0 +1,530 @@
+package dev.nitrogenium.gametest;
+
+import dev.nitrogenium.gametest.harness.ClientGameTestContext;
+import dev.nitrogenium.gametest.harness.TestSingleplayerContext;
+
+import com.mojang.authlib.GameProfile;
+import io.netty.channel.*;
+import io.netty.channel.embedded.EmbeddedChannel;
+import java.lang.management.*;
+import java.nio.file.*;
+import java.util.*;
+import java.util.concurrent.*;
+import jdk.jfr.*;
+import jdk.jfr.consumer.*;
+import net.minecraft.core.BlockPos;
+import net.minecraft.network.Connection;
+import net.minecraft.network.protocol.PacketFlow;
+import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.*;
+import net.minecraft.server.network.CommonListenerCookie;
+import net.minecraft.world.level.GameType;
+import net.minecraft.world.level.levelgen.Heightmap;
+
+/** Heavy scenes for the game's logic on a server without a screen: CPU time per tick and where it goes. */
+public class LightPort implements ModInitializer {
+	private static final ThreadMXBean CPU = ManagementFactory.getThreadMXBean();
+	private static final String WHO = System.getProperty("logic.who", "none");
+	private static final String ONLY = System.getProperty("logic.only", "");
+	private static final boolean PROFILE = Boolean.getBoolean("logic.profile");
+	private MinecraftServer server;
+	private ServerLevel level;
+	private ServerPlayer player;
+	private volatile long ticks;
+	private volatile boolean measuring;
+	private long wall0, cpu0, wall, cpu, alloc0, alloc;
+	private double worst;
+	private int n;
+	private int place;
+
+	private static void say(String s, Object... a) {
+		System.out.println("[Logic] " + String.format(Locale.ROOT, s, a));
+	}
+
+	@Override
+	public void onInitialize() {
+		ServerTickEvents.START_SERVER_TICK.register(s -> {
+			wall0 = System.nanoTime();
+			cpu0 = CPU.getCurrentThreadCpuTime();
+			alloc0 = ((com.sun.management.ThreadMXBean) CPU).getCurrentThreadAllocatedBytes();
+		});
+		ServerTickEvents.END_SERVER_TICK.register(s -> {
+			if (measuring) {
+				long w = System.nanoTime() - wall0;
+				wall += w;
+				worst = Math.max(worst, w / 1e6);
+				cpu += CPU.getCurrentThreadCpuTime() - cpu0;
+				alloc += ((com.sun.management.ThreadMXBean) CPU).getCurrentThreadAllocatedBytes() - alloc0;
+				n++;
+			}
+			ticks++;
+		});
+		ServerLifecycleEvents.SERVER_STARTED.register(s -> {
+			server = s;
+			level = s.overworld();
+			Thread t = new Thread(() -> {
+				try {
+					run();
+				} catch (Throwable e) {
+					e.printStackTrace(System.out);
+					say("FAILED %s", e);
+				}
+				server.halt(false);
+			}, "bench");
+			t.setDaemon(true);
+			t.start();
+		});
+	}
+
+	private <T> T on(Callable<T> r) {
+		return server.submit(() -> {
+			try {
+				return r.call();
+			} catch (Exception e) {
+				throw new RuntimeException(e);
+			}
+		}).join();
+	}
+
+	private void cmd(String... all) {
+		on(() -> {
+			for (String c : all) server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), c);
+			return null;
+		});
+	}
+
+	private void ticks(int k) throws InterruptedException {
+		long to = ticks + k;
+		while (ticks < to) Thread.sleep(2);
+	}
+
+	private Map<String, Long> threads() {
+		Map<String, Long> m = new TreeMap<>();
+		for (long id : CPU.getAllThreadIds()) {
+			ThreadInfo i = CPU.getThreadInfo(id);
+			long t = CPU.getThreadCpuTime(id);
+			if (i != null && t > 0) m.merge(i.getThreadName().replaceAll("[-#\\s]*\\d+$", ""), t, Long::sum);
+		}
+		return m;
+	}
+
+	private void begin() {
+		wall = cpu = alloc = 0;
+		worst = 0;
+		n = 0;
+		measuring = true;
+	}
+
+	private interface Setup {
+		void run() throws Exception;
+	}
+
+	/** A place of its own for every scene, 8x8 chunks loaded and ticking. */
+	private int[] arena(int y, boolean floor) throws Exception {
+		int cx = 20000 + 1024 * place++, cz = 0;
+		cmd("forceload remove all", "kill @e[type=!minecraft:player]", String.format("forceload add %d %d %d %d", cx - 64, cz - 64, cx + 63, cz + 63));
+		for (int i = 0; i < 6000; i++) {
+			boolean all = on(() -> {
+				for (int x = -4; x < 4; x++) for (int z = -4; z < 4; z++) if (level.getChunkSource().getChunkNow((cx >> 4) + x, (cz >> 4) + z) == null) return false;
+				return true;
+			});
+			if (all) break;
+			Thread.sleep(10);
+		}
+		int h = y > 0 ? y : on(() -> level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, cx, cz));
+		if (floor) for (int x = -64; x < 64; x += 32) for (int z = -64; z < 64; z += 32) cmd(String.format("fill %d %d %d %d %d %d minecraft:stone", cx + x, h - 1, cz + z, cx + x + 31, h - 1, cz + z + 31));
+		cmd(String.format("tp @a %d %d %d", cx, h + 12, cz));
+		ticks(20);
+		return new int[] {cx, h, cz};
+	}
+
+	private void scene(String name, int warm, int measure, Setup setup) throws Exception {
+		if (!ONLY.isEmpty() && !Arrays.asList(ONLY.split(",")).contains(name)) return;
+		setup.run();
+		ticks(warm);
+		begin();
+		ticks(measure);
+		measuring = false;
+		int count = on(() -> {
+			int k = 0;
+			for (var e : level.getAllEntities()) k++;
+			return k;
+		});
+		say("%s | %s | cpu %.3f ms/tick | wall %.3f | worst %.1f | alloc %.0f KB/tick | %d entities", WHO, name, cpu / 1e6 / n, wall / 1e6 / n, worst, alloc / 1024.0 / n, count);
+		if (PROFILE) profile(name, () -> ticks(measure));
+	}
+
+	private void profile(String name, Setup work) throws Exception {
+		Path f = Paths.get(name + ".jfr");
+		try (Recording r = new Recording(Configuration.getConfiguration("profile"))) {
+			r.enable("jdk.ExecutionSample").withPeriod(java.time.Duration.ofMillis(5));
+			r.start();
+			work.run();
+			r.stop();
+			r.dump(f);
+		}
+		Map<String, Map<String, Integer>> self = new TreeMap<>(), all = new TreeMap<>();
+		Map<String, Integer> count = new TreeMap<>();
+		Map<String, Node> trees = new TreeMap<>();
+		Map<String, Map<String, Long>> sites = new TreeMap<>();
+		Map<String, Long> bytes = new TreeMap<>();
+		try (RecordingFile rf = new RecordingFile(f)) {
+			while (rf.hasMoreEvents()) {
+				RecordedEvent e = rf.readEvent();
+				String kind = e.getEventType().getName();
+				boolean sample = kind.equals("jdk.ExecutionSample");
+				if (!sample && !kind.equals("jdk.ObjectAllocationSample") || e.getStackTrace() == null) continue;
+				RecordedThread t = sample ? e.getThread("sampledThread") : e.getThread();
+				if (t == null || t.getJavaName() == null) continue;
+				String who = t.getJavaName().replaceAll("[-#\\s]*\\d+$", "");
+				List<RecordedFrame> fr = e.getStackTrace().getFrames();
+				if (sample) {
+					count.merge(who, 1, Integer::sum);
+					Node at = trees.computeIfAbsent(who, k -> new Node());
+					at.n++;
+					for (int q = fr.size() - 1; q >= 0; q--) {
+						at = at.kids.computeIfAbsent(fr.get(q).getMethod().getType().getName().replace("net.minecraft.", "").replaceAll("^.*\\.", "") + "." + fr.get(q).getMethod().getName(), k -> new Node());
+						at.n++;
+					}
+					Set<String> seen = new HashSet<>();
+					boolean top = true;
+					for (RecordedFrame q : fr) {
+						String m = q.getMethod().getType().getName().replace("net.minecraft.", "") + "." + q.getMethod().getName();
+						if (top) self.computeIfAbsent(who, k -> new HashMap<>()).merge(m, 1, Integer::sum);
+						top = false;
+						if (seen.add(m)) all.computeIfAbsent(who, k -> new HashMap<>()).merge(m, 1, Integer::sum);
+					}
+				} else {
+					long w = e.getLong("weight");
+					bytes.merge(who, w, Long::sum);
+					String site = "?";
+					int depth = 0;
+					StringBuilder b = new StringBuilder();
+					for (RecordedFrame q : fr) {
+						String c = q.getMethod().getType().getName();
+						if (c.startsWith("java.") || c.startsWith("jdk.") || c.startsWith("com.google") || c.startsWith("it.unimi")) continue;
+						b.append(depth == 0 ? "" : " < ").append(c.substring(c.lastIndexOf('.') + 1)).append('.').append(q.getMethod().getName());
+						if (++depth == 3) break;
+					}
+					site = b.toString();
+					sites.computeIfAbsent(who, k -> new HashMap<>()).merge(site, w, Long::sum);
+				}
+			}
+		}
+		for (String who : count.keySet()) {
+			int total = count.get(who);
+			if (total < 60) continue;
+			say("P %s | %s | %d samples, %d MB", name, who, total, bytes.getOrDefault(who, 0L) >> 20);
+			print("self", self.get(who), total, 60, 0.005);
+			StringBuilder tree = new StringBuilder();
+			trees.get(who).print(tree, total, 0, Double.parseDouble(System.getProperty("logic.least", "0.012")));
+			for (String line : tree.toString().split("\n")) say("T %s", line);
+			Map<String, Long> s = sites.get(who);
+			if (s != null) {
+				long b = Math.max(1, bytes.get(who));
+				StringBuilder o = new StringBuilder();
+				s.entrySet().stream().sorted((x, y) -> Long.compare(y.getValue(), x.getValue())).limit(16).forEach(x -> o.append(String.format(Locale.ROOT, "%.1f%% %s; ", 100.0 * x.getValue() / b, x.getKey())));
+				say("P   alloc: %s", o);
+			}
+		}
+		Files.deleteIfExists(f);
+	}
+
+	private static final class Node {
+		int n;
+		final Map<String, Node> kids = new HashMap<>();
+
+		void print(StringBuilder o, int total, int depth, double least) {
+			kids.entrySet().stream().sorted((a, b) -> b.getValue().n - a.getValue().n).filter(e -> e.getValue().n > total * least).forEach(e -> {
+				Node k = e.getValue();
+				String name = e.getKey();
+				int hidden = 0;
+				while (k.kids.size() == 1 || !k.kids.isEmpty() && k.kids.values().stream().mapToInt(x -> x.n).max().getAsInt() > k.n * 0.985) {
+					Map.Entry<String, Node> only = k.kids.entrySet().stream().max(Comparator.comparingInt(x -> x.getValue().n)).get();
+					name = only.getKey();
+					k = only.getValue();
+					hidden++;
+				}
+				int own = k.n - k.kids.values().stream().mapToInt(x -> x.n).sum();
+				o.append(".".repeat(depth)).append(String.format(Locale.ROOT, "%.1f %s%s%s\n", 100.0 * e.getValue().n / total, hidden > 0 ? e.getKey() + " > " : "", name, own > total * 0.004 ? String.format(Locale.ROOT, " [own %.1f]", 100.0 * own / total) : ""));
+				k.print(o, total, depth + 1, least);
+			});
+		}
+	}
+
+	private static void print(String what, Map<String, Integer> m, int total, int limit, double least) {
+		StringBuilder o = new StringBuilder();
+		m.entrySet().stream().sorted((a, b) -> b.getValue() - a.getValue()).limit(limit).filter(e -> e.getValue() > total * least).forEach(e -> o.append(String.format(Locale.ROOT, "%.1f%% %s; ", 100.0 * e.getValue() / total, e.getKey())));
+		say("P   %s: %s", what, o.toString().replace("net.minecraft.", ""));
+	}
+
+	private void summon(String type, double x, double y, double z, String nbt) {
+		server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), String.format(Locale.ROOT, "summon %s %.2f %.2f %.2f %s", type, x, y, z, nbt));
+	}
+
+	private void run() throws Exception {
+		say("%s | started after %.1f s", WHO, ManagementFactory.getRuntimeMXBean().getUptime() / 1000.0);
+		for (int i = 0; i < 4; i++) {
+			System.gc();
+			Thread.sleep(150);
+		}
+		say("%s | memory after start %d MB", WHO, ManagementFactory.getMemoryMXBean().getHeapMemoryUsage().getUsed() >> 20);
+		on(() -> {
+			CommonListenerCookie cookie = CommonListenerCookie.createInitial(new GameProfile(UUID.nameUUIDFromBytes("bench".getBytes()), "bench"), false);
+			player = new ServerPlayer(server, level, cookie.gameProfile(), cookie.clientInformation());
+			Connection c = new Connection(PacketFlow.SERVERBOUND);
+			EmbeddedChannel ch = new EmbeddedChannel(c);
+			ch.pipeline().addFirst(new ChannelOutboundHandlerAdapter() {
+				@Override
+				public void write(ChannelHandlerContext x, Object msg, ChannelPromise p) {
+					io.netty.util.ReferenceCountUtil.release(msg);
+					p.setSuccess();
+				}
+			});
+			server.getPlayerList().placeNewPlayer(c, player, cookie);
+			player.setGameMode(GameType.CREATIVE);
+			player.getAbilities().flying = true;
+			player.onUpdateAbilities();
+			return null;
+		});
+		cmd("gamerule doMobSpawning false", "gamerule spawn_mobs false", "gamerule doDaylightCycle false", "gamerule advance_time false", "gamerule doWeatherCycle false", "gamerule advance_weather false", "gamerule doPatrolSpawning false",
+				"gamerule spawn_patrols false", "gamerule doTraderSpawning false", "gamerule spawn_wandering_traders false", "gamerule commandModificationBlockLimit 100000", "gamerule max_block_modifications 100000", "time set 18000", "weather clear",
+				"gamerule keepInventory true", "gamerule doMobLoot false", "gamerule mob_drops false");
+		on(() -> {
+			server.tickRateManager().setTickRate(10000f);
+			return null;
+		});
+		Random r = new Random(5);
+
+		scene("idle", 200, 600, () -> {
+			arena(0, false);
+			cmd("gamerule doMobSpawning true", "gamerule spawn_mobs true");
+		});
+		cmd("gamerule doMobSpawning false", "gamerule spawn_mobs false");
+
+		scene("mobs", 300, 500, () -> {
+			int[] a = arena(0, false);
+			String[] types = {"zombie", "skeleton", "cow", "sheep", "pig", "chicken", "creeper", "spider"};
+			on(() -> {
+				for (int i = 0; i < 400; i++) {
+					int x = a[0] + r.nextInt(80) - 40, z = a[2] + r.nextInt(80) - 40;
+					summon(types[i % types.length], x + 0.5, level.getHeight(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, x, z) + 0.1, z + 0.5, "{PersistenceRequired:1b}");
+				}
+				return null;
+			});
+		});
+
+		scene("villagers", 300, 500, () -> {
+			int[] a = arena(150, true);
+			on(() -> {
+				String[] jobs = {"composter", "barrel", "smoker", "lectern", "fletching_table", "loom", "stonecutter", "blast_furnace", "brewing_stand", "cartography_table"};
+				for (int i = 0; i < 100; i++) {
+					int x = a[0] + (i % 10) * 5 - 25, z = a[2] + (i / 10) * 5 - 25;
+					for (String c : new String[] {String.format("setblock %d 150 %d red_bed[facing=south,part=foot]", x, z), String.format("setblock %d 150 %d red_bed[facing=south,part=head]", x, z + 1), i % 2 == 0 ? String.format("setblock %d 150 %d %s", x + 2, z, jobs[i / 2 % jobs.length]) : String.format("setblock %d 150 %d oak_fence", x + 2, z)})
+						server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), c);
+					summon("villager", x + 1.5, 150, z + 0.5, "{PersistenceRequired:1b}");
+				}
+				return null;
+			});
+			cmd("time set 3000");
+		});
+		cmd("time set 18000");
+
+		scene("crammed", 200, 500, () -> {
+			int[] a = arena(150, true);
+			cmd("gamerule maxEntityCramming 0", "gamerule max_entity_cramming 0");
+			cmd(String.format("fill %d 150 %d %d 152 %d glass outline", a[0] - 4, a[2] - 4, a[0] + 4, a[2] + 4), String.format("fill %d 150 %d %d 152 %d glass outline", a[0] + 10, a[2] - 2, a[0] + 13, a[2] + 1));
+			on(() -> {
+				for (int i = 0; i < 150; i++) summon("cow", a[0] - 2.5 + r.nextDouble() * 5, 150, a[2] - 2.5 + r.nextDouble() * 5, "{PersistenceRequired:1b}");
+				for (int i = 0; i < 100; i++) summon("chicken", a[0] + 11.4 + r.nextDouble(), 150, a[2] - 0.6 + r.nextDouble(), "{PersistenceRequired:1b}");
+				return null;
+			});
+		});
+
+		scene("chase", 100, 400, () -> {
+			int[] a = arena(150, true);
+			on(() -> {
+				for (int i = 0; i < 700; i++) {
+					int x = a[0] + r.nextInt(60) - 30, z = a[2] + r.nextInt(60) - 30;
+					server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), String.format("fill %d 150 %d %d 151 %d stone", x, z, x, z));
+				}
+				for (int i = 0; i < 6; i++) {
+					int x = a[0] + (i % 3) * 16 - 16, z = a[2] + (i / 3) * 20 - 10;
+					server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), String.format("fill %d 150 %d %d 154 %d stone", x, z, x, z));
+					summon("villager", x + 0.5, 155, z + 0.5, "{PersistenceRequired:1b,NoAI:1b,Invulnerable:1b}");
+				}
+				for (int i = 0; i < 80; i++) summon("zombie", a[0] + r.nextInt(60) - 29.5, 152, a[2] + r.nextInt(60) - 29.5, "{PersistenceRequired:1b}");
+				return null;
+			});
+		});
+
+		scene("items", 100, 500, () -> {
+			int[] a = arena(150, true);
+			on(() -> {
+				String[] it = {"stone", "dirt", "oak_log", "wheat", "iron_ingot", "gold_nugget", "bone", "string", "feather", "coal", "stick", "apple"};
+				for (int i = 0; i < 1000; i++) summon("item", a[0] + r.nextDouble() * 40 - 20, 151, a[2] + r.nextDouble() * 40 - 20, String.format("{Age:-32768s,PickupDelay:32767s,Item:{id:\"minecraft:%s\",count:%d}}", it[r.nextInt(it.length)], 40 + r.nextInt(20)));
+				return null;
+			});
+		});
+
+		scene("hoppers", 100, 500, () -> {
+			int[] a = arena(150, true);
+			on(() -> {
+				for (int x = 0; x < 30; x++) for (int z = 0; z < 30; z++) {
+					String p = (a[0] + x - 15) + " 151 " + (a[2] + z - 15);
+					String c = z % 6 == 5 ? "chest" : z % 6 == 0 ? "hopper[facing=south]{Items:[{Slot:0b,id:\"minecraft:stone\",count:64},{Slot:1b,id:\"minecraft:dirt\",count:64},{Slot:2b,id:\"minecraft:stone\",count:64}]}" : "hopper[facing=south]";
+					server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), "setblock " + p + " " + c);
+				}
+				return null;
+			});
+		});
+
+		scene("machines", 100, 500, () -> {
+			int[] a = arena(150, true);
+			on(() -> {
+				String[] all = {"furnace", "campfire", "campfire[lit=false]", "brewing_stand", "shulker_box", "chest", "blast_furnace", "smoker", "barrel", "bee_nest", "sculk_sensor", "beacon", "conduit", "enchanting_table", "bell", "jukebox"};
+				for (int i = 0; i < 1600; i++) {
+					server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), String.format("setblock %d %d %d %s", a[0] + i % 20 * 2 - 20, 151 + i / 400 * 3, a[2] + i / 20 % 20 * 2 - 20, all[i % all.length]));
+				}
+				return null;
+			});
+		});
+
+		scene("redstone", 60, 400, () -> {
+			int[] a = arena(150, true);
+			on(() -> {
+				for (int k = 0; k < 12; k++) {
+					int x = a[0] + (k % 4) * 18 - 36, z = a[2] + (k / 4) * 18 - 27;
+					for (String c : new String[] {String.format("fill %d 150 %d %d 150 %d redstone_wire", x + 1, z, x + 14, z + 14), String.format("setblock %d 150 %d observer[facing=west]", x, z + 7), String.format("setblock %d 150 %d observer[facing=east]", x - 1, z + 7)})
+						server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), c);
+				}
+				return null;
+			});
+		});
+
+		scene("fluids", 0, 400, () -> {
+			int[] a = arena(150, true);
+			on(() -> {
+				for (int k = 0; k < 40; k++) {
+					int x = a[0] + (k % 8) * 12 - 48, z = a[2] + (k / 8) * 20 - 48;
+					server.getCommands().performPrefixedCommand(server.createCommandSourceStack().withSuppressedOutput(), String.format("setblock %d 158 %d %s", x, z, k % 4 == 3 ? "lava" : "water"));
+				}
+				return null;
+			});
+		});
+
+		scene("tnt", 0, 120, () -> {
+			int[] a = arena(100, false);
+			cmd(String.format("fill %d 90 %d %d 110 %d stone", a[0] - 24, a[2] - 24, a[0] + 24, a[2] + 24));
+			on(() -> {
+				for (int k = 0; k < 160; k++) summon("tnt", a[0] + r.nextInt(40) - 20 + 0.5, 111 + k % 3, a[2] + r.nextInt(40) - 20 + 0.5, "{fuse:" + (20 + k / 4) + "s}");
+				for (int k = 0; k < 60; k++) summon("cow", a[0] + r.nextInt(40) - 20 + 0.5, 111, a[2] + r.nextInt(40) - 20 + 0.5, "{PersistenceRequired:1b,Invulnerable:1b}");
+				return null;
+			});
+		});
+
+		if (ONLY.isEmpty() || ONLY.contains("light")) {
+			int[] a = arena(0, false);
+			Map<String, Long> t0 = threads();
+			long w0 = System.nanoTime();
+			Setup work = () -> {
+				for (int k = 0; k < 150; k++) {
+					int q = k;
+					on(() -> {
+						Random p = new Random(q / 2);
+						for (int i = 0; i < 40; i++) {
+							int x = a[0] + p.nextInt(110) - 55, z = a[2] + p.nextInt(110) - 55, y = 10 + p.nextInt(90);
+							level.setBlock(new BlockPos(x, y, z), (q & 1) == 0 ? net.minecraft.world.level.block.Blocks.GLOWSTONE.defaultBlockState() : net.minecraft.world.level.block.Blocks.AIR.defaultBlockState(), 2);
+						}
+						return null;
+					});
+					ticks(1);
+				}
+				Thread.sleep(200);
+			};
+			work.run();
+			say("%s | light | %s | wall %.2f s", WHO, diff(t0, threads()), (System.nanoTime() - w0) / 1e9 - 0.2);
+			if (PROFILE) profile("light", work);
+		}
+
+		if (ONLY.isEmpty() || ONLY.contains("gen")) {
+			cmd("forceload remove all", "kill @e[type=!minecraft:player]", "tp @a 0 200 90000");
+			ticks(100);
+			for (int round = 0; round < 3; round++) {
+				int x0 = 102400 + 2048 * round, z0 = 51200, round2 = round;
+				Map<String, Long> t0 = threads();
+				long w0 = System.nanoTime();
+				Setup work = () -> {
+					int s = PROFILE && round2 == 2 ? 1024 : 0;
+					cmd(String.format("forceload add %d %d %d %d", x0 + s, z0, x0 + s + 255, z0 + 255));
+					for (int i = 0; i < 60000; i++) {
+						int done = on(() -> {
+							int k = 0;
+							for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) if (level.getChunkSource().getChunkNow((x0 + s >> 4) + x, (z0 >> 4) + z) != null) k++;
+							return k;
+						});
+						if (done == 256) break;
+						Thread.sleep(5);
+					}
+				};
+				if (PROFILE && round == 2) {
+					profile("gen", work);
+					continue;
+				}
+				work.run();
+				say("%s | gen %d | 256 chunks: wall %.2f s | %s", WHO, round, (System.nanoTime() - w0) / 1e9, diff(t0, threads()));
+				cmd("forceload remove all");
+				ticks(40);
+			}
+			long t = System.nanoTime();
+			on(() -> server.saveEverything(true, true, true));
+			say("%s | save all | %.2f s", WHO, (System.nanoTime() - t) / 1e9);
+			for (int round = 0; round < 3; round++) {
+				cmd("forceload remove all");
+				for (int i = 0; i < 4000; i++) {
+					if (on(() -> level.getChunkSource().getChunkNow((102400 + 128) >> 4, (51200 + 128) >> 4) == null && level.getChunkSource().getChunkNow((104448 + 128) >> 4, (51200 + 128) >> 4) == null)) break;
+					Thread.sleep(5);
+				}
+				ticks(200);
+				Map<String, Long> t0 = threads();
+				long w0 = System.nanoTime();
+				Setup work = () -> {
+					for (int q = 0; q < 2; q++) {
+						int x0 = 102400 + 2048 * q;
+						cmd(String.format("forceload add %d %d %d %d", x0, 51200, x0 + 255, 51200 + 255));
+					}
+					for (int i = 0; i < 20000; i++) {
+						int done = on(() -> {
+							int k = 0;
+							for (int q = 0; q < 2; q++) for (int x = 0; x < 16; x++) for (int z = 0; z < 16; z++) if (level.getChunkSource().getChunkNow((102400 + 2048 * q >> 4) + x, (51200 >> 4) + z) != null) k++;
+							return k;
+						});
+						if (done == 512) break;
+						Thread.sleep(3);
+					}
+				};
+				if (PROFILE && round == 2) {
+					profile("load", work);
+					continue;
+				}
+				work.run();
+				say("%s | load %d | 512 chunks: wall %.2f s | %s", WHO, round, (System.nanoTime() - w0) / 1e9, diff(t0, threads()));
+			}
+		}
+		for (int i = 0; i < 4; i++) {
+			System.gc();
+			Thread.sleep(150);
+		}
+		say("%s | memory at the end %d MB", WHO, ManagementFactory.getMemoryMXBean().getHeapMemoryUsage().getUsed() >> 20);
+		say("%s | done", WHO);
+	}
+
+	private static String diff(Map<String, Long> a, Map<String, Long> b) {
+		StringBuilder o = new StringBuilder();
+		b.forEach((k, v) -> {
+			double d = (v - a.getOrDefault(k, 0L)) / 1e9;
+			if (d > 0.03) o.append(String.format(Locale.ROOT, "%s %.2f s, ", k, d));
+		});
+		return "cpu: " + o;
+	}
+}
