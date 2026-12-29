@@ -18,7 +18,7 @@
  import org.joml.Matrix4f;
  import org.joml.Vector3f;
  import org.lwjgl.system.MemoryUtil;
-@@ -33,7 +32,7 @@
+@@ -36,7 +35,7 @@
  	private static final Direction[] SIDES = Direction.values();
  
  	static {
@@ -27,7 +27,7 @@
  	}
  
  	/** The eye can be so far from where the world is drawn from while the player walks (the picture sways). */
-@@ -57,7 +56,7 @@
+@@ -60,7 +59,7 @@
  		int n = quads.size();
  		if (n == 0) return true;
  		if (quads instanceof PackedQuads packed && packed.ready()) return write(room, pose, packed, tints, tint, light, overlay);
@@ -36,7 +36,7 @@
  		long p = room.nitrogenium$room(n * 4, DefaultVertexFormat.NEW_ENTITY);
  		if (p == 0L) return false;
  		Matrix4f m = pose.pose();
-@@ -67,15 +66,15 @@
+@@ -70,15 +69,15 @@
  		TextureAtlasSprite last = null;
  		for (int q = 0; q < n; q++) {
  			BakedQuad quad = quads.get(q);
@@ -56,7 +56,7 @@
  			if (sprite != last) {
  				last = sprite;
  				Animations.used(sprite);
-@@ -91,7 +90,7 @@
+@@ -94,7 +93,7 @@
  	}
  
  	private static void normal(PoseStack.Pose pose, int d) {
@@ -65,7 +65,7 @@
  		NORMAL[d] = Shape.pack(v.x * 127f, v.y * 127f, v.z * 127f);
  	}
  
-@@ -126,11 +125,9 @@
+@@ -129,11 +128,9 @@
  		int abgr = -1;
  		for (int i = 0; i < count; i++) {
  			int q = pick == null ? i : pick[i], normal = NORMAL[from.side[q]], at = q * 12;
@@ -78,7 +78,7 @@
  				solid &= abgr >>> 24 == 255;
  			}
  			long first = p;
-@@ -141,7 +138,7 @@
+@@ -144,7 +141,7 @@
  				MemoryUtil.memPutFloat(p + 8, m02 * x + (m12 * y + (m22 * z + m32)));
  				MemoryUtil.memPutInt(p + 12, abgr);
  				MemoryUtil.memPutLong(p + 16, picture[q * 4 + c]);
@@ -87,7 +87,7 @@
  				MemoryUtil.memPutInt(p + 32, normal);
  			}
  			if (shadow && abgr >>> 24 == 255) EntityCapture.add(first, 4);
-@@ -152,7 +149,7 @@
+@@ -155,7 +152,7 @@
  
  	/** Whether everything is drawn around the eye, near things larger: not so in the inventory. */
  	private static boolean eyeIsHere() {
@@ -96,7 +96,7 @@
  		Matrix4f view = RenderSystem.getModelViewMatrix();
  		return view.m30() == 0F && view.m31() == 0F && view.m32() == 0F;
  	}
-@@ -198,7 +195,7 @@
+@@ -201,7 +198,7 @@
  	private static final float[] AWAY = new float[6], STEP = new float[6];
  
  	private static void side(long p, BakedQuad quad, float m00, float m01, float m02, float m10, float m11, float m12, float m20, float m21, float m22, float m30, float m31, float m32, int abgr, long lights, int normal) {
@@ -105,13 +105,13 @@
  		corner(p, from, 0, m00, m01, m02, m10, m11, m12, m20, m21, m22, m30, m31, m32, abgr, lights, normal);
  		corner(p + Shape.VERTEX, from, 8, m00, m01, m02, m10, m11, m12, m20, m21, m22, m30, m31, m32, abgr, lights, normal);
  		corner(p + Shape.VERTEX * 2L, from, 16, m00, m01, m02, m10, m11, m12, m20, m21, m22, m30, m31, m32, abgr, lights, normal);
-@@ -218,16 +215,16 @@
+@@ -221,16 +218,16 @@
  
  	/** One side with one light and one colour. False if the game has to do it. */
  	public static boolean write(VertexRoom room, PoseStack.Pose pose, BakedQuad quad, float r, float g, float b, float a, int light, int overlay) {
 -		int[] from = quad.vertices();
 +		int[] from = quad.getVertices();
- 		if (!POSSIBLE || from.length != 32) return false;
+ 		if (!POSSIBLE || gamesWay || from.length != 32) return false;
  		long p = room.nitrogenium$room(4, DefaultVertexFormat.NEW_ENTITY);
  		if (p == 0L) return false;
  		Matrix4f m = pose.pose();

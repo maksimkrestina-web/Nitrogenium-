@@ -1,0 +1,29 @@
+@@ -1,7 +1,8 @@
+ package dev.nitrogenium.mixin.render.maps;
+ 
++import com.llamalad7.mixinextras.sugar.Local;
++import com.mojang.blaze3d.platform.NativeImage;
+ import dev.nitrogenium.render.maps.MapSheet;
+-import dev.nitrogenium.compat.DynamicTexture;
+ import net.minecraft.resources.Identifier;
+ import org.spongepowered.asm.mixin.Final;
+ import org.spongepowered.asm.mixin.Mixin;
+@@ -15,14 +16,11 @@
+ public abstract class MapInstanceMixin {
+ 	@Shadow
+ 	@Final
+-	private DynamicTexture texture;
+-	@Shadow
+-	@Final
+-	Identifier location;
++	private Identifier location;
+ 
+-	@Inject(method = "updateTextureIfNeeded", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/renderer/texture/DynamicTexture;upload()V"))
+-	private void nitrogenium$paint(CallbackInfo ci) {
+-		MapSheet.paint(location, texture.getPixels());
++	@Inject(method = "updateTextureIfNeeded", at = @At(value = "INVOKE", target = "Lcom/mojang/blaze3d/platform/NativeImage;writeToGpuTexture(Lcom/mojang/renderpearl/api/commands/CommandEncoder;Lcom/mojang/renderpearl/api/textures/GpuTexture;)V"))
++	private void nitrogenium$paint(CallbackInfo ci, @Local NativeImage pixels) {
++		MapSheet.paint(location, pixels);
+ 	}
+ 
+ 	@Inject(method = "close", at = @At("HEAD"))

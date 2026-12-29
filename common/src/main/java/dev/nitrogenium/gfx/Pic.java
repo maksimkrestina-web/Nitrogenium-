@@ -109,10 +109,10 @@ public final class Pic implements AutoCloseable {
 	}
 
 	private static final class Shown extends AbstractTexture {
-		private Shown(Pic p) {
+		private Shown(Pic p, boolean smooth) {
 			texture = p.texture;
 			textureView = p.view;
-			sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
+			sampler = RenderSystem.getSamplerCache().getClampToEdge(smooth ? FilterMode.LINEAR : FilterMode.NEAREST);
 		}
 
 		@Override
@@ -124,8 +124,13 @@ public final class Pic implements AutoCloseable {
 
 	/** The interface can draw it under this name from now on. */
 	public void show(Identifier name) {
+		show(name, true);
+	}
+
+	/** {@code smooth}: points run into each other when it is drawn larger. */
+	public void show(Identifier name, boolean smooth) {
 		this.name = name;
-		shown = new Shown(this);
+		shown = new Shown(this, smooth);
 		Minecraft.getInstance().getTextureManager().register(name, shown);
 	}
 

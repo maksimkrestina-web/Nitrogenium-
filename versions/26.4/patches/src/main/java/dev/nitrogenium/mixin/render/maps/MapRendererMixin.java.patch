@@ -1,0 +1,9 @@
+@@ -15,7 +15,7 @@
+ /** Maps are drawn from sheets, see {@link MapSheet}. */
+ @Mixin(MapRenderer.class)
+ public abstract class MapRendererMixin {
+-	@WrapOperation(method = "render", at = @At(value = "INVOKE", ordinal = 0, target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitCustomGeometry(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;Lnet/minecraft/client/renderer/SubmitNodeCollector$CustomGeometryRenderer;)V"))
++	@WrapOperation(method = "submit", at = @At(value = "INVOKE", ordinal = 0, target = "Lnet/minecraft/client/renderer/SubmitNodeCollector;submitCustomGeometry(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/rendertype/RenderType;Lnet/minecraft/client/renderer/SubmitNodeCollector$CustomGeometryRenderer;)V"))
+ 	private void nitrogenium$sheet(SubmitNodeCollector to, PoseStack poses, RenderType type, SubmitNodeCollector.CustomGeometryRenderer paper, Operation<Void> submit, @Local(argsOnly = true) MapRenderState map, @Local(argsOnly = true) int light) {
+ 		MapSheet.Place place = MapSheet.at(map.texture);
+ 		if (place == null) submit.call(to, poses, type, paper);

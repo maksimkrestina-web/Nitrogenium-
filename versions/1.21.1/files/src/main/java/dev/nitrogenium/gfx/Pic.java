@@ -134,8 +134,11 @@ public final class Pic implements AutoCloseable {
 	}
 
 	private static final class Shown extends AbstractTexture {
-		private Shown(int id) {
+		private final boolean smooth;
+
+		private Shown(int id, boolean smooth) {
 			this.id = id;
+			this.smooth = smooth;
 		}
 
 		@Override
@@ -150,14 +153,20 @@ public final class Pic implements AutoCloseable {
 
 		@Override
 		public void setFilter(boolean blur, boolean mipmap) {
-			// always soft
+			// always as soft as it was meant
+			if (!smooth) super.setFilter(false, false);
 		}
 	}
 
 	/** The interface can draw it under this name from now on. */
 	public void show(ResourceLocation name) {
+		show(name, true);
+	}
+
+	/** {@code smooth}: points run into each other when it is drawn larger. */
+	public void show(ResourceLocation name, boolean smooth) {
 		this.name = name;
-		shown = new Shown(id);
+		shown = new Shown(id, smooth);
 		Minecraft.getInstance().getTextureManager().register(name, shown);
 	}
 

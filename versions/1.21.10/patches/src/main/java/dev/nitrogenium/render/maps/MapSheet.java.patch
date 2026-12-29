@@ -1,0 +1,19 @@
+@@ -5,8 +5,7 @@
+ import com.mojang.blaze3d.vertex.VertexConsumer;
+ import dev.nitrogenium.gfx.Pic;
+ import dev.nitrogenium.util.Ui;
+-import net.minecraft.client.renderer.rendertype.RenderType;
+-import net.minecraft.client.renderer.rendertype.RenderTypes;
++import net.minecraft.client.renderer.RenderType;
+ import net.minecraft.resources.ResourceLocation;
+ import org.lwjgl.system.MemoryUtil;
+ 
+@@ -37,7 +36,7 @@
+ 	private MapSheet() {
+ 		ResourceLocation name = Ui.id("maps/" + number++);
+ 		picture.show(name, false);
+-		type = RenderTypes.text(name);
++		type = RenderType.text(name);
+ 	}
+ 
+ 	/** Where a map lies. */

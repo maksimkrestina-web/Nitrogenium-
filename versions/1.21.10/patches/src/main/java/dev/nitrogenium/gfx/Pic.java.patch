@@ -1,13 +1,12 @@
-@@ -4,7 +4,7 @@
+@@ -4,6 +4,7 @@
  import com.mojang.blaze3d.platform.NativeImage;
  import com.mojang.blaze3d.systems.GpuDevice;
  import com.mojang.blaze3d.systems.RenderSystem;
--import com.mojang.blaze3d.textures.FilterMode;
 +import com.mojang.blaze3d.textures.AddressMode;
+ import com.mojang.blaze3d.textures.FilterMode;
  import com.mojang.blaze3d.textures.GpuTexture;
  import com.mojang.blaze3d.textures.GpuTextureView;
- import com.mojang.blaze3d.textures.TextureFormat;
-@@ -20,7 +20,7 @@
+@@ -20,7 +21,7 @@
  	final GpuTexture texture;
  	final GpuTextureView view;
  	/** It belongs to the game. */
@@ -16,7 +15,7 @@
  	private Shown shown;
  	private ResourceLocation name;
  
-@@ -33,6 +33,7 @@
+@@ -33,6 +34,7 @@
  	private static Pic make(String name, TextureFormat format, int w, int h, int mips) {
  		GpuDevice d = RenderSystem.getDevice();
  		GpuTexture t = d.createTexture(() -> "nitrogenium " + name, GpuTexture.USAGE_RENDER_ATTACHMENT | GpuTexture.USAGE_TEXTURE_BINDING | GpuTexture.USAGE_COPY_DST | GpuTexture.USAGE_COPY_SRC, format, w, h, 1, mips);
@@ -24,11 +23,12 @@
  		return new Pic(t, d.createTextureView(t), false);
  	}
  
-@@ -112,7 +113,6 @@
- 		private Shown(Pic p) {
+@@ -112,7 +114,7 @@
+ 		private Shown(Pic p, boolean smooth) {
  			texture = p.texture;
  			textureView = p.view;
--			sampler = RenderSystem.getSamplerCache().getClampToEdge(FilterMode.LINEAR);
+-			sampler = RenderSystem.getSamplerCache().getClampToEdge(smooth ? FilterMode.LINEAR : FilterMode.NEAREST);
++			if (!smooth) texture.setTextureFilter(FilterMode.NEAREST, false);
  		}
  
  		@Override

@@ -37,6 +37,7 @@ public final class NitrogeniumMixinPlugin implements IMixinConfigPlugin {
 			Map.entry("cull.LeavesBlock", new String[]{"moreculling"}),
 			Map.entry("cull.Particle", new String[]{"particlecore"}),
 			Map.entry("render.draw.Gui", new String[]{"immediatelyfast"}),
+			Map.entry("render.maps.", new String[]{"immediatelyfast"}),
 			Map.entry("anim.", new String[]{"sodium-extra"}),
 			Map.entry("memory.Paletted", new String[]{"lithium", "c2me", "ferritecore"}),
 			Map.entry("memory.State", new String[]{"ferritecore", "modernfix"}),
@@ -46,7 +47,7 @@ public final class NitrogeniumMixinPlugin implements IMixinConfigPlugin {
 			Map.entry("start.Util", new String[]{"modernfix", "lazydfu", "lazyfix"}));
 
 	/** Everything that changes rendering or game behaviour; safe mode leaves all of these out. */
-	static final String[] MODULES = {"cull.", "render.terrain.", "render.shader.", "render.entity.", "render.vertex.", "render.pass.", "render.draw.", "anim.", "util.", "world.", "inv.", "gen.", "logic.", "memory.", "start."};
+	static final String[] MODULES = {"cull.", "render.terrain.", "render.shader.", "render.entity.", "render.vertex.", "render.pass.", "render.draw.", "render.maps.", "anim.", "util.", "world.", "inv.", "gen.", "logic.", "memory.", "start."};
 
 	/**
 	 * Packages that must never load next to these mods, whatever yieldToOtherMods says: both would
