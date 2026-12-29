@@ -1,0 +1,72 @@
+commit: e2887785d84e7b13287f5c4f5e0e886cfe9286f3
+model name	: INTEL(R) XEON(R) PLATINUM 8573C
+[Logic] lithium for 1.21.8: lithium-fabric-0.18.1%2Bmc1.21.8.jar
+[Logic] c2me-fabric for 1.21.8: c2me-fabric-mc1.21.8-0.3.5%2Balpha.0.9.jar
+[Logic] noisium for 1.21.8: 
+[Logic] scalablelux for 1.21.8: ScalableLux-0.1.5.1%2Bfabric.abdeefa-all.jar
+[Logic] ferrite-core for 1.21.8: ferritecore-8.0.4-fabric.jar
+BUILD SUCCESSFUL in 1m 14s
+4 actionable tasks: 4 executed
+[17:24:51] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | signs public static net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$PathNodeTypeProvider net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry.getPathNodeTypeProvider(net.minecraft.world.level.block.Block)
+[17:24:51] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | started after 13.5 s
+[17:24:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | memory after start 191 MB
+[17:24:59] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T none mobs:1 | 82 double ItemEntity.<init>:74 < Block.method_36990:398 < Block.popResource:425 < Block.popResource:398
+[17:24:59] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T none mobs:1 | 36 double Mth.nextDouble:174 < Block.popResource:394 < Block.method_9544:386 < ObjectArrayList.forEach:755
+[17:24:59] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T none mobs:1 | 5 double Mth.nextDouble:174 < Block.popResource:394 < Block.method_9596:379 < ObjectArrayList.forEach:755
+[17:24:59] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T none mobs:1 | 36 double Mth.nextDouble:174 < Block.popResource:395 < Block.method_9544:386 < ObjectArrayList.forEach:755
+[17:24:59] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T none mobs:1 | 5 double Mth.nextDouble:174 < Block.popResource:395 < Block.method_9596:379 < ObjectArrayList.forEach:755
+[17:24:59] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T none mobs:1 | 36 double Mth.nextDouble:174 < Block.popResource:396 < Block.method_9544:386 < ObjectArrayList.forEach:755
+[17:24:59] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T none mobs:1 | 5 double Mth.nextDouble:174 < Block.popResource:396 < Block.method_9596:379 < ObjectArrayList.forEach:755
+[17:24:59] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T none mobs:1 | 40 int3 SpreadingSnowyDirtBlock.randomTick:56 < BlockBehaviour$BlockStateBase.randomTick:1204 < ServerLevel.tickChunk:486 < ServerChunkCache.method_67501:413
+[17:24:59] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T none mobs:1 | 1059 int48 ServerLevel.tickChunk:467 < ServerChunkCache.method_67501:413 < ChunkMap.method_67499:996 < DistanceManager.forEachEntityTickingChunk:187
+[17:24:59] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T none mobs:1 | 20 int5 SpreadingSnowyDirtBlock.randomTick:56 < BlockBehaviour$BlockStateBase.randomTick:1204 < ServerLevel.tickChunk:486 < ServerChunkCache.method_67501:413
+[17:24:59] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T none mobs:2 | 40 int3 SpreadingSnowyDirtBlock.randomTick:56 < BlockBehaviour$BlockStateBase.randomTick:1204 < ServerLevel.tickChunk:486 < ServerChunkCache.method_67501:413
+[17:24:59] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T none mobs:2 | 1059 int48 ServerLevel.tickChunk:467 < ServerChunkCache.method_67501:413 < ChunkMap.method_67499:996 < DistanceManager.forEachEntityTickingChunk:187
+[17:24:59] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T none mobs:2 | 20 int5 SpreadingSnowyDirtBlock.randomTick:56 < BlockBehaviour$BlockStateBase.randomTick:1204 < ServerLevel.tickChunk:486 < ServerChunkCache.method_67501:413
+[17:24:59] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none | mobs | bodies | 1cc72013 b19c0565 1549573e 
+[17:24:59] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none | mobs | blocks | 
+[17:24:59] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W none | mobs | stores | 
+[17:25:00] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | memory at the end 435 MB
+[17:25:00] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | done
+[17:25:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | signs public static net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$PathNodeTypeProvider net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry.getPathNodeTypeProvider(net.minecraft.world.level.block.Block)
+[17:25:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | started after 12.3 s
+[17:25:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | memory after start 193 MB
+[17:25:24] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours mobs:1 | 82 double ItemEntity.<init>:74 < Block.method_36990:398 < Block.popResource:425 < Block.popResource:398
+[17:25:24] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours mobs:1 | 36 double Mth.nextDouble:174 < Block.popResource:394 < Block.method_9544:386 < ObjectArrayList.forEach:755
+[17:25:24] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours mobs:1 | 5 double Mth.nextDouble:174 < Block.popResource:394 < Block.method_9596:379 < ObjectArrayList.forEach:755
+[17:25:24] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours mobs:1 | 36 double Mth.nextDouble:174 < Block.popResource:395 < Block.method_9544:386 < ObjectArrayList.forEach:755
+[17:25:24] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours mobs:1 | 5 double Mth.nextDouble:174 < Block.popResource:395 < Block.method_9596:379 < ObjectArrayList.forEach:755
+[17:25:24] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours mobs:1 | 36 double Mth.nextDouble:174 < Block.popResource:396 < Block.method_9544:386 < ObjectArrayList.forEach:755
+[17:25:24] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours mobs:1 | 5 double Mth.nextDouble:174 < Block.popResource:396 < Block.method_9596:379 < ObjectArrayList.forEach:755
+[17:25:24] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours mobs:1 | 32 int3 SpreadingSnowyDirtBlock.randomTick:56 < BlockBehaviour$BlockStateBase.randomTick:1204 < ServerLevel.nitrogenium$randomTick:2938 < ServerLevel.wrapOperation$zmi000$nitrogenium$randomTicks:2909
+[17:25:24] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours mobs:1 | 1059 int48 ServerLevel.tickChunk:467 < ServerChunkCache.method_67501:413 < ChunkMap.handler$zld000$nitrogenium$listed:2426 < ChunkMap.forEachBlockTickingChunk:-1
+[17:25:24] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours mobs:1 | 16 int5 SpreadingSnowyDirtBlock.randomTick:56 < BlockBehaviour$BlockStateBase.randomTick:1204 < ServerLevel.nitrogenium$randomTick:2938 < ServerLevel.wrapOperation$zmi000$nitrogenium$randomTicks:2909
+[17:25:24] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours mobs:2 | 40 int3 SpreadingSnowyDirtBlock.randomTick:56 < BlockBehaviour$BlockStateBase.randomTick:1204 < ServerLevel.nitrogenium$randomTick:2938 < ServerLevel.wrapOperation$zmi000$nitrogenium$randomTicks:2909
+[17:25:24] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours mobs:2 | 1059 int48 ServerLevel.tickChunk:467 < ServerChunkCache.method_67501:413 < ChunkMap.handler$zld000$nitrogenium$listed:2426 < ChunkMap.forEachBlockTickingChunk:-1
+[17:25:24] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours mobs:2 | 20 int5 SpreadingSnowyDirtBlock.randomTick:56 < BlockBehaviour$BlockStateBase.randomTick:1204 < ServerLevel.nitrogenium$randomTick:2938 < ServerLevel.wrapOperation$zmi000$nitrogenium$randomTicks:2909
+[17:25:24] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours | mobs | bodies | bea74541 8927cacf 443bd7b1 
+[17:25:24] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours | mobs | blocks | 
+[17:25:24] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours | mobs | stores | 
+[17:25:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | memory at the end 617 MB
+[17:25:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | done
+[17:25:41] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | signs public static net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$PathNodeTypeProvider net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry.getPathNodeTypeProvider(net.minecraft.world.level.block.Block)
+[17:25:41] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | started after 11.6 s
+[17:25:42] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | memory after start 193 MB
+[17:25:48] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours2 mobs:1 | 82 double ItemEntity.<init>:74 < Block.method_36990:398 < Block.popResource:425 < Block.popResource:398
+[17:25:48] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours2 mobs:1 | 36 double Mth.nextDouble:174 < Block.popResource:394 < Block.method_9544:386 < ObjectArrayList.forEach:755
+[17:25:48] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours2 mobs:1 | 5 double Mth.nextDouble:174 < Block.popResource:394 < Block.method_9596:379 < ObjectArrayList.forEach:755
+[17:25:48] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours2 mobs:1 | 36 double Mth.nextDouble:174 < Block.popResource:395 < Block.method_9544:386 < ObjectArrayList.forEach:755
+[17:25:48] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours2 mobs:1 | 5 double Mth.nextDouble:174 < Block.popResource:395 < Block.method_9596:379 < ObjectArrayList.forEach:755
+[17:25:48] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours2 mobs:1 | 36 double Mth.nextDouble:174 < Block.popResource:396 < Block.method_9544:386 < ObjectArrayList.forEach:755
+[17:25:48] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours2 mobs:1 | 5 double Mth.nextDouble:174 < Block.popResource:396 < Block.method_9596:379 < ObjectArrayList.forEach:755
+[17:25:48] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours2 mobs:1 | 40 int3 SpreadingSnowyDirtBlock.randomTick:56 < BlockBehaviour$BlockStateBase.randomTick:1204 < ServerLevel.nitrogenium$randomTick:2438 < ServerLevel.wrapOperation$zco000$nitrogenium$randomTicks:2409
+[17:25:48] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours2 mobs:1 | 1059 int48 ServerLevel.tickChunk:467 < ServerChunkCache.method_67501:413 < ChunkMap.handler$zbj000$nitrogenium$listed:1426 < ChunkMap.forEachBlockTickingChunk:-1
+[17:25:48] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours2 mobs:1 | 20 int5 SpreadingSnowyDirtBlock.randomTick:56 < BlockBehaviour$BlockStateBase.randomTick:1204 < ServerLevel.nitrogenium$randomTick:2438 < ServerLevel.wrapOperation$zco000$nitrogenium$randomTicks:2409
+[17:25:48] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours2 mobs:2 | 40 int3 SpreadingSnowyDirtBlock.randomTick:56 < BlockBehaviour$BlockStateBase.randomTick:1204 < ServerLevel.nitrogenium$randomTick:2438 < ServerLevel.wrapOperation$zco000$nitrogenium$randomTicks:2409
+[17:25:48] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours2 mobs:2 | 1059 int48 ServerLevel.tickChunk:467 < ServerChunkCache.method_67501:413 < ChunkMap.handler$zbj000$nitrogenium$listed:1426 < ChunkMap.forEachBlockTickingChunk:-1
+[17:25:48] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] T ours2 mobs:2 | 20 int5 SpreadingSnowyDirtBlock.randomTick:56 < BlockBehaviour$BlockStateBase.randomTick:1204 < ServerLevel.nitrogenium$randomTick:2438 < ServerLevel.wrapOperation$zco000$nitrogenium$randomTicks:2409
+[17:25:49] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours2 | mobs | bodies | 1cc72013 b19c0565 1549573e 
+[17:25:49] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours2 | mobs | blocks | 
+[17:25:49] [bench/INFO] (Minecraft) [STDOUT]: [Logic] W ours2 | mobs | stores | 
+[17:25:50] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | memory at the end 457 MB
+[17:25:50] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | done
