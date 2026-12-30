@@ -1,0 +1,444 @@
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir UP-TO-DATE
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig
+> Task :generateRemapClasspath
+> Task :generateDLIConfig
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[10:08:02] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.11 with Fabric Loader 0.18.4
+[10:08:02] [main/INFO] (FabricLoader) Loading 44 mods:
+	- fabric-api 0.141.6+1.21.11
+	- fabric-api-base 1.0.5+4ebb5c083e
+	- fabric-api-lookup-api-v1 1.6.114+20dc27073e
+	- fabric-biome-api-v1 17.1.1+4fc5413f3e
+	- fabric-block-api-v1 1.1.10+4ebb5c083e
+	- fabric-block-view-api-v2 1.0.39+4ebb5c083e
+	- fabric-command-api-v2 2.4.7+6b42a6003e
+	- fabric-content-registries-v0 10.2.14+4fc5413f3e
+	- fabric-convention-tags-v1 2.1.55+7f945d5b3e
+	- fabric-convention-tags-v2 2.17.3+8ef948ba3e
+	- fabric-crash-report-info-v1 0.3.23+4ebb5c083e
+	- fabric-data-attachment-api-v1 1.8.48+eed0806f3e
+	- fabric-data-generation-api-v1 23.5.0+88d7da613e
+	- fabric-dimensions-v1 4.0.28+4fc5413f3e
+	- fabric-entity-events-v1 3.1.1+1d0ab4303e
+	- fabric-events-interaction-v0 4.1.1+3b89ecf63e
+	- fabric-game-rule-api-v1 2.0.3+4fc5413f3e
+	- fabric-gametest-api-v1 3.1.27+4fc5413f3e
+	- fabric-item-api-v1 11.6.0+67f17bb43e
+	- fabric-item-group-api-v1 4.2.36+4fc5413f3e
+	- fabric-lifecycle-events-v1 2.6.15+4ebb5c083e
+	- fabric-loot-api-v2 3.0.73+3f89f5a53e
+	- fabric-loot-api-v3 2.0.20+78c8b4663e
+	- fabric-message-api-v1 6.1.12+4ebb5c083e
+	- fabric-networking-api-v1 5.1.6+6b6d71a53e
+	- fabric-object-builder-api-v1 21.1.40+4fc5413f3e
+	- fabric-particles-v1 4.2.12+4fc5413f3e
+	- fabric-recipe-api-v1 8.2.4+4ebb5c083e
+	- fabric-registry-sync-v0 6.2.6+1718722b3e
+	- fabric-rendering-fluids-v1 3.1.43+4ebb5c083e
+	- fabric-resource-conditions-api-v1 5.0.35+4fc5413f3e
+	- fabric-resource-loader-v0 3.3.4+4fc5413f3e
+	- fabric-resource-loader-v1 1.0.10+78c8b4663e
+	- fabric-screen-handler-api-v1 1.3.162+4fc5413f3e
+	- fabric-serialization-api-v1 1.0.5+4ebb5c083e
+	- fabric-tag-api-v1 1.3.0+88d7da613e
+	- fabric-transfer-api-v1 6.0.25+4fc5413f3e
+	- fabric-transitive-access-wideners-v1 7.1.0+014c8cec3e
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.11
+	- mixinextras 0.5.0
+	- nitrogenium 3.1.0-alpha.11
+	- nitrogenium-gametest 1.0.0
+[10:08:02] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[10:08:02] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[10:08:02] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[10:08:03] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[10:08:07] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[10:08:08] [main/INFO] (Minecraft) No existing world data, creating new world
+[10:08:09] [main/INFO] (Minecraft) Loaded 1470 recipes
+[10:08:09] [main/INFO] (Minecraft) Loaded 1584 advancements
+[10:08:09] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 65 new biomes in 882.0 μs
+[10:08:10] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.11
+[10:08:10] [Server thread/INFO] (Minecraft) Loading properties
+[10:08:10] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[10:08:10] [Server thread/INFO] (Minecraft) Generating keypair
+[10:08:11] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[10:08:11] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[10:08:11] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[10:08:11] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[10:08:11] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[10:08:11] [Server thread/INFO] (Minecraft) Preparing level "world"
+[10:08:11] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[10:08:13] [Worker-Main-3/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 11 ms: 13 functions by column, 8 on the grid
+[10:08:14] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[10:08:14] [Server thread/INFO] (Minecraft) Preparing spawn area: 100%
+[10:08:14] [Server thread/INFO] (Minecraft) Time elapsed: 3044 ms
+[10:08:14] [Server thread/INFO] (Minecraft) Done (3.403s)! For help, type "help"
+[10:08:14] [bench/INFO] (Minecraft) [STDOUT]: [Logic] light 1.21.11
+[10:08:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start overworld place 0 | 169 chunks | game 0.712 ms, ours 0.414 ms per chunk | 421193 steps, 421193
+[10:08:28] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start overworld place 1 | 169 chunks | game 0.569 ms, ours 0.305 ms per chunk | 755285 steps, 755285
+[10:08:35] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start overworld place 2 | 169 chunks | game 0.637 ms, ours 0.335 ms per chunk | 830333 steps, 830333
+[10:08:37] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes overworld | 1 at once | game 61.5 us, ours 35.1 us
+[10:08:37] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes overworld | 12 at once | game 315.6 us, ours 170.9 us
+[10:08:38] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes overworld | 200 at once | game 1309.7 us, ours 695.4 us
+[10:08:39] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes overworld | 60 at once | game 593.1 us, ours 324.9 us
+[10:08:41] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start overworld place 3 | 169 chunks | game 0.707 ms, ours 0.318 ms per chunk | 1286507 steps, 1286507
+[10:08:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start overworld place 4 | 169 chunks | game 0.298 ms, ours 0.172 ms per chunk | 383589 steps, 383589
+[10:08:54] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start overworld place 5 | 169 chunks | game 0.734 ms, ours 0.367 ms per chunk | 1003300 steps, 1003300
+[10:08:57] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld light | 0 of 4747 differ
+[10:08:57] [Worker-Main-2/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 6 functions by column, 1 on the grid
+[10:09:00] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start the_nether place 0 | 169 chunks | game 1.164 ms, ours 0.534 ms per chunk | 2197699 steps, 2197699
+[10:09:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start the_nether place 1 | 169 chunks | game 1.509 ms, ours 0.677 ms per chunk | 2267914 steps, 2267914
+[10:09:08] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start the_nether place 2 | 169 chunks | game 0.850 ms, ours 0.399 ms per chunk | 1090597 steps, 1090597
+[10:09:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes the_nether | 1 at once | game 24.4 us, ours 14.6 us
+[10:09:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes the_nether | 12 at once | game 171.2 us, ours 82.8 us
+[10:09:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes the_nether | 200 at once | game 519.3 us, ours 250.5 us
+[10:09:10] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes the_nether | 60 at once | game 323.8 us, ours 161.3 us
+[10:09:10] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same the_nether light | 0 of 2381 differ
+[10:09:10] [Worker-Main-3/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 1 functions by column, 1 on the grid
+[10:09:11] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start the_end place 0 | 169 chunks | game 0.361 ms, ours 0.188 ms per chunk | 634019 steps, 634019
+[10:09:14] [Server thread/INFO] (Minecraft) Server empty for 60 seconds, pausing
+[10:09:15] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start the_end place 1 | 169 chunks | game 0.432 ms, ours 0.228 ms per chunk | 791953 steps, 791953
+[10:09:19] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start the_end place 2 | 169 chunks | game 0.712 ms, ours 0.361 ms per chunk | 1156532 steps, 1156532
+[10:09:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes the_end | 1 at once | game 50.8 us, ours 30.2 us
+[10:09:21] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes the_end | 12 at once | game 336.6 us, ours 178.0 us
+[10:09:22] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes the_end | 200 at once | game 1526.8 us, ours 790.4 us
+[10:09:22] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes the_end | 60 at once | game 867.8 us, ours 442.4 us
+[10:09:22] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same the_end light | 0 of 2381 differ
+[10:09:22] [bench/INFO] (Minecraft) [STDOUT]: [Logic] done
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798625280226.json
+
+BUILD SUCCESSFUL in 1m 23s
+10 actionable tasks: 5 executed, 5 up-to-date
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateRemapClasspath UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[10:09:24] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.11 with Fabric Loader 0.18.4
+[10:09:24] [main/INFO] (FabricLoader) Loading 44 mods:
+	- fabric-api 0.141.6+1.21.11
+	- fabric-api-base 1.0.5+4ebb5c083e
+	- fabric-api-lookup-api-v1 1.6.114+20dc27073e
+	- fabric-biome-api-v1 17.1.1+4fc5413f3e
+	- fabric-block-api-v1 1.1.10+4ebb5c083e
+	- fabric-block-view-api-v2 1.0.39+4ebb5c083e
+	- fabric-command-api-v2 2.4.7+6b42a6003e
+	- fabric-content-registries-v0 10.2.14+4fc5413f3e
+	- fabric-convention-tags-v1 2.1.55+7f945d5b3e
+	- fabric-convention-tags-v2 2.17.3+8ef948ba3e
+	- fabric-crash-report-info-v1 0.3.23+4ebb5c083e
+	- fabric-data-attachment-api-v1 1.8.48+eed0806f3e
+	- fabric-data-generation-api-v1 23.5.0+88d7da613e
+	- fabric-dimensions-v1 4.0.28+4fc5413f3e
+	- fabric-entity-events-v1 3.1.1+1d0ab4303e
+	- fabric-events-interaction-v0 4.1.1+3b89ecf63e
+	- fabric-game-rule-api-v1 2.0.3+4fc5413f3e
+	- fabric-gametest-api-v1 3.1.27+4fc5413f3e
+	- fabric-item-api-v1 11.6.0+67f17bb43e
+	- fabric-item-group-api-v1 4.2.36+4fc5413f3e
+	- fabric-lifecycle-events-v1 2.6.15+4ebb5c083e
+	- fabric-loot-api-v2 3.0.73+3f89f5a53e
+	- fabric-loot-api-v3 2.0.20+78c8b4663e
+	- fabric-message-api-v1 6.1.12+4ebb5c083e
+	- fabric-networking-api-v1 5.1.6+6b6d71a53e
+	- fabric-object-builder-api-v1 21.1.40+4fc5413f3e
+	- fabric-particles-v1 4.2.12+4fc5413f3e
+	- fabric-recipe-api-v1 8.2.4+4ebb5c083e
+	- fabric-registry-sync-v0 6.2.6+1718722b3e
+	- fabric-rendering-fluids-v1 3.1.43+4ebb5c083e
+	- fabric-resource-conditions-api-v1 5.0.35+4fc5413f3e
+	- fabric-resource-loader-v0 3.3.4+4fc5413f3e
+	- fabric-resource-loader-v1 1.0.10+78c8b4663e
+	- fabric-screen-handler-api-v1 1.3.162+4fc5413f3e
+	- fabric-serialization-api-v1 1.0.5+4ebb5c083e
+	- fabric-tag-api-v1 1.3.0+88d7da613e
+	- fabric-transfer-api-v1 6.0.25+4fc5413f3e
+	- fabric-transitive-access-wideners-v1 7.1.0+014c8cec3e
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.11
+	- mixinextras 0.5.0
+	- nitrogenium 3.1.0-alpha.11
+	- nitrogenium-gametest 1.0.0
+[10:09:24] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[10:09:25] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[10:09:25] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[10:09:25] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[10:09:30] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[10:09:31] [main/INFO] (Minecraft) No existing world data, creating new world
+[10:09:31] [main/INFO] (Minecraft) Loaded 1470 recipes
+[10:09:31] [main/INFO] (Minecraft) Loaded 1584 advancements
+[10:09:31] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 65 new biomes in 947.2 μs
+[10:09:32] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.11
+[10:09:32] [Server thread/INFO] (Minecraft) Loading properties
+[10:09:32] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[10:09:32] [Server thread/INFO] (Minecraft) Generating keypair
+[10:09:32] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[10:09:32] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[10:09:32] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[10:09:32] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[10:09:32] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[10:09:32] [Server thread/INFO] (Minecraft) Preparing level "world"
+[10:09:32] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[10:09:34] [Worker-Main-3/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 10 ms: 13 functions by column, 8 on the grid
+[10:09:35] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[10:09:35] [Server thread/INFO] (Minecraft) Preparing spawn area: 100%
+[10:09:35] [Server thread/INFO] (Minecraft) Time elapsed: 3109 ms
+[10:09:35] [Server thread/INFO] (Minecraft) Done (3.452s)! For help, type "help"
+[10:09:35] [bench/INFO] (Minecraft) [STDOUT]: [Logic] light 1.21.11
+[10:09:59] [bench/INFO] (Minecraft) [STDOUT]: [Logic] watch | 0.276 ms per chunk
+[10:10:19] [bench/INFO] (Minecraft) [STDOUT]: [Logic] watch | 0.284 ms per chunk
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P light | bench | 3697 samples, 8221 MB
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   self: 26.8% dev.nitrogenium.light.Glow.brighten; 25.6% dev.nitrogenium.light.Glow$Part.get; 7.1% dev.nitrogenium.light.Glow.set; 6.0% dev.nitrogenium.light.Glow.all; 4.2% dev.nitrogenium.light.Glow.look; 3.9% dev.nitrogenium.light.Glow.leaves; 3.5% dev.nitrogenium.light.Lamps.find; 1.5% dev.nitrogenium.light.Glow.step; 1.5% world.level.lighting.SkyLightEngine.propagateLightSources; 1.5% dev.nitrogenium.light.Glow$Queue.add; 1.4% world.level.chunk.DataLayer.set; 1.4% world.level.lighting.ChunkSkyLightSources.get; 1.3% it.unimi.dsi.fastutil.longs.LongOpenHashSet.add; 1.2% dev.nitrogenium.light.Glow$Queue.next; 1.0% it.unimi.dsi.fastutil.longs.Long2ByteOpenHashMap.get; 0.8% dev.nitrogenium.light.Glow.hollow; 0.7% dev.nitrogenium.light.Glow.beside; 0.7% util.SimpleBitStorage.get; 0.6% it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue.resize; 0.5% core.BlockPos.asLong; 0.5% it.unimi.dsi.fastutil.longs.LongOpenHashSet$SetIterator.nextLong; 0.5% core.SectionPos.aroundAndAtBlockPos; 0.5% util.SimpleBitStorage.cellIndex; 
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   incl: 100.0% java.lang.Thread.run; 100.0% java.lang.Thread.runWith; 100.0% dev.nitrogenium.gametest.LightPort.lambda$onInitialize$0; 100.0% dev.nitrogenium.gametest.LightPort.profile; 100.0% dev.nitrogenium.gametest.LightPort$$Lambda.0x00007f40f119ba68.call; 100.0% dev.nitrogenium.gametest.LightPort$$Lambda.0x00007f40f1154238.run; 100.0% dev.nitrogenium.gametest.LightPort.lambda$run$5; 100.0% dev.nitrogenium.gametest.LightPort.run; 85.4% dev.nitrogenium.gametest.LightPort$Side.go; 85.4% world.level.lighting.LightEngine.runLightUpdates; 85.4% world.level.lighting.LevelLightEngine.runLightUpdates; 84.3% dev.nitrogenium.light.Glow.walk; 84.3% world.level.lighting.LightEngine.wrapOperation$zka000$nitrogenium$walk; 83.3% dev.nitrogenium.light.Glow.brighten; 25.6% dev.nitrogenium.light.Glow$Part.get; 14.6% dev.nitrogenium.gametest.LightPort$Side.doing; 14.6% dev.nitrogenium.gametest.LightPort.lambda$run$4; 14.6% dev.nitrogenium.gametest.LightPort$$Lambda.0x00007f40f119e000.run; 12.8% dev.nitrogenium.light.Glow.look; 10.4% world.level.lighting.LevelLightEngine.propagateLightSources; 8.2% dev.nitrogenium.light.Glow.set; 6.7% world.level.lighting.SkyLightEngine.propagateLightSources; 6.0% dev.nitrogenium.light.Glow.all; 4.1% world.level.lighting.LevelLightEngine.updateSectionStatus; 4.1% world.level.lighting.LightEngine.updateSectionStatus; 4.0% world.level.lighting.LayerLightSectionStorage.updateSectionStatus; 3.9% dev.nitrogenium.light.Glow.leaves; 3.7% world.level.chunk.ChunkAccess.findBlockLightSources; 3.7% world.level.chunk.ChunkAccess.handler$zjo000$nitrogenium$lamps; 3.7% world.level.lighting.BlockLightEngine.propagateLightSources; 3.7% dev.nitrogenium.light.Lamps.find; 2.7% world.level.lighting.LayerLightSectionStorage.putSectionState; 2.3% world.level.lighting.LayerLightSectionStorage.initializeSection; 2.1% world.level.chunk.DataLayer.set; 2.1% world.level.lighting.ChunkSkyLightSources.getLowestSourceY; 2.0% world.level.lighting.ChunkSkyLightSources.get; 1.8% dev.nitrogenium.light.Glow.state; 1.6% it.unimi.dsi.fastutil.longs.LongOpenHashSet.add; 1.5% world.level.lighting.LayerLightSectionStorage.markSectionAndNeighborsAsAffected; 1.5% dev.nitrogenium.light.Glow.step; 1.5% dev.nitrogenium.light.Glow$Queue.add; 1.2% world.level.chunk.LevelChunkSection.getBlockState; 1.2% dev.nitrogenium.light.Glow$Queue.next; 1.2% util.SimpleBitStorage.get; 1.1% world.level.lighting.LayerLightSectionStorage.swapSectionMap; 1.1% dev.nitrogenium.light.Glow.beside; 1.0% core.SectionPos.aroundAndAtBlockPos; 1.0% it.unimi.dsi.fastutil.longs.Long2ByteOpenHashMap.get; 0.9% world.level.chunk.PalettedContainer.get; 0.8% dev.nitrogenium.light.Glow.take; 0.8% dev.nitrogenium.light.Glow.hollow; 0.8% world.level.lighting.LightEngine.enqueueIncrease; 0.8% it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue.enqueue; 0.6% dev.nitrogenium.light.Glow.part; 
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T 100.0 Thread.run > LightPort.lambda$run$5
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .85.4 LightPort$Side.go > Glow.brighten [own 26.8]
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..25.6 Glow$Part.get [own 25.6]
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..12.8 Glow.look [own 4.2]
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...6.0 Glow.all [own 6.0]
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.8 Glow.state
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.2 LevelChunkSection.getBlockState > PalettedContainer.get
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.7 PalettedContainer.get
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.5 SimpleBitStorage.get > SimpleBitStorage.cellIndex
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...0.5 Glow.dims
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..8.2 Glow.set [own 7.1]
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.0 SectionPos.aroundAndAtBlockPos
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.9 SectionPos.aroundAndAtBlockPos > HashCommon.mix
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..3.9 Glow.leaves [own 3.9]
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..1.5 Glow.step [own 1.5]
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..1.4 Glow$Queue.add [own 1.4]
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..1.2 Glow$Queue.next [own 1.2]
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..1.1 Glow.beside > Glow.part
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..0.8 Glow.hollow [own 0.8]
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .14.6 LightPort$Side.doing > LightPort.lambda$run$4
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..10.4 LevelLightEngine.propagateLightSources
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...6.7 SkyLightEngine.propagateLightSources [own 1.5]
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....2.1 DataLayer.set
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.8 DataLayer.set [own 1.4]
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....2.1 ChunkSkyLightSources.getLowestSourceY > Integer.toUnsignedLong
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.7 LightEngine.enqueueIncrease > LongArrayFIFOQueue.resize [own 0.4]
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...3.7 BlockLightEngine.propagateLightSources > Lamps.find [own 3.5]
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..4.1 LevelLightEngine.updateSectionStatus > LayerLightSectionStorage.updateSectionStatus
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...2.7 LayerLightSectionStorage.putSectionState
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....2.3 LayerLightSectionStorage.initializeSection
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.5 LayerLightSectionStorage.markSectionAndNeighborsAsAffected
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.1 LongOpenHashSet.add > HashCommon.mix
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.4 Long2ByteOpenHashMap.put
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.0 Long2ByteOpenHashMap.get [own 1.0]
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   alloc: 50.9% LightPort.profile < LightPort.run < LightPort.lambda$onInitialize$0; 16.4% LightEngine.enqueueIncrease < SkyLightEngine.propagateLightSources < LevelLightEngine.propagateLightSources; 6.6% Glow.take < Glow.walk < LightEngine.wrapOperation$zka000$nitrogenium$walk; 5.9% DataLayer.getData < Glow.set < Glow.brighten; 4.5% DataLayer.copy < DataLayerStorageMap.copyDataLayer < Glow.set; 3.4% SectionPos.of < LayerLightSectionStorage.swapSectionMap < LightEngine.runLightUpdates; 2.7% DataLayer.copy < LayerLightSectionStorage.getDataLayerToWrite < SkyLightEngine.propagateLightSources; 2.7% Pages.own < Pages.put < DataLayerStorageMap.setLayer; 1.8% SkyLightSectionStorage$SkyDataLayerStorageMap.copy < SkyLightSectionStorage$SkyDataLayerStorageMap.copy < LayerLightSectionStorage.swapSectionMap; 0.9% Glow.set < Glow.brighten < Glow.walk; 0.9% LightEngine.enqueueIncrease < BlockLightEngine.method_51532 < 0x00007f40f1136688.accept; 0.8% Pages.put < DataLayerStorageMap.setLayer < LayerLightSectionStorage.initializeSection; 0.6% Pages.own < Pages.put < DataLayerStorageMap.copyDataLayer; 0.4% LayerLightSectionStorage.putSectionState < LayerLightSectionStorage.updateSectionStatus < LightEngine.updateSectionStatus; 0.3% Pages.clone < Pages.clone < SkyLightSectionStorage$SkyDataLayerStorageMap.copy; 0.3% LayerLightSectionStorage.createDataLayer < LayerLightSectionStorage.initializeSection < LayerLightSectionStorage.putSectionState; 
+[10:10:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] done
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798625363639.json
+
+BUILD SUCCESSFUL in 57s
+10 actionable tasks: 3 executed, 7 up-to-date
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateRemapClasspath UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[10:10:22] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.11 with Fabric Loader 0.18.4
+[10:10:22] [main/INFO] (FabricLoader) Loading 44 mods:
+	- fabric-api 0.141.6+1.21.11
+	- fabric-api-base 1.0.5+4ebb5c083e
+	- fabric-api-lookup-api-v1 1.6.114+20dc27073e
+	- fabric-biome-api-v1 17.1.1+4fc5413f3e
+	- fabric-block-api-v1 1.1.10+4ebb5c083e
+	- fabric-block-view-api-v2 1.0.39+4ebb5c083e
+	- fabric-command-api-v2 2.4.7+6b42a6003e
+	- fabric-content-registries-v0 10.2.14+4fc5413f3e
+	- fabric-convention-tags-v1 2.1.55+7f945d5b3e
+	- fabric-convention-tags-v2 2.17.3+8ef948ba3e
+	- fabric-crash-report-info-v1 0.3.23+4ebb5c083e
+	- fabric-data-attachment-api-v1 1.8.48+eed0806f3e
+	- fabric-data-generation-api-v1 23.5.0+88d7da613e
+	- fabric-dimensions-v1 4.0.28+4fc5413f3e
+	- fabric-entity-events-v1 3.1.1+1d0ab4303e
+	- fabric-events-interaction-v0 4.1.1+3b89ecf63e
+	- fabric-game-rule-api-v1 2.0.3+4fc5413f3e
+	- fabric-gametest-api-v1 3.1.27+4fc5413f3e
+	- fabric-item-api-v1 11.6.0+67f17bb43e
+	- fabric-item-group-api-v1 4.2.36+4fc5413f3e
+	- fabric-lifecycle-events-v1 2.6.15+4ebb5c083e
+	- fabric-loot-api-v2 3.0.73+3f89f5a53e
+	- fabric-loot-api-v3 2.0.20+78c8b4663e
+	- fabric-message-api-v1 6.1.12+4ebb5c083e
+	- fabric-networking-api-v1 5.1.6+6b6d71a53e
+	- fabric-object-builder-api-v1 21.1.40+4fc5413f3e
+	- fabric-particles-v1 4.2.12+4fc5413f3e
+	- fabric-recipe-api-v1 8.2.4+4ebb5c083e
+	- fabric-registry-sync-v0 6.2.6+1718722b3e
+	- fabric-rendering-fluids-v1 3.1.43+4ebb5c083e
+	- fabric-resource-conditions-api-v1 5.0.35+4fc5413f3e
+	- fabric-resource-loader-v0 3.3.4+4fc5413f3e
+	- fabric-resource-loader-v1 1.0.10+78c8b4663e
+	- fabric-screen-handler-api-v1 1.3.162+4fc5413f3e
+	- fabric-serialization-api-v1 1.0.5+4ebb5c083e
+	- fabric-tag-api-v1 1.3.0+88d7da613e
+	- fabric-transfer-api-v1 6.0.25+4fc5413f3e
+	- fabric-transitive-access-wideners-v1 7.1.0+014c8cec3e
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.11
+	- mixinextras 0.5.0
+	- nitrogenium 3.1.0-alpha.11
+	- nitrogenium-gametest 1.0.0
+[10:10:22] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[10:10:22] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[10:10:22] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[10:10:22] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[10:10:27] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[10:10:28] [main/INFO] (Minecraft) No existing world data, creating new world
+[10:10:29] [main/INFO] (Minecraft) Loaded 1470 recipes
+[10:10:29] [main/INFO] (Minecraft) Loaded 1584 advancements
+[10:10:29] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 65 new biomes in 1.174 ms
+[10:10:29] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.11
+[10:10:29] [Server thread/INFO] (Minecraft) Loading properties
+[10:10:29] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[10:10:29] [Server thread/INFO] (Minecraft) Generating keypair
+[10:10:29] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[10:10:29] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[10:10:29] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[10:10:29] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[10:10:29] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[10:10:29] [Server thread/INFO] (Minecraft) Preparing level "world"
+[10:10:30] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[10:10:31] [Worker-Main-3/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 13 ms: 13 functions by column, 8 on the grid
+[10:10:33] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[10:10:33] [Server thread/INFO] (Minecraft) Preparing spawn area: 100%
+[10:10:33] [Server thread/INFO] (Minecraft) Time elapsed: 3125 ms
+[10:10:33] [Server thread/INFO] (Minecraft) Done (3.522s)! For help, type "help"
+[10:10:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] light 1.21.11
+[10:10:57] [bench/INFO] (Minecraft) [STDOUT]: [Logic] watch | 0.679 ms per chunk
+[10:11:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] watch | 0.691 ms per chunk
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P light | bench | 3743 samples, 6300 MB
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   self: 12.5% world.level.lighting.DataLayerStorageMap.getLayer; 10.5% world.level.chunk.DataLayer.get; 9.2% world.level.lighting.SkyLightEngine.propagateIncrease; 4.6% core.SectionPos.asLong; 4.3% world.level.chunk.LevelChunkSection.getBlockState; 3.7% util.SimpleBitStorage.get; 3.4% world.level.chunk.PalettedContainer.get; 2.9% it.unimi.dsi.fastutil.longs.LongOpenHashSet.add; 2.8% dev.nitrogenium.light.Pages.page; 2.8% core.BlockPos.asLong; 2.5% core.SectionPos.sectionRelative; 2.4% world.level.chunk.DataLayer.set; 2.1% util.SimpleBitStorage.cellIndex; 1.9% world.level.chunk.LevelChunk.getBlockState; 1.8% core.BlockPos.getZ; 1.7% world.level.chunk.DataLayer.getIndex; 1.5% core.BlockPos.getX; 1.5% world.level.lighting.LightEngine$QueueEntry.shouldPropagateInDirection; 1.5% core.SectionPos.aroundAndAtBlockPos; 1.5% world.level.chunk.LinearPalette.valueFor; 1.3% world.level.lighting.LightEngine.propagateIncreases; 1.2% world.level.lighting.LightEngine.getChunk; 1.2% world.level.chunk.Strategy.getIndex; 1.1% it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.get; 1.0% core.BlockPos.getY; 0.9% core.Direction.from3DDataValue; 0.9% world.level.lighting.LayerLightSectionStorage.setStoredLevel; 0.9% world.level.lighting.BlockLightEngine.propagateIncrease; 0.8% it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue.dequeueLong; 0.8% core.Direction.getStepX; 0.7% world.level.lighting.LayerLightSectionStorage.getDataLayer; 0.7% it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue.enqueue; 0.7% world.level.lighting.LightEngine$QueueEntry.withoutDirection; 0.6% world.level.chunk.DataLayer.getByteIndex; 0.6% world.phys.shapes.BitSetDiscreteVoxelShape.isEmpty; 0.6% core.SectionPos.blockToSectionCoord; 0.6% it.unimi.dsi.fastutil.HashCommon.mix; 0.6% it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue.size; 0.5% world.level.chunk.PalettedContainer$Data.storage; 0.5% core.Vec3i.getZ; 0.5% util.Mth.abs; 0.5% world.level.lighting.SkyLightEngine.propagateLightSources; 0.5% world.level.lighting.LightEngine.isEmptyShape; 0.5% world.phys.shapes.VoxelShape.isEmpty; 0.4% world.level.lighting.ChunkSkyLightSources.get; 0.4% it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue.resize; 0.4% world.level.chunk.DataLayer.getNibbleIndex; 0.4% it.unimi.dsi.fastutil.longs.LongOpenHashSet$SetIterator.nextLong; 0.4% world.level.lighting.LayerLightSectionStorage.getStoredLevel; 
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   incl: 100.0% java.lang.Thread.run; 100.0% java.lang.Thread.runWith; 100.0% dev.nitrogenium.gametest.LightPort.lambda$onInitialize$0; 100.0% dev.nitrogenium.gametest.LightPort$$Lambda.0x00007f9b0514f968.run; 100.0% dev.nitrogenium.gametest.LightPort.profile; 100.0% dev.nitrogenium.gametest.LightPort.run; 100.0% dev.nitrogenium.gametest.LightPort$$Lambda.0x00007f9b0519f5f0.call; 100.0% dev.nitrogenium.gametest.LightPort.lambda$run$5; 90.8% dev.nitrogenium.gametest.LightPort$Side.go; 90.8% world.level.lighting.LightEngine.runLightUpdates; 90.8% world.level.lighting.LevelLightEngine.runLightUpdates; 90.2% world.level.lighting.LightEngine.propagateIncreases; 75.8% world.level.lighting.SkyLightEngine.propagateIncrease; 23.7% world.level.lighting.LayerLightSectionStorage.getStoredLevel; 17.1% world.level.lighting.LayerLightSectionStorage.getDataLayer; 16.6% world.level.chunk.LevelChunkSection.getBlockState; 16.5% world.level.lighting.LightEngine.getState; 16.4% world.level.lighting.DataLayerStorageMap.getLayer; 14.9% world.level.chunk.LevelChunk.getBlockState; 13.1% world.level.chunk.DataLayer.get; 12.3% world.level.chunk.PalettedContainer.get; 9.4% world.level.lighting.LayerLightSectionStorage.setStoredLevel; 9.2% dev.nitrogenium.gametest.LightPort$$Lambda.0x00007f9b0519fa50.run; 9.2% dev.nitrogenium.gametest.LightPort$Side.doing; 9.2% dev.nitrogenium.gametest.LightPort.lambda$run$4; 9.2% world.level.lighting.LayerLightSectionStorage.storingLightForSection; 7.9% core.SectionPos.blockToSection; 7.6% world.level.lighting.LevelLightEngine.propagateLightSources; 5.8% util.SimpleBitStorage.get; 5.5% world.level.lighting.BlockLightEngine.propagateIncrease; 5.0% world.level.chunk.ChunkAccess.findBlockLightSources; 5.0% world.level.lighting.BlockLightEngine.propagateLightSources; 5.0% world.level.chunk.ChunkAccess.findBlocks; 4.7% core.SectionPos.aroundAndAtBlockPos; 4.6% core.SectionPos.asLong; 3.5% core.BlockPos.offset; 3.4% it.unimi.dsi.fastutil.longs.LongOpenHashSet.add; 2.8% dev.nitrogenium.light.Pages.page; 2.8% dev.nitrogenium.light.Pages.get; 2.8% core.BlockPos.asLong; 2.7% world.level.chunk.DataLayer.set; 2.6% world.level.lighting.SkyLightEngine.propagateLightSources; 2.5% core.SectionPos.sectionRelative; 2.3% world.level.lighting.LayerLightSectionStorage$$Lambda.0x00007f9b051a4000.accept; 2.2% world.level.lighting.LightEngine.shapeOccludes; 2.1% util.SimpleBitStorage.cellIndex; 1.8% core.BlockPos.getZ; 1.7% world.level.chunk.DataLayer.getIndex; 1.7% it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue.dequeueLong; 1.6% world.level.lighting.LayerLightSectionStorage.updateSectionStatus; 1.6% world.level.lighting.LevelLightEngine.updateSectionStatus; 1.6% world.level.lighting.LightEngine.updateSectionStatus; 1.5% core.BlockPos.getX; 1.5% world.level.lighting.LightEngine$QueueEntry.shouldPropagateInDirection; 1.5% world.level.chunk.LinearPalette.valueFor; 1.4% core.Direction.getOpposite; 1.4% core.Direction.from3DDataValue; 1.3% world.phys.shapes.Shapes.faceShapeOccludes; 1.3% world.level.lighting.LightEngine.getChunk; 1.2% world.level.chunk.Strategy.getIndex; 1.1% it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap.get; 1.1% world.phys.shapes.VoxelShape.isEmpty; 1.0% world.level.lighting.LayerLightSectionStorage.putSectionState; 1.0% core.BlockPos.getY; 1.0% world.level.lighting.LightEngine.enqueueIncrease; 1.0% it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue.enqueue; 0.9% it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue.reduce; 0.9% world.level.lighting.LightEngine$QueueEntry.increaseSkipOneDirection; 0.9% world.level.lighting.SkyLightEngine.countEmptySectionsBelowIfAtBorder; 0.8% world.level.lighting.LayerLightSectionStorage.initializeSection; 0.8% core.Direction.getStepX; 0.8% world.level.lighting.ChunkSkyLightSources.getLowestSourceY; 0.7% world.level.lighting.ChunkSkyLightSources.get; 0.7% world.level.lighting.LightEngine$QueueEntry.withoutDirection; 0.6% world.level.lighting.LayerLightSectionStorage.markSectionAndNeighborsAsAffected; 0.6% world.phys.shapes.BitSetDiscreteVoxelShape.isEmpty; 0.6% world.level.chunk.DataLayer.getByteIndex; 0.6% core.SectionPos.blockToSectionCoord; 
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T 100.0 Thread.run > LightPort.lambda$run$5
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .90.8 LightPort$Side.go > LightEngine.propagateIncreases [own 1.3]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..75.8 SkyLightEngine.propagateIncrease [own 9.2]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...17.3 LayerLightSectionStorage.getStoredLevel
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....10.7 DataLayer.get [own 1.6]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....8.0 DataLayer.get [own 7.1]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.5 DataLayer.getByteIndex [own 0.5]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.1 DataLayer.getIndex [own 1.1]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....4.5 LayerLightSectionStorage.getDataLayer > DataLayerStorageMap.getLayer [own 4.0]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....2.0 SectionPos.sectionRelative [own 2.0]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...14.9 LightEngine.getState
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....13.6 LevelChunk.getBlockState [own 1.7]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....10.9 LevelChunkSection.getBlockState > PalettedContainer.get
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......7.6 PalettedContainer.get [own 2.5]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......3.9 SimpleBitStorage.get > SimpleBitStorage.cellIndex [own 1.4]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.9 LinearPalette.valueFor [own 0.9]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.6 Strategy.getIndex [own 0.6]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.5 Vec3i.getZ [own 0.5]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.1 LightEngine.getChunk [own 1.1]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...8.6 LayerLightSectionStorage.setStoredLevel [own 0.7]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....4.4 SectionPos.aroundAndAtBlockPos > SectionPos.aroundAndAtBlockPos [own 1.4]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....2.1 0x00007f9b051a4000.accept > HashCommon.mix
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.6 SectionPos.asLong [own 0.6]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.5 DataLayer.set > DataLayer.set [own 1.5]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.2 LayerLightSectionStorage.getDataLayer > DataLayerStorageMap.getLayer [own 1.2]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.7 LongOpenHashSet.add [own 0.7]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...8.5 LayerLightSectionStorage.storingLightForSection > DataLayerStorageMap.getLayer [own 4.9]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....2.6 Pages.get > Pages.page [own 2.6]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.8 Long2ObjectOpenHashMap.get [own 0.8]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...6.4 SectionPos.blockToSection
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....3.3 SectionPos.asLong [own 3.3]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.2 BlockPos.getZ [own 1.2]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.9 BlockPos.getY [own 0.9]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.7 BlockPos.getX [own 0.7]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...3.2 BlockPos.offset
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....2.6 BlockPos.offset > BlockPos.asLong [own 2.6]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.6 Direction.getStepX [own 0.6]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...2.1 LightEngine.shapeOccludes
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.3 Shapes.faceShapeOccludes > BitSet.isEmpty
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.5 LightEngine.getOcclusionShape > LightEngine.isEmptyShape
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.4 LightEngine$QueueEntry.shouldPropagateInDirection [own 1.4]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.0 Direction.getOpposite > Mth.abs [own 0.5]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...0.9 SkyLightEngine.countEmptySectionsBelowIfAtBorder
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.5 BlockPos.getX [own 0.5]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...0.9 LightEngine$QueueEntry.increaseSkipOneDirection
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.7 LightEngine$QueueEntry.withoutDirection [own 0.7]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...0.8 LightEngine.enqueueIncrease > LongArrayFIFOQueue.resize
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...0.4 BlockPos$MutableBlockPos.set > BlockPos$MutableBlockPos.set
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..5.6 LayerLightSectionStorage.getStoredLevel
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...2.0 DataLayer.get [own 1.1]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.6 DataLayer.get [own 0.5]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.4 DataLayer.getIndex [own 0.4]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...2.0 LayerLightSectionStorage.getDataLayer > Long2ObjectOpenHashMap.get
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.1 SectionPos.blockToSection
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.4 SectionPos.asLong [own 0.4]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..5.5 BlockLightEngine.propagateIncrease [own 0.9]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.6 LightEngine.getState
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.4 LevelChunk.getBlockState
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.2 LevelChunkSection.getBlockState > PalettedContainer.get
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.8 PalettedContainer.get
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...0.7 LayerLightSectionStorage.getStoredLevel
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...0.7 LayerLightSectionStorage.storingLightForSection > Pages.page
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...0.6 LayerLightSectionStorage.setStoredLevel
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..1.7 LongArrayFIFOQueue.dequeueLong > LongArrayFIFOQueue.reduce
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...0.4 LongArrayFIFOQueue.size [own 0.4]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .9.2 LightPort$Side.doing > LightPort.lambda$run$4
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..7.6 LevelLightEngine.propagateLightSources
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...5.0 BlockLightEngine.propagateLightSources > ChunkAccess.findBlocks
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....4.5 LevelChunkSection.getBlockState > PalettedContainer.get
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....2.4 PalettedContainer.get
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.2 SimpleBitStorage.get > SimpleBitStorage.cellIndex [own 0.4]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.5 LinearPalette.valueFor [own 0.5]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.5 Strategy.getIndex [own 0.5]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...2.6 SkyLightEngine.propagateLightSources [own 0.5]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.0 DataLayer.set
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.9 DataLayer.set [own 0.7]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.8 ChunkSkyLightSources.getLowestSourceY
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.7 ChunkSkyLightSources.get > SimpleBitStorage.cellIndex
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..1.6 LevelLightEngine.updateSectionStatus > LayerLightSectionStorage.updateSectionStatus
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.0 LayerLightSectionStorage.putSectionState
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.8 LayerLightSectionStorage.initializeSection
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.6 LayerLightSectionStorage.markSectionAndNeighborsAsAffected
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.5 LongOpenHashSet.add [own 0.4]
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   alloc: 50.7% LightPort.profile < LightPort.run < LightPort.lambda$onInitialize$0; 11.2% LightEngine.propagateIncreases < LightEngine.runLightUpdates < LevelLightEngine.runLightUpdates; 7.6% LightEngine.enqueueIncrease < SkyLightEngine.propagateLightSources < LevelLightEngine.propagateLightSources; 7.1% SkyLightSectionStorage$SkyDataLayerStorageMap.copy < SkyLightSectionStorage$SkyDataLayerStorageMap.copy < LayerLightSectionStorage.swapSectionMap; 5.7% BlockLightSectionStorage$BlockDataLayerStorageMap.copy < BlockLightSectionStorage$BlockDataLayerStorageMap.copy < LayerLightSectionStorage.swapSectionMap; 4.3% DataLayer.getData < DataLayer.set < DataLayer.set; 3.6% LightEngine.enqueueIncrease < SkyLightEngine.propagateIncrease < LightEngine.propagateIncreases; 2.9% DataLayer.copy < DataLayerStorageMap.copyDataLayer < LayerLightSectionStorage.setStoredLevel; 2.3% SectionPos.of < LayerLightSectionStorage.swapSectionMap < LightEngine.runLightUpdates; 1.8% DataLayer.copy < LayerLightSectionStorage.getDataLayerToWrite < SkyLightEngine.propagateLightSources; 0.7% LightEngine.enqueueIncrease < BlockLightEngine.propagateIncrease < LightEngine.propagateIncreases; 0.6% LightEngine.enqueueIncrease < BlockLightEngine.method_51532 < 0x00007f9b05137768.accept; 0.5% LayerLightSectionStorage.putSectionState < LayerLightSectionStorage.updateSectionStatus < LightEngine.updateSectionStatus; 0.4% DataLayerStorageMap.setLayer < LayerLightSectionStorage.initializeSection < LayerLightSectionStorage.putSectionState; 0.2% LayerLightSectionStorage.createDataLayer < LayerLightSectionStorage.initializeSection < LayerLightSectionStorage.putSectionState; 0.2% LayerLightSectionStorage.markNewInconsistencies < LightEngine.runLightUpdates < LevelLightEngine.runLightUpdates; 
+[10:11:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] done
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798625420942.json
+
+BUILD SUCCESSFUL in 58s
+10 actionable tasks: 3 executed, 7 up-to-date
