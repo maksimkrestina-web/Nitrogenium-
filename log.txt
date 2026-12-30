@@ -1,0 +1,37 @@
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir UP-TO-DATE
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig
+> Task :generateRemapClasspath
+> Task :generateDLIConfig
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[11:23:09] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.11 with Fabric Loader 0.18.4
+[11:23:09] [main/WARN] (FabricLoader/Resolution) Mod resolution failed
+[11:23:09] [main/INFO] (FabricLoader/Resolution) Immediate reason: [HARD_DEP_NO_CANDIDATE scalablelux 0.3.0-alpha.0.3+1.21.11 {depends fabricloader @ [>=0.19.3]}, ROOT_FORCELOAD_SINGLE scalablelux 0.3.0-alpha.0.3+1.21.11]
+[11:23:09] [main/INFO] (FabricLoader/Resolution) Reason: [HARD_DEP scalablelux 0.3.0-alpha.0.3+1.21.11 {depends fabricloader @ [>=0.19.3]}]
+[11:23:09] [main/INFO] (FabricLoader/Resolution) SERVER environment disabled: [fabric-renderer-api-v1, fabric-model-loading-api-v1, fabric-client-gametest-api-v1, fabric-sound-api-v1, fabric-screen-api-v1, fabric-key-binding-api-v1, fabric-rendering-v1, fabric-renderer-indigo]
+[11:23:09] [main/INFO] (FabricLoader/Resolution) Fix: add [], remove [], replace [[fabricloader 0.18.4] -> add:fabricloader 0.19.3 ([[0.19.3,∞)])]
+[11:23:09] [main/ERROR] (FabricLoader) Incompatible mods found!
+
+net.fabricmc.loader.impl.FormattedException: Some of your mods are incompatible with the game or each other!
+A potential solution has been determined, this may resolve your problem:
+	 - Replace mod 'Fabric Loader' (fabricloader) 0.18.4 with version 0.19.3 or later.
+More details:
+	 - Mod 'ScalableLux' (scalablelux) 0.3.0-alpha.0.3+1.21.11 requires version 0.19.3 or later of mod 'Fabric Loader' (fabricloader), but only the wrong version is present: 0.18.4!
+	at net.fabricmc.loader.impl.FormattedException.ofLocalized(FormattedException.java:51)
+	at net.fabricmc.loader.impl.FabricLoaderImpl.load(FabricLoaderImpl.java:202)
+	at net.fabricmc.loader.impl.launch.knot.Knot.init(Knot.java:142)
+	at net.fabricmc.loader.impl.launch.knot.Knot.launch(Knot.java:66)
+	at net.fabricmc.loader.impl.launch.knot.KnotServer.main(KnotServer.java:23)
+	at net.fabricmc.devlaunchinjector.Main.main(Main.java:86)
