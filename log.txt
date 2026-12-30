@@ -1,0 +1,132 @@
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir UP-TO-DATE
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig
+> Task :generateRemapClasspath
+> Task :generateDLIConfig
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[10:31:20] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.10 with Fabric Loader 0.18.4
+[10:31:21] [main/INFO] (FabricLoader) Loading 44 mods:
+	- fabric-api 0.138.4+1.21.10
+	- fabric-api-base 1.0.0+14b92d896f
+	- fabric-api-lookup-api-v1 1.6.106+d17682156f
+	- fabric-biome-api-v1 16.1.0+c2417d4f6f
+	- fabric-block-api-v1 1.1.5+d17682156f
+	- fabric-block-view-api-v2 1.0.34+e4fd1b926f
+	- fabric-command-api-v2 2.4.0+c0ab2d5d6f
+	- fabric-content-registries-v0 10.2.6+b6a242646f
+	- fabric-convention-tags-v1 2.1.49+7f945d5b6f
+	- fabric-convention-tags-v2 2.17.0+ff7bc77d6f
+	- fabric-crash-report-info-v1 0.3.18+33df5e6e6f
+	- fabric-data-attachment-api-v1 1.8.33+cd3b9e596f
+	- fabric-data-generation-api-v1 23.2.27+d8b85ef16f
+	- fabric-dimensions-v1 4.0.22+38b9cc196f
+	- fabric-entity-events-v1 2.1.13+fde3702c6f
+	- fabric-events-interaction-v0 4.0.36+5ba217126f
+	- fabric-game-rule-api-v1 1.1.1+e47eaae56f
+	- fabric-gametest-api-v1 3.1.21+33df5e6e6f
+	- fabric-item-api-v1 11.5.11+9bce411b6f
+	- fabric-item-group-api-v1 4.2.27+86b3ae576f
+	- fabric-lifecycle-events-v1 2.6.9+33df5e6e6f
+	- fabric-loot-api-v2 3.0.67+3f89f5a56f
+	- fabric-loot-api-v3 2.0.14+d17682156f
+	- fabric-message-api-v1 6.1.7+3154c1c86f
+	- fabric-networking-api-v1 5.1.0+b095d8db6f
+	- fabric-object-builder-api-v1 21.1.28+9bce411b6f
+	- fabric-particles-v1 4.2.3+a0ee59a46f
+	- fabric-recipe-api-v1 8.2.0+39709ef06f
+	- fabric-registry-sync-v0 6.1.42+679c8c5c6f
+	- fabric-rendering-fluids-v1 3.1.38+86b3ae576f
+	- fabric-resource-conditions-api-v1 5.0.28+33df5e6e6f
+	- fabric-resource-loader-v0 3.3.1+d4d4122a6f
+	- fabric-resource-loader-v1 1.0.4+14959b836f
+	- fabric-screen-handler-api-v1 1.3.151+d17682156f
+	- fabric-serialization-api-v1 1.0.0+d857c9766f
+	- fabric-tag-api-v1 1.2.13+2fa446b26f
+	- fabric-transfer-api-v1 6.0.15+79ec2c126f
+	- fabric-transitive-access-wideners-v1 6.5.3+41eb43436f
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.10
+	- mixinextras 0.5.0
+	- nitrogenium 3.1.0-alpha.11
+	- nitrogenium-gametest 1.0.0
+[10:31:21] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[10:31:21] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[10:31:21] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[10:31:22] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[10:31:27] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[10:31:29] [main/INFO] (Minecraft) No existing world data, creating new world
+[10:31:29] [main/INFO] (Minecraft) Loaded 1461 recipes
+[10:31:29] [main/INFO] (Minecraft) Loaded 1574 advancements
+[10:31:30] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 65 new biomes in 1.504 ms
+[10:31:32] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.10
+[10:31:32] [Server thread/INFO] (Minecraft) Loading properties
+[10:31:32] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[10:31:32] [Server thread/INFO] (Minecraft) Generating keypair
+[10:31:32] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[10:31:32] [Server thread/INFO] (Minecraft) Using epoll channel type
+[10:31:32] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[10:31:32] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[10:31:32] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[10:31:32] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[10:31:32] [Server thread/INFO] (Minecraft) Preparing level "world"
+[10:31:32] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[10:31:35] [Worker-Main-2/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 16 ms: 13 functions by column, 8 on the grid
+[10:31:37] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[10:31:37] [Server thread/INFO] (Minecraft) Preparing spawn area: 100%
+[10:31:37] [Server thread/INFO] (Minecraft) Time elapsed: 4738 ms
+[10:31:37] [Server thread/INFO] (Minecraft) Done (5.118s)! For help, type "help"
+[10:31:37] [bench/INFO] (Minecraft) [STDOUT]: [Logic] trees 1.21.10
+[10:31:40] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2446ms or 48 ticks behind
+[10:31:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] overworld | 14 places
+[10:32:11] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld features | 0 of 436 differ | 11610 things grown, 688324 ticks
+[10:32:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels overworld | round 0 | per chunk: game 1.667 ms, ours 1.574 ms | 266 chunks dug
+[10:32:30] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels overworld | round 1 | per chunk: game 1.508 ms, ours 1.460 ms | 266 chunks dug
+[10:32:36] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels overworld | round 2 | per chunk: game 1.482 ms, ours 1.413 ms | 266 chunks dug
+[10:32:36] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld tunnels | 0 of 810 differ
+[10:32:39] [Server thread/INFO] (Minecraft) Server empty for 60 seconds, pausing
+[10:32:41] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 0 | 54 biomes | per chunk: game 2.817 ms, ours 3.358 ms | 107470 ticks |
+[10:32:44] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 1 | 54 biomes | per chunk: game 2.234 ms, ours 2.048 ms | 118886 ticks |
+[10:32:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 2 | 54 biomes | per chunk: game 2.079 ms, ours 1.829 ms | 116632 ticks |
+[10:32:50] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 3 | 54 biomes | per chunk: game 1.848 ms, ours 1.688 ms | 96010 ticks |
+[10:32:53] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 4 | 54 biomes | per chunk: game 2.029 ms, ours 1.853 ms | 113374 ticks |
+[10:32:57] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 5 | 54 biomes | per chunk: game 2.028 ms, ours 1.770 ms | 117118 ticks |
+[10:33:00] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 6 | 54 biomes | per chunk: game 1.919 ms, ours 1.752 ms | 104458 ticks |
+[10:33:03] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 7 | 54 biomes | per chunk: game 2.008 ms, ours 1.783 ms | 126144 ticks | badlands 1.27/1.12 bamboo_jungle 2.94/2.52 beach 1.28/1.22 birch_forest 2.34/2.14 cherry_grove 2.29/1.90 cold_ocean 1.46/1.42 dark_forest 3.16/2.47 deep_cold_ocean 1.13/1.12 deep_dark 10.58/10.26 deep_frozen_ocean 1.69/1.98 deep_lukewarm_ocean 1.18/1.10 deep_ocean 1.09/1.08 desert 1.12/1.04 dripstone_caves 4.33/3.38 eroded_badlands 1.25/1.13 flower_forest 2.06/1.83 forest 2.97/2.19 frozen_ocean 1.33/1.31 frozen_peaks 1.35/1.17 frozen_river 1.53/1.51 grove 1.35/1.30 ice_spikes 1.18/1.19 jagged_peaks 1.09/1.05 jungle 3.90/3.24 lukewarm_ocean 1.16/1.09 lush_caves 2.58/2.54 mangrove_swamp 7.77/5.13 meadow 1.36/1.32 mushroom_fields 1.13/1.09 ocean 1.23/1.22 old_growth_birch_forest 2.12/1.79 old_growth_pine_taiga 1.97/1.72 old_growth_spruce_taiga 3.11/2.22 pale_garden 3.29/2.75 plains 1.39/1.26 river 1.11/1.10 savanna 1.03/1.01 savanna_plateau 1.70/1.64 snowy_beach 1.15/1.11 snowy_plains 1.10/1.09 snowy_slopes 1.16/1.11 snowy_taiga 2.04/1.71 sparse_jungle 1.62/1.47 stony_peaks 1.25/1.26 stony_shore 1.29/1.23 sunflower_plains 1.33/1.23 swamp 1.81/1.55 taiga 2.11/1.85 warm_ocean 1.27/1.20 windswept_forest 1.53/1.41 windswept_gravelly_hills 1.03/1.00 windswept_hills 1.70/1.67 windswept_savanna 1.37/1.21 wooded_badlands 1.81/1.63
+[10:33:03] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld biomes | 0 of 432 differ
+[10:33:03] [Worker-Main-3/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 1 functions by column, 1 on the grid
+[10:33:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] the_end | 5 places
+[10:33:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_end | round 0 | 5 biomes | per chunk: game 0.144 ms, ours 0.148 ms | 0 ticks |
+[10:33:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_end | round 1 | 5 biomes | per chunk: game 0.054 ms, ours 0.054 ms | 0 ticks |
+[10:33:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_end | round 2 | 5 biomes | per chunk: game 0.082 ms, ours 0.056 ms | 0 ticks |
+[10:33:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_end | round 3 | 5 biomes | per chunk: game 0.051 ms, ours 0.046 ms | 0 ticks | end_barrens 0.02/0.02 end_highlands 0.14/0.13 end_midlands 0.03/0.02 small_end_islands 0.02/0.03 the_end 0.04/0.03
+[10:33:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same the_end biomes | 0 of 20 differ
+[10:33:04] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 6 functions by column, 1 on the grid
+[10:33:05] [bench/INFO] (Minecraft) [STDOUT]: [Logic] the_nether | 5 places
+[10:33:16] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same the_nether features | 0 of 436 differ | 6929 things grown, 537806 ticks
+[10:33:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels the_nether | round 0 | per chunk: game 0.663 ms, ours 0.674 ms | 95 chunks dug
+[10:33:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels the_nether | round 1 | per chunk: game 0.599 ms, ours 0.545 ms | 95 chunks dug
+[10:33:22] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels the_nether | round 2 | per chunk: game 0.601 ms, ours 0.729 ms | 95 chunks dug
+[10:33:22] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same the_nether tunnels | 0 of 324 differ
+[10:33:22] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_nether | round 0 | 5 biomes | per chunk: game 1.892 ms, ours 2.262 ms | 0 ticks |
+[10:33:22] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_nether | round 1 | 5 biomes | per chunk: game 1.417 ms, ours 1.391 ms | 0 ticks |
+[10:33:22] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_nether | round 2 | 5 biomes | per chunk: game 1.437 ms, ours 1.507 ms | 0 ticks |
+[10:33:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_nether | round 3 | 5 biomes | per chunk: game 1.191 ms, ours 1.070 ms | 0 ticks | basalt_deltas 4.02/3.26 crimson_forest 0.89/1.07 nether_wastes 0.29/0.28 soul_sand_valley 0.35/0.36 warped_forest 0.40/0.38
+[10:33:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same the_nether biomes | 0 of 20 differ
+[10:33:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] done
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798626678491.json
+
+BUILD SUCCESSFUL in 2m 5s
+10 actionable tasks: 5 executed, 5 up-to-date
