@@ -1,0 +1,87 @@
+commit: 6156d3baf244a1830fcc173711c5561e83c57169
+model name	: AMD EPYC 7763 64-Core Processor
+BUILD SUCCESSFUL in 48s
+4 actionable tasks: 4 executed
+none: [10:49:03] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 103.6 s
+none: [10:49:20] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 17.8 s
+none: [10:49:26] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 5.8 s
+none: [10:49:33] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+none: [10:49:39] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+none2: [10:51:37] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 94.2 s
+none2: [10:51:55] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 17.7 s
+none2: [10:52:00] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 5.6 s
+none2: [10:52:06] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+none2: [10:52:13] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+ours: [10:53:02] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 28.5 s
+ours: [10:53:07] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 5.2 s
+ours: [10:53:09] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 1.8 s
+ours: [10:53:12] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+ours: [10:53:16] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+ours4: [10:53:59] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 24.2 s
+ours4: [10:54:04] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 4.9 s
+ours4: [10:54:05] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 1.6 s
+ours4: [10:54:08] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+ours4: [10:54:12] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+[Logic] ==== none and none2
+[Logic] containers with the same content in another order: 2758; versions: entities 4790: 57/57, poi 4790: 45/45, region 4790: 18673/18673
+[Logic] land before plants: {'structure_starts': 13024, 'biomes': 1088, 'carvers': 968} | kinds of differences there: 11
+[Logic]   !!   201 x region BEFORE PLANTS.sections[].block_states | ('dimensions/minecraft/overworld/region/r.-1.-1.mca:927', "[{'Name': 'minecraft:stone'}, {'Name': 'minecraft:andesite'}, {'Name': 'minecraf", "[{'Name': 'minecraft:stone'}, {'Name': 'minecraft:andesite'}, {'Name': 'minecraf")
+[Logic]   !!     8 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING | ('dimensions/minecraft/overworld/region/r.-1.0.mca:447', '-', "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf")
+[Logic]   !!     5 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING_NO_LEAVES | ('dimensions/minecraft/overworld/region/r.-1.0.mca:447', '-', "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf")
+[Logic]   !!     8 x region BEFORE PLANTS.Heightmaps.OCEAN_FLOOR | ('dimensions/minecraft/overworld/region/r.-1.0.mca:447', '-', '(\'L\', b"\\x1b\\xcd\\xe6\\xf3y\\xbc\\xdeo\\x1b\\xcd\\xe6\\xf3y\\xbc\\xdeo\\x1b\\xcd\\xe6\\xf3y\\xb')
+[Logic]   !!     8 x region BEFORE PLANTS.Heightmaps.WORLD_SURFACE | ('dimensions/minecraft/overworld/region/r.-1.0.mca:447', '-', "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf")
+[Logic]   !!   146 x region BEFORE PLANTS.PostProcessing[][] | ('dimensions/minecraft/overworld/region/r.0.-1.mca:1005', '192', '2144')
+[Logic]   !!     3 x region BEFORE PLANTS.block_ticks[] | ('dimensions/minecraft/overworld/region/r.10.-30.mca:741', '0', '6')
+[Logic]   !!     3 x region BEFORE PLANTS.block_entities[] | ('dimensions/minecraft/overworld/region/r.15.17.mca:469', '0', '1')
+[Logic]   !!    20 x region BEFORE PLANTS.block_ticks[].z | ('dimensions/minecraft/overworld/region/r.2.-2.mca:728', '-657', '-672')
+[Logic]   !!    19 x region BEFORE PLANTS.block_ticks[].y | ('dimensions/minecraft/overworld/region/r.2.-2.mca:728', '77', '86')
+[Logic]   !!    14 x region BEFORE PLANTS.block_ticks[].x | ('dimensions/minecraft/overworld/region/r.2.-2.mca:728', '1409', '1408')
+[Logic] compared 185 files, 18775 chunks: 56 kinds of differences
+[Logic]    2651 x region.block_ticks[].z | ('dimensions/minecraft/overworld/region/r.-24.-1.mca:340', '-346', '-352')
+[Logic]    2648 x region.block_ticks[].y | ('dimensions/minecraft/overworld/region/r.-24.-1.mca:340', '74', '75')
+[Logic]    2596 x region.block_ticks[].x | ('dimensions/minecraft/overworld/region/r.-24.-1.mca:340', '-11968', '-11953')
+[Logic]    2557 x region.sections[].block_states | ('dimensions/minecraft/overworld/region/r.-1.-1.mca:958', "[{'Properties': {'axis': 'y'}, 'Name': 'minecraft:deepslate'}, {'Name': 'minecra", "[{'Properties': {'axis': 'y'}, 'Name': 'minecraft:deepslate'}, {'Name': 'minecra")
+[Logic]    2517 x region.PostProcessing[][] | ('dimensions/minecraft/overworld/region/r.-1.0.mca:30', '51', '1570')
+[Logic]    1129 x region.sections[].BlockLight | ('dimensions/minecraft/overworld/region/r.-24.-1.mca:143', "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00", "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00")
+[Logic] ==== none and ours
+[Logic] containers with the same content in another order: 30974; versions: entities 4790: 57/57, poi 4790: 45/45, region 4790: 18673/18673
+[Logic] land before plants: {'structure_starts': 13024, 'biomes': 1088, 'carvers': 968} | kinds of differences there: 11
+[Logic]   !!   216 x region BEFORE PLANTS.sections[].block_states | ('dimensions/minecraft/overworld/region/r.-24.-1.mca:174', "[{'Name': 'minecraft:stone'}, {'Properties': {'level': '0'}, 'Name': 'minecraft:", "[{'Name': 'minecraft:stone'}, {'Properties': {'level': '0'}, 'Name': 'minecraft:")
+[Logic]   !!   126 x region BEFORE PLANTS.PostProcessing[][] | ('dimensions/minecraft/overworld/region/r.0.-1.mca:1005', '192', '2144')
+[Logic]   !!     9 x region BEFORE PLANTS.Heightmaps.OCEAN_FLOOR | ('dimensions/minecraft/overworld/region/r.10.-30.mca:741', "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1fO\\xa7\\xe3\\xf1\\xf8\\xfc~\\x1f\\xcf\\xe7\\x", "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1fO\\xa7\\xe3\\xf1\\xf8\\xfc~\\x1f\\xcf\\xe7\\x")
+[Logic]   !!     9 x region BEFORE PLANTS.Heightmaps.WORLD_SURFACE | ('dimensions/minecraft/overworld/region/r.10.-30.mca:741', "('L', b'\\x1f\\xcf\\xe7\\xf4\\x01\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf", "('L', b'\\x1f\\xcf\\xe7\\xf4\\x01\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf")
+[Logic]   !!     9 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING | ('dimensions/minecraft/overworld/region/r.10.-30.mca:741', "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf", "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf")
+[Logic]   !!     6 x region BEFORE PLANTS.block_ticks[] | ('dimensions/minecraft/overworld/region/r.10.-30.mca:741', '0', '6')
+[Logic]   !!     3 x region BEFORE PLANTS.block_entities[] | ('dimensions/minecraft/overworld/region/r.15.17.mca:469', '0', '1')
+[Logic]   !!     4 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING_NO_LEAVES | ('dimensions/minecraft/overworld/region/r.15.17.mca:478', '-', "('L', b'/\\xd8\\x0c\\x06\\x0b\\r\\x88\\xc5.\\x97K\\xc5\\xea\\xf5|\\xbf0\\x18,&#\\x15v\\xba.\\xd7")
+[Logic]   !!    20 x region BEFORE PLANTS.block_ticks[].z | ('dimensions/minecraft/overworld/region/r.2.-2.mca:728', '-657', '-672')
+[Logic]   !!    19 x region BEFORE PLANTS.block_ticks[].y | ('dimensions/minecraft/overworld/region/r.2.-2.mca:728', '77', '86')
+[Logic]   !!    14 x region BEFORE PLANTS.block_ticks[].x | ('dimensions/minecraft/overworld/region/r.2.-2.mca:728', '1409', '1408')
+[Logic] compared 185 files, 18775 chunks: 64 kinds of differences
+[Logic]    3425 x region.block_ticks[].y | ('dimensions/minecraft/overworld/region/r.-2.46.mca:955', '54', '48')
+[Logic]    3305 x region.block_ticks[].z | ('dimensions/minecraft/overworld/region/r.-2.46.mca:955', '24023', '24031')
+[Logic]    3229 x region.block_ticks[].x | ('dimensions/minecraft/overworld/region/r.-2.46.mca:955', '-582', '-590')
+[Logic]    2888 x region.sections[].block_states | ('dimensions/minecraft/overworld/region/r.-1.-1.mca:957', "[{'Properties': {'level': '0'}, 'Name': 'minecraft:water'}, {'Name': 'minecraft:", "[{'Name': 'minecraft:stone'}, {'Properties': {'level': '0'}, 'Name': 'minecraft:")
+[Logic]    1593 x region.PostProcessing[][] | ('dimensions/minecraft/overworld/region/r.-1.46.mca:832', '3953', '2829')
+[Logic]    1177 x region.sections[].BlockLight | ('dimensions/minecraft/overworld/region/r.-1.0.mca:94', "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00", "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00")
+[Logic] ==== none and ours4
+[Logic] containers with the same content in another order: 30973; versions: entities 4790: 57/57, poi 4790: 45/45, region 4790: 18673/18673
+[Logic] land before plants: {'structure_starts': 13024, 'biomes': 1088, 'carvers': 968} | kinds of differences there: 11
+[Logic]   !!   182 x region BEFORE PLANTS.sections[].block_states | ('dimensions/minecraft/overworld/region/r.-1.-1.mca:927', "[{'Name': 'minecraft:stone'}, {'Name': 'minecraft:andesite'}, {'Name': 'minecraf", "[{'Name': 'minecraft:stone'}, {'Properties': {'level': '0'}, 'Name': 'minecraft:")
+[Logic]   !!     9 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING | ('dimensions/minecraft/overworld/region/r.0.-1.mca:941', '-', "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf")
+[Logic]   !!     4 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING_NO_LEAVES | ('dimensions/minecraft/overworld/region/r.0.-1.mca:941', '-', "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf")
+[Logic]   !!     9 x region BEFORE PLANTS.Heightmaps.WORLD_SURFACE | ('dimensions/minecraft/overworld/region/r.0.-1.mca:941', '-', "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf")
+[Logic]   !!     9 x region BEFORE PLANTS.Heightmaps.OCEAN_FLOOR | ('dimensions/minecraft/overworld/region/r.0.-1.mca:941', '-', '(\'L\', b"\\x1dNg#\\x89\\xc4\\xe0p\\x1e\\x0fg\\xa3\\xd1\\xe8\\xf4x\\x1c\\x8e\'\\x13\\x81\\xc0\\xe6u')
+[Logic]   !!   114 x region BEFORE PLANTS.PostProcessing[][] | ('dimensions/minecraft/overworld/region/r.0.-1.mca:1005', '192', '2144')
+[Logic]   !!     5 x region BEFORE PLANTS.block_ticks[] | ('dimensions/minecraft/overworld/region/r.10.-30.mca:741', '0', '6')
+[Logic]   !!     2 x region BEFORE PLANTS.block_entities[] | ('dimensions/minecraft/overworld/region/r.15.17.mca:469', '0', '1')
+[Logic]   !!    20 x region BEFORE PLANTS.block_ticks[].z | ('dimensions/minecraft/overworld/region/r.2.-2.mca:728', '-657', '-672')
+[Logic]   !!    19 x region BEFORE PLANTS.block_ticks[].y | ('dimensions/minecraft/overworld/region/r.2.-2.mca:728', '77', '86')
+[Logic]   !!    14 x region BEFORE PLANTS.block_ticks[].x | ('dimensions/minecraft/overworld/region/r.2.-2.mca:728', '1409', '1408')
+[Logic] compared 185 files, 18775 chunks: 58 kinds of differences
+[Logic]    3828 x region.block_ticks[].z | ('dimensions/minecraft/overworld/region/r.-24.-1.mca:156', '-435', '-433')
+[Logic]    3738 x region.block_ticks[].y | ('dimensions/minecraft/overworld/region/r.-24.-1.mca:156', '67', '71')
+[Logic]    3670 x region.PostProcessing[][] | ('dimensions/minecraft/overworld/region/r.-1.0.mca:94', '1678', '3839')
+[Logic]    3559 x region.block_ticks[].x | ('dimensions/minecraft/overworld/region/r.-24.-1.mca:156', '-11830', '-11826')
+[Logic]    2895 x region.sections[].block_states | ('dimensions/minecraft/overworld/region/r.-1.-1.mca:957', "[{'Properties': {'level': '0'}, 'Name': 'minecraft:water'}, {'Name': 'minecraft:", "[{'Name': 'minecraft:stone'}, {'Properties': {'level': '0'}, 'Name': 'minecraft:")
+[Logic]    1091 x region.sections[].BlockLight | ('dimensions/minecraft/overworld/region/r.-1.0.mca:62', "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00", "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00")
