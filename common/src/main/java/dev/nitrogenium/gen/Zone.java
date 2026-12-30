@@ -7,7 +7,6 @@ import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.chunk.PalettedContainer;
 import net.minecraft.world.level.chunk.SingleValuePalette;
-import org.jspecify.annotations.Nullable;
 
 /**
  * The biome of a block in chunks that are being made is that of one of the eight points around it, and three numbers are
@@ -19,7 +18,6 @@ public final class Zone {
 	}
 
 	/** x, y, z: the lowest of the eight points, in steps of four blocks. Null: they differ, or lie too far away. */
-	@Nullable
 	public static Holder<Biome> one(WorldGenRegion r, int x, int y, int z) {
 		int mx = r.getCenter().getMinBlockX() >> 4, mz = r.getCenter().getMinBlockZ() >> 4;
 		int ca = x >> 2, cb = x + 1 >> 2, da = z >> 2, db = z + 1 >> 2;

@@ -1,7 +1,10 @@
 package dev.nitrogenium.mixin.gen;
 
+import dev.nitrogenium.gen.Crest;
 import dev.nitrogenium.gen.Peaks;
+import java.util.Set;
 import net.minecraft.world.level.chunk.ChunkAccess;
+import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Shadow;
@@ -38,5 +41,22 @@ public abstract class HeightmapMixin implements Peaks {
 	@Inject(method = "setRawData", at = @At("HEAD"))
 	private void nitrogenium$raw(ChunkAccess chunk, Heightmap.Types type, long[] data, CallbackInfo ci) {
 		nitrogenium$known = false;
+	}
+
+	@Shadow
+	private void setHeight(int x, int z, int y) {
+	}
+
+	@Override
+	public void nitrogenium$set(int x, int z, int y) {
+		setHeight(x, z, y);
+	}
+
+	/** The game asks the chunk for every block from the top down and four rules about each of them. */
+	@Inject(method = "primeHeightmaps", at = @At("HEAD"), cancellable = true)
+	private static void nitrogenium$prime(ChunkAccess chunk, Set<Heightmap.Types> types, CallbackInfo ci) {
+		if (Crest.off || chunk.getClass() != ProtoChunk.class) return;
+		Crest.prime(chunk, types);
+		ci.cancel();
 	}
 }

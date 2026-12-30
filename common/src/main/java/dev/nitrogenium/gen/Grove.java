@@ -23,7 +23,6 @@ import net.minecraft.world.level.chunk.ProtoChunk;
 import net.minecraft.world.level.levelgen.structure.BoundingBox;
 import net.minecraft.world.phys.shapes.BitSetDiscreteVoxelShape;
 import net.minecraft.world.phys.shapes.DiscreteVoxelShape;
-import org.jspecify.annotations.Nullable;
 import org.spongepowered.asm.mixin.transformer.meta.MixinMerged;
 
 /**
@@ -227,7 +226,6 @@ public final class Grove {
 	 *
 	 * @return the blocks of the tree, or null if the game has to do it
 	 */
-	@Nullable
 	public static DiscreteVoxelShape leaves(LevelAccessor level, BoundingBox box, Set<BlockPos> logs, Set<BlockPos> hung, Set<BlockPos> roots) {
 		if (off || !USUAL) return null;
 		Grove g = OWNED.get();
@@ -245,7 +243,6 @@ public final class Grove {
 		return x < 0 || y < 0 || z < 0 || x >= sx || y >= sy || z >= sz ? -1 : (x * sy + y) * sz + z;
 	}
 
-	@Nullable
 	private DiscreteVoxelShape spread(Set<BlockPos> logs, Set<BlockPos> hung, Set<BlockPos> roots) {
 		int n = sx * sy * sz, sy = this.sy, sz = this.sz;
 		byte[] full = this.full, far = this.far, put = this.put;

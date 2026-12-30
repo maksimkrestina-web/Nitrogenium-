@@ -1,21 +1,19 @@
 package dev.nitrogenium.mixin.gen;
 
+import com.llamalad7.mixinextras.injector.wrapoperation.Operation;
+import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
 import dev.nitrogenium.gen.Grove;
-import java.util.Optional;
-import net.minecraft.core.Holder;
-import net.minecraft.world.entity.ai.village.poi.PoiType;
+import java.util.Map;
 import net.minecraft.world.entity.ai.village.poi.PoiTypes;
 import net.minecraft.world.level.block.state.BlockState;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
-import org.spongepowered.asm.mixin.injection.Inject;
-import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
 /** Every block that changes was looked up twice in a map of beds, hives and work places. */
 @Mixin(PoiTypes.class)
 public abstract class PoiTypesMixin {
-	@Inject(method = "forState", at = @At("HEAD"), cancellable = true)
-	private static void nitrogenium$wild(BlockState state, CallbackInfoReturnable<Optional<Holder<PoiType>>> cir) {
-		if (!Grove.off && Grove.wild(state)) cir.setReturnValue(Optional.empty());
+	@WrapOperation(method = "forState", at = @At(value = "INVOKE", target = "Ljava/util/Map;get(Ljava/lang/Object;)Ljava/lang/Object;"))
+	private static Object nitrogenium$wild(Map<?, ?> all, Object state, Operation<Object> look) {
+		return !Grove.off && state instanceof BlockState s && Grove.wild(s) ? null : look.call(all, state);
 	}
 }
