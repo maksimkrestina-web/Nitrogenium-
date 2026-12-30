@@ -15,7 +15,7 @@
  import net.minecraft.world.level.chunk.ChunkAccess;
  import net.minecraft.world.level.chunk.LevelChunkSection;
  import net.minecraft.world.level.chunk.ProtoChunk;
-@@ -62,7 +58,7 @@
+@@ -61,7 +57,7 @@
  	private static final int LARGEST = 1 << 16;
  	/** the order of the blocks in a hash set is only known while they are numbered like this */
  	private static final boolean USUAL = usual();
@@ -24,7 +24,7 @@
  
  	private static final ClassValue<Integer> SHAPE = new ClassValue<>() {
  		@Override
-@@ -128,8 +124,7 @@
+@@ -127,8 +123,7 @@
  
  	public static short learn(BlockState s) {
  		int m = KNOWN;
@@ -34,7 +34,7 @@
  		if (PoiTypes.hasPoi(s)) m |= HOME;
  		int own = s.hasProperty(LeavesBlock.DISTANCE) ? s.getValue(LeavesBlock.DISTANCE) : 0;
  		int shape = SHAPE.get(s.getBlock().getClass());
-@@ -184,7 +179,7 @@
+@@ -183,7 +178,7 @@
  			}
  		}
  		level = r;
@@ -43,7 +43,7 @@
  		floors = r.getHeight() >> 4;
  		return true;
  	}
-@@ -471,7 +466,7 @@
+@@ -468,7 +463,7 @@
  			} else {
  				at.set(ax, ay, az);
  				beside.set(bx, by, bz);
@@ -52,7 +52,7 @@
  				if (now != a) {
  					level.setBlock(at, now, flags);
  					ka = of(a = now);
-@@ -484,7 +479,7 @@
+@@ -481,7 +476,7 @@
  			} else {
  				at.set(bx, by, bz);
  				beside.set(ax, ay, az);

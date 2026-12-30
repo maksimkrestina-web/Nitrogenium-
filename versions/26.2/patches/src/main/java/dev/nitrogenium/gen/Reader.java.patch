@@ -1,4 +1,4 @@
-@@ -134,7 +134,6 @@
+@@ -137,7 +137,6 @@
  				default -> in;
  			};
  		}
@@ -6,7 +6,7 @@
  		if (f == DensityFunctions.BlendAlpha.INSTANCE) return add(new Fn.Const(1.0));
  		if (f == DensityFunctions.BlendOffset.INSTANCE) return add(new Fn.Const(0.0));
  		if (f == DensityFunctions.BeardifierMarker.INSTANCE) {
-@@ -168,10 +167,10 @@
+@@ -171,10 +170,10 @@
  			Normal k = noise(n.offsetNoise());
  			return add(k == null ? new Fn.Const(0.0) : new Fn.Shift(n.offsetNoise().noise(), k, n instanceof DensityFunctions.Shift ? 0 : n instanceof DensityFunctions.ShiftA ? 1 : 2));
  		}
@@ -21,7 +21,7 @@
  		}
  		if (f instanceof DensityFunctions.Spline s) return curve(s.spline(), s.minValue(), s.maxValue());
  		if (f instanceof BlendedNoise b) return add(new Fn.Terrain(b, new Smeared(b)));
-@@ -188,15 +187,15 @@
+@@ -257,15 +256,15 @@
  		return add(f);
  	}
  
@@ -42,7 +42,7 @@
  	}
  
  	/** Whether a function is the same at all blocks of a cell. */
-@@ -235,7 +234,6 @@
+@@ -304,7 +303,6 @@
  			if (single && type.equals("cache_once") && !(in instanceof CellFn.Const) && !(in instanceof CellFn.Level l && steady(l.fn))) needs |= FIRST;
  			return in;
  		}
