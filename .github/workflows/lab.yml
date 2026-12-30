@@ -1,0 +1,199 @@
+name: Light lab
+on: { push: { branches: [ 'lab/port', 'lab/p-**' ] } }
+permissions: { contents: write }
+concurrency: { group: 'lab-port-${{ github.ref }}', cancel-in-progress: true }
+jobs:
+  light:
+    strategy:
+      fail-fast: false
+      matrix: { mc: ['1.21.11', '1.21.10', '1.21.8', '1.21.1', '26.1', '26.2', '26.3', '26.4', ], exclude: [ { mc: 'none' } ] }
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    defaults: { run: { working-directory: 'port/${{ matrix.mc }}' } }
+    steps:
+      - uses: actions/checkout@v4
+      - working-directory: .
+        run: mkdir -p ~/.gradle/init.d && cp .github/scripts/mirror.init.gradle ~/.gradle/init.d/
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: "21\n25" }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Set up the servers
+        working-directory: port
+        run: |
+          for d in ${{ matrix.mc }}; do cd $GITHUB_WORKSPACE/port/$d
+          printf '{"schemaVersion":1,"id":"nitrogenium-gametest","version":"1.0.0","name":"logic lab","environment":"*","entrypoints":{"main":["dev.nitrogenium.gametest.LightPort"]},"mixins":["twin.mixins.json"]}' > src/gametest/resources/fabric.mod.json
+          printf '{"required":true,"package":"dev.nitrogenium.gametest.twin","compatibilityLevel":"JAVA_21","mixins":["RandomSupportMixin"]}' > src/gametest/resources/twin.mixins.json
+          mkdir -p src/gametest/java/dev/nitrogenium/gametest/twin; cat > src/gametest/java/dev/nitrogenium/gametest/twin/RandomSupportMixin.java <<'J'
+          package dev.nitrogenium.gametest.twin;
+          @org.spongepowered.asm.mixin.Mixin(net.minecraft.world.level.levelgen.RandomSupport.class)
+          public abstract class RandomSupportMixin {
+            @org.spongepowered.asm.mixin.injection.Inject(method = "generateUniqueSeed", at = @org.spongepowered.asm.mixin.injection.At("HEAD"), cancellable = true)
+            private static void twin(org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable<Long> cir) {
+              if (dev.nitrogenium.gametest.LightPort.seeded && Thread.currentThread().getName().equals("Server thread")) cir.setReturnValue(dev.nitrogenium.gametest.LightPort.SEED.addAndGet(0x9E3779B97F4A7C15L));
+            }
+          }
+          J
+          cat >> build.gradle <<'G'
+
+          loom {
+            runs {
+              logic {
+                server()
+                configName = 'logic'
+                runDir = 'build/run/logic'
+                source sourceSets.gametest
+                vmArgs '-Xmx3G', '-XX:+UseG1GC', '-XX:FlightRecorderOptions=stackdepth=256', '-XX:+UnlockDiagnosticVMOptions', '-XX:+DebugNonSafepoints'
+                if (project.hasProperty('who')) vmArgs '-Dlogic.who=' + project.property('who')
+                if (project.hasProperty('only')) vmArgs '-Dlogic.only=' + project.property('only')
+                if (project.hasProperty('jvm')) project.property('jvm').toString().split(' ').each { vmArgs it }
+                programArgs(project.hasProperty('up') ? ['--forceUpgrade', '--nogui'] as String[] : ['--nogui'] as String[])
+              }
+            }
+          }
+          G
+          done
+      - shell: bash
+        run: |
+          case ${{ matrix.mc }} in 26*) export JAVA_HOME=$JAVA_HOME_25_X64;; *) export JAVA_HOME=$JAVA_HOME_21_X64;; esac
+          ./gradlew classes gametestClasses --stacktrace 2>&1 | tee build.log | tail -3; true
+          cat > cmp.py <<'P'
+          """nbtcmp.py <world a> <world b>: everything in the files of two worlds that is not the same"""
+          import sys,os,struct,zlib,gzip,io
+          A,B=sys.argv[1:3]
+          class R:
+              def __init__(s,b): s.b=b; s.i=0
+              def t(s,f,n): v=struct.unpack_from('>'+f,s.b,s.i)[0]; s.i+=n; return v
+              def st(s): n=s.t('H',2); v=s.b[s.i:s.i+n]; s.i+=n; return v.decode('utf-8','replace')
+              def val(s,k):
+                  if k==1: return s.t('b',1)
+                  if k==2: return s.t('h',2)
+                  if k==3: return s.t('i',4)
+                  if k==4: return s.t('q',8)
+                  if k==5: return s.t('f',4)
+                  if k==6: return s.t('d',8)
+                  if k==7: n=s.t('i',4); v=s.b[s.i:s.i+n]; s.i+=n; return ('B',v)
+                  if k==8: return s.st()
+                  if k==9:
+                      e=s.t('b',1); n=s.t('i',4); return [s.val(e) for _ in range(n)]
+                  if k==10:
+                      d={}
+                      while True:
+                          e=s.t('b',1)
+                          if e==0: return d
+                          m=s.st(); d[m]=s.val(e)
+                  if k==11: n=s.t('i',4); v=s.b[s.i:s.i+4*n]; s.i+=4*n; return ('I',v)
+                  if k==12: n=s.t('i',4); v=s.b[s.i:s.i+8*n]; s.i+=8*n; return ('L',v)
+                  raise ValueError(k)
+              def root(s): k=s.t('b',1); s.st(); return s.val(k)
+          def region(p):
+              b=open(p,'rb').read(); o={}
+              for i in range(1024):
+                  if len(b)<8192: break
+                  e=struct.unpack_from('>I',b,i*4)[0]
+                  if not e: continue
+                  at=(e>>8)*4096; n,c=struct.unpack_from('>IB',b,at); d=b[at+5:at+4+n]
+                  d=zlib.decompress(d) if c==2 else gzip.decompress(d) if c==1 else d
+                  o[i]=R(d).root()
+              return o
+          def names(p):
+              return [e if isinstance(e,str) else str(sorted((k,str(v)) for k,v in e.items())) for e in p]
+          def flat(c,n):
+              """a container as the list of what lies where, whatever the order of its palette"""
+              p=names(c['palette']); d=c.get('data')
+              if d is None: return [p[0]]*n if len(p)==1 else ('?',len(p))
+              w=struct.unpack('>%dQ'%(len(d[1])//8),d[1]); need=max(1,(len(p)-1).bit_length())
+              for bits in range(need,33):
+                  per=64//bits
+                  if (n+per-1)//per==len(w): break
+              else: return ('? %d longs for %d'%(len(w),n),len(p))
+              m=(1<<bits)-1; o=[]
+              for i in range(n):
+                  v=w[i//per]>>(i%per*bits)&m; o.append(p[v] if v<len(p) else 'beyond')
+              return o
+          def plain(o):
+              if isinstance(o,dict):
+                  if 'palette' in o and isinstance(o['palette'],list) and set(o)<={'palette','data'}: return ('container',o)
+                  return {k:plain(v) for k,v in o.items()}
+              if isinstance(o,list): return [plain(v) for v in o]
+              return o
+          def same(a,b):
+              if a==b: return True
+              for n in (4096,64):
+                  x,y=flat(a,n),flat(b,n)
+                  if isinstance(x,list) and isinstance(y,list): return x==y
+              return False
+          versions={}
+          SKIP={'UUID','uuid','Tags','LastUpdate','InhabitedTime','Time','LastPlayed','DayTime','last_played','game_time'}
+          diffs={}; other=0
+          LATE=('features','initialize_light','light','spawn','full')
+          count={}
+          def early(a,b):
+              """land that nothing has been planted on yet: here the files have to be the same whoever comes first"""
+              m,n=str(a.get('Status','-')).split(':')[-1],str(b.get('Status','-')).split(':')[-1]
+              if 'Status' not in a or m in LATE or n in LATE: return ''
+              count[m]=count.get(m,0)+1
+              return ' BEFORE PLANTS'
+          def cmp(x,y,path,where):
+              if type(x)!=type(y): note(path,where,x,y); return
+              if isinstance(x,tuple) and x[0]=='container':
+                  global other
+                  if x[1]!=y[1]:
+                      other+=1
+                      if not same(x[1],y[1]): note(path,where,x[1]['palette'][:4],y[1]['palette'][:4])
+                  return
+              if isinstance(x,dict):
+                  for k in set(x)|set(y):
+                      if k in SKIP: continue
+                      if k not in x or k not in y: note(path+'.'+k,where,x.get(k,'-'),y.get(k,'-'))
+                      else: cmp(x[k],y[k],path+'.'+k,where)
+              elif isinstance(x,list):
+                  if len(x)!=len(y): note(path+'[]',where,len(x),len(y)); return
+                  for a,b in zip(x,y): cmp(a,b,path+'[]',where)
+              elif x!=y: note(path,where,x,y)
+          def note(p,w,a,b): diffs.setdefault(p,[]).append((w,str(a)[:80],str(b)[:80]))
+          def files(r):
+              o=set()
+              for d,_,f in os.walk(r):
+                  for n in f: o.add(os.path.relpath(os.path.join(d,n),r))
+              return o
+          fa,fb=files(A),files(B); chunks=0; nfiles=0
+          IGN=('session.lock','level.dat_old','icon.png')
+          for f in sorted((fa^fb)): 
+              if not f.endswith(IGN): print('[Logic] only in one:',f,'(first)' if f in fa else '(second)')
+          for f in sorted(fa&fb):
+              if f.endswith(IGN): continue
+              try:
+                  if f.endswith('.mca'):
+                      x,y=region(os.path.join(A,f)),region(os.path.join(B,f)); chunks+=len(x)
+                      for k in set(x)|set(y):
+                          if k not in x or k not in y: note(f+' chunk',k,k in x,k in y)
+                          else:
+                              for w,z in (('a',x[k]),('b',y[k])): versions.setdefault((f.split('/')[-2],z.get('DataVersion')),{}).setdefault(w,[]).append(1)
+                              cmp(plain(x[k]),plain(y[k]),f.split('/')[-2]+early(x[k],y[k]),f+':'+str(k))
+                  elif f.endswith('.dat'):
+                      g=lambda p: R(gzip.decompress(open(p,'rb').read())).root()
+                      cmp(g(os.path.join(A,f)),g(os.path.join(B,f)),f,f)
+                  else:
+                      if open(os.path.join(A,f),'rb').read()!=open(os.path.join(B,f),'rb').read(): note(f,'','bytes','differ')
+                  nfiles+=1
+              except Exception as e: print('[Logic] cannot read',f,repr(e)[:200])
+          print('[Logic] containers with the same content in another order: %d; versions: %s'%(other,', '.join('%s %s: %d/%d'%(k[0],k[1],len(v.get('a',[])),len(v.get('b',[]))) for k,v in sorted(versions.items(),key=str))))
+          print('[Logic] land before plants:',count,'| kinds of differences there:',sum(1 for k in diffs if 'BEFORE' in k)); [print('[Logic]   !! %5d x %s | %s'%(len(l),q[:120],l[0])) for q,l in diffs.items() if 'BEFORE' in q]
+          print('[Logic] compared %d files, %d chunks: %d kinds of differences'%(nfiles,chunks,len(diffs)))
+          for p,l in sorted(diffs.items(),key=lambda e:-len(e[1]))[:6]: print('[Logic]   %5d x %s | %s'%(len(l),p[:120],l[0]))
+          P
+          run() { # who, arguments
+            rm -rf build/run/logic; mkdir -p build/run/logic; echo 'eula=true' > build/run/logic/eula.txt; true
+            printf 'level-seed=nitro-logic-3\nview-distance=6\nonline-mode=false\nmax-tick-time=-1\nsync-chunk-writes=false\nserver-port=25599\n' > build/run/logic/server.properties
+            timeout -k 20 20m ./gradlew runLogic "${@:2}" 2>&1 | tee -a logic.log | grep "\[Logic\]\|Exception\|FAILED\|Upgrad\|upgrad\|ERROR" | cut -c1-300 | awk 'n[$0]++<1 && ++c<=60' | sed "s/^/$1: /" | tee -a logic.txt
+            rm -rf /tmp/w-$1; cp -r build/run/logic/world /tmp/w-$1
+          }
+          T=-Dmax.bg.threads=1; run none "-Pjvm=-Dnitrogenium.safeMode=true $T"; run none2 "-Pjvm=-Dnitrogenium.safeMode=true $T"; run ours "-Pjvm=$T"; run ours4
+          for x in none2 ours ours4; do echo "[Logic] ==== none and $x"; python3 cmp.py /tmp/w-none /tmp/w-$x; done 2>&1 | tee -a logic.txt
+      - if: always()
+        shell: bash
+        run: |
+          P="$PWD"; mkdir -p /tmp/r && cd /tmp/r; git init -q -b s; touch "$P/logic.txt" "$P/logic.log"
+          { echo "commit: $GITHUB_SHA"; grep -m1 'model name' /proc/cpuinfo;  grep -h 'error:\|FAILED\|BUILD' -A3 "$P/build.log" | head -60; cat "$P/logic.txt"; } > result.txt
+          tail -c 300000 "$P/logic.log" > log.txt
+          git add -A; git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm r; git push -q -f "https://x-access-token:${{ github.token }}@github.com/${GITHUB_REPOSITORY}.git" "HEAD:refs/heads/ci-results/$(echo "$GITHUB_REF_NAME" | tr / -)-${{ matrix.mc }}"
