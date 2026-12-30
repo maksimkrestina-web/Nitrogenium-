@@ -1,0 +1,85 @@
+commit: fd72227f6946223692cb0d0cdb3b9437c1c70b17
+model name	: AMD EPYC 9V74 80-Core Processor
+[Logic] lithium for 1.21.1: lithium-fabric-0.15.4%2Bmc1.21.1.jar
+[Logic] c2me-fabric for 1.21.1: c2me-fabric-mc1.21.1-0.4.0-alpha.0.30.jar
+[Logic] noisium for 1.21.1: noisium-fabric-2.3.0%2Bmc1.21-1.21.1.jar
+[Logic] scalablelux for 1.21.1: ScalableLux-fabric-0.3.0-alpha.0.7-all.jar
+[Logic] ferrite-core for 1.21.1: ferritecore-7.0.3-fabric.jar
+BUILD SUCCESSFUL in 54s
+4 actionable tasks: 4 executed
+[05:15:37] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | signs public static net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$PathNodeTypeProvider net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry.getPathNodeTypeProvider(net.minecraft.world.level.block.Block)
+[05:15:37] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | started after 22.4 s
+[05:15:38] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | memory after start 248 MB
+[05:15:54] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | gen 0 | 256 chunks: wall 15.68 s | cpu: AWT-EventQueue 0.04 s, IO-Worker 0.13 s, Server thread 1.12 s, Worker-Main 33.07 s, 
+[05:16:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | gen 1 | 256 chunks: wall 14.62 s | cpu: AWT-EventQueue 0.04 s, IO-Worker 0.11 s, Server thread 1.36 s, Worker-Main 31.60 s, 
+[05:16:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | gen 2 | 256 chunks: wall 15.16 s | cpu: AWT-EventQueue 0.04 s, IO-Worker 0.47 s, Server thread 1.29 s, Worker-Main 29.43 s, 
+[05:16:38] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | save all | 12.54 s
+[05:16:43] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | load 0 | 512 chunks: wall 4.56 s | cpu: IO-Worker 0.51 s, Server thread 1.76 s, Worker-Main 7.25 s, 
+[05:16:44] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | load 1 | 512 chunks: wall 0.39 s | cpu: IO-Worker 0.21 s, Server thread 0.28 s, Worker-Main 0.17 s, 
+[05:16:45] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | load 2 | 512 chunks: wall 0.24 s | cpu: IO-Worker 0.09 s, Server thread 0.23 s, Worker-Main 0.14 s, 
+[05:16:48] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | save 0 | 512 chunks: wall 0.78 s | cpu: IO-Worker 0.62 s, Server thread 0.32 s, 
+[05:16:48] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | save 1 | 512 chunks: wall 0.68 s | cpu: IO-Worker 0.62 s, Server thread 0.27 s, 
+[05:16:49] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | save 2 | 512 chunks: wall 0.71 s | cpu: IO-Worker 0.63 s, Server thread 0.25 s, 
+[05:16:50] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | save 3 | 512 chunks: wall 0.64 s | cpu: IO-Worker 0.61 s, Server thread 0.24 s, 
+[05:16:50] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | save 4 | 512 chunks: wall 0.61 s | cpu: IO-Worker 0.57 s, Server thread 0.22 s, 
+[05:17:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | still there after the unloading: 167 of 512
+[05:17:24] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | read back same: 13071c3b0c8ca604 13071c3b0c8ca604
+[05:17:24] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | on disk 5584 chunks, 2883 bytes each
+[05:17:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | memory at the end 673 MB
+[05:17:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] none | done
+[05:17:44] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | signs public static net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$PathNodeTypeProvider net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry.getPathNodeTypeProvider(net.minecraft.world.level.block.Block)
+[05:17:44] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | started after 14.7 s
+[05:17:45] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | memory after start 181 MB
+[05:17:51] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | gen 0 | 256 chunks: wall 5.46 s | cpu: IO-Worker 0.11 s, Server thread 0.60 s, Worker-Main 6.88 s, 
+[05:17:56] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | gen 1 | 256 chunks: wall 4.46 s | cpu: IO-Worker 0.11 s, Server thread 0.57 s, Worker-Main 5.98 s, 
+[05:18:00] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | gen 2 | 256 chunks: wall 4.68 s | cpu: IO-Worker 0.27 s, Server thread 0.66 s, Worker-Main 6.17 s, 
+[05:18:03] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | save all | 2.18 s
+[05:18:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | load 0 | 512 chunks: wall 3.04 s | cpu: IO-Worker 0.50 s, Server thread 1.45 s, Worker-Main 2.55 s, 
+[05:18:07] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | load 1 | 512 chunks: wall 0.29 s | cpu: IO-Worker 0.06 s, Server thread 0.16 s, Worker-Main 0.21 s, 
+[05:18:08] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | load 2 | 512 chunks: wall 0.07 s | cpu: Server thread 0.05 s, Worker-Main 0.09 s, 
+[05:18:10] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | save 0 | 512 chunks: wall 0.80 s | cpu: IO-Worker 0.47 s, Server thread 0.39 s, Worker-Main 0.08 s, 
+[05:18:11] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | save 1 | 512 chunks: wall 0.36 s | cpu: IO-Worker 0.32 s, Server thread 0.10 s, 
+[05:18:11] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | save 2 | 512 chunks: wall 0.34 s | cpu: IO-Worker 0.29 s, Server thread 0.08 s, 
+[05:18:11] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | save 3 | 512 chunks: wall 0.35 s | cpu: IO-Worker 0.29 s, Server thread 0.10 s, 
+[05:18:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | save 4 | 512 chunks: wall 0.35 s | cpu: IO-Worker 0.29 s, Server thread 0.09 s, 
+[05:18:45] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | still there after the unloading: 0 of 512
+java.lang.IllegalStateException: Invalid block entity minecraft:chest // net.minecraft.world.level.block.entity.ChestBlockEntity state at BlockPos{x=104519, y=20, z=51380}, got Block{minecraft:spruce_wood}[axis=z]
+java.lang.IllegalStateException: Invalid block entity minecraft:vault // net.minecraft.world.level.block.entity.vault.VaultBlockEntity state at BlockPos{x=104624, y=-24, z=51317}, got Block{minecraft:water}[level=15]
+java.lang.IllegalStateException: Invalid block entity minecraft:trial_spawner // net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity state at BlockPos{x=104626, y=-25, z=51322}, got Block{minecraft:dark_oak_wood}[axis=x]
+java.lang.IllegalStateException: Invalid block entity minecraft:dispenser // net.minecraft.world.level.block.entity.DispenserBlockEntity state at BlockPos{x=104626, y=-25, z=51325}, got Block{minecraft:stripped_oak_wood}[axis=z]
+java.lang.IllegalStateException: Invalid block entity minecraft:decorated_pot // net.minecraft.world.level.block.entity.DecoratedPotBlockEntity state at BlockPos{x=104631, y=-11, z=51316}, got Block{minecraft:water}[level=14]
+java.lang.IllegalStateException: Invalid block entity minecraft:trial_spawner // net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity state at BlockPos{x=104626, y=-25, z=51312}, got Block{minecraft:cherry_leaves}[distance=1,persistent=true,waterlogged=true]
+java.lang.IllegalStateException: Invalid block entity minecraft:dispenser // net.minecraft.world.level.block.entity.DispenserBlockEntity state at BlockPos{x=104631, y=-40, z=51325}, got Block{minecraft:birch_leaves}[distance=1,persistent=true,waterlogged=true]
+java.lang.IllegalStateException: Invalid block entity minecraft:trial_spawner // net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity state at BlockPos{x=104632, y=-30, z=51317}, got Block{minecraft:deepslate_iron_ore}
+[05:18:46] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | read back same: 9d20b85dcf87954a 9d20b85dcf87954a
+[05:18:46] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | on disk 5624 chunks, 3098 bytes each
+[05:18:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | memory at the end 528 MB
+[05:18:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | done
+[05:19:05] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | signs public static net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$PathNodeTypeProvider net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry.getPathNodeTypeProvider(net.minecraft.world.level.block.Block)
+[05:19:05] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | started after 14.1 s
+[05:19:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | memory after start 181 MB
+[05:19:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | gen 0 | 256 chunks: wall 5.33 s | cpu: IO-Worker 0.12 s, Server thread 0.58 s, Worker-Main 6.59 s, 
+[05:19:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | gen 1 | 256 chunks: wall 4.22 s | cpu: IO-Worker 0.11 s, Server thread 0.56 s, Worker-Main 5.68 s, 
+[05:19:22] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | gen 2 | 256 chunks: wall 5.05 s | cpu: IO-Worker 0.33 s, Server thread 0.68 s, Worker-Main 6.50 s, 
+[05:19:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | save all | 2.30 s
+[05:19:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | load 0 | 512 chunks: wall 2.66 s | cpu: IO-Worker 0.47 s, Server thread 1.27 s, Worker-Main 2.05 s, 
+[05:19:28] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | load 1 | 512 chunks: wall 0.03 s | cpu: Server thread 0.03 s, Worker-Main 0.03 s, 
+[05:19:28] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | load 2 | 512 chunks: wall 0.26 s | cpu: IO-Worker 0.03 s, Server thread 0.13 s, Worker-Main 0.13 s, 
+[05:19:31] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | save 0 | 512 chunks: wall 0.70 s | cpu: IO-Worker 0.41 s, Server thread 0.28 s, 
+[05:19:32] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | save 1 | 512 chunks: wall 0.70 s | cpu: IO-Worker 0.31 s, Server thread 0.09 s, 
+[05:19:32] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | save 2 | 512 chunks: wall 0.36 s | cpu: IO-Worker 0.33 s, Server thread 0.09 s, 
+[05:19:32] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | save 3 | 512 chunks: wall 0.34 s | cpu: IO-Worker 0.29 s, Server thread 0.09 s, 
+[05:19:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | save 4 | 512 chunks: wall 0.35 s | cpu: IO-Worker 0.30 s, Server thread 0.07 s, 
+[05:20:05] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | still there after the unloading: 0 of 512
+java.lang.IllegalStateException: Invalid block entity minecraft:chest // net.minecraft.world.level.block.entity.ChestBlockEntity state at BlockPos{x=104519, y=20, z=51380}, got Block{minecraft:spruce_wood}[axis=z]
+java.lang.IllegalStateException: Invalid block entity minecraft:vault // net.minecraft.world.level.block.entity.vault.VaultBlockEntity state at BlockPos{x=104624, y=-24, z=51317}, got Block{minecraft:water}[level=15]
+java.lang.IllegalStateException: Invalid block entity minecraft:trial_spawner // net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity state at BlockPos{x=104626, y=-25, z=51322}, got Block{minecraft:dark_oak_wood}[axis=x]
+java.lang.IllegalStateException: Invalid block entity minecraft:dispenser // net.minecraft.world.level.block.entity.DispenserBlockEntity state at BlockPos{x=104626, y=-25, z=51325}, got Block{minecraft:stripped_oak_wood}[axis=z]
+java.lang.IllegalStateException: Invalid block entity minecraft:decorated_pot // net.minecraft.world.level.block.entity.DecoratedPotBlockEntity state at BlockPos{x=104631, y=-11, z=51316}, got Block{minecraft:water}[level=14]
+java.lang.IllegalStateException: Invalid block entity minecraft:trial_spawner // net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity state at BlockPos{x=104626, y=-25, z=51312}, got Block{minecraft:cherry_leaves}[distance=1,persistent=true,waterlogged=true]
+java.lang.IllegalStateException: Invalid block entity minecraft:dispenser // net.minecraft.world.level.block.entity.DispenserBlockEntity state at BlockPos{x=104631, y=-40, z=51325}, got Block{minecraft:birch_leaves}[distance=1,persistent=true,waterlogged=true]
+java.lang.IllegalStateException: Invalid block entity minecraft:trial_spawner // net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity state at BlockPos{x=104632, y=-30, z=51317}, got Block{minecraft:deepslate_iron_ore}
+[05:20:07] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | read back same: d4fe2deba71798c0 d4fe2deba71798c0
+[05:20:07] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | on disk 5673 chunks, 3090 bytes each
+[05:20:08] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | memory at the end 538 MB
+[05:20:08] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours2 | done
