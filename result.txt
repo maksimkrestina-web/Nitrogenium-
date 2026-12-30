@@ -1,0 +1,208 @@
+commit: 702fd437c8aab548f7f4397cd73075bbaae64658
+model name	: Intel(R) Xeon(R) 6975P-C
+[Logic] lithium for 1.21.11: lithium-fabric-0.21.4%2Bmc1.21.11.jar
+[Logic] c2me-fabric for 1.21.11: c2me-fabric-mc1.21.11-0.4.0-alpha.0.28.jar
+[Logic] noisium for 1.21.11: 
+[Logic] scalablelux for 1.21.11: ScalableLux-fabric-0.3.0-alpha.0.3-all.jar
+[Logic] ferrite-core for 1.21.11: ferritecore-8.2.0-fabric.jar
+[Logic] terrablender for 1.21.11: TerraBlender-fabric-1.21.11-21.11.0.0.jar
+[Logic] glitchcore for 1.21.11: GlitchCore-fabric-1.21.11-21.11.0.4.jar
+[Logic] biomes-o-plenty for 1.21.11: BiomesOPlenty-fabric-1.21.11-21.11.0.33.jar
+[Logic] terralith for 1.21.11: Terralith_1.21.11_v2.6.1_Fabric.jar
+[Logic] lithostitched for 1.21.11: lithostitched-1.7.2-fabric-21.11.jar
+[Logic] tectonic for 1.21.11: tectonic-3.0.19-fabric-1.21.11.jar
+[Logic] incendium for 1.21.11: 
+[Logic] nullscape for 1.21.11: Nullscape_1.21.x_v1.2.17.jar
+[Logic] amplified-nether for 1.21.11: Amplified_Nether_26.2_v1.2.16.jar
+[Logic] biolith for 1.21.11: biolith-fabric-3.5.3.jar
+[Logic] wwoo for 1.21.11: wwoo-fabric-2.6.4.jar
+[Logic] yungs-api for 1.21.11: 
+[Logic] yungs-better-strongholds for 1.21.11: 
+[Logic] yungs-better-mineshafts for 1.21.11: 
+[Logic] yungs-better-dungeons for 1.21.11: 
+[Logic] yungs-better-desert-temples for 1.21.11: 
+BUILD SUCCESSFUL in 1m
+4 actionable tasks: 4 executed
+[10:31:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] trees 1.21.11
+[10:31:42] [bench/INFO] (Minecraft) [STDOUT]: [Logic] overworld | 14 places
+[10:32:08] [bench/INFO] (Minecraft) [STDOUT]: [Logic] watch | 11.426 ms per chunk
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] watch | 12.060 ms per chunk
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P trees | bench | 3678 samples, 47697 MB
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   self: 8.4% world.level.chunk.PalettedContainer.get; 8.0% world.level.block.MultifaceBlock.hasFace; 5.7% server.level.WorldGenRegion.getChunk; 4.6% world.level.block.state.BlockBehaviour$BlockStateBase.getBlock; 4.2% world.level.chunk.ProtoChunk.getBlockState; 4.1% util.SimpleBitStorage.get; 3.8% util.SimpleBitStorage.cellIndex; 3.8% world.level.chunk.HashMapPalette.valueFor; 3.3% server.level.WorldGenRegion.getBlockState; 2.9% dev.nitrogenium.gen.Lode.dig; 2.2% java.util.ImmutableCollections$SetN.probe; 1.7% it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap.computeInt; 1.7% world.level.chunk.ChunkAccess.getSection; 1.4% world.level.chunk.Strategy.getIndex; 1.3% util.CrudeIncrementalIntIdentityHashBiMap.byId; 1.3% dev.nitrogenium.memory.States.find; 1.3% util.CrudeIncrementalIntIdentityHashBiMap.indexOf; 1.2% world.level.chunk.ChunkAccess.getSectionIndex; 1.1% core.BlockPos.relative; 1.0% world.level.levelgen.BitRandomSource.nextInt; 1.0% world.level.chunk.LinearPalette.valueFor; 1.0% world.level.block.MultifaceSpreader$SpreadPos.<init>; 0.9% core.Vec3i.distManhattan; 0.9% world.level.levelgen.feature.MultifaceGrowthFeature.placeGrowthIfPossible; 0.8% java.lang.Math.floorMod; 0.8% dev.nitrogenium.gen.Zone.one; 0.8% world.level.block.SculkVeinBlock.onDischarged; 0.8% world.level.chunk.LevelChunkSection.getBlockState; 0.8% core.Vec3i.getX; 0.8% core.Direction.getStepX; 0.7% world.level.chunk.ChunkAccess.isOutsideBuildHeight; 0.7% java.lang.String.equals; 0.7% world.level.chunk.PalettedContainer$Data.copyFrom; 0.6% world.level.chunk.ChunkAccess.getHeight; 0.6% core.Vec3i.getY; 0.6% world.level.block.MultifaceSpreader.method_41453; 0.6% world.level.chunk.PalettedContainer$Data.storage; 0.5% world.level.block.state.BlockBehaviour$BlockStateBase.is; 0.5% dev.nitrogenium.gen.Crest.prime; 0.5% util.CrudeIncrementalIntIdentityHashBiMap.hash; 0.5% it.unimi.dsi.fastutil.objects.ObjectArrayList$1.next; 0.5% java.util.Spliterators$ArraySpliterator.forEachRemaining; 0.4% world.level.block.MultifaceSpreader.getSpreadFromFaceTowardDirection; 0.4% world.level.levelgen.WorldgenRandom.next; 0.4% dev.nitrogenium.gen.Lode.row; 0.4% java.util.stream.ReferencePipeline$2$1.accept; 0.4% core.Vec3i.getZ; 0.4% world.level.material.FluidState.getType; 
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   incl: 100.0% dev.nitrogenium.gametest.LightPort.watch; 100.0% dev.nitrogenium.gametest.LightPort.profile; 100.0% java.lang.Thread.run; 100.0% dev.nitrogenium.gametest.LightPort.run; 100.0% java.lang.Thread.runWith; 100.0% dev.nitrogenium.gametest.LightPort.lambda$onInitialize$1; 100.0% dev.nitrogenium.gametest.LightPort$$Lambda.0x00007f1a1d1530a8.run; 99.9% dev.nitrogenium.gametest.LightPort$$Lambda.0x00007f1a1d17f7d8.call; 99.9% dev.nitrogenium.gametest.LightPort.lambda$watch$9; 99.3% world.level.chunk.ChunkGenerator.applyBiomeDecoration; 98.8% world.level.levelgen.placement.PlacedFeature.placeWithBiomeCheck; 98.8% dev.nitrogenium.gen.Strewn.step; 98.8% dev.nitrogenium.gen.Strewn.place; 98.8% world.level.levelgen.placement.PlacedFeature.handler$zla000$nitrogenium$place; 98.8% world.level.levelgen.placement.PlacedFeature.placeWithContext; 96.6% world.level.levelgen.feature.ConfiguredFeature.place; 96.6% world.level.levelgen.feature.Feature.place; 73.7% world.level.levelgen.feature.SculkPatchFeature.place; 72.8% world.level.block.SculkSpreader.updateCursors; 70.0% world.level.block.SculkSpreader$ChargeCursor.update; 57.2% java.util.stream.AbstractPipeline.evaluate; 57.1% java.util.stream.AbstractPipeline.wrapAndCopyInto; 56.9% java.util.stream.AbstractPipeline.copyInto; 56.7% java.util.stream.ReduceOps$ReduceOp.evaluateSequential; 56.3% world.level.block.MultifaceSpreader.spreadAll; 56.0% java.util.stream.ReferencePipeline.reduce; 55.8% java.util.stream.ReferencePipeline$2$1.accept; 55.7% java.util.Spliterators$ArraySpliterator.forEachRemaining; 55.5% java.util.stream.ReferencePipeline$3$1.accept; 54.9% world.level.block.MultifaceSpreader$$Lambda.0x00007f1a1d181b30.apply; 54.8% world.level.block.MultifaceSpreader.method_41453; 54.2% world.level.block.MultifaceSpreader.spreadFromFaceTowardAllDirections; 53.9% java.util.stream.ReferencePipeline.count; 53.8% java.util.stream.ReduceOps$5.evaluateSequential; 52.2% world.level.block.MultifaceSpreader$$Lambda.0x00007f1a1d181fc0.apply; 52.0% world.level.block.MultifaceSpreader.spreadFromFaceTowardDirection; 52.0% world.level.block.MultifaceSpreader.method_41449; 45.6% world.level.block.MultifaceSpreader.getSpreadFromFaceTowardDirection; 39.7% server.level.WorldGenRegion.getBlockState; 37.9% world.level.block.MultifaceSpreader$$Lambda.0x00007f1a1d0d5a30.test; 37.7% world.level.block.MultifaceSpreader$DefaultSpreaderConfig.canSpreadInto; 35.9% world.level.block.SculkVeinBlock.attemptPlaceSculk; 35.9% world.level.block.SculkVeinBlock.attemptUseCharge; 31.0% world.level.chunk.ProtoChunk.getBlockState; 23.8% world.level.block.SculkBehaviour.attemptSpreadVein; 22.9% world.level.chunk.LevelChunkSection.getBlockState; 22.9% world.level.chunk.PalettedContainer.get; 19.5% world.level.block.SculkVeinBlock$SculkVeinSpreaderConfig.stateCanBeReplaced; 14.3% world.level.levelgen.feature.MultifaceGrowthFeature.place; 11.7% world.level.levelgen.feature.MultifaceGrowthFeature.placeGrowthIfPossible; 9.6% world.level.block.state.BlockBehaviour$BlockStateBase.is; 9.3% world.level.block.MultifaceBlock.hasFace; 7.5% util.SimpleBitStorage.get; 6.3% world.level.LevelWriter.setBlock; 6.3% server.level.WorldGenRegion.setBlock; 6.2% world.level.levelgen.feature.OreFeature.handler$zko000$nitrogenium$place; 6.2% world.level.levelgen.feature.OreFeature.place; 6.2% dev.nitrogenium.gen.Lode.put; 6.2% dev.nitrogenium.gen.Lode.dig; 6.2% dev.nitrogenium.gen.Lode.place; 6.2% world.level.block.SculkSpreader$ChargeCursor.getValidMovementPos; 6.1% world.level.block.MultifaceSpreader$$Lambda.0x00007f1a1d0d5c58.apply; 6.1% world.level.block.MultifaceSpreader.method_41442; 6.1% world.level.block.MultifaceSpreader.spreadToFace; 6.1% java.util.Optional.flatMap; 6.1% world.level.chunk.ProtoChunk.setBlockState; 5.7% world.level.block.MultifaceSpreader$SpreadConfig.placeBlock; 5.7% server.level.WorldGenRegion.getChunk; 5.4% world.level.block.MultifaceBlock.isValidStateForPlacement; 5.3% world.level.block.MultifaceSpreader$SpreadConfig.hasFace; 5.3% world.level.chunk.LevelChunkSection.setBlockState; 5.2% world.level.chunk.ProtoChunk.handler$zlc000$nitrogenium$put; 5.1% world.level.chunk.HashMapPalette.valueFor; 4.8% world.level.chunk.PalettedContainer.getAndSet; 4.6% world.level.block.state.BlockBehaviour$BlockStateBase.getBlock; 4.3% java.util.ImmutableCollections$SetN.contains; 4.0% java.util.ImmutableCollections$SetN.probe; 3.8% util.SimpleBitStorage.cellIndex; 3.6% world.level.chunk.PalettedContainer.onResize; 3.6% world.level.chunk.PalettedContainer$Data.copyFrom; 3.1% world.level.chunk.LinearPalette.idFor; 3.0% dev.nitrogenium.gen.Lode.row; 2.8% core.HolderSet$Direct.contains; 2.7% world.level.chunk.HashMapPalette.idFor; 2.6% core.Holder$Reference.is; 2.6% world.level.block.SculkVeinBlock.onDischarged; 2.3% util.Util.shuffledCopy; 2.1% core.BlockPos.relative; 2.1% util.CrudeIncrementalIntIdentityHashBiMap.getId; 2.1% util.Util.shuffle; 1.9% world.level.chunk.ChunkAccess.getSection; 1.8% it.unimi.dsi.fastutil.objects.Object2IntOpenHashMap.computeInt; 1.7% world.level.block.SculkSpreader$ChargeCursor.getRandomizedNonCornerNeighbourOffsets; 1.7% world.level.block.SculkVeinBlock.hasSubstrateAccess; 1.7% world.level.LevelReader.getBiome; 1.7% world.level.biome.BiomeManager.handler$zkc000$nitrogenium$one; 1.7% world.level.biome.BiomeManager.getBiome; 1.7% dev.nitrogenium.gen.Zone.one; 1.6% core.BlockPos$MutableBlockPos.setWithOffset; 1.6% world.level.levelgen.placement.BiomeFilter.shouldPlace; 1.6% world.level.levelgen.BitRandomSource.nextInt; 1.5% world.level.block.MultifaceBlock.getStateForPlacement; 1.5% world.level.block.MultifaceSpreader$DefaultSpreaderConfig.getStateForPlacement; 1.4% world.level.chunk.ChunkAccess.getSectionIndex; 1.4% world.level.chunk.Strategy.getIndex; 1.3% world.level.chunk.ChunkAccess.isOutsideBuildHeight; 1.3% util.CrudeIncrementalIntIdentityHashBiMap.byId; 1.3% dev.nitrogenium.memory.States.find; 1.3% util.C
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T 100.0 Thread.run > Strewn.step
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .95.2 Strewn.step
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..93.1 ConfiguredFeature.place > Feature.place
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...73.7 SculkPatchFeature.place > SculkSpreader.updateCursors
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....70.0 SculkSpreader$ChargeCursor.update
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....35.9 SculkVeinBlock.attemptUseCharge > SculkVeinBlock.attemptPlaceSculk
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......31.8 MultifaceSpreader.spreadAll > MultifaceSpreader.spreadFromFaceTowardDirection
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......26.5 MultifaceSpreader.getSpreadFromFaceTowardDirection
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........22.0 0x00007f1a1d0d5a30.test > MultifaceSpreader$DefaultSpreaderConfig.canSpreadInto
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........11.7 SculkVeinBlock$SculkVeinSpreaderConfig.stateCanBeReplaced
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........7.4 WorldGenRegion.getBlockState [own 0.5]
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........6.0 ProtoChunk.getBlockState
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............5.1 LevelChunkSection.getBlockState > PalettedContainer.get
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............4.6 PalettedContainer.get [own 1.6]
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..............1.5 SimpleBitStorage.get > SimpleBitStorage.cellIndex [own 0.8]
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..............1.3 HashMapPalette.valueFor > CrudeIncrementalIntIdentityHashBiMap.byId
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........0.9 WorldGenRegion.getChunk [own 0.9]
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........2.8 BlockBehaviour$BlockStateBase.is
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........1.6 BlockBehaviour$BlockStateBase.getBlock [own 1.6]
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........1.1 Holder$Reference.is
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............0.8 ImmutableCollections$SetN.contains > ImmutableCollections$SetN.probe
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............0.4 TagKey.equals > 0x00007f1a1c333400.guard
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........0.7 BlockPos.relative [own 0.4]
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........0.6 Vec3i.distManhattan [own 0.6]
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........7.8 WorldGenRegion.getBlockState [own 0.7]
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........6.0 ProtoChunk.getBlockState [own 0.7]
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........4.4 LevelChunkSection.getBlockState > PalettedContainer.get
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............4.0 PalettedContainer.get [own 1.9]
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............1.2 SimpleBitStorage.get > SimpleBitStorage.cellIndex [own 0.6]
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............0.9 HashMapPalette.valueFor > CrudeIncrementalIntIdentityHashBiMap.byId
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........1.1 WorldGenRegion.getChunk [own 1.1]
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........2.3 MultifaceBlock.isValidStateForPlacement
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........1.3 WorldGenRegion.getBlockState
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........1.0 ProtoChunk.getBlockState
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............0.8 LevelChunkSection.getBlockState > PalettedContainer.get
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............0.7 PalettedContainer.get
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........0.6 MultifaceBlock.hasFace > States.find
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........2.6 MultifaceSpreader$SpreadConfig.hasFace > MultifaceBlock.hasFace [own 2.4]
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........0.8 MultifaceSpreader$SpreadType$2.getSpreadPos
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........0.7 MultifaceSpreader$SpreadType$3.getSpreadPos
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......2.9 Optional.flatMap > MultifaceSpreader.spreadToFace
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........2.8 MultifaceSpreader$SpreadConfig.placeBlock
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........2.2 LevelWriter.setBlock > ProtoChunk.setBlockState
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........1.9 ProtoChunk.handler$zlc000$nitrogenium$put
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........1.8 LevelChunkSection.setBlockState > LevelChunkSection.setBlockState
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............1.7 PalettedContainer.getAndSet
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............1.7 PalettedContainer.getAndSet
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..............1.1 LinearPalette.idFor > PalettedContainer$Data.copyFrom
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...............0.5 HashMapPalette.idFor > CrudeIncrementalIntIdentityHashBiMap.getId
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..............0.5 HashMapPalette.idFor
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...............0.5 PalettedContainer.onResize > PalettedContainer$Data.copyFrom
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........0.5 MultifaceSpreader$DefaultSpreaderConfig.getStateForPlacement > MultifaceBlock.getStateForPlacement
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.3 SculkVeinBlock.onDischarged [own 0.4]
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.7 LevelWriter.setBlock > ProtoChunk.handler$zlc000$nitrogenium$put
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........0.5 LevelChunkSection.setBlockState > LevelChunkSection.setBlockState
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........0.5 PalettedContainer.getAndSet > PalettedContainer.getAndSet
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.0 WorldGenRegion.getBlockState
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.6 ProtoChunk.getBlockState
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.7 MultifaceBlock.hasFace > States.find
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.4 LevelWriter.setBlock > WorldGenRegion.setBlock
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....23.8 SculkBehaviour.attemptSpreadVein > ReferencePipeline$2$1.accept
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......23.0 ReferencePipeline$3$1.accept > Spliterators$ArraySpliterator.forEachRemaining
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......22.1 ReferencePipeline$3$1.accept > MultifaceSpreader.spreadFromFaceTowardDirection
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........18.6 MultifaceSpreader.getSpreadFromFaceTowardDirection
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........15.3 0x00007f1a1d0d5a30.test > MultifaceSpreader$DefaultSpreaderConfig.canSpreadInto
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........7.6 SculkVeinBlock$SculkVeinSpreaderConfig.stateCanBeReplaced
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........4.6 WorldGenRegion.getBlockState
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............3.8 ProtoChunk.getBlockState
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............2.7 LevelChunkSection.getBlockState > PalettedContainer.get
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..............2.4 PalettedContainer.get [own 0.9]
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...............0.8 HashMapPalette.valueFor > CrudeIncrementalIntIdentityHashBiMap.byId
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...............0.6 SimpleBitStorage.get > SimpleBitStorage.cellIndex
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............0.6 WorldGenRegion.getChunk [own 0.6]
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........2.2 BlockBehaviour$BlockStateBase.is
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............1.1 BlockBehaviour$BlockStateBase.getBlock [own 1.1]
+[10:32:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............1.1 Holder$Reference.is
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............0.6 ImmutableCollections$SetN.contains > ImmutableCollections$SetN.probe
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........5.5 WorldGenRegion.getBlockState
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........4.6 ProtoChunk.getBlockState [own 0.5]
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............3.5 LevelChunkSection.getBlockState > PalettedContainer.get
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............3.3 PalettedContainer.get [own 1.4]
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..............0.9 SimpleBitStorage.get > SimpleBitStorage.cellIndex [own 0.4]
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..............0.9 HashMapPalette.valueFor > CrudeIncrementalIntIdentityHashBiMap.byId
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........0.6 WorldGenRegion.getChunk [own 0.6]
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........1.9 MultifaceBlock.isValidStateForPlacement
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........0.9 WorldGenRegion.getBlockState
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............0.6 ProtoChunk.getBlockState
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............0.4 LevelChunkSection.getBlockState > PalettedContainer.get
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........0.5 MultifaceBlock.canAttachTo
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........0.4 MultifaceBlock.hasFace
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........2.4 MultifaceSpreader$SpreadConfig.hasFace > MultifaceBlock.hasFace [own 2.1]
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........0.5 MultifaceSpreader$SpreadType$3.getSpreadPos
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........3.2 Optional.flatMap > MultifaceSpreader.spreadToFace
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........2.9 MultifaceSpreader$SpreadConfig.placeBlock
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........1.7 LevelWriter.setBlock > WorldGenRegion.setBlock
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........1.7 ProtoChunk.setBlockState
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............1.2 ProtoChunk.handler$zlc000$nitrogenium$put
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............1.0 LevelChunkSection.setBlockState > PalettedContainer.getAndSet
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..............0.7 LinearPalette.idFor > PalettedContainer.onResize
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...............0.7 PalettedContainer$Data.copyFrom
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ................0.4 HashMapPalette.idFor > CrudeIncrementalIntIdentityHashBiMap.getId
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............0.4 Heightmap.primeHeightmaps > Crest.prime
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........0.9 MultifaceSpreader$DefaultSpreaderConfig.getStateForPlacement > MultifaceBlock.getStateForPlacement
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........0.7 MultifaceBlock.isValidStateForPlacement
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............0.5 MultifaceBlock.hasFace
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....6.2 SculkSpreader$ChargeCursor.getValidMovementPos
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.7 SculkSpreader$ChargeCursor.getRandomizedNonCornerNeighbourOffsets > Util.shuffledCopy
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.6 Util.shuffle
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........1.0 BitRandomSource.nextInt > Xoroshiro128PlusPlus.nextLong
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.7 SculkVeinBlock.hasSubstrateAccess
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.3 MultifaceBlock.hasFace [own 1.3]
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.5 WorldGenRegion.getBlockState
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.3 ProtoChunk.getBlockState
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........1.0 LevelChunkSection.getBlockState > PalettedContainer.get
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.9 SculkSpreader$ChargeCursor.isMovementUnobstructed
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.7 SculkSpreader$ChargeCursor.isUnobstructed
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........0.6 WorldGenRegion.getBlockState
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........0.5 ProtoChunk.getBlockState > PalettedContainer.get
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.3 SculkVeinBlock.onDischarged
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.7 LevelWriter.setBlock > WorldGenRegion.setBlock
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.7 ProtoChunk.setBlockState > ProtoChunk.handler$zlc000$nitrogenium$put
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........0.4 LevelChunkSection.setBlockState > LevelChunkSection.setBlockState
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.8 SculkBlock.attemptUseCharge
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.7 SculkBlock.canPlaceGrowth
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.5 WorldGenRegion.getBlockState
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........0.4 ProtoChunk.getBlockState
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.8 SculkBehaviour$1.attemptSpreadVein
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.7 MultifaceSpreader.spreadAll
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.7 ReferencePipeline.reduce > AbstractPipeline.wrapAndCopyInto
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........0.6 AbstractPipeline.copyInto > ReferencePipeline$3$1.accept
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........0.6 0x00007f1a1d181fc0.apply > MultifaceSpreader.spreadFromFaceTowardDirection
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........0.6 MultifaceSpreader.getSpreadFromFaceTowardDirection
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........0.5 0x00007f1a1d0d5a30.test > MultifaceSpreader$DefaultSpreaderConfig.canSpreadInto
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.5 WorldGenRegion.getBlockState > ProtoChunk.getBlockState
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.8 Object2IntOpenHashMap.computeInt [own 1.7]
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.4 Math.log1p > FdLibm.__HI
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...14.2 MultifaceGrowthFeature.place
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....11.7 MultifaceGrowthFeature.placeGrowthIfPossible [own 0.9]
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....4.7 WorldGenRegion.getBlockState [own 0.7]
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......3.0 ProtoChunk.getBlockState [own 1.3]
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.7 LevelChunkSection.getBlockState > PalettedContainer.get
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.6 ChunkAccess.getSection > ChunkAccess.getSections
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.0 WorldGenRegion.getChunk [own 1.0]
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....3.5 BlockBehaviour$BlockStateBase.is
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......2.8 HolderSet$Direct.contains > ImmutableCollections$SetN.contains
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......2.4 ImmutableCollections$SetN.probe > Math.floorMod [own 0.7]
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.5 BlockBehaviour$BlockStateBase.getBlock [own 0.5]
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.4 BlockPos$MutableBlockPos.setWithOffset
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.5 Vec3i.getX [own 0.5]
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.7 ObjectArrayList$1.next > ObjectArrayList$1.hasNext
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.2 WorldGenRegion.getBlockState
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.8 ProtoChunk.getBlockState
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.8 MultifaceGrowthConfiguration.getShuffledDirectionsExcept
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.7 Util.toShuffledList
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.6 ReferencePipeline.collect > ReduceOps$ReduceOp.evaluateSequential
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.5 AbstractPipeline.wrapAndCopyInto
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........0.5 AbstractPipeline.copyInto
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...4.2 OreFeature.place > Lode.dig [own 2.0]
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.9 Lode.row
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.7 LevelChunkSection.setBlockState
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.5 PalettedContainer.getAndSetUnchecked > PalettedContainer.getAndSet
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.5 LevelChunkSection.getBlockState > PalettedContainer.get
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...0.5 RandomPatchFeature.place
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.4 PlacedFeature.place > Strewn.step
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...0.4 MonsterRoomFeature.place
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..1.5 BiomeFilter.shouldPlace
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.4 LevelReader.getBiome > Zone.one [own 0.8]
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.5 PalettedContainer.get
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.5 PalettedContainer.get
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .3.5 ConfiguredFeature.place > Feature.place
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..2.0 OreFeature.place > Lode.dig [own 0.9]
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.1 Lode.row
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.4 LevelChunkSection.setBlockState
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..0.9 SnowAndFreezeFeature.place
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   alloc: 50.3% LightPort.profile < LightPort.watch < LightPort.run; 10.0% BlockPos.relative < SculkVeinBlock$SculkVeinSpreaderConfig.stateCanBeReplaced < MultifaceSpreader$DefaultSpreaderConfig.canSpreadInto; 5.2% MultifaceSpreader.spreadFromFaceTowardAllDirections < MultifaceSpreader.method_41453 < 0x00007f1a1d181b30.apply; 3.6% MultifaceSpreader$SpreadType$2.getSpreadPos < MultifaceSpreader.getSpreadFromFaceTowardDirection < MultifaceSpreader.spreadFromFaceTowardDirection; 3.3% MultifaceSpreader$SpreadType$1.getSpreadPos < MultifaceSpreader.getSpreadFromFaceTowardDirection < MultifaceSpreader.spreadFromFaceTowardDirection; 3.0% BlockPos.relative < MultifaceSpreader$SpreadType$2.getSpreadPos < MultifaceSpreader.getSpreadFromFaceTowardDirection; 2.9% Direction.stream < MultifaceSpreader.spreadFromFaceTowardAllDirections < MultifaceSpreader.method_41453; 2.5% MultifaceGrowthFeature.placeGrowthIfPossible < MultifaceGrowthFeature.place < Feature.place; 2.5% MultifaceSpreader.spreadFromFaceTowardDirection < MultifaceSpreader.method_41449 < 0x00007f1a1d181fc0.apply; 2.4% BlockPos.relative < MultifaceSpreader$SpreadType$3.getSpreadPos < MultifaceSpreader.getSpreadFromFaceTowardDirection; 1.9% MultifaceSpreader$SpreadType$3.getSpreadPos < MultifaceSpreader.getSpreadFromFaceTowardDirection < MultifaceSpreader.spreadFromFaceTowardDirection; 1.6% BlockPos.mutable < MultifaceGrowthFeature.placeGrowthIfPossible < MultifaceGrowthFeature.place; 1.3% SculkSpreader.updateCursors < SculkPatchFeature.place < Feature.place; 1.2% MultifaceGrowthConfiguration.getShuffledDirectionsExcept < MultifaceGrowthFeature.place < Feature.place; 0.9% BlockPos.relative < MultifaceBlock.isValidStateForPlacement < MultifaceSpreader$DefaultSpreaderConfig.canSpreadInto; 0.7% MultifaceSpreader.spreadAll < SculkBehaviour.attemptSpreadVein < SculkSpreader$ChargeCursor.update; 
+[10:32:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] done
