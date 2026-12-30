@@ -1,0 +1,959 @@
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava
+/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/src/main/java/dev/nitrogenium/mesh/Emitted.java:109: warning: [removal] BakedModelConsumer in RenderContext has been deprecated and marked for removal
+	private final class Context implements RenderContext, RenderContext.BakedModelConsumer, Supplier<RandomSource> {
+	                                                                   ^
+/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/src/main/java/dev/nitrogenium/mesh/Emitted.java:187: warning: [removal] bakedModelConsumer() in RenderContext has been deprecated and marked for removal
+		public BakedModelConsumer bakedModelConsumer() {
+		                          ^
+/home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/src/main/java/dev/nitrogenium/mesh/Emitted.java:187: warning: [removal] BakedModelConsumer in RenderContext has been deprecated and marked for removal
+		public BakedModelConsumer bakedModelConsumer() {
+		       ^
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+3 warnings
+
+> Task :processResources UP-TO-DATE
+> Task :classes
+> Task :compileGametestJava
+> Task :deleteGameTestRunDir UP-TO-DATE
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig
+> Task :generateRemapClasspath
+> Task :generateDLIConfig
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses
+
+> Task :runLogic
+[11:46:01] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.1 with Fabric Loader 0.20.1
+[11:46:01] [main/INFO] (FabricLoader) Loading 48 mods:
+	- fabric-api 0.116.19+1.21.1
+	- fabric-api-base 0.4.42+6573ed8c19
+	- fabric-api-lookup-api-v1 1.6.72+7b3d111d19
+	- fabric-biome-api-v1 13.0.31+d527f9fd19
+	- fabric-block-api-v1 1.1.0+0bc3503219
+	- fabric-block-view-api-v2 1.0.11+ebb2264e19
+	- fabric-command-api-v1 1.2.49+f71b366f19
+	- fabric-command-api-v2 2.2.28+6ced4dd919
+	- fabric-commands-v0 0.2.66+df3654b319
+	- fabric-content-registries-v0 8.0.20+b559734419
+	- fabric-convention-tags-v1 2.1.7+7f945d5b19
+	- fabric-convention-tags-v2 2.12.0+c3656daa19
+	- fabric-crash-report-info-v1 0.2.29+0af3f5a719
+	- fabric-data-attachment-api-v1 1.4.8+5b36e0f719
+	- fabric-data-generation-api-v1 20.3.2+7439032a19
+	- fabric-dimensions-v1 4.0.1+65213ef819
+	- fabric-entity-events-v1 1.8.0+2b27e0a419
+	- fabric-events-interaction-v0 0.7.14+ba9dae0619
+	- fabric-game-rule-api-v1 1.0.53+6ced4dd919
+	- fabric-gametest-api-v1 2.0.6+6fc22b9919
+	- fabric-item-api-v1 11.3.1+467044f319
+	- fabric-item-group-api-v1 4.1.8+def88e3a19
+	- fabric-lifecycle-events-v1 2.6.0+0865547519
+	- fabric-loot-api-v2 3.0.16+3f89f5a519
+	- fabric-loot-api-v3 1.0.4+3f89f5a519
+	- fabric-message-api-v1 6.0.14+8aaf3aca19
+	- fabric-networking-api-v1 4.3.1+d30f6a7919
+	- fabric-object-builder-api-v1 15.2.2+40875a9319
+	- fabric-particles-v1 4.0.2+6573ed8c19
+	- fabric-recipe-api-v1 5.0.16+2475392c19
+	- fabric-registry-sync-v0 5.3.2+e3eddc2119
+	- fabric-rendering-data-attachment-v1 0.3.49+73761d2e19
+	- fabric-rendering-fluids-v1 3.1.6+1daea21519
+	- fabric-resource-conditions-api-v1 4.4.0+7439032a19
+	- fabric-resource-loader-v0 1.3.2+c57a902519
+	- fabric-screen-handler-api-v1 1.3.91+b559734419
+	- fabric-tag-api-v1 1.3.1+1eb36c0719
+	- fabric-transfer-api-v1 5.4.5+9eaf054019
+	- fabric-transitive-access-wideners-v1 6.2.0+45b9699719
+	- fabricloader 0.20.1
+	- ferritecore 7.0.3
+	- java 21
+	- lithium 0.15.4+mc1.21.1
+	- minecraft 1.21.1
+	- mixinextras 0.5.5
+	- nitrogenium 3.1.0-alpha.12
+	- nitrogenium-gametest 1.0.0
+	- scalablelux 0.3.0-alpha.0.7+1.21.1
+[11:46:05] [pool-2-thread-3/WARN] (FabricLoader/ModRemap) Cannot remap lambda$updateBlockEntityTicker$6 because it does not exist in any of the targets [net/minecraft/class_2818]
+[11:46:05] [pool-2-thread-3/WARN] (FabricLoader/ModRemap) Cannot remap lambda$updateBlockEntityTicker$6 because it does not exist in any of the targets [net/minecraft/class_2818]
+[11:46:05] [pool-2-thread-3/WARN] (FabricLoader/ModRemap) Cannot remap getHeldItem because it does not exist in any of the targets [net/minecraft/class_3727]
+[11:46:05] [pool-2-thread-4/WARN] (FabricLoader/ModRemap) Cannot remap lambda$create$5 because it does not exist in any of the targets [net/minecraft/class_4246]
+[11:46:05] [pool-2-thread-4/WARN] (FabricLoader/ModRemap) Cannot remap lambda$create$8 because it does not exist in any of the targets [net/minecraft/class_4246]
+[11:46:05] [pool-2-thread-2/WARN] (FabricLoader/ModRemap) Cannot remap lambda$getTickets$7 because it does not exist in any of the targets [net/minecraft/class_3204]
+[11:46:06] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[11:46:07] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[11:46:07] [main/INFO] (LithiumConfig) Option 'mixin.entity.collisions.fluid' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.entity.collisions.fluid=false'.
+[11:46:07] [main/INFO] (LithiumConfig) Option 'mixin.experimental.entity.block_caching.block_support' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.block_support=false'.
+[11:46:07] [main/INFO] (LithiumConfig) Option 'mixin.experimental.entity.block_caching.fluid_pushing' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.fluid_pushing=false'.
+[11:46:07] [main/INFO] (LithiumConfig) Option 'mixin.experimental.entity.block_caching.block_touching' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.block_touching=false'.
+[11:46:07] [main/INFO] (LithiumConfig) Option 'mixin.experimental.entity.block_caching.suffocation' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching.suffocation=false'.
+[11:46:07] [main/INFO] (LithiumConfig) Option 'mixin.experimental.entity.block_caching' requires 'mixin.util.block_tracking=true' but found 'false'. Setting 'mixin.experimental.entity.block_caching=false'.
+[11:46:07] [main/INFO] (Lithium) Loaded configuration file for Lithium: 150 options available, 0 override(s) found
+[11:46:07] [main/INFO] (Nitrogenium) [Nitrogenium] 'ferritecore' detected: disabling Nitrogenium mixins in 'memory.State'
+[11:46:07] [main/INFO] (Nitrogenium) [Nitrogenium] 'lithium' detected: disabling Nitrogenium mixins in 'world.'
+[11:46:07] [main/INFO] (Nitrogenium) [Nitrogenium] 'lithium' detected: disabling Nitrogenium mixins in 'memory.Paletted'
+[11:46:07] [main/INFO] (Nitrogenium) [Nitrogenium] 'ferritecore' detected: disabling Nitrogenium mixins in 'memory.Paletted'
+[11:46:07] [main/INFO] (Nitrogenium) [Nitrogenium] 'scalablelux' detected: disabling Nitrogenium mixins in 'light.'
+[11:46:07] [main/INFO] (Nitrogenium) [Nitrogenium] 'starlight' detected: disabling Nitrogenium mixins in 'light.'
+[11:46:07] [main/INFO] (Nitrogenium) [Nitrogenium] 'lithium' detected: disabling Nitrogenium mixins in 'logic.'
+[11:46:07] [main/INFO] (Nitrogenium) [Nitrogenium] 'ferritecore' detected: disabling Nitrogenium mixins in 'memory.Voxel'
+[11:46:07] [main/INFO] (Nitrogenium) [Nitrogenium] 'ferritecore' detected: disabling Nitrogenium mixins in 'memory.BlockState'
+[11:46:07] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[11:46:12] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[11:46:12] [main/INFO] (Minecraft) No existing world data, creating new world
+[11:46:13] [main/INFO] (Minecraft) Loaded 1290 recipes
+[11:46:13] [main/INFO] (Minecraft) Loaded 1399 advancements
+[11:46:13] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 64 new biomes in 1.136 ms
+[11:46:16] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.1
+[11:46:16] [Server thread/INFO] (Minecraft) Loading properties
+[11:46:16] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[11:46:16] [Server thread/INFO] (Minecraft) Generating keypair
+[11:46:16] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[11:46:16] [Server thread/INFO] (Minecraft) Using epoll channel type
+[11:46:16] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[11:46:16] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[11:46:16] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[11:46:16] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[11:46:16] [Server thread/INFO] (Minecraft) Preparing level "world"
+[11:46:16] [Server thread/INFO] (Minecraft) [STDOUT]: [ScalableLux] Lighting scaling is disabled (due to low parallelism in the settings)
+[11:46:18] [Worker-Main-2/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 8 ms: 13 functions by column, 8 on the grid
+[11:46:19] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[11:46:19] [Worker-Main-3/INFO] (Minecraft) Preparing spawn area: 2%
+[11:46:19] [Worker-Main-2/INFO] (Minecraft) Preparing spawn area: 4%
+[11:46:20] [Worker-Main-2/INFO] (Minecraft) Preparing spawn area: 51%
+[11:46:20] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 61%
+[11:46:20] [Server thread/INFO] (Minecraft) Time elapsed: 1688 ms
+[11:46:20] [Server thread/INFO] (Minecraft) Done (4.638s)! For help, type "help"
+[11:46:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | signs public static net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$PathNodeTypeProvider net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry.getPathNodeTypeProvider(net.minecraft.world.level.block.Block)
+[11:46:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | started after 20.3 s
+[11:46:21] [Server thread/INFO] (Minecraft) [STDOUT]: Lithium Cached BlockState Flags are disabled!
+[11:46:22] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | memory after start 186 MB
+[11:46:22] [Server thread/INFO] (Minecraft) bench[embedded] logged in with entity id 24 at (-152.5, 77.0, -421.5)
+[11:46:22] [Server thread/INFO] (Minecraft) bench joined the game
+[11:46:27] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 4892ms or 48925 ticks behind
+[11:46:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | gen 0 | 256 chunks: wall 4.68 s | cpu: IO-Worker 0.05 s, Server thread 0.61 s, Worker-Main 5.94 s, 
+[11:46:30] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | gen 1 | 256 chunks: wall 3.55 s | cpu: IO-Worker 0.06 s, Server thread 0.78 s, Worker-Main 4.84 s, 
+[11:46:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | gen 2 | 256 chunks: wall 3.66 s | cpu: IO-Worker 0.23 s, Server thread 0.59 s, Worker-Main 4.77 s, 
+[11:46:37] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:46:37] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:46:37] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:46:37] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:46:37] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | save all | 2.85 s
+[11:46:40] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | load 0 | 512 chunks: wall 2.81 s | cpu: IO-Worker 0.43 s, Server thread 1.61 s, Worker-Main 2.06 s, 
+[11:46:41] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | load 1 | 512 chunks: wall 0.04 s | cpu: Server thread 0.04 s, Worker-Main 0.05 s, 
+[11:46:42] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | load 2 | 512 chunks: wall 0.59 s | cpu: IO-Worker 0.32 s, Server thread 0.30 s, Worker-Main 0.47 s, 
+[11:46:44] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:46:44] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:46:44] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:46:44] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:46:45] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:46:45] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:46:45] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:46:45] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:46:45] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | save 0 | 512 chunks: wall 1.00 s | cpu: IO-Worker 0.77 s, Server thread 0.31 s, 
+[11:46:46] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:46:46] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:46:46] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:46:46] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:46:46] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | save 1 | 512 chunks: wall 0.59 s | cpu: IO-Worker 0.54 s, Server thread 0.13 s, 
+[11:46:46] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:46:46] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:46:46] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:46:46] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:46:46] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | save 2 | 512 chunks: wall 0.58 s | cpu: IO-Worker 0.54 s, Server thread 0.12 s, 
+[11:46:47] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:46:47] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:46:47] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:46:47] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:46:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | save 3 | 512 chunks: wall 0.55 s | cpu: IO-Worker 0.51 s, Server thread 0.10 s, 
+[11:46:47] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:46:47] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:46:47] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:46:47] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:46:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | save 4 | 512 chunks: wall 0.51 s | cpu: IO-Worker 0.50 s, Server thread 0.09 s, 
+[11:46:49] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:46:49] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:46:49] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:46:49] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:46:55] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 18682ms or 186828 ticks behind
+[11:47:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | still there after the unloading: 44 of 512
+[11:47:21] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | read back same: c8959b3123239cd4 c8959b3123239cd4
+[11:47:21] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | on disk 5631 chunks, 2818 bytes each
+[11:47:21] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 1004ms or 10049 ticks behind
+[11:47:22] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | memory at the end 545 MB
+[11:47:22] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | done
+[11:47:22] [Server thread/INFO] (Minecraft) Stopping server
+[11:47:22] [Server thread/INFO] (Minecraft) Saving players
+[11:47:22] [Server thread/INFO] (Minecraft) bench lost connection: Server closed
+[11:47:22] [Server thread/INFO] (Minecraft) bench left the game
+[11:47:22] [Server thread/INFO] (Minecraft) Saving worlds
+[11:47:22] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[11:47:23] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[11:47:23] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[11:47:23] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:47:23] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:47:23] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:47:23] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798631154522.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Nitrogenium-/Nitrogenium-/port/1.21.1/build/reports/problems/problems-report.html
+
+BUILD SUCCESSFUL in 1m 31s
+10 actionable tasks: 7 executed, 3 up-to-date
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateRemapClasspath UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[11:47:26] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.1 with Fabric Loader 0.20.1
+[11:47:26] [main/INFO] (FabricLoader) Loading 72 mods:
+	- c2me 0.4.0-alpha.0.30+1.21.1
+	   |-- c2me-base 0.4.0-alpha.0.30+1.21.1
+	   |-- c2me-fixes-chunkio-threading-issues 0.4.0-alpha.0.30+1.21.1
+	   |-- c2me-fixes-general-threading-issues 0.4.0-alpha.0.30+1.21.1
+	   |-- c2me-fixes-worldgen-threading-issues 0.4.0-alpha.0.30+1.21.1
+	   |-- c2me-fixes-worldgen-vanilla-bugs 0.4.0-alpha.0.30+1.21.1
+	   |-- c2me-notickvd 0.4.0-alpha.0.30+1.21.1
+	   |-- c2me-opts-allocs 0.4.0-alpha.0.30+1.21.1
+	   |-- c2me-opts-chunkio 0.4.0-alpha.0.30+1.21.1
+	   |-- c2me-opts-dfc 0.4.0-alpha.0.30+1.21.1
+	   |-- c2me-opts-math 0.4.0-alpha.0.30+1.21.1
+	   |-- c2me-opts-scheduling 0.4.0-alpha.0.30+1.21.1
+	   |-- c2me-opts-worldgen-general 0.4.0-alpha.0.30+1.21.1
+	   |-- c2me-opts-worldgen-vanilla 0.4.0-alpha.0.30+1.21.1
+	   |-- c2me-rewrites-chunk-system 0.4.0-alpha.0.30+1.21.1
+	   |-- c2me-rewrites-chunkio 0.4.0-alpha.0.30+1.21.1
+	   |-- c2me-server-utils 0.4.0-alpha.0.30+1.21.1
+	   |-- c2me-threading-lighting 0.4.0-alpha.0.30+1.21.1
+	   |-- com_electronwill_night-config_core 3.6.5
+	   |-- com_electronwill_night-config_toml 3.6.5
+	   |-- com_github_ben-manes_caffeine_caffeine 3.2.1
+	   |-- com_ibm_async_asyncutil 0.1.0
+	   |-- io_reactivex_rxjava3_rxjava 3.1.12
+	   |-- mixinsquared 0.3.7-beta.1
+	   |-- net_objecthunter_exp4j 0.4.8
+	   |-- org_jctools_jctools-core 4.0.5
+	   \-- org_reactivestreams_reactive-streams 1.0.4
+	- fabric-api 0.116.19+1.21.1
+	- fabric-api-base 0.4.42+6573ed8c19
+	- fabric-api-lookup-api-v1 1.6.72+7b3d111d19
+	- fabric-biome-api-v1 13.0.31+d527f9fd19
+	- fabric-block-api-v1 1.1.0+0bc3503219
+	- fabric-block-view-api-v2 1.0.11+ebb2264e19
+	- fabric-command-api-v1 1.2.49+f71b366f19
+	- fabric-command-api-v2 2.2.28+6ced4dd919
+	- fabric-commands-v0 0.2.66+df3654b319
+	- fabric-content-registries-v0 8.0.20+b559734419
+	- fabric-convention-tags-v1 2.1.7+7f945d5b19
+	- fabric-convention-tags-v2 2.12.0+c3656daa19
+	- fabric-crash-report-info-v1 0.2.29+0af3f5a719
+	- fabric-data-attachment-api-v1 1.4.8+5b36e0f719
+	- fabric-data-generation-api-v1 20.3.2+7439032a19
+	- fabric-dimensions-v1 4.0.1+65213ef819
+	- fabric-entity-events-v1 1.8.0+2b27e0a419
+	- fabric-events-interaction-v0 0.7.14+ba9dae0619
+	- fabric-game-rule-api-v1 1.0.53+6ced4dd919
+	- fabric-gametest-api-v1 2.0.6+6fc22b9919
+	- fabric-item-api-v1 11.3.1+467044f319
+	- fabric-item-group-api-v1 4.1.8+def88e3a19
+	- fabric-lifecycle-events-v1 2.6.0+0865547519
+	- fabric-loot-api-v2 3.0.16+3f89f5a519
+	- fabric-loot-api-v3 1.0.4+3f89f5a519
+	- fabric-message-api-v1 6.0.14+8aaf3aca19
+	- fabric-networking-api-v1 4.3.1+d30f6a7919
+	- fabric-object-builder-api-v1 15.2.2+40875a9319
+	- fabric-particles-v1 4.0.2+6573ed8c19
+	- fabric-recipe-api-v1 5.0.16+2475392c19
+	- fabric-registry-sync-v0 5.3.2+e3eddc2119
+	- fabric-rendering-data-attachment-v1 0.3.49+73761d2e19
+	- fabric-rendering-fluids-v1 3.1.6+1daea21519
+	- fabric-resource-conditions-api-v1 4.4.0+7439032a19
+	- fabric-resource-loader-v0 1.3.2+c57a902519
+	- fabric-screen-handler-api-v1 1.3.91+b559734419
+	- fabric-tag-api-v1 1.3.1+1eb36c0719
+	- fabric-transfer-api-v1 5.4.5+9eaf054019
+	- fabric-transitive-access-wideners-v1 6.2.0+45b9699719
+	- fabricloader 0.20.1
+	- java 21
+	- minecraft 1.21.1
+	- mixinextras 0.5.5
+	- nitrogenium 3.1.0-alpha.12
+	- nitrogenium-gametest 1.0.0
+[11:47:31] [pool-2-thread-2/WARN] (FabricLoader/ModRemap) Cannot remap getChunkBlocking(IILnet/minecraft/world/chunk/ChunkStatus;Z)Lnet/minecraft/world/chunk/Chunk; because it does not exist in any of the targets [net/minecraft/class_3215]
+[11:47:31] [pool-2-thread-2/WARN] (FabricLoader/ModRemap) Cannot remap getChunkBlocking(IILnet/minecraft/world/level/chunk/status/ChunkStatus;Z)Lnet/minecraft/world/level/chunk/ChunkAccess; because it does not exist in any of the targets [net/minecraft/class_3215]
+[11:47:33] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[11:47:33] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[11:47:33] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.fixes.worldgen.threading_issues.mixin
+[11:47:33] [main/INFO] (C2ME Config Updater) Updating config from 0 to 1
+[11:47:33] [main/INFO] (C2ME Config Updater) Updating config from 1 to 2
+[11:47:33] [main/INFO] (C2ME Config Updater) Updating config from 2 to 3
+[11:47:33] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.server.utils.mixin
+[11:47:33] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.rewrites.chunkio.mixin
+[11:47:33] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.base.mixin
+[11:47:33] [main/INFO] (ModuleEntryPoint) CPU name: Intel(R) Xeon(R) 6975P-C
+[11:47:33] [main/INFO] (ModuleEntryPoint) Detected 2 available physical CPUs, 4 available logical CPUs
+[11:47:33] [main/INFO] (ModuleEntryPoint) Detected 2 available physical CPUs, 4 available logical CPUs
+[11:47:33] [main/INFO] (C2ME Config System) Global Executor Parallelism: 2 configured, 2 evaluated, 2 default evaluated
+[11:47:33] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.notickvd.mixin
+[11:47:34] [main/INFO] (Nitrogenium) [Nitrogenium] 'c2me' detected: disabling Nitrogenium mixins in 'world.'
+[11:47:34] [main/INFO] (Nitrogenium) [Nitrogenium] 'c2me' detected: disabling Nitrogenium mixins in 'gen.'
+[11:47:34] [main/INFO] (Nitrogenium) [Nitrogenium] 'c2me' detected: disabling Nitrogenium mixins in 'memory.Paletted'
+[11:47:34] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.fixes.general.threading_issues.mixin
+[11:47:34] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.rewrites.chunksystem.mixin
+[11:47:34] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.allocs.mixin
+[11:47:34] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.worldgen.vanilla.mixin
+[11:47:34] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.scheduling.mixin
+[11:47:34] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.worldgen.general.mixin
+[11:47:34] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.chunkio.mixin
+[11:47:34] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.fixes.worldgen.vanilla_bugs.mixin
+[11:47:34] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.dfc.mixin
+[11:47:34] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.math.mixin
+[11:47:34] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.threading.lighting.mixin
+[11:47:34] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.fixes.chunkio.threading_issues.mixin
+[11:47:34] [main/WARN] (FabricLoader/Mixin) Error loading class: ca/spottedleaf/starlight/common/integration/v0/ChunkSystemHooks (java.lang.ClassNotFoundException: ca/spottedleaf/starlight/common/integration/v0/ChunkSystemHooks)
+[11:47:34] [main/WARN] (FabricLoader/Mixin) @Mixin target ca/spottedleaf/starlight/common/integration/v0/ChunkSystemHooks was not found c2me-rewrites-chunk-system.mixins.json:scalablelux.MixinChunkSystemHooks from mod c2me-rewrites-chunk-system
+[11:47:34] [main/WARN] (FabricLoader/Mixin) Error loading class: ca/spottedleaf/starlight/common/thread/SchedulingUtil (java.lang.ClassNotFoundException: ca/spottedleaf/starlight/common/thread/SchedulingUtil)
+[11:47:34] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[11:47:38] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[11:47:39] [main/INFO] (Minecraft) No existing world data, creating new world
+[11:47:39] [main/INFO] (Minecraft) Loaded 1290 recipes
+[11:47:39] [main/INFO] (Minecraft) Loaded 1399 advancements
+[11:47:39] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 64 new biomes in 1.007 ms
+[11:47:40] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.1
+[11:47:40] [Server thread/INFO] (Minecraft) Loading properties
+[11:47:40] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[11:47:40] [Server thread/INFO] (Minecraft) Generating keypair
+[11:47:40] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[11:47:40] [Server thread/INFO] (Minecraft) Using epoll channel type
+[11:47:40] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[11:47:40] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[11:47:40] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[11:47:40] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[11:47:40] [Server thread/INFO] (Minecraft) Preparing level "world"
+[11:47:40] [Server thread/INFO] (CheckedThreadLocalRandom) Enforcing safe world random access
+[11:47:40] [Server thread/INFO] (Minecraft) [STDOUT]: Density function compilation finished in 297.8 ms
+[11:47:40] [Server thread/INFO] (TheSpeedyObjectFactory) Using TheSpeedyObjectFactory with Unsafe
+[11:47:44] [Server thread/INFO] (Minecraft) [STDOUT]: Density function compilation finished in 11.92 ms
+[11:47:44] [Server thread/INFO] (Minecraft) [STDOUT]: Density function compilation finished in 6.890 ms
+[11:47:44] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[11:47:44] [c2me-worker-0/INFO] (Minecraft) Preparing spawn area: 2%
+[11:47:45] [c2me-worker-0/INFO] (Minecraft) Preparing spawn area: 4%
+[11:47:45] [minecraft_overworld - Light/INFO] (Minecraft) Preparing spawn area: 8%
+[11:47:46] [c2me-worker-0/INFO] (Minecraft) Preparing spawn area: 24%
+[11:47:46] [minecraft_overworld - Light/INFO] (Minecraft) Preparing spawn area: 44%
+[11:47:47] [c2me-worker-1/INFO] (Minecraft) Preparing spawn area: 63%
+[11:47:47] [c2me-worker-1/INFO] (Minecraft) Preparing spawn area: 89%
+[11:47:47] [Server thread/INFO] (Minecraft) Time elapsed: 3247 ms
+[11:47:47] [Server thread/INFO] (Minecraft) Done (7.461s)! For help, type "help"
+[11:47:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | signs public static net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$PathNodeTypeProvider net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry.getPathNodeTypeProvider(net.minecraft.world.level.block.Block)
+[11:47:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | started after 21.9 s
+[11:47:48] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | memory after start 204 MB
+[11:47:49] [Server thread/INFO] (Minecraft) bench[embedded] logged in with entity id 23 at (-140.5, 81.0, -408.5)
+[11:47:49] [Server thread/INFO] (Minecraft) bench joined the game
+[11:47:59] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 10424ms or 104241 ticks behind
+[11:47:59] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | gen 0 | 256 chunks: wall 10.26 s | cpu: C2ME Storage 0.04 s, Server thread 0.56 s, Worker-Main 0.05 s, c2me-worker 19.64 s, minecraft_overworld - Light 0.21 s, 
+[11:48:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | gen 1 | 256 chunks: wall 9.66 s | cpu: C2ME Storage 0.08 s, Server thread 0.79 s, Worker-Main 0.07 s, c2me-worker 18.20 s, minecraft_overworld - Light 0.30 s, 
+[11:48:19] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | gen 2 | 256 chunks: wall 9.75 s | cpu: C2ME Storage 0.07 s, Server thread 0.99 s, Worker-Main 0.08 s, c2me-worker 18.60 s, minecraft_overworld - Light 0.34 s, 
+[11:48:22] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:48:22] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:48:22] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:48:22] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:48:22] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | save all | 3.11 s
+[11:48:24] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | load 0 | 512 chunks: wall 1.56 s | cpu: C2ME Storage 0.05 s, Server thread 0.23 s, Worker-Main 0.06 s, c2me-worker 2.45 s, minecraft_overworld - Light 0.12 s, 
+[11:48:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | load 1 | 512 chunks: wall 1.92 s | cpu: C2ME Storage 0.08 s, Server thread 0.21 s, Worker-Main 0.05 s, c2me-worker 3.11 s, minecraft_overworld - Light 0.11 s, 
+[11:48:29] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | load 2 | 512 chunks: wall 1.61 s | cpu: C2ME Storage 0.07 s, Server thread 0.20 s, Worker-Main 0.06 s, c2me-worker 2.63 s, minecraft_overworld - Light 0.11 s, 
+[11:48:34] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:48:34] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:48:34] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:48:34] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:48:34] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:48:34] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:48:34] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:48:34] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:48:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | save 0 | 512 chunks: wall 0.63 s | cpu: C2ME Storage 0.14 s, Server thread 0.44 s, c2me-worker 0.90 s, 
+[11:48:35] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:48:35] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:48:35] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:48:35] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:48:35] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | save 1 | 512 chunks: wall 0.39 s | cpu: C2ME Storage 0.15 s, Server thread 0.22 s, c2me-worker 0.59 s, 
+[11:48:35] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:48:35] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:48:35] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:48:35] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:48:35] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | save 2 | 512 chunks: wall 0.33 s | cpu: C2ME Storage 0.16 s, Server thread 0.17 s, c2me-worker 0.60 s, 
+[11:48:35] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:48:35] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:48:35] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:48:35] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:48:35] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | save 3 | 512 chunks: wall 0.32 s | cpu: C2ME Storage 0.08 s, Server thread 0.22 s, c2me-worker 0.56 s, 
+[11:48:36] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:48:36] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:48:36] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:48:36] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:48:36] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | save 4 | 512 chunks: wall 0.32 s | cpu: C2ME Storage 0.09 s, Server thread 0.23 s, c2me-worker 0.55 s, 
+[11:48:37] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:48:37] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:48:37] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:48:37] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:48:37] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | still there after the unloading: 0 of 512
+[11:48:38] [Server thread/ERROR] (Minecraft) Failed to create block entity minecraft:chest
+java.lang.IllegalStateException: Invalid block entity minecraft:chest // net.minecraft.world.level.block.entity.ChestBlockEntity state at BlockPos{x=104519, y=20, z=51380}, got Block{minecraft:spruce_wood}[axis=z]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.validateBlockState(BlockEntity.java:57) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.<init>(BlockEntity.java:51) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BaseContainerBlockEntity.<init>(BaseContainerBlockEntity.java:33) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity.<init>(RandomizableContainerBlockEntity.java:25) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.ChestBlockEntity.<init>(ChestBlockEntity.java:60) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.ChestBlockEntity.<init>(ChestBlockEntity.java:64) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntityType.create(BlockEntityType.java:99) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.method_17899(BlockEntity.java:186) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[?:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.loadStatic(BlockEntity.java:184) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.chunk.storage.ChunkSerializer.method_39797(ChunkSerializer.java:411) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.chunk.LevelChunk.runPostLoad(LevelChunk.java:471) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.invokeFullChunkEvents(ServerAccessible.java:122) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.upgrade0(ServerAccessible.java:102) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.lambda$upgradeToThis$0(ServerAccessible.java:78) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/io.reactivex.rxjava3.internal.operators.completable.CompletableFromRunnable.subscribeActual(CompletableFromRunnable.java:35) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.core.Completable.subscribe(Completable.java:2860) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.internal.operators.completable.CompletableSubscribeOn$SubscribeOnObserver.run(CompletableSubscribeOn.java:64) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.internal.schedulers.ExecutorScheduler$ExecutorWorker$BooleanRunnable.run(ExecutorScheduler.java:324) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask(ServerChunkCache.java:552) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask(ServerChunkCache.java:561) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:145) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.managedBlock(ServerChunkCache.java:525) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.mixinextras$bridge$managedBlock$80(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.wrapOperation$zdh000$c2me-base$instrumentAwaitChunk(ServerChunkCache.java:1652) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.getChunk$mixinextras$wrapped$85(ServerChunkCache.java:137) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.mixinextras$bridge$getChunk$mixinextras$wrapped$85$86(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.wrapMethod$zdh000$c2me-base$instrumentGetChunk(ServerChunkCache.java:1666) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.getChunk(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.Level.getChunk(Level.java:208) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.LevelReader.getChunk(LevelReader.java:156) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.Level.getChunk(Level.java:202) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerLevel.getChunk(ServerLevel.java:2786) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerLevel.setChunkForced(ServerLevel.java:1292) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.commands.ForceLoadCommand.changeForceLoad(ForceLoadCommand.java:145) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.commands.ForceLoadCommand.method_13364(ForceLoadCommand.java:44) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java:73) ~[brigadier-1.3.10.jar:?]
+	at knot/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:29) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.UnboundEntryAction.method_54405(UnboundEntryAction.java:8) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.CommandQueueEntry.execute(CommandQueueEntry.java:8) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.ExecutionContext.runCommandQueue(ExecutionContext.java:107) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.executeCommandInContext(Commands.java:379) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.performCommand(Commands.java:309) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.performPrefixedCommand(Commands.java:299) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/dev.nitrogenium.gametest.LightPort.lambda$cmd$6(LightPort.java:127) ~[gametest/:?]
+	at knot/dev.nitrogenium.gametest.LightPort.lambda$on$5(LightPort.java:118) ~[gametest/:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768) ~[?:?]
+	at knot/net.minecraft.server.TickTask.run(TickTask.java:18) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:864) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:173) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:846) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:840) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:121) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.waitUntilNextTick(MinecraftServer.java:814) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:702) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.method_29739(MinecraftServer.java:281) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+[11:48:38] [Server thread/WARN] (Minecraft) Skipping BlockEntity with id minecraft:chest
+[11:48:38] [Server thread/ERROR] (Minecraft) Failed to create block entity minecraft:vault
+java.lang.IllegalStateException: Invalid block entity minecraft:vault // net.minecraft.world.level.block.entity.vault.VaultBlockEntity state at BlockPos{x=104624, y=-24, z=51317}, got Block{minecraft:water}[level=15]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.validateBlockState(BlockEntity.java:57) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.<init>(BlockEntity.java:51) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.vault.VaultBlockEntity.<init>(VaultBlockEntity.java:56) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntityType.create(BlockEntityType.java:99) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.method_17899(BlockEntity.java:186) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[?:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.loadStatic(BlockEntity.java:184) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.chunk.storage.ChunkSerializer.method_39797(ChunkSerializer.java:411) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.chunk.LevelChunk.runPostLoad(LevelChunk.java:471) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.invokeFullChunkEvents(ServerAccessible.java:122) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.upgrade0(ServerAccessible.java:102) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.lambda$upgradeToThis$0(ServerAccessible.java:78) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/io.reactivex.rxjava3.internal.operators.completable.CompletableFromRunnable.subscribeActual(CompletableFromRunnable.java:35) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.core.Completable.subscribe(Completable.java:2860) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.internal.operators.completable.CompletableSubscribeOn$SubscribeOnObserver.run(CompletableSubscribeOn.java:64) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.internal.schedulers.ExecutorScheduler$ExecutorWorker$BooleanRunnable.run(ExecutorScheduler.java:324) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask(ServerChunkCache.java:552) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask(ServerChunkCache.java:561) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:145) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.managedBlock(ServerChunkCache.java:525) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.mixinextras$bridge$managedBlock$80(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.wrapOperation$zdh000$c2me-base$instrumentAwaitChunk(ServerChunkCache.java:1652) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.getChunk$mixinextras$wrapped$85(ServerChunkCache.java:137) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.mixinextras$bridge$getChunk$mixinextras$wrapped$85$86(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.wrapMethod$zdh000$c2me-base$instrumentGetChunk(ServerChunkCache.java:1666) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.getChunk(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.Level.getChunk(Level.java:208) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.LevelReader.getChunk(LevelReader.java:156) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.Level.getChunk(Level.java:202) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerLevel.getChunk(ServerLevel.java:2786) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerLevel.setChunkForced(ServerLevel.java:1292) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.commands.ForceLoadCommand.changeForceLoad(ForceLoadCommand.java:145) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.commands.ForceLoadCommand.method_13364(ForceLoadCommand.java:44) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java:73) ~[brigadier-1.3.10.jar:?]
+	at knot/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:29) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.UnboundEntryAction.method_54405(UnboundEntryAction.java:8) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.CommandQueueEntry.execute(CommandQueueEntry.java:8) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.ExecutionContext.runCommandQueue(ExecutionContext.java:107) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.executeCommandInContext(Commands.java:379) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.performCommand(Commands.java:309) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.performPrefixedCommand(Commands.java:299) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/dev.nitrogenium.gametest.LightPort.lambda$cmd$6(LightPort.java:127) ~[gametest/:?]
+	at knot/dev.nitrogenium.gametest.LightPort.lambda$on$5(LightPort.java:118) ~[gametest/:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768) ~[?:?]
+	at knot/net.minecraft.server.TickTask.run(TickTask.java:18) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:864) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:173) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:846) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:840) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:121) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.waitUntilNextTick(MinecraftServer.java:814) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:702) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.method_29739(MinecraftServer.java:281) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+[11:48:38] [Server thread/WARN] (Minecraft) Skipping BlockEntity with id minecraft:vault
+[11:48:38] [Server thread/ERROR] (Minecraft) Failed to create block entity minecraft:trial_spawner
+java.lang.IllegalStateException: Invalid block entity minecraft:trial_spawner // net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity state at BlockPos{x=104626, y=-25, z=51322}, got Block{minecraft:dark_oak_wood}[axis=x]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.validateBlockState(BlockEntity.java:57) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.<init>(BlockEntity.java:51) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity.<init>(TrialSpawnerBlockEntity.java:28) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntityType.create(BlockEntityType.java:99) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.method_17899(BlockEntity.java:186) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[?:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.loadStatic(BlockEntity.java:184) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.chunk.storage.ChunkSerializer.method_39797(ChunkSerializer.java:411) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.chunk.LevelChunk.runPostLoad(LevelChunk.java:471) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.invokeFullChunkEvents(ServerAccessible.java:122) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.upgrade0(ServerAccessible.java:102) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.lambda$upgradeToThis$0(ServerAccessible.java:78) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/io.reactivex.rxjava3.internal.operators.completable.CompletableFromRunnable.subscribeActual(CompletableFromRunnable.java:35) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.core.Completable.subscribe(Completable.java:2860) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.internal.operators.completable.CompletableSubscribeOn$SubscribeOnObserver.run(CompletableSubscribeOn.java:64) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.internal.schedulers.ExecutorScheduler$ExecutorWorker$BooleanRunnable.run(ExecutorScheduler.java:324) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask(ServerChunkCache.java:552) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask(ServerChunkCache.java:561) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:145) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.managedBlock(ServerChunkCache.java:525) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.mixinextras$bridge$managedBlock$80(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.wrapOperation$zdh000$c2me-base$instrumentAwaitChunk(ServerChunkCache.java:1652) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.getChunk$mixinextras$wrapped$85(ServerChunkCache.java:137) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.mixinextras$bridge$getChunk$mixinextras$wrapped$85$86(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.wrapMethod$zdh000$c2me-base$instrumentGetChunk(ServerChunkCache.java:1666) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.getChunk(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.Level.getChunk(Level.java:208) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.LevelReader.getChunk(LevelReader.java:156) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.Level.getChunk(Level.java:202) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerLevel.getChunk(ServerLevel.java:2786) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerLevel.setChunkForced(ServerLevel.java:1292) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.commands.ForceLoadCommand.changeForceLoad(ForceLoadCommand.java:145) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.commands.ForceLoadCommand.method_13364(ForceLoadCommand.java:44) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java:73) ~[brigadier-1.3.10.jar:?]
+	at knot/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:29) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.UnboundEntryAction.method_54405(UnboundEntryAction.java:8) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.CommandQueueEntry.execute(CommandQueueEntry.java:8) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.ExecutionContext.runCommandQueue(ExecutionContext.java:107) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.executeCommandInContext(Commands.java:379) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.performCommand(Commands.java:309) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.performPrefixedCommand(Commands.java:299) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/dev.nitrogenium.gametest.LightPort.lambda$cmd$6(LightPort.java:127) ~[gametest/:?]
+	at knot/dev.nitrogenium.gametest.LightPort.lambda$on$5(LightPort.java:118) ~[gametest/:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768) ~[?:?]
+	at knot/net.minecraft.server.TickTask.run(TickTask.java:18) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:864) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:173) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:846) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:840) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:121) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.waitUntilNextTick(MinecraftServer.java:814) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:702) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.method_29739(MinecraftServer.java:281) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+[11:48:38] [Server thread/WARN] (Minecraft) Skipping BlockEntity with id minecraft:trial_spawner
+[11:48:38] [Server thread/ERROR] (Minecraft) Failed to create block entity minecraft:dispenser
+java.lang.IllegalStateException: Invalid block entity minecraft:dispenser // net.minecraft.world.level.block.entity.DispenserBlockEntity state at BlockPos{x=104626, y=-25, z=51325}, got Block{minecraft:stripped_oak_wood}[axis=z]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.validateBlockState(BlockEntity.java:57) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.<init>(BlockEntity.java:51) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BaseContainerBlockEntity.<init>(BaseContainerBlockEntity.java:33) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity.<init>(RandomizableContainerBlockEntity.java:25) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.DispenserBlockEntity.<init>(DispenserBlockEntity.java:22) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.DispenserBlockEntity.<init>(DispenserBlockEntity.java:26) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntityType.create(BlockEntityType.java:99) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.method_17899(BlockEntity.java:186) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[?:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.loadStatic(BlockEntity.java:184) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.chunk.storage.ChunkSerializer.method_39797(ChunkSerializer.java:411) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.chunk.LevelChunk.runPostLoad(LevelChunk.java:471) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.invokeFullChunkEvents(ServerAccessible.java:122) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.upgrade0(ServerAccessible.java:102) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.lambda$upgradeToThis$0(ServerAccessible.java:78) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/io.reactivex.rxjava3.internal.operators.completable.CompletableFromRunnable.subscribeActual(CompletableFromRunnable.java:35) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.core.Completable.subscribe(Completable.java:2860) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.internal.operators.completable.CompletableSubscribeOn$SubscribeOnObserver.run(CompletableSubscribeOn.java:64) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.internal.schedulers.ExecutorScheduler$ExecutorWorker$BooleanRunnable.run(ExecutorScheduler.java:324) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask(ServerChunkCache.java:552) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask(ServerChunkCache.java:561) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:145) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.managedBlock(ServerChunkCache.java:525) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.mixinextras$bridge$managedBlock$80(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.wrapOperation$zdh000$c2me-base$instrumentAwaitChunk(ServerChunkCache.java:1652) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.getChunk$mixinextras$wrapped$85(ServerChunkCache.java:137) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.mixinextras$bridge$getChunk$mixinextras$wrapped$85$86(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.wrapMethod$zdh000$c2me-base$instrumentGetChunk(ServerChunkCache.java:1666) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.getChunk(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.Level.getChunk(Level.java:208) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.LevelReader.getChunk(LevelReader.java:156) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.Level.getChunk(Level.java:202) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerLevel.getChunk(ServerLevel.java:2786) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerLevel.setChunkForced(ServerLevel.java:1292) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.commands.ForceLoadCommand.changeForceLoad(ForceLoadCommand.java:145) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.commands.ForceLoadCommand.method_13364(ForceLoadCommand.java:44) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java:73) ~[brigadier-1.3.10.jar:?]
+	at knot/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:29) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.UnboundEntryAction.method_54405(UnboundEntryAction.java:8) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.CommandQueueEntry.execute(CommandQueueEntry.java:8) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.ExecutionContext.runCommandQueue(ExecutionContext.java:107) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.executeCommandInContext(Commands.java:379) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.performCommand(Commands.java:309) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.performPrefixedCommand(Commands.java:299) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/dev.nitrogenium.gametest.LightPort.lambda$cmd$6(LightPort.java:127) ~[gametest/:?]
+	at knot/dev.nitrogenium.gametest.LightPort.lambda$on$5(LightPort.java:118) ~[gametest/:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768) ~[?:?]
+	at knot/net.minecraft.server.TickTask.run(TickTask.java:18) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:864) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:173) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:846) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:840) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:121) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.waitUntilNextTick(MinecraftServer.java:814) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:702) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.method_29739(MinecraftServer.java:281) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+[11:48:38] [Server thread/WARN] (Minecraft) Skipping BlockEntity with id minecraft:dispenser
+[11:48:38] [Server thread/ERROR] (Minecraft) Failed to create block entity minecraft:decorated_pot
+java.lang.IllegalStateException: Invalid block entity minecraft:decorated_pot // net.minecraft.world.level.block.entity.DecoratedPotBlockEntity state at BlockPos{x=104631, y=-11, z=51316}, got Block{minecraft:water}[level=14]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.validateBlockState(BlockEntity.java:57) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.<init>(BlockEntity.java:51) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.DecoratedPotBlockEntity.<init>(DecoratedPotBlockEntity.java:39) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntityType.create(BlockEntityType.java:99) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.method_17899(BlockEntity.java:186) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[?:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.loadStatic(BlockEntity.java:184) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.chunk.storage.ChunkSerializer.method_39797(ChunkSerializer.java:411) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.chunk.LevelChunk.runPostLoad(LevelChunk.java:471) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.invokeFullChunkEvents(ServerAccessible.java:122) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.upgrade0(ServerAccessible.java:102) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.lambda$upgradeToThis$0(ServerAccessible.java:78) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/io.reactivex.rxjava3.internal.operators.completable.CompletableFromRunnable.subscribeActual(CompletableFromRunnable.java:35) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.core.Completable.subscribe(Completable.java:2860) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.internal.operators.completable.CompletableSubscribeOn$SubscribeOnObserver.run(CompletableSubscribeOn.java:64) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.internal.schedulers.ExecutorScheduler$ExecutorWorker$BooleanRunnable.run(ExecutorScheduler.java:324) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask(ServerChunkCache.java:552) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask(ServerChunkCache.java:561) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:145) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.managedBlock(ServerChunkCache.java:525) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.mixinextras$bridge$managedBlock$80(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.wrapOperation$zdh000$c2me-base$instrumentAwaitChunk(ServerChunkCache.java:1652) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.getChunk$mixinextras$wrapped$85(ServerChunkCache.java:137) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.mixinextras$bridge$getChunk$mixinextras$wrapped$85$86(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.wrapMethod$zdh000$c2me-base$instrumentGetChunk(ServerChunkCache.java:1666) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.getChunk(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.Level.getChunk(Level.java:208) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.LevelReader.getChunk(LevelReader.java:156) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.Level.getChunk(Level.java:202) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerLevel.getChunk(ServerLevel.java:2786) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerLevel.setChunkForced(ServerLevel.java:1292) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.commands.ForceLoadCommand.changeForceLoad(ForceLoadCommand.java:145) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.commands.ForceLoadCommand.method_13364(ForceLoadCommand.java:44) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java:73) ~[brigadier-1.3.10.jar:?]
+	at knot/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:29) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.UnboundEntryAction.method_54405(UnboundEntryAction.java:8) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.CommandQueueEntry.execute(CommandQueueEntry.java:8) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.ExecutionContext.runCommandQueue(ExecutionContext.java:107) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.executeCommandInContext(Commands.java:379) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.performCommand(Commands.java:309) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.performPrefixedCommand(Commands.java:299) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/dev.nitrogenium.gametest.LightPort.lambda$cmd$6(LightPort.java:127) ~[gametest/:?]
+	at knot/dev.nitrogenium.gametest.LightPort.lambda$on$5(LightPort.java:118) ~[gametest/:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768) ~[?:?]
+	at knot/net.minecraft.server.TickTask.run(TickTask.java:18) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:864) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:173) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:846) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:840) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:121) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.waitUntilNextTick(MinecraftServer.java:814) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:702) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.method_29739(MinecraftServer.java:281) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+[11:48:38] [Server thread/WARN] (Minecraft) Skipping BlockEntity with id minecraft:decorated_pot
+[11:48:38] [Server thread/ERROR] (Minecraft) Failed to create block entity minecraft:trial_spawner
+java.lang.IllegalStateException: Invalid block entity minecraft:trial_spawner // net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity state at BlockPos{x=104626, y=-25, z=51312}, got Block{minecraft:cherry_leaves}[distance=1,persistent=true,waterlogged=true]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.validateBlockState(BlockEntity.java:57) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.<init>(BlockEntity.java:51) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity.<init>(TrialSpawnerBlockEntity.java:28) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntityType.create(BlockEntityType.java:99) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.method_17899(BlockEntity.java:186) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[?:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.loadStatic(BlockEntity.java:184) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.chunk.storage.ChunkSerializer.method_39797(ChunkSerializer.java:411) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.chunk.LevelChunk.runPostLoad(LevelChunk.java:471) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.invokeFullChunkEvents(ServerAccessible.java:122) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.upgrade0(ServerAccessible.java:102) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.lambda$upgradeToThis$0(ServerAccessible.java:78) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/io.reactivex.rxjava3.internal.operators.completable.CompletableFromRunnable.subscribeActual(CompletableFromRunnable.java:35) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.core.Completable.subscribe(Completable.java:2860) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.internal.operators.completable.CompletableSubscribeOn$SubscribeOnObserver.run(CompletableSubscribeOn.java:64) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.internal.schedulers.ExecutorScheduler$ExecutorWorker$BooleanRunnable.run(ExecutorScheduler.java:324) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask(ServerChunkCache.java:552) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask(ServerChunkCache.java:561) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:145) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.managedBlock(ServerChunkCache.java:525) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.mixinextras$bridge$managedBlock$80(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.wrapOperation$zdh000$c2me-base$instrumentAwaitChunk(ServerChunkCache.java:1652) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.getChunk$mixinextras$wrapped$85(ServerChunkCache.java:137) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.mixinextras$bridge$getChunk$mixinextras$wrapped$85$86(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.wrapMethod$zdh000$c2me-base$instrumentGetChunk(ServerChunkCache.java:1666) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.getChunk(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.Level.getChunk(Level.java:208) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.LevelReader.getChunk(LevelReader.java:156) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.Level.getChunk(Level.java:202) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerLevel.getChunk(ServerLevel.java:2786) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerLevel.setChunkForced(ServerLevel.java:1292) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.commands.ForceLoadCommand.changeForceLoad(ForceLoadCommand.java:145) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.commands.ForceLoadCommand.method_13364(ForceLoadCommand.java:44) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java:73) ~[brigadier-1.3.10.jar:?]
+	at knot/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:29) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.UnboundEntryAction.method_54405(UnboundEntryAction.java:8) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.CommandQueueEntry.execute(CommandQueueEntry.java:8) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.ExecutionContext.runCommandQueue(ExecutionContext.java:107) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.executeCommandInContext(Commands.java:379) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.performCommand(Commands.java:309) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.performPrefixedCommand(Commands.java:299) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/dev.nitrogenium.gametest.LightPort.lambda$cmd$6(LightPort.java:127) ~[gametest/:?]
+	at knot/dev.nitrogenium.gametest.LightPort.lambda$on$5(LightPort.java:118) ~[gametest/:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768) ~[?:?]
+	at knot/net.minecraft.server.TickTask.run(TickTask.java:18) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:864) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:173) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:846) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:840) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:121) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.waitUntilNextTick(MinecraftServer.java:814) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:702) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.method_29739(MinecraftServer.java:281) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+[11:48:38] [Server thread/WARN] (Minecraft) Skipping BlockEntity with id minecraft:trial_spawner
+[11:48:38] [Server thread/ERROR] (Minecraft) Failed to create block entity minecraft:dispenser
+java.lang.IllegalStateException: Invalid block entity minecraft:dispenser // net.minecraft.world.level.block.entity.DispenserBlockEntity state at BlockPos{x=104631, y=-40, z=51325}, got Block{minecraft:birch_leaves}[distance=1,persistent=true,waterlogged=true]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.validateBlockState(BlockEntity.java:57) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.<init>(BlockEntity.java:51) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BaseContainerBlockEntity.<init>(BaseContainerBlockEntity.java:33) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity.<init>(RandomizableContainerBlockEntity.java:25) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.DispenserBlockEntity.<init>(DispenserBlockEntity.java:22) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.DispenserBlockEntity.<init>(DispenserBlockEntity.java:26) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntityType.create(BlockEntityType.java:99) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.method_17899(BlockEntity.java:186) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[?:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.loadStatic(BlockEntity.java:184) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.chunk.storage.ChunkSerializer.method_39797(ChunkSerializer.java:411) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.chunk.LevelChunk.runPostLoad(LevelChunk.java:471) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.invokeFullChunkEvents(ServerAccessible.java:122) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.upgrade0(ServerAccessible.java:102) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.lambda$upgradeToThis$0(ServerAccessible.java:78) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/io.reactivex.rxjava3.internal.operators.completable.CompletableFromRunnable.subscribeActual(CompletableFromRunnable.java:35) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.core.Completable.subscribe(Completable.java:2860) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.internal.operators.completable.CompletableSubscribeOn$SubscribeOnObserver.run(CompletableSubscribeOn.java:64) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.internal.schedulers.ExecutorScheduler$ExecutorWorker$BooleanRunnable.run(ExecutorScheduler.java:324) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask(ServerChunkCache.java:552) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask(ServerChunkCache.java:561) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:145) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.managedBlock(ServerChunkCache.java:525) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.mixinextras$bridge$managedBlock$80(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.wrapOperation$zdh000$c2me-base$instrumentAwaitChunk(ServerChunkCache.java:1652) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.getChunk$mixinextras$wrapped$85(ServerChunkCache.java:137) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.mixinextras$bridge$getChunk$mixinextras$wrapped$85$86(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.wrapMethod$zdh000$c2me-base$instrumentGetChunk(ServerChunkCache.java:1666) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.getChunk(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.Level.getChunk(Level.java:208) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.LevelReader.getChunk(LevelReader.java:156) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.Level.getChunk(Level.java:202) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerLevel.getChunk(ServerLevel.java:2786) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerLevel.setChunkForced(ServerLevel.java:1292) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.commands.ForceLoadCommand.changeForceLoad(ForceLoadCommand.java:145) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.commands.ForceLoadCommand.method_13364(ForceLoadCommand.java:44) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java:73) ~[brigadier-1.3.10.jar:?]
+	at knot/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:29) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.UnboundEntryAction.method_54405(UnboundEntryAction.java:8) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.CommandQueueEntry.execute(CommandQueueEntry.java:8) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.ExecutionContext.runCommandQueue(ExecutionContext.java:107) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.executeCommandInContext(Commands.java:379) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.performCommand(Commands.java:309) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.performPrefixedCommand(Commands.java:299) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/dev.nitrogenium.gametest.LightPort.lambda$cmd$6(LightPort.java:127) ~[gametest/:?]
+	at knot/dev.nitrogenium.gametest.LightPort.lambda$on$5(LightPort.java:118) ~[gametest/:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768) ~[?:?]
+	at knot/net.minecraft.server.TickTask.run(TickTask.java:18) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:864) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:173) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:846) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:840) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:121) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.waitUntilNextTick(MinecraftServer.java:814) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:702) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.method_29739(MinecraftServer.java:281) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+[11:48:38] [Server thread/WARN] (Minecraft) Skipping BlockEntity with id minecraft:dispenser
+[11:48:38] [Server thread/ERROR] (Minecraft) Failed to create block entity minecraft:trial_spawner
+java.lang.IllegalStateException: Invalid block entity minecraft:trial_spawner // net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity state at BlockPos{x=104632, y=-30, z=51317}, got Block{minecraft:deepslate_iron_ore}
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.validateBlockState(BlockEntity.java:57) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.<init>(BlockEntity.java:51) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.TrialSpawnerBlockEntity.<init>(TrialSpawnerBlockEntity.java:28) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntityType.create(BlockEntityType.java:99) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.method_17899(BlockEntity.java:186) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at java.base/java.util.Optional.map(Optional.java:260) ~[?:?]
+	at knot/net.minecraft.world.level.block.entity.BlockEntity.loadStatic(BlockEntity.java:184) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.chunk.storage.ChunkSerializer.method_39797(ChunkSerializer.java:411) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.chunk.LevelChunk.runPostLoad(LevelChunk.java:471) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.invokeFullChunkEvents(ServerAccessible.java:122) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.upgrade0(ServerAccessible.java:102) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/com.ishland.c2me.rewrites.chunksystem.common.statuses.ServerAccessible.lambda$upgradeToThis$0(ServerAccessible.java:78) ~[c2me-rewrites-chunk-system-0.4.00.30+1.21.1-21ab2263332d4a02.jar:?]
+	at knot/io.reactivex.rxjava3.internal.operators.completable.CompletableFromRunnable.subscribeActual(CompletableFromRunnable.java:35) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.core.Completable.subscribe(Completable.java:2860) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.internal.operators.completable.CompletableSubscribeOn$SubscribeOnObserver.run(CompletableSubscribeOn.java:64) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/io.reactivex.rxjava3.internal.schedulers.ExecutorScheduler$ExecutorWorker$BooleanRunnable.run(ExecutorScheduler.java:324) ~[io_reactivex_rxjava3_rxjava-3.1.12-d5b0cf511a7d829e.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.doRunTask(ServerChunkCache.java:552) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.pollTask(ServerChunkCache.java:561) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.managedBlock(BlockableEventLoop.java:145) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache$MainThreadExecutor.managedBlock(ServerChunkCache.java:525) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.mixinextras$bridge$managedBlock$80(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.wrapOperation$zdh000$c2me-base$instrumentAwaitChunk(ServerChunkCache.java:1652) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.getChunk$mixinextras$wrapped$85(ServerChunkCache.java:137) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.mixinextras$bridge$getChunk$mixinextras$wrapped$85$86(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.wrapMethod$zdh000$c2me-base$instrumentGetChunk(ServerChunkCache.java:1666) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerChunkCache.getChunk(ServerChunkCache.java) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.Level.getChunk(Level.java:208) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.LevelReader.getChunk(LevelReader.java:156) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.world.level.Level.getChunk(Level.java:202) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerLevel.getChunk(ServerLevel.java:2786) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.level.ServerLevel.setChunkForced(ServerLevel.java:1292) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.commands.ForceLoadCommand.changeForceLoad(ForceLoadCommand.java:145) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.commands.ForceLoadCommand.method_13364(ForceLoadCommand.java:44) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/com.mojang.brigadier.context.ContextChain.runExecutable(ContextChain.java:73) ~[brigadier-1.3.10.jar:?]
+	at knot/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:29) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.tasks.ExecuteCommand.execute(ExecuteCommand.java:13) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.UnboundEntryAction.method_54405(UnboundEntryAction.java:8) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.CommandQueueEntry.execute(CommandQueueEntry.java:8) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.execution.ExecutionContext.runCommandQueue(ExecutionContext.java:107) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.executeCommandInContext(Commands.java:379) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.performCommand(Commands.java:309) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.commands.Commands.performPrefixedCommand(Commands.java:299) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/dev.nitrogenium.gametest.LightPort.lambda$cmd$6(LightPort.java:127) ~[gametest/:?]
+	at knot/dev.nitrogenium.gametest.LightPort.lambda$on$5(LightPort.java:118) ~[gametest/:?]
+	at java.base/java.util.concurrent.CompletableFuture$AsyncSupply.run(CompletableFuture.java:1768) ~[?:?]
+	at knot/net.minecraft.server.TickTask.run(TickTask.java:18) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.doRunTask(BlockableEventLoop.java:162) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.ReentrantBlockableEventLoop.doRunTask(ReentrantBlockableEventLoop.java:23) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:864) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.doRunTask(MinecraftServer.java:173) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.pollTask(BlockableEventLoop.java:136) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.pollTaskInternal(MinecraftServer.java:846) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.pollTask(MinecraftServer.java:840) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.util.thread.BlockableEventLoop.runAllTasks(BlockableEventLoop.java:121) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.waitUntilNextTick(MinecraftServer.java:814) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.runServer(MinecraftServer.java:702) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at knot/net.minecraft.server.MinecraftServer.method_29739(MinecraftServer.java:281) ~[minecraft-merged-a792546712-1.21.1-loom.mappings.1_21_1.layered+hash.2198-v2.jar:?]
+	at java.base/java.lang.Thread.run(Thread.java:1583) [?:?]
+[11:48:38] [Server thread/WARN] (Minecraft) Skipping BlockEntity with id minecraft:trial_spawner
+[11:48:39] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | read back same: 53821f588c3063f9 53821f588c3063f9
+[11:48:39] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | on disk 5838 chunks, 2632 bytes each
+[11:48:40] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | memory at the end 576 MB
+[11:48:40] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | done
+[11:48:40] [Server thread/INFO] (Minecraft) Stopping server
+[11:48:40] [Server thread/INFO] (Minecraft) Saving players
+[11:48:40] [Server thread/INFO] (Minecraft) bench lost connection: Server closed
+[11:48:40] [Server thread/INFO] (Minecraft) bench left the game
+[11:48:40] [Server thread/INFO] (Minecraft) Saving worlds
+[11:48:40] [Server thread/INFO] (Minecraft) ServerLevel[world]/minecraft:overworld: waiting for 5377 chunks to unload
+[11:48:41] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[11:48:41] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[11:48:41] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[11:48:41] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:48:41] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:48:41] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:48:41] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:48:41] [C2ME Storage #3/INFO] (C2ME Storage) Storage thread Thread[#60,C2ME Storage #3,5,main] stopped
+[11:48:41] [C2ME Storage #2/INFO] (C2ME Storage) Storage thread Thread[#59,C2ME Storage #2,5,main] stopped
+[11:48:41] [C2ME Storage #1/INFO] (C2ME Storage) Storage thread Thread[#58,C2ME Storage #1,5,main] stopped
+[11:48:41] [C2ME Storage #6/INFO] (C2ME Storage) Storage thread Thread[#66,C2ME Storage #6,5,main] stopped
+[11:48:41] [C2ME Storage #5/INFO] (C2ME Storage) Storage thread Thread[#65,C2ME Storage #5,5,main] stopped
+[11:48:41] [C2ME Storage #4/INFO] (C2ME Storage) Storage thread Thread[#64,C2ME Storage #4,5,main] stopped
+[11:48:41] [C2ME Storage #9/INFO] (C2ME Storage) Storage thread Thread[#69,C2ME Storage #9,5,main] stopped
+[11:48:41] [C2ME Storage #8/INFO] (C2ME Storage) Storage thread Thread[#68,C2ME Storage #8,5,main] stopped
+[11:48:41] [C2ME Storage #7/INFO] (C2ME Storage) Storage thread Thread[#67,C2ME Storage #7,5,main] stopped
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798631245588.json
+
+BUILD SUCCESSFUL in 1m 17s
+10 actionable tasks: 3 executed, 7 up-to-date
