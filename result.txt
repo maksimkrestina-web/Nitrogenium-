@@ -1,0 +1,39 @@
+commit: bb3cf9766d27551534af3a140187747c0d4dee96
+model name	: AMD EPYC 7763 64-Core Processor
+BUILD SUCCESSFUL in 1m 13s
+4 actionable tasks: 4 executed
+[Logic] terrablender for 1.21.11: TerraBlender-fabric-1.21.11-21.11.0.0.jar
+[Logic] glitchcore for 1.21.11: GlitchCore-fabric-1.21.11-21.11.0.4.jar
+[Logic] biomes-o-plenty for 1.21.11: BiomesOPlenty-fabric-1.21.11-21.11.0.33.jar
+none: [06:33:09] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 133.5 s
+none: [06:33:29] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 20.3 s
+none: [06:33:44] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 15.0 s
+none: [06:33:50] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+none: [06:33:57] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+ours: [06:34:31] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 14 ms: 13 functions by column, 8 on the grid
+ours: [06:35:15] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 42.9 s
+ours: [06:35:15] [Worker-Main-3/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 6 functions by column, 1 on the grid
+ours: [06:35:22] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 7.0 s
+ours: [06:35:23] [Worker-Main-3/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 1 functions by column, 1 on the grid
+ours: [06:35:25] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 2.2 s
+ours: [06:35:28] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+ours: [06:35:33] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+[Logic] ==== none and ours
+[Logic] containers with the same content in another order: 31131; versions: entities 4671: 51/51, poi 4671: 36/36, region 4671: 18673/18673
+[Logic] land before plants: {'structure_starts': 13024, 'biomes': 1088, 'carvers': 968} | kinds of differences there: 8
+[Logic]   !!    98 x region BEFORE PLANTS.sections[].block_states | ('DIM-1/region/r.-1.-1.mca:926', "[{'Name': 'minecraft:netherrack'}, {'Name': 'minecraft:air'}, {'Name': 'biomesop", "[{'Name': 'minecraft:air'}, {'Name': 'minecraft:netherrack'}, {'Name': 'biomesop")
+[Logic]   !!    17 x region BEFORE PLANTS.Heightmaps.WORLD_SURFACE | ('DIM1/region/r.2.-1.mca:41', "('L', b'\\x0f\\x87\\xc3\\xe1\\xf0\\xf4z=\\x0f\\xc7\\xe3\\xf1\\xf0\\xf8|>\\x0f\\x87\\xa3\\xd1\\xe8", "('L', b'\\x0f\\x87\\xc3\\xe1\\xf0\\xf4|=\\x0f\\x87\\xe3\\xf1\\xf0\\xf8|>\\x0f\\xc7\\xc3\\xd1\\xf0")
+[Logic]   !!    13 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING | ('DIM1/region/r.2.-2.mca:583', "('L', b'\\x0e\\x87C\\xa1\\xd0\\xe8t:\\x0e\\x87C\\xa1\\xd0\\xe8t:\\x0e\\x87C\\xa1\\xd0\\xe8v:\\x0", "('L', b'\\x0e\\x87C\\xa1\\xd0\\xe8t:\\x0e\\x87C\\xa1\\xd0\\xe8t:\\x0e\\x87C\\xa1\\xd0\\xe8v:\\x0")
+[Logic]   !!     5 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING_NO_LEAVES | ('DIM1/region/r.2.-2.mca:583', "('L', b'\\x0e\\x87C\\xa1\\xd0\\xe8t:\\x0e\\x87C\\xa1\\xd0\\xe8t:\\x0e\\x87C\\xa1\\xd0\\xe8v:\\x0", "('L', b'\\x0e\\x87C\\xa1\\xd0\\xe8t:\\x0e\\x87C\\xa1\\xd0\\xe8t:\\x0e\\x87C\\xa1\\xd0\\xe8v:\\x0")
+[Logic]   !!    13 x region BEFORE PLANTS.Heightmaps.OCEAN_FLOOR | ('DIM1/region/r.2.-2.mca:583', "('L', b'\\x0e\\x87C\\xa1\\xd0\\xe8t:\\x0e\\x87C\\xa1\\xd0\\xe8t:\\x0e\\x87C\\xa1\\xd0\\xe8v:\\x0", "('L', b'\\x0e\\x87C\\xa1\\xd0\\xe8t:\\x0e\\x87C\\xa1\\xd0\\xe8t:\\x0e\\x87C\\xa1\\xd0\\xe8v:\\x0")
+[Logic]   !!    84 x region BEFORE PLANTS.PostProcessing[][] | ('region/r.-1.-1.mca:988', '16', '0')
+[Logic]   !!     1 x region BEFORE PLANTS.block_entities[] | ('region/r.16.17.mca:641', '1', '0')
+[Logic]   !!    10 x region BEFORE PLANTS.block_ticks[] | ('region/r.2.-2.mca:521', '0', '3')
+[Logic] sections with biomes of the other mod: 47146 and 47146
+[Logic] compared 178 files, 18761 chunks: 52 kinds of differences
+[Logic]    6214 x region.PostProcessing[][] | ('DIM-1/region/r.-1.0.mca:286', '14', '21')
+[Logic]    3530 x region.block_ticks[].y | ('DIM-1/region/r.-1.0.mca:287', '44', '7')
+[Logic]    3272 x region.block_ticks[].z | ('DIM-1/region/r.-1.0.mca:287', '140', '128')
+[Logic]    2945 x region.block_ticks[].x | ('DIM-1/region/r.-1.0.mca:287', '-10', '-16')
+[Logic]    2199 x region.sections[].block_states | ('DIM-1/region/r.-1.-1.mca:958', "[{'Name': 'minecraft:netherrack'}, {'Name': 'biomesoplenty:brimstone'}, {'Name':", "[{'Name': 'minecraft:air'}, {'Name': 'minecraft:netherrack'}, {'Name': 'biomesop")
+[Logic]     845 x region.sections[].BlockLight | ('DIM-1/region/r.-1.0.mca:61', "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00", "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00")
