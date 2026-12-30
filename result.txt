@@ -1,0 +1,163 @@
+commit: 1d1eedbc3837eee21aef037d864f1133f480d287
+model name	: AMD EPYC 9V45 96-Core Processor
+[Logic] lithium for 1.21.11: lithium-fabric-0.21.4%2Bmc1.21.11.jar
+[Logic] c2me-fabric for 1.21.11: c2me-fabric-mc1.21.11-0.4.0-alpha.0.28.jar
+[Logic] noisium for 1.21.11: 
+[Logic] scalablelux for 1.21.11: ScalableLux-fabric-0.3.0-alpha.0.3-all.jar
+[Logic] ferrite-core for 1.21.11: ferritecore-8.2.0-fabric.jar
+[Logic] terrablender for 1.21.11: TerraBlender-fabric-1.21.11-21.11.0.0.jar
+[Logic] glitchcore for 1.21.11: GlitchCore-fabric-1.21.11-21.11.0.4.jar
+[Logic] biomes-o-plenty for 1.21.11: BiomesOPlenty-fabric-1.21.11-21.11.0.33.jar
+[Logic] terralith for 1.21.11: Terralith_1.21.11_v2.6.1_Fabric.jar
+[Logic] lithostitched for 1.21.11: lithostitched-1.7.2-fabric-21.11.jar
+[Logic] tectonic for 1.21.11: tectonic-3.0.19-fabric-1.21.11.jar
+[Logic] incendium for 1.21.11: 
+[Logic] nullscape for 1.21.11: Nullscape_1.21.x_v1.2.17.jar
+[Logic] amplified-nether for 1.21.11: Amplified_Nether_26.2_v1.2.16.jar
+[Logic] biolith for 1.21.11: biolith-fabric-3.5.3.jar
+[Logic] wwoo for 1.21.11: wwoo-fabric-2.6.4.jar
+[Logic] yungs-api for 1.21.11: 
+[Logic] yungs-better-strongholds for 1.21.11: 
+[Logic] yungs-better-mineshafts for 1.21.11: 
+[Logic] yungs-better-dungeons for 1.21.11: 
+[Logic] yungs-better-desert-temples for 1.21.11: 
+BUILD SUCCESSFUL in 58s
+4 actionable tasks: 4 executed
+[11:31:07] [bench/INFO] (Minecraft) [STDOUT]: [Logic] trees 1.21.11
+[11:31:29] [bench/INFO] (Minecraft) [STDOUT]: [Logic] overworld | 14 places
+[11:31:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] thrown by freeze_top_layer, game
+[11:31:47] [bench/INFO] (Minecraft) [STDOUT]: net.minecraft.ReportedException: Exception generating new chunk
+[11:31:47] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.IllegalStateException: Requested chunk unavailable during world generation
+[11:31:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] thrown by freeze_top_layer, ours
+[11:31:47] [bench/INFO] (Minecraft) [STDOUT]: net.minecraft.ReportedException: Exception generating new chunk
+[11:31:47] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.IllegalStateException: Requested chunk unavailable during world generation
+[11:32:16] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld features | 0 of 1448 differ | 46920 things grown, 4470976 ticks
+[11:32:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels overworld | round 0 | per chunk: game 0.744 ms, ours 0.806 ms | 266 chunks dug
+[11:32:30] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels overworld | round 1 | per chunk: game 0.816 ms, ours 0.879 ms | 266 chunks dug
+[11:32:35] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels overworld | round 2 | per chunk: game 0.821 ms, ours 0.883 ms | 266 chunks dug
+[11:32:35] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld tunnels | 0 of 810 differ
+[11:32:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 0 | 149 biomes | per chunk: game 5.163 ms, ours 4.903 ms | 439904 ticks |
+[11:33:07] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 1 | 149 biomes | per chunk: game 4.676 ms, ours 4.346 ms | 464690 ticks |
+[11:33:22] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 2 | 149 biomes | per chunk: game 4.850 ms, ours 4.524 ms | 450716 ticks |
+[11:33:38] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 3 | 149 biomes | per chunk: game 4.951 ms, ours 4.660 ms | 429616 ticks |
+[11:33:54] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 4 | 149 biomes | per chunk: game 5.075 ms, ours 4.689 ms | 457940 ticks |
+[11:34:11] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 5 | 149 biomes | per chunk: game 5.347 ms, ours 4.981 ms | 465360 ticks |
+[11:34:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 6 | 149 biomes | per chunk: game 5.018 ms, ours 4.625 ms | 472000 ticks |
+[11:34:43] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 7 | 149 biomes | per chunk: game 5.076 ms, ours 4.724 ms | 475076 ticks | badlands 1.22/1.04 bamboo_jungle 1.79/1.58 beach 0.64/0.57 birch_forest 1.58/1.30 cherry_grove 3.91/2.51 cold_ocean 0.76/0.77 dark_forest 4.40/3.13 deep_cold_ocean 0.65/0.68 deep_dark 13.33/13.04 deep_frozen_ocean 0.92/0.97 deep_lukewarm_ocean 0.90/0.80 deep_ocean 0.84/0.89 desert 1.24/1.14 dripstone_caves 4.00/3.81 eroded_badlands 1.14/1.05 flower_forest 1.57/1.24 forest 1.98/1.40 frozen_ocean 0.96/0.96 frozen_peaks 0.78/0.69 frozen_river 0.79/0.79 grove 3.33/2.61 ice_spikes 0.66/0.69 jagged_peaks 1.25/1.22 jungle 4.45/2.92 lukewarm_ocean 0.87/0.79 lush_caves 2.70/2.56 mangrove_swamp 6.57/4.01 meadow 1.38/1.58 mushroom_fields 2.52/2.43 ocean 0.76/0.78 old_growth_birch_forest 2.00/1.55 old_growth_pine_taiga 2.37/1.70 old_growth_spruce_taiga 3.15/1.91 pale_garden 3.32/2.52 plains 1.41/1.35 river 0.64/0.67 savanna 0.59/0.55 savanna_plateau 23.46/23.59 snowy_beach 0.95/0.84 snowy_plains 1.71/1.72 snowy_slopes 1.70/1.62 snowy_taiga 1.45/1.27 sparse_jungle 1.53/1.32 stony_peaks 5.23/4.99 stony_shore 0.64/0.58 sunflower_plains 0.89/0.89 swamp 2.03/1.49 taiga 1.44/1.11 warm_ocean 0.87/0.77 windswept_forest 0.77/0.75 windswept_gravelly_hills 0.60/0.55 windswept_hills 0.87/0.91 windswept_savanna 1.25/0.95 wooded_badlands 1.64/1.52 alpha_islands 7.77/7.80 alpha_islands_winter 27.27/26.46 alpine_grove 3.65/2.39 alpine_highlands 2.05/1.94 amethyst_canyon 5.57/3.55 amethyst_rainforest 4.79/3.10 ancient_sands 0.65/0.59 arid_highlands 7.20/6.70 ashen_savanna 14.32/14.48 basalt_cliffs 2.42/2.45 birch_taiga 0.45/0.40 blooming_plateau 1.65/1.66 blooming_valley 3.27/2.60 brushland 1.33/1.21 bryce_canyon 2.74/1.76 caldera 8.56/8.40 cave/andesite_caves 7.25/6.26 cave/deep_caves 0.68/0.73 cave/diorite_caves 4.52/3.85 cave/frostfire_caves 9.27/8.64 cave/fungal_caves 3.61/3.54 cave/granite_caves 5.33/4.80 cave/infested_caves 3.37/3.07 cave/mantle_caves 8.88/8.13 cave/thermal_caves 15.00/14.50 cave/tuff_caves 3.04/2.80 cave/underground_jungle 8.78/7.82 cloud_forest 2.14/1.62 cold_shrubland 1.05/0.90 deep_warm_ocean 0.84/0.90 desert_canyon 1.63/1.53 desert_oasis 9.89/9.86 desert_spires 17.55/16.52 emerald_peaks 6.81/6.70 forested_highlands 8.03/7.43 fractured_savanna 1.52/1.13 frozen_cliffs 4.07/4.03 glacial_chasm 2.32/2.42 granite_cliffs 0.54/0.50 gravel_beach 0.82/0.82 gravel_desert 0.86/0.82 haze_mountain 4.68/2.71 highlands 1.89/2.03 hot_shrubland 1.02/1.00 ice_marsh 1.63/1.45 jungle_mountains 3.18/2.48 lavender_forest 2.28/1.49 lavender_valley 2.76/2.12 lush_desert 1.53/1.38 lush_valley 2.87/2.06 mirage_isles 4.81/3.10 moonlight_grove 1.45/1.14 moonlight_valley 1.16/1.12 orchid_swamp 1.35/1.32 painted_mountains 2.57/2.55 red_oasis 9.08/10.81 rocky_jungle 2.99/2.19 rocky_mountains 7.38/6.92 rocky_shrubland 1.86/1.99 sakura_grove 2.66/1.91 sakura_valley 3.34/2.22 sandstone_valley 14.20/14.27 savanna_badlands 21.90/21.36 savanna_slopes 24.16/25.06 scarlet_mountains 3.62/3.58 shield 1.54/1.15 shield_clearing 1.26/1.16 shrubland 1.04/0.98 siberian_grove 3.12/3.47 siberian_taiga 3.01/1.92 skylands_autumn 25.47/24.64 skylands_spring 26.34/27.10 skylands_summer 31.27/30.71 skylands_winter 84.60/85.64 snowy_badlands 5.90/5.83 snowy_cherry_grove 3.70/2.84 snowy_maple_forest 3.63/2.92 snowy_shield 3.35/2.53 steppe 1.39/1.25 stony_spires 1.63/1.47 temperate_highlands 1.48/1.37 tropical_jungle 2.17/1.81 valley_clearing 1.41/1.29 volcanic_crater 26.12/26.17 volcanic_peaks 0.73/0.58 warm_river 0.84/0.86 warped_mesa 10.92/10.79 white_cliffs 2.96/3.00 white_mesa 4.50/4.54 windswept_spires 1.33/1.37 wintry_forest 8.35/4.96 wintry_lowlands 9.85/5.47 yellowstone 8.05/7.74 yosemite_cliffs 2.23/2.28 yosemite_lowlands 3.85/3.86
+[11:34:43] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld biomes | 0 of 1192 differ
+[11:34:44] [bench/INFO] (Minecraft) [STDOUT]: [Logic] the_end | 5 places
+[11:34:44] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_end | round 0 | 5 biomes | per chunk: game 0.177 ms, ours 0.165 ms | 0 ticks |
+[11:34:44] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_end | round 1 | 5 biomes | per chunk: game 0.108 ms, ours 0.111 ms | 0 ticks |
+[11:34:44] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_end | round 2 | 5 biomes | per chunk: game 0.105 ms, ours 0.082 ms | 0 ticks |
+[11:34:44] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_end | round 3 | 5 biomes | per chunk: game 0.056 ms, ours 0.054 ms | 0 ticks | end_barrens 0.04/0.03 end_highlands 0.09/0.10 end_midlands 0.03/0.03 small_end_islands 0.03/0.05 the_end 0.08/0.06
+[11:34:44] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same the_end biomes | 0 of 20 differ
+[11:34:45] [bench/INFO] (Minecraft) [STDOUT]: [Logic] the_nether | 5 places
+[11:34:57] [bench/INFO] (Minecraft) [STDOUT]: [Logic] thrown by freeze_top_layer, game
+[11:34:57] [bench/INFO] (Minecraft) [STDOUT]: net.minecraft.ReportedException: Exception generating new chunk
+[11:34:57] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.IllegalStateException: Requested chunk unavailable during world generation
+[11:34:57] [bench/INFO] (Minecraft) [STDOUT]: [Logic] thrown by freeze_top_layer, ours
+[11:34:57] [bench/INFO] (Minecraft) [STDOUT]: net.minecraft.ReportedException: Exception generating new chunk
+[11:34:57] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.IllegalStateException: Requested chunk unavailable during world generation
+[11:35:19] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same the_nether features | 0 of 1448 differ | 33996 things grown, 4090446 ticks
+[11:35:22] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels the_nether | round 0 | per chunk: game 0.474 ms, ours 0.481 ms | 95 chunks dug
+[11:35:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels the_nether | round 1 | per chunk: game 0.402 ms, ours 0.420 ms | 95 chunks dug
+[11:35:24] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels the_nether | round 2 | per chunk: game 0.394 ms, ours 0.410 ms | 95 chunks dug
+[11:35:24] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same the_nether tunnels | 0 of 324 differ
+[11:35:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_nether | round 0 | 5 biomes | per chunk: game 2.019 ms, ours 1.830 ms | 0 ticks |
+[11:35:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_nether | round 1 | 5 biomes | per chunk: game 1.129 ms, ours 0.923 ms | 0 ticks |
+[11:35:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_nether | round 2 | 5 biomes | per chunk: game 1.151 ms, ours 1.032 ms | 0 ticks |
+[11:35:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_nether | round 3 | 5 biomes | per chunk: game 1.196 ms, ours 0.908 ms | 0 ticks | basalt_deltas 4.42/2.80 crimson_forest 0.70/0.93 nether_wastes 0.28/0.22 soul_sand_valley 0.27/0.30 warped_forest 0.31/0.29
+[11:35:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same the_nether biomes | 0 of 20 differ
+[11:35:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] done
+[11:35:51] [bench/INFO] (Minecraft) [STDOUT]: [Logic] trees 1.21.11
+[11:36:07] [bench/INFO] (Minecraft) [STDOUT]: [Logic] overworld | 14 places
+[11:36:19] [bench/INFO] (Minecraft) [STDOUT]: [Logic] thrown by freeze_top_layer, game
+[11:36:19] [bench/INFO] (Minecraft) [STDOUT]: net.minecraft.ReportedException: Exception generating new chunk
+[11:36:19] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.IllegalStateException: Requested chunk unavailable during world generation
+[11:36:19] [bench/INFO] (Minecraft) [STDOUT]: [Logic] thrown by freeze_top_layer, ours
+[11:36:19] [bench/INFO] (Minecraft) [STDOUT]: net.minecraft.ReportedException: Exception generating new chunk
+[11:36:19] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.IllegalStateException: Requested chunk unavailable during world generation
+[11:36:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] thrown by origin_gravel_cliffs, game
+[11:36:27] [bench/INFO] (Minecraft) [STDOUT]: net.minecraft.ReportedException: Exception generating new chunk
+[11:36:27] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.IllegalStateException: Requested chunk unavailable during world generation
+[11:36:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] thrown by origin_gravel_cliffs, ours
+[11:36:27] [bench/INFO] (Minecraft) [STDOUT]: net.minecraft.ReportedException: Exception generating new chunk
+[11:36:27] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.IllegalStateException: Requested chunk unavailable during world generation
+[11:36:40] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld features | 0 of 1030 differ | 28332 things grown, 2063940 ticks
+[11:36:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels overworld | round 0 | per chunk: game 3.813 ms, ours 3.725 ms | 266 chunks dug
+[11:36:58] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels overworld | round 1 | per chunk: game 3.108 ms, ours 3.192 ms | 266 chunks dug
+[11:37:05] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels overworld | round 2 | per chunk: game 3.120 ms, ours 3.189 ms | 266 chunks dug
+[11:37:05] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld tunnels | 0 of 810 differ
+[11:37:11] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 0 | 113 biomes | per chunk: game 1.999 ms, ours 1.764 ms | 272806 ticks |
+[11:37:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 1 | 113 biomes | per chunk: game 1.871 ms, ours 1.598 ms | 289458 ticks |
+[11:37:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 2 | 113 biomes | per chunk: game 1.777 ms, ours 1.585 ms | 293018 ticks |
+[11:37:29] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 3 | 113 biomes | per chunk: game 1.734 ms, ours 1.490 ms | 294848 ticks |
+[11:37:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 4 | 113 biomes | per chunk: game 1.740 ms, ours 1.462 ms | 309106 ticks |
+[11:37:40] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 5 | 113 biomes | per chunk: game 1.806 ms, ours 1.562 ms | 294006 ticks |
+[11:37:46] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 6 | 113 biomes | per chunk: game 1.689 ms, ours 1.472 ms | 308784 ticks |
+[11:37:51] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 7 | 113 biomes | per chunk: game 1.664 ms, ours 1.440 ms | 291484 ticks | auroral_garden 1.66/1.22 bayou 1.70/1.55 bog 1.25/2.27 cold_desert 1.09/1.20 coniferous_forest 5.65/2.87 crag 2.79/2.65 dead_forest 1.69/1.42 dryland 1.19/1.13 dune_beach 0.97/0.89 field 1.51/1.52 fir_clearing 1.11/1.02 floodplain 1.41/1.38 forested_field 1.59/1.29 fungal_jungle 1.32/1.22 glowing_grotto 1.78/1.65 gravel_beach 0.81/0.85 highland 1.11/1.02 hot_springs 1.88/1.67 jade_cliffs 2.50/1.99 lavender_field 1.26/1.23 lush_desert 1.35/1.25 lush_savanna 1.27/1.27 maple_woods 0.84/0.79 marsh 2.14/2.05 mediterranean_forest 1.19/1.02 moor 1.04/1.05 muskeg 1.11/1.00 mystic_grove 2.13/1.74 old_growth_dead_forest 1.60/1.32 old_growth_woodland 2.62/2.09 ominous_woods 2.35/2.12 orchard 1.63/1.62 origin_valley 0.73/0.62 overgrown_greens 1.28/1.40 pasture 1.47/1.38 prairie 1.14/1.16 pumpkin_patch 0.87/0.81 rainforest 2.33/2.02 redwood_forest 3.92/2.23 rocky_rainforest 1.95/1.67 rocky_shrubland 1.19/1.02 scrubland 0.99/0.99 seasonal_forest 2.42/1.85 shrubland 1.12/1.08 snowblossom_grove 2.18/1.61 snowy_coniferous_forest 4.22/2.43 snowy_fir_clearing 1.23/1.16 snowy_maple_woods 1.92/1.60 spider_nest 3.88/3.78 subtropics 1.34/1.25 tropics 1.55/1.45 tundra 1.40/1.36 volcanic_plains 1.10/1.01 volcano 6.81/5.26 wasteland 0.94/0.88 wasteland_steppe 0.96/0.96 wetland 1.86/1.54 wintry_origin_valley 0.69/0.64 woodland 1.35/1.07 badlands 1.18/1.15 bamboo_jungle 2.08/1.76 beach 0.85/0.86 birch_forest 1.91/1.56 cherry_grove 1.76/1.51 cold_ocean 0.86/1.02 dark_forest 2.54/2.04 deep_cold_ocean 0.83/0.79 deep_dark 5.64/5.59 deep_frozen_ocean 0.92/0.85 deep_lukewarm_ocean 0.96/0.91 deep_ocean 1.24/0.98 desert 0.91/0.95 dripstone_caves 2.77/2.59 eroded_badlands 1.25/1.23 flower_forest 1.68/1.36 forest 1.94/1.57 frozen_ocean 1.41/1.31 frozen_peaks 0.92/0.95 frozen_river 0.80/0.75 grove 1.28/1.27 ice_spikes 0.93/0.86 jagged_peaks 0.94/0.95 jungle 3.19/2.35 lukewarm_ocean 0.91/0.96 lush_caves 2.40/2.23 mangrove_swamp 6.72/4.67 meadow 1.33/1.06 mushroom_fields 1.14/1.16 ocean 1.06/0.97 old_growth_birch_forest 1.58/1.37 old_growth_pine_taiga 2.70/1.76 old_growth_spruce_taiga 3.17/1.72 pale_garden 0.82/0.75 plains 1.20/1.23 river 0.84/0.78 savanna 1.09/1.00 savanna_plateau 1.15/1.01 snowy_beach 0.95/0.93 snowy_plains 1.09/0.99 snowy_slopes 1.03/1.02 snowy_taiga 1.63/1.24 sparse_jungle 1.78/1.60 stony_peaks 1.03/0.96 stony_shore 0.83/0.84 sunflower_plains 1.24/1.15 swamp 1.46/1.30 taiga 0.83/0.80 warm_ocean 1.25/1.27 windswept_forest 1.25/1.07 windswept_gravelly_hills 0.89/0.89 windswept_hills 0.92/0.86 windswept_savanna 1.02/0.96 wooded_badlands 1.65/1.42
+[11:37:51] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld biomes | 0 of 904 differ
+[11:37:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] the_end | 5 places
+[11:37:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_end | round 0 | 9 biomes | per chunk: game 0.363 ms, ours 0.378 ms | 2900 ticks |
+[11:37:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_end | round 1 | 9 biomes | per chunk: game 0.359 ms, ours 0.554 ms | 284 ticks |
+[11:37:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_end | round 2 | 9 biomes | per chunk: game 0.215 ms, ours 0.227 ms | 472 ticks |
+[11:37:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_end | round 3 | 9 biomes | per chunk: game 0.413 ms, ours 0.345 ms | 1100 ticks | end_corruption 1.16/0.83 end_flats 0.12/0.23 end_reef 1.77/1.48 end_wilds 0.23/0.21 end_barrens 0.03/0.03 end_highlands 0.16/0.22 end_midlands 0.02/0.02 small_end_islands 0.03/0.06 the_end 0.19/0.03
+[11:37:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same the_end biomes | 0 of 36 differ
+[11:37:53] [bench/INFO] (Minecraft) [STDOUT]: [Logic] the_nether | 5 places
+[11:38:15] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same the_nether features | 0 of 1030 differ | 14516 things grown, 1821434 ticks
+[11:38:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels the_nether | round 0 | per chunk: game 0.513 ms, ours 0.537 ms | 95 chunks dug
+[11:38:19] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels the_nether | round 1 | per chunk: game 0.475 ms, ours 0.498 ms | 95 chunks dug
+[11:38:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels the_nether | round 2 | per chunk: game 0.431 ms, ours 0.450 ms | 95 chunks dug
+[11:38:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same the_nether tunnels | 0 of 324 differ
+[11:38:21] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_nether | round 0 | 10 biomes | per chunk: game 2.893 ms, ours 2.294 ms | 16930 ticks |
+[11:38:21] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_nether | round 1 | 10 biomes | per chunk: game 1.809 ms, ours 1.678 ms | 7384 ticks |
+[11:38:21] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_nether | round 2 | 10 biomes | per chunk: game 1.347 ms, ours 1.214 ms | 6188 ticks |
+[11:38:22] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_nether | round 3 | 10 biomes | per chunk: game 1.850 ms, ours 1.662 ms | 15142 ticks | crystalline_chasm 1.17/1.04 erupting_inferno 2.54/3.31 undergrowth 3.85/3.36 visceral_heap 2.03/1.65 withered_abyss 1.79/1.57 basalt_deltas 5.86/4.52 crimson_forest 0.42/0.32 nether_wastes 0.24/0.25 soul_sand_valley 0.30/0.26 warped_forest 0.30/0.33
+[11:38:22] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same the_nether biomes | 0 of 40 differ
+[11:38:22] [bench/INFO] (Minecraft) [STDOUT]: [Logic] done
+[11:38:45] [bench/INFO] (Minecraft) [STDOUT]: [Logic] trees 1.21.11
+[11:38:58] [bench/INFO] (Minecraft) [STDOUT]: [Logic] overworld | 14 places
+[11:39:03] [bench/INFO] (Minecraft) [STDOUT]: [Logic] thrown by freeze_top_layer, game
+[11:39:03] [bench/INFO] (Minecraft) [STDOUT]: net.minecraft.ReportedException: Exception generating new chunk
+[11:39:03] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.IllegalStateException: Requested chunk unavailable during world generation
+[11:39:03] [bench/INFO] (Minecraft) [STDOUT]: [Logic] thrown by freeze_top_layer, game
+[11:39:03] [bench/INFO] (Minecraft) [STDOUT]: net.minecraft.ReportedException: Exception generating new chunk
+[11:39:03] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.IllegalStateException: Requested chunk unavailable during world generation
+[11:39:03] [bench/INFO] (Minecraft) [STDOUT]: [Logic] thrown by freeze_top_layer, game
+[11:39:03] [bench/INFO] (Minecraft) [STDOUT]: net.minecraft.ReportedException: Exception generating new chunk
+[11:39:03] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.IllegalStateException: Requested chunk unavailable during world generation
+[11:39:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] thrown by freeze_top_layer, game
+[11:39:04] [bench/INFO] (Minecraft) [STDOUT]: net.minecraft.ReportedException: Exception generating new chunk
+[11:39:04] [bench/INFO] (Minecraft) [STDOUT]: Caused by: java.lang.IllegalStateException: Requested chunk unavailable during world generation
+[11:39:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld features | 0 of 436 differ | 11767 things grown, 688324 ticks
+[11:39:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels overworld | round 0 | per chunk: game 1.223 ms, ours 1.398 ms | 266 chunks dug
+[11:39:28] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels overworld | round 1 | per chunk: game 1.034 ms, ours 1.096 ms | 266 chunks dug
+[11:39:32] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels overworld | round 2 | per chunk: game 0.984 ms, ours 1.033 ms | 266 chunks dug
+[11:39:32] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld tunnels | 0 of 810 differ
+[11:39:36] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 0 | 54 biomes | per chunk: game 2.731 ms, ours 2.868 ms | 107470 ticks |
+[11:39:39] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 1 | 54 biomes | per chunk: game 2.009 ms, ours 1.744 ms | 118828 ticks |
+[11:39:42] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 2 | 54 biomes | per chunk: game 1.817 ms, ours 1.606 ms | 116240 ticks |
+[11:39:44] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 3 | 54 biomes | per chunk: game 1.551 ms, ours 1.354 ms | 96618 ticks |
+[11:39:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 4 | 54 biomes | per chunk: game 1.828 ms, ours 1.570 ms | 113374 ticks |
+[11:39:49] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 5 | 54 biomes | per chunk: game 1.697 ms, ours 1.514 ms | 116988 ticks |
+[11:39:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 6 | 54 biomes | per chunk: game 1.663 ms, ours 1.438 ms | 104056 ticks |
+[11:39:54] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow overworld | round 7 | 54 biomes | per chunk: game 1.730 ms, ours 1.466 ms | 125946 ticks | badlands 1.14/0.91 bamboo_jungle 2.84/2.32 beach 1.04/0.97 birch_forest 1.53/1.30 cherry_grove 1.97/1.51 cold_ocean 1.10/1.11 dark_forest 2.84/2.00 deep_cold_ocean 0.89/0.91 deep_dark 10.54/8.92 deep_frozen_ocean 1.51/1.42 deep_lukewarm_ocean 1.00/0.87 deep_ocean 0.87/0.87 desert 0.87/0.78 dripstone_caves 2.42/2.42 eroded_badlands 0.97/0.90 flower_forest 1.69/1.41 forest 2.38/1.76 frozen_ocean 1.05/1.11 frozen_peaks 1.06/1.03 frozen_river 1.33/1.30 grove 1.13/1.06 ice_spikes 1.01/1.02 jagged_peaks 0.90/0.84 jungle 3.65/2.76 lukewarm_ocean 0.94/0.88 lush_caves 2.18/2.14 mangrove_swamp 7.64/4.59 meadow 1.10/1.14 mushroom_fields 0.98/0.89 ocean 0.98/1.06 old_growth_birch_forest 1.93/1.48 old_growth_pine_taiga 1.82/1.47 old_growth_spruce_taiga 3.01/1.87 pale_garden 2.98/2.29 plains 1.16/1.01 river 0.92/0.94 savanna 0.84/0.80 savanna_plateau 1.41/1.39 snowy_beach 1.02/0.95 snowy_plains 0.94/0.98 snowy_slopes 1.01/0.93 snowy_taiga 1.92/1.44 sparse_jungle 1.42/1.19 stony_peaks 0.97/1.01 stony_shore 0.99/0.95 sunflower_plains 1.05/1.02 swamp 1.58/1.28 taiga 1.77/1.45 warm_ocean 1.05/0.97 windswept_forest 1.26/1.14 windswept_gravelly_hills 0.81/0.79 windswept_hills 1.36/1.37 windswept_savanna 1.14/0.96 wooded_badlands 1.51/1.26
+[11:39:54] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld biomes | 0 of 432 differ
+[11:39:55] [bench/INFO] (Minecraft) [STDOUT]: [Logic] the_nether | 5 places
+[11:40:03] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same the_nether features | 0 of 436 differ | 6929 things grown, 537806 ticks
+[11:40:05] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels the_nether | round 0 | per chunk: game 0.554 ms, ours 0.568 ms | 95 chunks dug
+[11:40:07] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels the_nether | round 1 | per chunk: game 0.481 ms, ours 0.512 ms | 95 chunks dug
+[11:40:08] [bench/INFO] (Minecraft) [STDOUT]: [Logic] tunnels the_nether | round 2 | per chunk: game 0.452 ms, ours 0.561 ms | 95 chunks dug
+[11:40:08] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same the_nether tunnels | 0 of 324 differ
+[11:40:08] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_nether | round 0 | 5 biomes | per chunk: game 1.824 ms, ours 2.002 ms | 0 ticks |
+[11:40:08] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_nether | round 1 | 5 biomes | per chunk: game 1.546 ms, ours 1.385 ms | 0 ticks |
+[11:40:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_nether | round 2 | 5 biomes | per chunk: game 1.091 ms, ours 1.413 ms | 0 ticks |
+[11:40:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_nether | round 3 | 5 biomes | per chunk: game 1.150 ms, ours 1.020 ms | 0 ticks | basalt_deltas 4.21/3.37 crimson_forest 0.72/0.94 nether_wastes 0.23/0.20 soul_sand_valley 0.26/0.29 warped_forest 0.32/0.30
+[11:40:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same the_nether biomes | 0 of 20 differ
+[11:40:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] the_end | 5 places
+[11:40:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_end | round 0 | 5 biomes | per chunk: game 0.125 ms, ours 0.143 ms | 0 ticks |
+[11:40:10] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_end | round 1 | 5 biomes | per chunk: game 0.155 ms, ours 0.076 ms | 0 ticks |
+[11:40:10] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_end | round 2 | 5 biomes | per chunk: game 0.071 ms, ours 0.044 ms | 0 ticks |
+[11:40:10] [bench/INFO] (Minecraft) [STDOUT]: [Logic] grow the_end | round 3 | 5 biomes | per chunk: game 0.049 ms, ours 0.047 ms | 0 ticks | end_barrens 0.03/0.02 end_highlands 0.13/0.13 end_midlands 0.03/0.01 small_end_islands 0.02/0.02 the_end 0.03/0.04
+[11:40:10] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same the_end biomes | 0 of 20 differ
+[11:40:10] [bench/INFO] (Minecraft) [STDOUT]: [Logic] done
