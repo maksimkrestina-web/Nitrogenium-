@@ -1,0 +1,348 @@
+commit: 2c1264a63ef4a4a79686f2ee8c10ac4031f35385
+model name	: AMD EPYC 9V45 96-Core Processor
+[Logic] lithium for 26.4.1: lithium-fabric-0.27.1%2Bmc26.4.jar
+[Logic] c2me-fabric for 26.4.1: c2me-fabric-mc26.4.1-0.4.2-alpha.0.175.jar
+[Logic] noisium for 26.4.1: 
+[Logic] scalablelux for 26.4.1: ScalableLux-fabric-mc26.4.1-0.3.0-alpha.0.11-all.jar
+[Logic] ferrite-core for 26.4.1: ferritecore-9.0.0-fabric.jar
+[Logic] terrablender for 26.4.1: TerraBlender-fabric-26.4.1-26.3.0.0.11.jar
+[Logic] glitchcore for 26.4.1: GlitchCore-fabric-26.4.1-26.3.0.0.7.jar
+[Logic] biomes-o-plenty for 26.4.1: BiomesOPlenty-fabric-26.4.1-26.3.0.0.34.jar
+[Logic] terralith for 26.4.1: Terralith-v3.0.0%2B26.4-Fabric.jar
+[Logic] lithostitched for 26.4.1: lithostitched-2.0.9-fabric-26.4.jar
+[Logic] tectonic for 26.4.1: 
+[Logic] incendium for 26.4.1: Incendium_v6.0.1%2B26.4.jar
+[Logic] nullscape for 26.4.1: Nullscape_26.4_v2.0.1%2B26.4.jar
+[Logic] amplified-nether for 26.4.1: Amplified_Nether_26.4_v1.3.1%2B26.4.jar
+[Logic] biolith for 26.4.1: 
+[Logic] wwoo for 26.4.1: 
+[Logic] yungs-api for 26.4.1: 
+[Logic] yungs-better-strongholds for 26.4.1: 
+[Logic] yungs-better-mineshafts for 26.4.1: 
+[Logic] yungs-better-dungeons for 26.4.1: 
+[Logic] yungs-better-desert-temples for 26.4.1: 
+BUILD SUCCESSFUL in 37s
+4 actionable tasks: 4 executed
+[09:12:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | signs public static net.fabricmc.fabric.api.registry.LandPathTypeRegistry$PathTypeProvider net.fabricmc.fabric.api.registry.LandPathTypeRegistry.getPathTypeProvider(net.minecraft.world.level.block.Block)
+[09:12:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | started after 11.2 s
+[09:12:53] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | memory after start 144 MB
+[09:12:58] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | gen 0 | 256 chunks: wall 4.82 s | cpu: IO-Worker 0.17 s, Server thread 0.44 s, Worker-Main 7.10 s, 
+[09:13:01] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | gen 1 | 256 chunks: wall 2.92 s | cpu: IO-Worker 0.12 s, Server thread 0.26 s, Worker-Main 4.52 s, 
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P gen | Worker-Main | 710 samples, 4405 MB
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   self: 6.2% dev.nitrogenium.gen.Octave.add; 4.8% dev.nitrogenium.gen.Lode.dig; 3.8% dev.nitrogenium.gen.Ground.carve; 2.7% dev.nitrogenium.gen.Water.at; 2.0% dev.nitrogenium.gen.Ground.ores; 2.0% world.level.chunk.PalettedContainer.get; 1.7% world.level.levelgen.WorldgenRandom.next; 1.7% world.level.levelgen.placement.FeaturePlacer.place; 1.5% dev.nitrogenium.gen.Zoom.nearest; 1.5% util.SimpleBitStorage.get; 1.5% world.level.levelgen.carver.CaveWorldCarver.createTunnel; 1.4% world.level.levelgen.material.MaterialRuleContext$LazyYCondition.test; 1.4% dev.nitrogenium.gen.CellFn$Mix.range; 1.4% world.level.levelgen.material.rule.ConditionRule.lambda$compile$0; 1.3% java.util.HashMap.getNode; 1.1% world.level.chunk.LinearPalette.valueFor; 1.1% world.level.lighting.DataLayerStorageMap.getLayer; 1.0% util.SimpleBitStorage.cellIndex; 1.0% world.level.block.state.BlockBehaviour$BlockStateBase.getBlock; 1.0% dev.nitrogenium.gen.Ground.cover; 0.8% dev.nitrogenium.gen.Rules$Between.lambda$compile$0; 0.8% java.util.Arrays.fill; 0.8% world.level.levelgen.carver.WorldCarver.carveEllipsoid; 0.8% dev.nitrogenium.gen.Zoom.blocks; 0.7% world.level.chunk.Strategy.getIndex; 0.7% dev.nitrogenium.gen.Filler.mixed; 0.7% world.phys.shapes.DiscreteVoxelShape.isFull; 0.7% dev.nitrogenium.gen.Kinds.of; 0.6% core.SectionPos.sectionRelative; 0.6% server.level.WorldGenRegion$$Lambda.0x000000000e0f06d8.apply; 0.6% dev.nitrogenium.gen.Rules$Reach.with; 0.6% server.level.WorldGenRegion.getBlockState; 0.6% dev.nitrogenium.gen.Ground.plan; 0.6% it.unimi.dsi.fastutil.longs.Long2FloatLinkedOpenHashMap.get; 0.6% dev.nitrogenium.gen.Water.well; 0.6% dev.nitrogenium.gen.Fn$Linear.range; 0.6% java.util.concurrent.ForkJoinPool.deactivate; 0.6% java.util.Comparator.lambda$comparingInt$7b0bb60$1; 0.6% dev.nitrogenium.gen.Rules$Plan.floor; 0.6% world.level.levelgen.Aquifer$FluidStatus.at; 0.4% java.util.concurrent.atomic.AtomicInteger.decrementAndGet; 0.4% core.Vec3i.equals; 0.4% java.lang.Object.clone; 0.4% it.unimi.dsi.fastutil.objects.ReferenceOpenHashSet.contains; 0.4% java.util.ArrayList.fastRemove; 0.4% world.level.levelgen.feature.foliageplacers.FoliagePlacer.lambda$tryPlaceLeaf$0; 0.4% java.util.TimSort.mergeLo; 0.4% server.level.WorldGenRegion.getChunk; 0.4% dev.nitrogenium.gen.Zoom.dice; 0.4% world.level.levelgen.feature.TreeFeature.updateLeaves; 0.4% world.level.chunk.PalettedContainer.getAndSet; 0.4% java.util.HashMap.putVal; 0.4% dev.nitrogenium.gen.Fn.unary; 0.4% world.level.chunk.PalettedContainer$Data.copyFrom; 0.4% dev.nitrogenium.gen.Lode.takes; 0.4% world.level.chunk.DataLayer.get; 0.4% core.BlockPos.asLong; 0.4% util.SimpleBitStorage.getAndSet; 0.4% dev.nitrogenium.gen.Octave.at; 0.4% world.level.chunk.ProtoChunk.getBlockState; 0.4% world.ticks.SavedTick$1.equals; 0.4% util.SimpleBitStorage.unpack; 0.4% world.level.block.state.StateHolder.valueIndex; 0.4% dev.nitrogenium.gen.Num.floor; 0.4% world.level.levelgen.BitRandomSource.nextInt; 
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   incl: 100.0% java.util.concurrent.ForkJoinWorkerThread.run; 100.0% java.util.concurrent.ForkJoinPool.runWorker; 99.3% java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec; 99.2% java.util.concurrent.ForkJoinTask.doExec; 51.8% java.util.concurrent.CompletableFuture$AsyncSupply.run; 51.8% java.util.concurrent.CompletableFuture$AsyncSupply.exec; 47.3% util.thread.AbstractConsecutiveExecutor.run; 47.3% util.thread.AbstractConsecutiveExecutor.pollTask; 47.3% java.util.concurrent.ForkJoinTask$InterruptibleTask.exec; 47.3% java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute; 47.3% util.Util.runNamed; 40.4% world.level.levelgen.NoiseBasedChunkGenerator.handler$zod000$nitrogenium$build; 40.4% world.level.levelgen.NoiseBasedChunkGenerator.buildTerrain; 40.4% world.level.levelgen.NoiseBasedChunkGenerator.lambda$buildTerrain$0; 40.4% world.level.levelgen.NoiseBasedChunkGenerator$$Lambda.0x000000000e26bd78.get; 38.6% server.level.ChunkGenerationTask.runUntilWait; 38.6% server.level.ChunkMap.lambda$runGenerationTask$0; 38.6% util.thread.TaskScheduler$$Lambda.0x000000000e2339c8.run; 38.6% server.level.ChunkTaskDispatcher.lambda$scheduleForExecution$1; 38.6% server.level.ChunkTaskDispatcher$$Lambda.0x000000000e233788.accept; 38.6% server.level.ChunkMap$$Lambda.0x000000000e231ee0.run; 38.6% util.thread.TaskScheduler.lambda$scheduleWithResult$0; 38.2% server.level.ChunkGenerationTask.scheduleNextLayer; 38.0% server.level.ChunkGenerationTask.scheduleChunkInLayer; 38.0% server.level.ChunkGenerationTask.scheduleLayer; 37.7% server.level.ChunkMap.applyStep; 37.7% server.level.GenerationChunkHolder.applyStep; 37.7% world.level.chunk.status.ChunkStep.apply; 36.1% dev.nitrogenium.gen.Engine.build; 35.1% world.level.chunk.status.ChunkPyramid$$Lambda.0x000000000e1d8c88.doWork; 35.1% world.level.chunk.status.ChunkStatusTasks.generateFeatures; 34.1% world.level.chunk.ChunkGenerator.applyBiomeDecoration; 33.5% world.level.levelgen.placement.FeaturePlacer.placeWithBiomeCheck; 33.5% world.level.levelgen.placement.FeaturePlacer.place; 21.4% dev.nitrogenium.gen.Ground.build; 14.5% dev.nitrogenium.gen.Filler.fill; 14.1% dev.nitrogenium.gen.Ground.carve; 13.0% world.level.levelgen.placement.PlacedFeature.place; 12.8% world.level.levelgen.feature.TreeFeature.place; 12.8% world.level.levelgen.feature.RandomSelectorFeature.place; 11.3% world.level.levelgen.feature.WeightedPlacedFeature.place; 9.3% dev.nitrogenium.gen.Ground.ask; 9.0% world.level.levelgen.feature.OreFeature.place; 9.0% dev.nitrogenium.gen.Lode.put; 9.0% world.level.levelgen.feature.OreFeature.handler$zoe000$nitrogenium$place; 9.0% dev.nitrogenium.gen.Lode.place; 8.9% dev.nitrogenium.gen.Lode.dig; 8.6% server.level.ThreadedLevelLightEngine.lambda$tryScheduleUpdate$0; 8.6% server.level.ThreadedLevelLightEngine$$Lambda.0x000000000e29caf0.run; 8.6% server.level.ThreadedLevelLightEngine.runUpdate; 8.2% world.level.levelgen.material.rule.SequenceRule$$Lambda.0x000000000e2726a0.tryApply; 8.0% world.level.levelgen.material.rule.SequenceRule.lambda$compile$0; 7.9% world.level.lighting.LightEngine.runLightUpdates; 7.9% world.level.levelgen.material.rule.ConditionRule$$Lambda.0x000000000e271950.tryApply; 7.9% world.level.levelgen.material.rule.ConditionRule.lambda$compile$0; 7.9% world.level.lighting.LevelLightEngine.runLightUpdates; 7.3% world.level.lighting.LightEngine.propagateIncreases; 6.8% dev.nitrogenium.gen.Corner.open; 6.8% dev.nitrogenium.gen.Stack.column; 6.6% dev.nitrogenium.gen.Octave.add; 6.5% java.lang.Iterable.forEach; 6.1% dev.nitrogenium.gen.Ground.cover; 5.9% dev.nitrogenium.gen.Fn$Choice.row; 5.9% world.level.chunk.PalettedContainer.get; 5.9% dev.nitrogenium.gen.Fn.fill; 5.5% world.level.levelgen.feature.TreeFeature.doPlace; 5.5% world.level.lighting.SkyLightEngine.propagateIncrease; 5.4% world.level.chunk.LevelChunkSection.getBlockState; 5.1% world.level.chunk.ChunkGenerator.lambda$createStructures$1; 5.1% world.level.chunk.ChunkGenerator.createStructuresForSets; 5.1% world.level.chunk.ChunkGenerator$$Lambda.0x000000000e238c00.accept; 5.1% world.level.chunk.ChunkGenerator.lambda$createStructuresForSets$0; 5.1% dev.nitrogenium.gen.Water.at; 5.1% java.util.Optional.map; 5.1% dev.nitrogenium.gen.Fn$Linear.row; 5.1% world.level.levelgen.structure.Structure.generate; 5.1% world.level.chunk.ChunkGenerator$$Lambda.0x000000000e239d78.get; 5.1% world.level.levelgen.structure.StructureSet.tryGenerateStartInChunk; 5.1% world.level.levelgen.structure.StructureSet.tryGenerateStructure; 4.9% dev.nitrogenium.gen.Fn$Lerp.row; 4.9% dev.nitrogenium.gen.Fn$Two.row; 4.8% world.level.levelgen.feature.TreeFeature$$Lambda.0x000000000e28ad78.apply; 4.8% world.level.levelgen.structure.pools.JigsawPlacement.addPieces; 4.8% world.level.levelgen.feature.TreeFeature.lambda$place$4; 4.8% com.mojang.datafixers.util.Either$Left.map; 4.8% world.level.chunk.ProtoChunk.getBlockState; 4.4% world.level.levelgen.structure.pools.JigsawPlacement$$Lambda.0x000000000e255c60.accept; 4.4% world.level.levelgen.structure.pools.JigsawPlacement$Placer.tryPlacingChildren; 4.4% world.level.levelgen.structure.Structure$GenerationStub$$Lambda.0x000000000e25aa38.apply; 4.4% server.level.WorldGenRegion.getBlockState; 4.4% world.level.levelgen.structure.Structure$GenerationStub.lambda$getPiecesBuilder$0; 4.4% world.level.levelgen.structure.Structure$GenerationStub.getPiecesBuilder; 4.4% world.level.levelgen.structure.pools.JigsawPlacement.lambda$addPieces$2; 4.2% world.level.levelgen.feature.TreeFeature.lambda$doPlace$1; 4.2% java.util.ArrayList.forEach; 4.2% world.level.chunk.ChunkGenerator$$Lambda.0x000000000e26b498.get; 4.2% world.level.levelgen.feature.TreeFeature$$Lambda.0x000000000e289f08.accept; 4.2% dev.nitrogenium.gen.Zoom.fill; 4.2% world.level.chunk.ChunkGenerator.md2d93bc$nitrogenium$lambda$nitrogenium$blocks$0$0; 4.2% world.level.levelgen.feature.foliageplacers.FoliagePlacer.createFoliage; 3.9% world.level.levelgen.Noi
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T 100.0 ForkJoinWorkerThread.run > ForkJoinTask.doExec
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .51.8 CompletableFuture$AsyncSupply.exec > CompletableFuture$AsyncSupply.run
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..40.4 0x000000000e26bd78.get > NoiseBasedChunkGenerator.handler$zod000$nitrogenium$build
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...36.1 Engine.build
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....21.4 Ground.build
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....14.1 Ground.carve [own 3.8]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......5.2 Ground.ask
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......4.6 0x000000000e2726a0.tryApply > ConditionRule.lambda$compile$0 [own 0.7]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........2.1 0x000000000e27aaf8.test > Octave.add [own 1.3]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........0.8 MaterialRuleContext$LazyYCondition.test > VerticalGradientCondition$1.compute
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........0.4 0x000000000e2726a0.tryApply > ConditionRule.lambda$compile$0
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.4 Kinds.of [own 0.4]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......2.1 Ground.ores > CellFn$Choice.range
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.3 Water.at [own 0.8]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.0 Rules$Plan.floor > Rules$Reach.with [own 0.4]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....6.1 Ground.cover [own 1.0]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......4.1 Ground.ask
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......3.5 0x000000000e2726a0.tryApply > ConditionRule.lambda$compile$0 [own 0.7]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........1.7 0x000000000e27aaf8.test > Octave.add [own 1.4]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........0.6 0x000000000e2726a0.tryApply > ConditionRule.lambda$compile$0
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........0.4 MaterialRuleContext$LazyYCondition.test [own 0.4]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.7 Ground.ores > CellFn$Choice.range
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.6 Ground.biomes
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.4 SimpleBitStorage.unpack [own 0.4]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.4 Writer.section > Mth.ceillog2
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....14.5 Filler.fill
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....6.5 Corner.open
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......4.6 Fn.fill > Fn.fill
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......2.5 Fn$Two.row > Fn.fill
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........1.8 Fn$Two.row > Fn.fill
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........1.7 Fn$Two.row
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........1.5 Fn.fill
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........1.0 Fn$Clamp.row > Fn.fill
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............0.7 Fn$Linear.row > Octave.add [own 0.7]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........0.4 Fn$Two.row > Fn.fill
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........0.7 Fn$Clamp.row > Fn.fill
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........0.6 Fn$Two.row > Fn.fill
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........0.4 Fn$Unary.row > Fn.fill
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.0 Fn$Terrain.row > Smeared.column
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........0.8 Smeared.limit > Octave.add [own 0.8]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.8 Fn$Linear.row > Fn.fill
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........0.7 Fn$Two.row > Fn.fill
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........0.4 Fn$Clamp.row > Fn.fill
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.8 Fn$Linear.range > Fn$Two.range
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.8 Fn$Two.range
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........0.7 Fn$Two.range
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........0.6 Fn$Two.range
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........0.4 Fn$Two.range > Fn$Clamp.range
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.7 Fn$Linear.range > Fn.linearRange
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....3.5 Filler.mixed [own 0.7]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.7 Filler.ask > Water.at [own 0.8]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.8 Filler.density
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.4 Beardifier.sampleValue > Beardifier.sampleValueUnchecked
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.4 CellFn$Two.values
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....2.7 Filler.hollow
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......2.3 Filler.ask > Water.at [own 1.0]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.4 Aquifer$FluidStatus.at [own 0.4]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.7 CellFn$Two.range
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.8 CellFn$Choice.range > CellFn$Two.range
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.4 CellFn$Mix.range > Fn.linear
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.4 CellFn$Linear.range > Fn.fill
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.7 CellFn$Unary.range
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.6 CellFn$Mix.range [own 0.6]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...3.9 NoiseBasedChunkGenerator.generateCarvingMask
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....3.1 CaveWorldCarver.carve
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....3.0 CaveWorldCarver.createTunnel [own 0.8]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.1 CaveWorldCarver.createTunnel > CarvingMask.carve
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.6 WorldCarver.carveEllipsoid > CarvingMask.carve
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.6 ChunkAccess.carverBiome > Climates.find
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..5.1 0x000000000e239d78.get > Structure.generate
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...4.4 Structure$GenerationStub.getPiecesBuilder > JigsawPlacement$Placer.tryPlacingChildren
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....2.3 SinglePoolElement.getShuffledJigsawBlocks
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.8 StructureTemplate.getJigsaws
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.4 BlockBehaviour$BlockStateBase.rotate > JigsawBlock.rotate
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.7 SinglePoolElement.sortBySelectionPriority > TimSort.sort
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.4 TimSort.binarySort > Integer.compare
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.4 SinglePoolElement.getTemplate > ConcurrentHashMap.computeIfAbsent
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.4 SinglePoolElement.getBoundingBox
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.4 ChunkGenerator.getFirstFreeHeight > Filler.column
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...0.7 Structure.findValidGenerationPoint
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.4 JigsawStructure.findGenerationPoint > StructureTemplate.loadPalette
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..4.2 0x000000000e26b498.get > Zoom.fill
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...3.4 ChunkAccess.fillBiomes > Zoom.blocks [own 0.8]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....2.0 Zoom.nearest > Zoom.dice [own 0.4]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...0.8 Zoom.open
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.7 0x000000000e26b258.getNoiseBiome > ChunkStatusTasks.lambda$makeNoiseBiomeResolver$2
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.4 StaticCache2D.get > StaticCache2D.contains
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..1.1 0x000000000e269010.get > Climates.chunk
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...0.6 Climates.nearest > Climates.spread
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...0.4 Fn.at > Fn$Ramp.at
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..1.0 CompletableFuture.postComplete > CompletableFuture$UniApply.tryFire
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...0.8 0x000000000e26e000.apply > Heightmap.primeHeightmaps
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .47.3 ForkJoinTask$InterruptibleTask.exec > Util.runNamed
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..38.6 0x000000000e2339c8.run > ChunkStep.apply
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...35.1 0x000000000e1d8c88.doWork > ChunkStatusTasks.generateFeatures
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....34.1 ChunkGenerator.applyBiomeDecoration
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....33.5 FeaturePlacer.placeWithBiomeCheck > FeaturePlacer.place [own 1.7]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......12.8 RandomSelectorFeature.place
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......11.3 WeightedPlacedFeature.place > TreeFeature.place
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........5.1 TreeFeature.doPlace
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........3.9 ArrayList.forEach > FoliagePlacer.createFoliage
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........3.7 RandomSpreadFoliagePlacer.createFoliage
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........2.5 FoliagePlacer.tryPlaceLeaf
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............1.5 TreeFeature$1.set
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............1.3 LevelWriter.setBlock > WorldGenRegion.setBlock
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..............0.7 ProtoChunk.setBlockState
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..............0.6 ServerLevel.updatePOIOnBlockStateChange > HashMap.getNode [own 0.6]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............0.7 WorldGenRegion.isStateAtPosition
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............0.4 0x000000000e28a148.test > FoliagePlacer.lambda$tryPlaceLeaf$0 [own 0.4]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........0.7 BitRandomSource.nextInt > XoroshiroRandomSource.nextLong
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........0.8 MangroveRootPlacer.placeRoots
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........0.6 MangroveRootPlacer.simulateRoots > MangroveRootPlacer.simulateRoots
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........0.4 MangroveRootPlacer.simulateRoots > Unsafe.allocateInstance
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........3.9 Optional.map > TreeFeature.lambda$place$4
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........3.1 StructureTemplate.updateShapeAtEdge > DiscreteVoxelShape.forAllAxisFaces
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........2.1 0x000000000e292268.consume > StructureTemplate.lambda$updateShapeAtEdge$0
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........1.7 BlockBehaviour$BlockStateBase.updateShape
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............1.1 LeavesBlock.updateShape > ObjectOpenCustomHashSet.add
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .............0.7 SavedTick$1.equals > Vec3i.equals
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ............0.6 VineBlock.updateShape
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........0.8 DiscreteVoxelShape.isFull [own 0.6]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........0.8 TreeFeature.updateLeaves [own 0.4]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........1.1 Iterable.forEach > TreeFeature.lambda$place$3
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........0.7 LeaveVineDecorator.place > ProtoChunk.setBlockState
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........0.4 LevelChunkSection.setBlockState > PalettedContainer.getAndSet
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........0.4 AttachedToLeavesDecorator.place > WorldgenRandom.next
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........1.0 TreeDecorator$Context.<init>
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........0.8 ObjectArrayList.sort > TimSort.sort
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........0.6 TimSort.mergeCollapse > Comparator.lambda$comparingInt$7b0bb60$1
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.5 PlacedFeature.place > TreeFeature.place
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........0.8 Optional.map > TreeFeature.lambda$place$4
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........0.4 TreeFeature.updateLeaves
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........0.4 StructureTemplate.updateShapeAtEdge > DiscreteVoxelShape.forAllAxisFaces
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........0.4 TreeFeature.doPlace
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......9.0 OreFeature.place > Lode.put
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......8.9 Lode.dig [own 4.8]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........2.1 LevelChunkSection.setBlockState
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........1.1 PalettedContainer.getAndSetUnchecked > PalettedContainer.getAndSet
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........0.4 SimpleBitStorage.getAndSet > SimpleBitStorage.cellIndex
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........0.6 LevelChunkSection.handler$zpg000$nitrogenium$set
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........1.1 LevelChunkSection.getBlockState > PalettedContainer.get
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........0.6 SimpleBitStorage.get > SimpleBitStorage.cellIndex
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........0.4 Lode.takes [own 0.4]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.5 PlacementFilter.modify
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.0 BiomeFilter.shouldPlace
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........0.7 BiomeResolver.getBiome > LevelReader.getBiome
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........0.4 ProtoChunk.getBiome > PalettedContainer.get
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.4 BlockPredicateFilter.shouldPlace > StateTestingPredicate.test
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.1 MultifaceGrowthFeature.place
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.6 MultifaceGrowthFeature.placeGrowthIfPossible
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.4 MultifaceGrowthFeature.getShuffledDirectionsExcept
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.1 SimpleBlockFeature.place
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.6 BlockBehaviour$BlockStateBase.canSurvive
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........0.4 VegetationBlock.canSurvive
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.4 LevelWriter.setBlock > WorldGenRegion.setBlock
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.0 EnvironmentScanPlacement.modify > WorldGenRegion.getBlockState
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.4 ProtoChunk.getBlockState > LinearPalette.valueFor
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.0 SequenceFeature.place > FeaturePlacer.place
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.8 LakeFeature.place
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.6 OffsetPlacement.modify
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.6 SnowAndFreezeFeature.place
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.4 Biome.shouldFreeze > Biome.getTemperature
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.4 ArrayList.removeLast > ArrayList.fastRemove [own 0.4]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.4 GeodeFeature.place
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.4 SpeleothemClusterFeature.place > SpeleothemClusterFeature.placeColumn
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.4 DiskFeature.place > DiskFeature.placeColumn
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.0 WorldGenRegion.<init>
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.6 StaticCache2D.map > WorldGenRegion.lambda$new$2
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.4 EnvironmentAttributeSystem$Builder.addStaticLayers > ReferencePipeline$7$1FlatMap.accept
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...0.7 0x000000000e1d8800.doWork > WorldGenRegion.<init>
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.4 EnvironmentAttributeSystem$Builder.addStaticLayers > ReferencePipeline$7$1FlatMap.accept
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...0.7 0x000000000e1d9260.doWork > ChunkStatusTasks.generateStructureReferences
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.4 WorldGenRegion.<init> > AtomicReferenceArray.get
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...0.4 0x000000000e1dbc28.doWork > ReferencePipeline.toArray
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...0.4 0x000000000e1d96e8.doWork > WorldGenRegion.<init>
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..8.6 0x000000000e29caf0.run > ThreadedLevelLightEngine.runUpdate
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...7.9 LevelLightEngine.runLightUpdates > LightEngine.runLightUpdates
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....7.3 LightEngine.propagateIncreases
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....5.5 SkyLightEngine.propagateIncrease
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.3 LightEngine.getState
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.0 ProtoChunk.getBlockState > SimpleBitStorage.get [own 0.4]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.3 LayerLightSectionStorage.getStoredLevel
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.6 SectionPos.sectionRelative [own 0.6]
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.4 DataLayer.get
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.8 LayerLightSectionStorage.storingLightForSection > HashCommon.mix
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.4 LayerLightSectionStorage.setStoredLevel
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.4 LightEngine.shapeOccludes > DiscreteVoxelShape.isEmpty
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.1 BlockLightEngine.propagateIncrease
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......0.8 LightEngine.getState
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......0.4 LightEngine.getChunk
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....0.4 LayerLightSectionStorage.getStoredLevel
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....0.4 LayerLightSectionStorage.swapSectionMap
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...0.6 0x000000000e2f4000.run > LevelLightEngine.propagateLightSources
+[09:13:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   alloc: 48.6% BlockLightSectionStorage$BlockDataLayerStorageMap.copy < BlockLightSectionStorage$BlockDataLayerStorageMap.copy < LayerLightSectionStorage.swapSectionMap; 24.6% EnvironmentAttributeSystem.bakeLayerSampler < EnvironmentAttributeSystem.lambda$new$0 < 0x000000000e221888.accept; 3.7% XoroshiroRandomSource.<init> < XoroshiroRandomSource$XoroshiroPositionalRandomFactory.at < VerticalGradientCondition$1.compute; 3.4% SkyLightSectionStorage$SkyDataLayerStorageMap.copy < SkyLightSectionStorage$SkyDataLayerStorageMap.copy < LayerLightSectionStorage.swapSectionMap; 1.8% EnvironmentAttributeSystem.lambda$addBiomeLayer$0 < 0x000000000e21af60.apply < EnvironmentAttributeSystem.addBiomeLayer; 0.9% XoroshiroRandomSource$XoroshiroPositionalRandomFactory.at < VerticalGradientCondition$1.compute < MaterialRuleContext$LazyYCondition.test; 0.9% IndirectMerger.<init> < Shapes.createIndexMerger < Shapes.joinIsNotEmpty; 0.8% BlockPos$MutableBlockPos.immutable < BlockPos$MutableBlockPos.offset < BlockPos.offset; 0.6% ChunkTaskDispatcher.scheduleForExecution < ChunkTaskDispatcher.lambda$pollTask$0 < 0x000000000e232ec8.run; 0.6% CompoundTag$1.loadCompound < CompoundTag$1.load < CompoundTag$1.load; 0.6% LightEngine.enqueueIncrease < SkyLightEngine.propagateLightSources < LevelLightEngine.propagateLightSources; 0.5% XoroshiroRandomSource.setSeed < WorldgenRandom.setSeed < WorldgenRandom.setFeatureSeed; 0.5% BlockPos.offset < MonsterRoomFeature.place < FeaturePlacer.place; 0.5% LevelChunkSection.setBlockState < Lode.dig < Lode.put; 0.5% NoiseBasedChunkGenerator.generateCarvingMask < NoiseBasedChunkGenerator.handler$zod000$nitrogenium$build < NoiseBasedChunkGenerator.buildTerrain; 0.4% FeaturePlacer.place < FeaturePlacer.placeWithBiomeCheck < ChunkGenerator.applyBiomeDecoration; 
+[09:13:07] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | save all | 1.60 s
+[09:13:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | load 0 | 512 chunks: wall 1.38 s | cpu: IO-Worker 0.35 s, Server thread 0.44 s, Worker-Main 1.74 s, 
+[09:13:11] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | load 1 | 512 chunks: wall 0.82 s | cpu: IO-Worker 0.43 s, Server thread 0.17 s, Worker-Main 0.73 s, 
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P load | Worker-Main | 90 samples, 7345 MB
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   self: 7.8% world.level.chunk.PalettedContainer.handler$bba000$nitrogenium$count; 5.6% dev.nitrogenium.gen.Octave.add; 3.3% dev.nitrogenium.gen.Lode.dig; 3.3% java.lang.String.equals; 3.3% dev.nitrogenium.gen.Water.at; 3.3% world.level.block.state.BlockBehaviour$BlockStateBase.getBlock; 3.3% java.util.HashMap.getNode; 2.2% world.level.chunk.LinearPalette.valueFor; 2.2% java.util.concurrent.atomic.AtomicInteger.decrementAndGet; 2.2% world.level.lighting.SkyLightEngine.propagateIncrease; 2.2% java.util.stream.Nodes$LongFixedNodeBuilder.accept; 1.1% server.level.WorldGenRegion.getChunk; 1.1% nbt.ByteTag.byteValue; 1.1% world.level.lighting.LightEngine.getOcclusionShape; 1.1% world.level.material.FluidState.getType; 1.1% it.unimi.dsi.fastutil.HashCommon.mix; 1.1% world.level.block.state.BlockBehaviour$BlockStateBase.isRandomlyTicking; 1.1% dev.nitrogenium.gen.CellFn$Two.values; 1.1% nbt.ListTag.isEmpty; 1.1% util.StaticCache2D.get; 1.1% world.level.levelgen.material.rule.SequenceRule.lambda$compile$0; 1.1% world.level.chunk.Strategy.getIndex; 1.1% dev.nitrogenium.gen.Zoom.nearest; 1.1% java.util.HashMap$HashIterator.<init>; 1.1% com.mojang.serialization.codecs.RecordCodecBuilder$2.decode; 1.1% com.mojang.serialization.DataResult$Instance.ap2; 1.1% it.unimi.dsi.fastutil.longs.LongOpenHashSet.add; 1.1% world.level.levelgen.VerticalAnchor.resolveY; 1.1% world.level.levelgen.synth.PerlinNoise.sampleAndLerp; 1.1% world.level.chunk.PalettedContainer$Data.palette; 1.1% world.level.levelgen.feature.UnderwaterMagmaFeature.lambda$place$0; 1.1% it.unimi.dsi.fastutil.longs.Long2FloatLinkedOpenHashMap.removeFirstFloat; 1.1% java.util.ArrayList.elementData; 1.1% world.level.chunk.ProtoChunk.getBlockState; 1.1% world.level.chunk.ChunkAccess.isOutsideBuildHeight; 1.1% nbt.ShortTag.shortValue; 1.1% core.Direction.from3DDataValue; 1.1% dev.nitrogenium.gen.Ground.carve; 1.1% server.level.WorldGenRegion.warnIfReadOutsideWriteZone; 1.1% dev.nitrogenium.gen.Ground.wave; 1.1% java.util.concurrent.CompletableFuture$BiApply.tryFire; 1.1% world.level.levelgen.blockpredicates.StateTestingPredicate.test; 1.1% TracingExecutor.forName; 1.1% world.level.levelgen.structure.BoundingBox.isInside; 1.1% server.level.ChunkGenerationTask.scheduleChunkInLayer; 1.1% core.Vec3i.getY; 1.1% core.Vec3i.setX; 1.1% java.lang.invoke.DirectMethodHandle$Holder.newInvokeSpecial; 1.1% com.mojang.serialization.MapCodec$2.decode; 1.1% com.mojang.serialization.Decoder$1.lambda$decode$0; 1.1% java.util.Arrays.fill; 1.1% world.level.levelgen.material.rule.ConditionRule.lambda$compile$0; 1.1% java.util.ArrayList.add; 1.1% com.google.common.collect.ImmutableList$1.get; 1.1% dev.nitrogenium.gen.Fn$Linear.range; 1.1% world.level.chunk.storage.SerializableChunkData.parse; 1.1% world.level.chunk.HashMapPalette.idFor; 1.1% java.util.concurrent.CompletableFuture.getNow; 1.1% world.level.lighting.LayerLightSectionStorage.swapSectionMap; 1.1% java.util.AbstractList$Itr.hasNext; 1.1% world.level.lighting.DataLayerStorageMap.getLayer; 1.1% world.level.biome.BiomeResolver.getBiome; 1.1% dev.nitrogenium.gen.Ground.plan; 1.1% util.SimpleBitStorage.cellIndex; 1.1% dev.nitrogenium.gen.Num.smooth; 1.1% java.util.stream.AbstractPipeline.wrapSink; 
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   incl: 100.0% java.util.concurrent.ForkJoinPool$WorkQueue.topLevelExec; 100.0% java.util.concurrent.ForkJoinTask.doExec; 100.0% java.util.concurrent.ForkJoinWorkerThread.run; 100.0% java.util.concurrent.ForkJoinPool.runWorker; 47.8% java.util.concurrent.ForkJoinTask$InterruptibleTask.exec; 47.8% java.util.concurrent.ForkJoinTask$RunnableExecuteAction.compute; 47.8% util.thread.AbstractConsecutiveExecutor.pollTask; 47.8% util.thread.AbstractConsecutiveExecutor.run; 46.7% util.Util.runNamed; 36.7% server.level.ChunkMap.lambda$runGenerationTask$0; 36.7% server.level.ChunkMap$$Lambda.0x000000000e231ee0.run; 36.7% server.level.ChunkGenerationTask.runUntilWait; 36.7% util.thread.TaskScheduler.lambda$scheduleWithResult$0; 36.7% server.level.ChunkTaskDispatcher$$Lambda.0x000000000e233788.accept; 36.7% util.thread.TaskScheduler$$Lambda.0x000000000e2339c8.run; 36.7% server.level.ChunkTaskDispatcher.lambda$scheduleForExecution$1; 33.3% server.level.ChunkGenerationTask.scheduleLayer; 33.3% server.level.ChunkGenerationTask.scheduleNextLayer; 32.2% server.level.ChunkGenerationTask.scheduleChunkInLayer; 31.1% server.level.ChunkMap.applyStep; 31.1% server.level.GenerationChunkHolder.applyStep; 30.0% world.level.chunk.status.ChunkStep.apply; 30.0% server.level.ChunkMap$$Lambda.0x000000000e23d668.apply; 30.0% java.util.Optional.map; 30.0% java.util.concurrent.CompletableFuture$Completion.exec; 30.0% server.level.ChunkMap.lambda$scheduleChunkLoad$1; 30.0% server.level.ChunkMap.lambda$scheduleChunkLoad$0; 30.0% java.util.concurrent.CompletableFuture$UniApply.tryFire; 30.0% server.level.ChunkMap$$Lambda.0x000000000e2373f0.apply; 30.0% world.level.chunk.storage.SerializableChunkData.parse; 23.3% java.util.concurrent.CompletableFuture$AsyncSupply.run; 22.2% java.util.concurrent.CompletableFuture$AsyncSupply.exec; 22.2% world.level.chunk.status.ChunkStatusTasks.generateFeatures; 22.2% world.level.chunk.status.ChunkPyramid$$Lambda.0x000000000e1d8c88.doWork; 20.0% world.level.levelgen.NoiseBasedChunkGenerator.buildTerrain; 20.0% dev.nitrogenium.gen.Engine.build; 20.0% world.level.levelgen.NoiseBasedChunkGenerator.handler$zod000$nitrogenium$build; 20.0% world.level.levelgen.NoiseBasedChunkGenerator.lambda$buildTerrain$0; 20.0% world.level.chunk.ChunkGenerator.applyBiomeDecoration; 20.0% world.level.levelgen.NoiseBasedChunkGenerator$$Lambda.0x000000000e26bd78.get; 18.9% world.level.levelgen.placement.FeaturePlacer.place; 18.9% world.level.levelgen.placement.FeaturePlacer.placeWithBiomeCheck; 16.7% com.mojang.serialization.DataResult$Success.flatMap; 16.7% com.mojang.serialization.Decoder.parse; 14.4% com.mojang.serialization.codecs.RecordCodecBuilder$2.decode; 14.4% com.mojang.serialization.MapCodec$MapCodecCodec.decode; 14.4% com.mojang.serialization.MapDecoder$$Lambda.0x000000000dea42c0.apply; 14.4% java.lang.Iterable.forEach; 14.4% com.mojang.serialization.MapDecoder.lambda$compressedDecode$1; 14.4% com.mojang.serialization.MapDecoder.compressedDecode; 13.3% com.mojang.serialization.codecs.ListCodec.lambda$decode$0; 13.3% com.mojang.serialization.Decoder$1.decode; 13.3% com.mojang.serialization.Codec$2.decode; 13.3% com.mojang.serialization.codecs.ListCodec$$Lambda.0x000000000dea5bd8.apply; 13.3% com.mojang.serialization.codecs.ListCodec.decode; 13.3% nbt.NbtOps$$Lambda.0x000000000e2dd920.accept; 12.2% com.mojang.serialization.codecs.ListCodec$DecoderState.accept; 12.2% com.mojang.serialization.codecs.ListCodec$$Lambda.0x000000000dea74e0.accept; 12.2% com.mojang.serialization.MapCodec$2.decode; 11.1% com.mojang.serialization.codecs.FieldDecoder.decode; 11.1% dev.nitrogenium.gen.Filler.fill; 10.0% com.mojang.serialization.codecs.RecordCodecBuilder$Instance$3.decode; 10.0% world.level.chunk.storage.SerializableChunkData$$Lambda.0x000000000e4b6228.apply; 10.0% server.level.ThreadedLevelLightEngine.runUpdate; 10.0% server.level.ThreadedLevelLightEngine$$Lambda.0x000000000e29caf0.run; 10.0% server.level.ThreadedLevelLightEngine.lambda$tryScheduleUpdate$0; 10.0% world.level.chunk.storage.SerializableChunkData.lambda$parse$3; 8.9% dev.nitrogenium.gen.Ground.build; 8.9% world.level.lighting.LightEngine.runLightUpdates; 8.9% world.level.lighting.LevelLightEngine.runLightUpdates; 8.9% world.level.chunk.LevelChunkSection.<init>; 8.9% world.level.chunk.PalettedContainer.count; 8.9% world.level.chunk.PalettedContainer.handler$bba000$nitrogenium$count; 8.9% world.level.chunk.LevelChunkSection.recalcBlockCounts; 7.8% world.level.lighting.LightEngine.propagateIncreases; 7.8% com.mojang.serialization.Decoder$1.lambda$decode$0; 7.8% com.mojang.serialization.Decoder$1$$Lambda.0x000000000dea6070.apply; 7.8% com.mojang.serialization.Codec$4.decode; 6.7% dev.nitrogenium.gen.Lode.dig; 6.7% dev.nitrogenium.gen.Lode.place; 6.7% world.level.levelgen.feature.OreFeature.place; 6.7% dev.nitrogenium.gen.Lode.put; 6.7% java.util.HashMap.get; 6.7% world.level.levelgen.feature.OreFeature.handler$zoe000$nitrogenium$place; 6.7% dev.nitrogenium.gen.Ground.carve; 6.7% world.level.chunk.status.ChunkStatusTasks.initializeLight; 6.7% java.util.HashMap.getNode; 6.7% world.level.chunk.status.ChunkPyramid$$Lambda.0x000000000e1e2970.doWork; 5.6% dev.nitrogenium.gen.Corner.open; 5.6% dev.nitrogenium.gen.Water.at; 5.6% world.level.lighting.ChunkSkyLightSources.fillFrom; 5.6% dev.nitrogenium.gen.Octave.add; 5.6% dev.nitrogenium.gen.StateMemo.decode; 5.6% world.level.lighting.ChunkSkyLightSources.findLowestSourceY; 5.6% dev.nitrogenium.gen.Fn$Choice.row; 5.6% dev.nitrogenium.gen.Stack.column; 5.6% world.level.lighting.SkyLightEngine.propagateIncrease; 5.6% world.level.chunk.ChunkAccess.initializeLightSources; 5.6% com.mojang.serialization.Decoder$2.decode; 5.6% dev.nitrogenium.gen.Fn.fill; 4.4% dev.nitrogenium.gen.Fn$Lerp.row; 4.4% core.MappedRegistry.get; 4.4% dev.nitrogenium.gen.Fn$Two.row; 4.4% server.level.WorldGenRegion.getBlockState; 4.4% dev.nitrogenium.gen.Fn$Linear.row; 4.4% nbt.CompoundTag.rea
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T 100.0 ForkJoinWorkerThread.run > ForkJoinTask.doExec
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .47.8 ForkJoinTask$InterruptibleTask.exec > AbstractConsecutiveExecutor.pollTask
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..46.7 Util.runNamed
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...36.7 0x000000000e2339c8.run > ChunkGenerationTask.runUntilWait
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....33.3 ChunkGenerationTask.scheduleNextLayer > ChunkGenerationTask.scheduleLayer
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....32.2 ChunkGenerationTask.scheduleChunkInLayer > ChunkMap.applyStep
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......30.0 ChunkStep.apply
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......22.2 0x000000000e1d8c88.doWork > ChunkStatusTasks.generateFeatures
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........20.0 ChunkGenerator.applyBiomeDecoration
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........18.9 FeaturePlacer.placeWithBiomeCheck > FeaturePlacer.place
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........6.7 OreFeature.place > LevelChunkSection.setBlockState
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........1.1 PalettedContainer.getAndSetUnchecked > HashMapPalette.idFor [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........1.1 LevelChunkSection.redirect$zgd001$fabric-block-api-v1$modifyAirCheck > BlockBehaviour$BlockStateBase.getBlock [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........1.1 LevelChunkSection.handler$zpg000$nitrogenium$set > FluidState.getType [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........3.3 EnvironmentScanPlacement.modify > WorldGenRegion.getBlockState
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........1.1 ProtoChunk.getBlockState > ChunkAccess.isOutsideBuildHeight [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...........1.1 WorldGenRegion.warnIfReadOutsideWriteZone [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........2.2 PlacementFilter.modify > PalettedContainer$Data.palette [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........1.1 HeightRangePlacement.modify > VerticalAnchor.resolveY [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........1.1 MultifaceGrowthFeature.place > ProtoChunk.getBlockState [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........1.1 UnderwaterMagmaFeature.place > UnderwaterMagmaFeature.lambda$place$0 [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........1.1 SnowAndFreezeFeature.place > Long2FloatLinkedOpenHashMap.removeFirstFloat [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........1.1 GeodeFeature.place > Octave.add [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..........1.1 DiskFeature.place > WorldGenRegion.getChunk [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........1.1 ImmutableList.forEach > BoundingBox.isInside [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........2.2 WorldGenRegion.<init>
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........1.1 EnvironmentAttributeSystem$Builder.addStaticLayers > ImmutableList$1.get [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........1.1 StaticCache2D.map > CompletableFuture.getNow [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......6.7 0x000000000e1e2970.doWork > ChunkStatusTasks.initializeLight
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........4.4 ImposterProtoChunk.initializeLightSources > ChunkSkyLightSources.findLowestSourceY
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........2.2 LevelChunkSection.getBlockState > LinearPalette.valueFor [own 2.2]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........1.1 ChunkSkyLightSources.isEdgeOccluded > LightEngine.getOcclusionShape [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........1.1 Vec3i.getY [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........1.1 ChunkAccess.initializeLightSources > Vec3i.setX [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........1.1 ThreadedLevelLightEngine.initializeLight > DirectMethodHandle$Holder.newInvokeSpecial [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.1 0x000000000e1d8800.doWork > AbstractPipeline.wrapSink [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.1 ChunkMap.scheduleChunkLoad > TracingExecutor.forName [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.1 StaticCache2D.get [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....2.2 ChunkGenerationTask.releaseClaim > GenerationChunkHolder.decreaseGenerationRefCount
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.1 AtomicInteger.decrementAndGet [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.1 CompletableFuture.complete > CompletableFuture$BiApply.tryFire [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.1 ChunkGenerationTask.waitForScheduledLayer > ArrayList.elementData [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...10.0 0x000000000e29caf0.run > ThreadedLevelLightEngine.runUpdate
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....8.9 LevelLightEngine.runLightUpdates > LightEngine.runLightUpdates
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....7.8 LightEngine.propagateIncreases
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......5.6 SkyLightEngine.propagateIncrease [own 2.2]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.1 LightEngine.getState > Strategy.getIndex [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.1 LayerLightSectionStorage.setStoredLevel > LongOpenHashSet.add [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.1 Direction.getOpposite > Direction.from3DDataValue [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.1 LayerLightSectionStorage.getStoredLevel > HashCommon.mix [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.1 BlockLightEngine.propagateIncrease > DataLayerStorageMap.getLayer [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.1 LayerLightSectionStorage.swapSectionMap [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.1 CompletableFuture$AsyncSupply.run > SimpleBitStorage.cellIndex [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..1.1 StrictQueue$FixedPriorityQueue.pop > AtomicInteger.decrementAndGet [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .30.0 CompletableFuture$Completion.exec > SerializableChunkData.parse [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..12.2 Optional.map
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...10.0 0x000000000e4b6228.apply > Decoder$1.decode
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....8.9 MapCodec$MapCodecCodec.decode > RecordCodecBuilder$Instance$3.decode
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....7.8 MapCodec$2.decode > Iterable.forEach
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......6.7 0x000000000dea74e0.accept > ListCodec$DecoderState.accept
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......5.6 Codec$4.decode > StateMemo.decode
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........3.3 Codec$2.decode > String.equals [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ........2.2 ConcurrentHashMap.get
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........1.1 CompoundTag.equals > String.equals [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .........1.1 CompoundTag.hashCode > HashMap$HashIterator.<init> [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.1 Optional.ifPresent > ArrayList.add [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.1 AbstractList$Itr.hasNext [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.1 DataResult$Instance.ap2 [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.1 DataResult$Success.flatMap > Nodes$LongFixedNodeBuilder.accept [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...2.2 0x000000000e4b7200.apply > Decoder$1.decode
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.1 MapCodec$MapCodecCodec.decode > String.equals [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.1 DataResult$Success.flatMap > Nodes$LongFixedNodeBuilder.accept [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..8.9 LevelChunkSection.<init> > BlockBehaviour$BlockStateBase.isRandomlyTicking [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..4.4 CompoundTag.read > RecordCodecBuilder$Instance$7.decode
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...2.2 MapCodec$2.decode > FieldDecoder.decode
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.1 Decoder.parse > HashMap.getNode [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.1 NbtOps$1.get > HashMap.getNode [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...1.1 RecordCodecBuilder$2.decode > MapCodec$2.decode [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..1.1 ListTag.getShortOr > ShortTag.shortValue [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..1.1 CompoundTag.getByteOr > ByteTag.byteValue [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..1.1 ListTag.isEmpty [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .22.2 CompletableFuture$AsyncSupply.exec > CompletableFuture$AsyncSupply.run
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..20.0 0x000000000e26bd78.get > Engine.build
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...11.1 Filler.fill
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....5.6 Corner.open
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....4.4 Fn.fill > Fn.fill
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......3.3 Fn$Two.row > Fn.fill
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......2.2 Fn$Linear.row > Octave.add [own 2.2]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .......1.1 Fn$Two.row > Octave.add [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ......1.1 Fn$Terrain.row > Octave.add [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.1 Fn$Linear.range > Fn$Linear.range [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....4.4 Filler.mixed
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....2.2 Filler.ask > Num.smooth [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.1 Filler.layers > BlockBehaviour$BlockStateBase.getBlock [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.1 Filler.density > CellFn$Two.values [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....1.1 CellFn$Two.range > Arrays.fill [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ...8.9 Ground.build
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....6.7 Ground.carve [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....3.3 Water.at > BlockBehaviour$BlockStateBase.getBlock [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.1 Ground.plan [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T .....1.1 Ground.ask > ConditionRule.lambda$compile$0 [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ....2.2 Ground.cover > Ground.wave [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..1.1 0x000000000e239d78.get > PerlinNoise.sampleAndLerp [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] T ..1.1 0x000000000e26b498.get > Zoom.nearest [own 1.1]
+[09:13:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] P   alloc: 33.2% SkyLightSectionStorage$SkyDataLayerStorageMap.copy < SkyLightSectionStorage$SkyDataLayerStorageMap.copy < LayerLightSectionStorage.swapSectionMap; 32.7% StructureManager.fillStartsForStructure < StructureManager.startsForStructure < ChunkGenerator.applyBiomeDecoration; 29.8% DataLayer.copy < DataLayerStorageMap.copyDataLayer < LayerLightSectionStorage.setStoredLevel; 0.6% PalettedContainer.unpack < PalettedContainer.lambda$codecRO$0 < 0x000000000e1c20a8.read; 0.6% Identifier.bySeparator < Identifier.parse < Identifier.read; 0.5% DataResult$Success.map < PrimitiveCodec.decode < Decoder$1.decode; 0.5% ListCodec$DecoderState.<init> < ListCodec.lambda$decode$0 < 0x000000000dea5bd8.apply; 0.4% ChunkAccess.collectBiomesInPalette < ChunkGenerator.lambda$applyBiomeDecoration$1 < 0x000000000e281a78.accept; 0.4% BlockLightSectionStorage$BlockDataLayerStorageMap.copy < BlockLightSectionStorage$BlockDataLayerStorageMap.copy < LayerLightSectionStorage.swapSectionMap; 0.4% BlockPos$MutableBlockPos.immutable < BlockPos$MutableBlockPos.offset < BlockPos.offset; 0.4% DataResult.success < DataResult.success < Decoder$5.decode; 0.0% DataResult.success < DataResult.success < DataResult$Instance.point; 0.0% Pair.of < Decoder$1.lambda$decode$1 < 0x000000000dea62c0.apply; 0.0% BlockableEventLoop.schedule < BlockableEventLoop.execute < ServerChunkCache.onLightUpdate; 0.0% ServerChunkCache.onLightUpdate < LayerLightSectionStorage.swapSectionMap < LightEngine.runLightUpdates; 0.0% Registry.lambda$referenceHolderWithLifecycle$0 < 0x000000000d45eb98.apply < Decoder$1.lambda$decode$0; 
+[09:13:14] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | save 0 | 512 chunks: wall 0.39 s | cpu: IO-Worker 0.29 s, Server thread 0.06 s, Worker-Main 0.06 s, 
+[09:13:14] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | save 1 | 512 chunks: wall 0.37 s | cpu: IO-Worker 0.27 s, Server thread 0.04 s, Worker-Main 0.06 s, 
+[09:13:15] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | save 2 | 512 chunks: wall 0.33 s | cpu: IO-Worker 0.26 s, Server thread 0.04 s, Worker-Main 0.05 s, 
+[09:13:15] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | save 3 | 512 chunks: wall 0.34 s | cpu: IO-Worker 0.26 s, Server thread 0.03 s, Worker-Main 0.05 s, 
+[09:13:49] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | still there after the unloading: 0 of 512
+java.lang.IllegalStateException: Invalid block entity minecraft:chest // net.minecraft.world.level.block.entity.ChestBlockEntity state at BlockPos{x=104647, y=-30, z=51274}, got Block{minecraft:poplar_log}[axis=z]
+[09:13:50] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | read back same: 38bf9a1ecc23e11 38bf9a1ecc23e11
+[09:13:50] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | on disk 6262 chunks, 3011 bytes each
+[09:13:51] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | memory at the end 535 MB
+[09:13:51] [bench/INFO] (Minecraft) [STDOUT]: [Logic] ours | done
