@@ -1,0 +1,42 @@
+commit: bb3cf9766d27551534af3a140187747c0d4dee96
+model name	: AMD EPYC 9V74 80-Core Processor
+BUILD SUCCESSFUL in 40s
+4 actionable tasks: 4 executed
+[Logic] terrablender for 26.1.2: TerraBlender-fabric-26.1.2-26.1.2.0.3.jar
+[Logic] glitchcore for 26.1.2: GlitchCore-fabric-26.1.2-26.1.2.0.2.jar
+[Logic] biomes-o-plenty for 26.1.2: BiomesOPlenty-fabric-26.1.2-26.1.2.0.23.jar
+none: [06:31:49] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 109.1 s
+none: [06:32:06] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 16.8 s
+none: [06:32:18] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 11.6 s
+none: [06:32:25] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+none: [06:32:31] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+ours: [06:32:52] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 17 ms: 13 functions by column, 8 on the grid
+ours: [06:33:31] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 38.0 s
+ours: [06:33:31] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 2 functions by column, 1 on the grid
+ours: [06:33:37] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 6.0 s
+ours: [06:33:37] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 1 functions by column, 1 on the grid
+ours: [06:33:39] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 1.9 s
+ours: [06:33:43] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+ours: [06:33:47] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+[Logic] ==== none and ours
+[Logic] containers with the same content in another order: 31222; versions: entities 4790: 61/61, poi 4790: 36/36, region 4790: 18673/18673
+[Logic] land before plants: {'structure_starts': 13024, 'biomes': 1088, 'carvers': 968} | kinds of differences there: 11
+[Logic]   !!   156 x region BEFORE PLANTS.sections[].block_states | ('dimensions/minecraft/overworld/region/r.-1.-1.mca:988', "[{'Name': 'minecraft:stone'}, {'Name': 'minecraft:dirt'}, {'Name': 'minecraft:gr", "[{'Name': 'minecraft:stone'}, {'Properties': {'level': '0'}, 'Name': 'minecraft:")
+[Logic]   !!    69 x region BEFORE PLANTS.PostProcessing[][] | ('dimensions/minecraft/overworld/region/r.-1.-1.mca:988', '0', '16')
+[Logic]   !!    41 x region BEFORE PLANTS.Heightmaps.WORLD_SURFACE | ('dimensions/minecraft/overworld/region/r.-1.-1.mca:1020', '-', "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf")
+[Logic]   !!    26 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING_NO_LEAVES | ('dimensions/minecraft/overworld/region/r.-1.-1.mca:1020', '-', "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf")
+[Logic]   !!    38 x region BEFORE PLANTS.Heightmaps.OCEAN_FLOOR | ('dimensions/minecraft/overworld/region/r.-1.-1.mca:1020', '-', "('L', b'\\x1b\\r\\xa6\\xd3i\\xb8\\xdcn\\x1b\\x8d\\xc6\\xe3i\\xb4\\xd8l\\x1bM\\xc6\\xe3q\\xb8\\xde")
+[Logic]   !!    37 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING | ('dimensions/minecraft/overworld/region/r.-1.-1.mca:1020', '-', "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf")
+[Logic]   !!    17 x region BEFORE PLANTS.block_ticks[] | ('dimensions/minecraft/overworld/region/r.2.-2.mca:519', '0', '14')
+[Logic]   !!    49 x region BEFORE PLANTS.block_ticks[].x | ('dimensions/minecraft/overworld/region/r.58.0.mca:273', '29982', '29968')
+[Logic]   !!    48 x region BEFORE PLANTS.block_ticks[].y | ('dimensions/minecraft/overworld/region/r.58.0.mca:273', '80', '74')
+[Logic]   !!    23 x region BEFORE PLANTS.block_ticks[].z | ('dimensions/minecraft/overworld/region/r.58.0.mca:273', '142', '143')
+[Logic]   !!     1 x region BEFORE PLANTS.block_entities[] | ('dimensions/minecraft/the_end/region/r.-6.5.mca:241', '294', '0')
+[Logic] sections with biomes of the other mod: 47146 and 47146
+[Logic] compared 185 files, 18770 chunks: 60 kinds of differences
+[Logic]    5220 x region.block_ticks[].z | ('dimensions/minecraft/overworld/region/r.-2.47.mca:19', '24074', '24069')
+[Logic]    4982 x region.block_ticks[].x | ('dimensions/minecraft/overworld/region/r.-2.47.mca:19', '-716', '-706')
+[Logic]    4954 x region.block_ticks[].y | ('dimensions/minecraft/overworld/region/r.-2.47.mca:19', '48', '56')
+[Logic]    4799 x region.PostProcessing[][] | ('dimensions/minecraft/overworld/region/r.-1.-1.mca:989', '34', '60')
+[Logic]    2503 x region.sections[].block_states | ('dimensions/minecraft/overworld/region/r.-1.-1.mca:957', "[{'Properties': {'level': '0'}, 'Name': 'minecraft:water'}, {'Name': 'minecraft:", "[{'Name': 'minecraft:stone'}, {'Properties': {'level': '0'}, 'Name': 'minecraft:")
+[Logic]    1098 x region.sections[].BlockLight | ('dimensions/minecraft/overworld/region/r.-24.-1.mca:184', "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00", "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00")
