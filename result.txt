@@ -1,0 +1,70 @@
+commit: 48cd7fe4b46c68f5741f088ba93d77484dac509f
+model name	: AMD EPYC 7763 64-Core Processor
+[Logic] lithium for 1.21.8: lithium-fabric-0.18.1%2Bmc1.21.8.jar
+[Logic] c2me-fabric for 1.21.8: c2me-fabric-mc1.21.8-0.3.5%2Balpha.0.9.jar
+[Logic] noisium for 1.21.8: 
+[Logic] scalablelux for 1.21.8: ScalableLux-0.1.5.1%2Bfabric.abdeefa-all.jar
+[Logic] ferrite-core for 1.21.8: ferritecore-8.0.4-fabric.jar
+[Logic] terrablender for 1.21.8: TerraBlender-fabric-1.21.8-6.0.0.3.jar
+[Logic] glitchcore for 1.21.8: GlitchCore-fabric-1.21.8-21.8.0.0.jar
+[Logic] biomes-o-plenty for 1.21.8: BiomesOPlenty-fabric-1.21.8-21.8.0.18.jar
+[Logic] terralith for 1.21.8: Terralith_1.21.x_v2.5.13.jar
+[Logic] lithostitched for 1.21.8: lithostitched-1.5.0%2Bbeta5-fabric-1.21.8.jar
+[Logic] tectonic for 1.21.8: tectonic-3.0.13-fabric-1.21.8.jar
+[Logic] incendium for 1.21.8: 
+[Logic] nullscape for 1.21.8: Nullscape_1.21.x_v1.2.14.jar
+[Logic] amplified-nether for 1.21.8: Amplified_Nether_26.2_v1.2.16.jar
+[Logic] biolith for 1.21.8: biolith-fabric-3.3.8.jar
+[Logic] wwoo for 1.21.8: wwoo-2.5.3.jar
+[Logic] yungs-api for 1.21.8: 
+[Logic] yungs-better-strongholds for 1.21.8: 
+[Logic] yungs-better-mineshafts for 1.21.8: 
+[Logic] yungs-better-dungeons for 1.21.8: 
+[Logic] yungs-better-desert-temples for 1.21.8: 
+BUILD SUCCESSFUL in 1m 8s
+4 actionable tasks: 4 executed
+[07:07:28] [bench/INFO] (Minecraft) [STDOUT]: [Logic] place minecraft:eye_of_ender_located: BlockPos{x=944, y=0, z=1584}
+[07:07:28] [bench/INFO] (Minecraft) [STDOUT]: [Logic] place minecraft:village: BlockPos{x=-512, y=0, z=-464}
+[07:07:50] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen overworld | round 0 | 360 chunks | game: biomes 5.71 noise 33.66 surface 7.73 ms | ours: 1.02 3.29 4.27 ms
+[07:08:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen overworld | round 2 | 360 chunks | game: biomes 4.40 noise 29.49 surface 6.40 ms | ours: 0.67 2.82 1.79 ms
+[07:08:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld | 0 of 1080 chunks differ, 0 ties of biomes
+[07:08:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] buildings {junctionIterator=53, pieceIterator=86}
+[07:08:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld heights | 0 of 800 differ | game 3328.7 us, ours 544.2 us
+[07:08:29] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen nether | round 0 | 108 chunks | game: biomes 0.95 noise 3.94 surface 14.80 ms | ours: 0.25 0.76 1.91 ms
+[07:08:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen nether | round 2 | 108 chunks | game: biomes 0.70 noise 2.64 surface 12.58 ms | ours: 0.13 0.59 1.12 ms
+[07:08:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same nether | 0 of 324 chunks differ, 0 ties of biomes
+[07:08:35] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen end | round 0 | 144 chunks | game: biomes 0.36 noise 4.01 surface 0.93 ms | ours: 0.26 0.36 0.30 ms
+[07:08:35] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen end | round 1 | 144 chunks | game: biomes 0.17 noise 3.33 surface 0.59 ms | ours: 0.26 0.22 0.16 ms
+[07:08:35] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same end | 0 of 288 chunks differ, 0 ties of biomes
+[07:08:41] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen amplified | round 0 | 108 chunks | game: biomes 6.85 noise 22.57 surface 9.34 ms | ours: 0.84 2.10 5.42 ms
+[07:08:45] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen amplified | round 1 | 108 chunks | game: biomes 4.02 noise 22.40 surface 8.57 ms | ours: 0.26 1.92 2.57 ms
+[07:08:45] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same amplified | 0 of 216 chunks differ, 0 ties of biomes
+[07:08:49] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen large biomes | round 0 | 108 chunks | game: biomes 4.14 noise 22.45 surface 6.29 ms | ours: 0.38 2.48 3.67 ms
+[07:08:53] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen large biomes | round 1 | 108 chunks | game: biomes 4.13 noise 22.35 surface 5.72 ms | ours: 0.27 2.29 1.54 ms
+[07:08:53] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same large biomes | 0 of 216 chunks differ, 0 ties of biomes
+[07:08:56] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen caves | round 0 | 72 chunks | game: biomes 1.19 noise 4.36 surface 20.33 ms | ours: 0.21 0.86 5.32 ms
+[07:08:58] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen caves | round 1 | 72 chunks | game: biomes 1.03 noise 4.04 surface 19.76 ms | ours: 0.19 0.83 4.93 ms
+[07:08:58] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same caves | 0 of 144 chunks differ, 0 ties of biomes
+[07:09:00] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen islands | round 0 | 72 chunks | game: biomes 1.06 noise 3.78 surface 16.45 ms | ours: 0.20 0.61 3.86 ms
+[07:09:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen islands | round 1 | 72 chunks | game: biomes 1.06 noise 3.82 surface 16.06 ms | ours: 0.19 0.61 3.62 ms
+[07:09:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same islands | 0 of 144 chunks differ, 0 ties of biomes
+[07:09:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 1 | round 0 | 72 chunks | game: biomes 6.89 noise 37.42 surface 6.64 ms | ours: 0.64 3.41 3.67 ms
+[07:09:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 1 | 0 of 72 chunks differ, 0 ties of biomes
+[07:09:10] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 2 | round 0 | 72 chunks | game: biomes 3.91 noise 37.42 surface 6.10 ms | ours: 0.39 4.07 3.50 ms
+[07:09:10] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 2 | 0 of 72 chunks differ, 0 ties of biomes
+[07:09:14] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 3 | round 0 | 72 chunks | game: biomes 3.95 noise 37.06 surface 6.68 ms | ours: 0.37 3.98 3.47 ms
+[07:09:14] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 3 | 0 of 72 chunks differ, 0 ties of biomes
+[07:09:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 4 | round 0 | 72 chunks | game: biomes 3.73 noise 36.85 surface 6.05 ms | ours: 0.35 3.38 3.32 ms
+[07:09:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 4 | 0 of 72 chunks differ, 0 ties of biomes
+[07:09:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] done
+[07:09:31] [main/ERROR] (FabricLoader/Mixin) Mixin apply for mod lithostitched failed lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched -> net.minecraft.world.level.chunk.ChunkGenerator: org.spongepowered.asm.mixin.gen.throwables.InvalidAccessorException No candidates were found matching field_12761:Lnet/minecraft/world/level/biome/BiomeSource; in net/minecraft/world/level/chunk/ChunkGenerator for lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched->@Accessor[FIELD_GETTER]::getBiomeSource()Lnet/minecraft/world/level/biome/BiomeSource; [ACCESSOR Applicator Phase -> lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched -> Apply Accessors ->  -> Locate -> lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched->@Accessor[FIELD_GETTER]::getBiomeSource()Lnet/minecraft/world/level/biome/BiomeSource;]
+org.spongepowered.asm.mixin.gen.throwables.InvalidAccessorException: No candidates were found matching field_12761:Lnet/minecraft/world/level/biome/BiomeSource; in net/minecraft/world/level/chunk/ChunkGenerator for lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched->@Accessor[FIELD_GETTER]::getBiomeSource()Lnet/minecraft/world/level/biome/BiomeSource; [ACCESSOR Applicator Phase -> lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched -> Apply Accessors ->  -> Locate -> lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched->@Accessor[FIELD_GETTER]::getBiomeSource()Lnet/minecraft/world/level/biome/BiomeSource;]
+net.fabricmc.loader.impl.FormattedException: java.lang.ExceptionInInitializerError
+	at net.fabricmc.loader.impl.FormattedException.ofLocalized(FormattedException.java:63) ~[fabric-loader-0.18.4.jar:?]
+Caused by: java.lang.ExceptionInInitializerError
+Caused by: java.lang.RuntimeException: Mixin transformation of net.minecraft.world.level.chunk.ChunkGenerator failed
+Caused by: org.spongepowered.asm.mixin.transformer.throwables.MixinTransformerError: An unexpected critical error was encountered
+Caused by: org.spongepowered.asm.mixin.throwables.MixinApplyError: Mixin [lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched] from phase [DEFAULT] in config [lithostitched.mixins.json] FAILED during APPLY
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.handleMixinError(MixinProcessor.java:686) ~[sponge-mixin-0.17.0+mixin.0.8.7.jar:0.17.0+mixin.0.8.7]
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.handleMixinApplyError(MixinProcessor.java:637) ~[sponge-mixin-0.17.0+mixin.0.8.7.jar:0.17.0+mixin.0.8.7]
+Caused by: org.spongepowered.asm.mixin.gen.throwables.InvalidAccessorException: No candidates were found matching field_12761:Lnet/minecraft/world/level/biome/BiomeSource; in net/minecraft/world/level/chunk/ChunkGenerator for lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched->@Accessor[FIELD_GETTER]::getBiomeSource()Lnet/minecraft/world/level/biome/BiomeSource; [ACCESSOR Applicator Phase -> lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched -> Apply Accessors ->  -> Locate -> lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched->@Accessor[FIELD_GETTER]::getBiomeSource()Lnet/minecraft/world/level/biome/BiomeSource;]
