@@ -1,0 +1,21 @@
+@@ -5,6 +5,7 @@
+ import net.minecraft.core.Holder;
+ import net.minecraft.world.level.biome.Biome;
+ import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
++import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
+ 
+ import java.lang.ref.WeakReference;
+ import java.util.Arrays;
+@@ -61,10 +62,11 @@
+ 		Climates<Holder<Biome>> c = Climates.flat(((Climates.Source) s).nitrogenium$parameters());
+ 		if (c == null) return false;
+ 		Random r = new Random(engine.hashCode());
++		var game = s.createResolver(engine.random.createClimateSampler(SamplerContext.EMPTY_UNCACHED));
+ 		int other = 0;
+ 		for (int i = 0; i < TRIES; i++) {
+ 			int x = r.nextInt(40000) - 20000, y = r.nextInt(96) - 16, z = r.nextInt(40000) - 20000;
+-			if (s.getNoiseBiome(x, y, z, engine.sampler) != c.find(engine, x, y, z)) other++;
++			if (game.getNoiseBiome(x, y, z) != c.find(engine, x, y, z)) other++;
+ 		}
+ 		// two biomes can be equally near to a climate, but not twice in so few places
+ 		return other < 2;

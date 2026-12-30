@@ -267,7 +267,14 @@ final class Rules {
 		r = plain(r);
 		if (r instanceof SequenceRule s) for (MaterialRule k : s.sequence()) veins(k, to);
 		else if (r instanceof ConditionRule t) veins(t.thenRun(), to);
-		else if (r instanceof OreVeinRule v && !to.contains(v)) to.add(v);
+		else if (r instanceof OreVeinRule v) {
+			if (!to.contains(v)) to.add(v);
+		} else {
+			Mixed<MaterialRule> m = Mixed.of(r);
+			if (m == null) return;
+			for (MaterialRule k : m.others.values()) veins(k, to);
+			veins(m.base, to);
+		}
 	}
 
 	private static boolean asks(MaterialRule r) {
@@ -276,7 +283,11 @@ final class Rules {
 			for (MaterialRule k : s.sequence()) if (asks(k)) return true;
 			return false;
 		}
-		return r instanceof ConditionRule t && (asks(t.ifTrue()) || asks(t.thenRun()));
+		if (r instanceof ConditionRule t) return asks(t.ifTrue()) || asks(t.thenRun());
+		Mixed<MaterialRule> m = Mixed.of(r);
+		if (m == null) return false;
+		for (MaterialRule k : m.others.values()) if (asks(k)) return true;
+		return asks(m.base);
 	}
 
 	private static boolean asks(MaterialCondition c) {
@@ -305,6 +316,11 @@ final class Rules {
 		if (r instanceof OreVeinRule v) {
 			if (veined) for (Vein k : veins) if (k.source.equals(v)) return k;
 			return null;
+		}
+		Mixed<MaterialRule> m = Mixed.of(r);
+		if (m != null) {
+			MaterialRule own = m.own(biome);
+			return cut(own == null ? m.base : new SequenceRule(List.of(own, m.base)), biome, veined);
 		}
 		return r == BandlandsRule.INSTANCE ? BANDS : r;
 	}

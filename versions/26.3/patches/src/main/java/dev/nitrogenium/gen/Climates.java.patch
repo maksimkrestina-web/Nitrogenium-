@@ -30,7 +30,7 @@
  			}
  			if (d instanceof Climate.RTree.Leaf<T> l) value[i] = l.value;
  		}
-@@ -272,46 +270,67 @@
+@@ -272,7 +270,7 @@
  		climate(e, x, z, s.at);
  		Spot p = e.spot(x, z);
  		p.y = y << 2;
@@ -39,6 +39,7 @@
  		if (!e.flatClimate) steep(e, p, s.at);
  		return (T) value[find(s)];
  	}
+@@ -290,39 +288,60 @@
  
  	private static void climate(Engine e, int x, int z, int[] a) {
  		if (!e.flatClimate) return;
@@ -127,7 +128,7 @@
  		if (s.column == null) s.column = new Column(c.low.length);
  		int[] found = new int[rows * 16];
  		int[][] at = new int[16][DIMS];
-@@ -323,31 +342,13 @@
+@@ -334,31 +353,13 @@
  			Spot p = e.spot(x, z);
  			int before = 0, last = 0;
  			for (int y = 0; y < rows; y++) {

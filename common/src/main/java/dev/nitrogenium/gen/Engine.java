@@ -5,6 +5,7 @@ import net.minecraft.core.Registry;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
 import net.minecraft.world.level.chunk.ChunkAccess;
 import net.minecraft.world.level.levelgen.NoiseChunk;
 import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
@@ -39,6 +40,7 @@ public final class Engine {
 	final RandomState random;
 	final NoiseGeneratorSettings settings;
 	final Climate.Sampler sampler;
+	private final Trust trust = new Trust(this);
 	/** the game keeps this world to itself */
 	private final boolean unfit;
 	int cellW, cellH, minY, height, cellsY, levels;
@@ -169,6 +171,11 @@ public final class Engine {
 
 	public RandomState random() {
 		return random;
+	}
+
+	/** Whether the biomes of this source come from its list of climates and from nowhere else. */
+	public boolean trusts(MultiNoiseBiomeSource s) {
+		return trust.of(s);
 	}
 
 	public Climate.Sampler sampler() {

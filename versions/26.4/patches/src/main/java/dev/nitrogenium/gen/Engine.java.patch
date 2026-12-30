@@ -1,4 +1,4 @@
-@@ -1,28 +1,23 @@
+@@ -1,29 +1,24 @@
  package dev.nitrogenium.gen;
  
  import dev.nitrogenium.Nitrogenium;
@@ -7,6 +7,7 @@
  import net.minecraft.world.level.biome.Biome;
 -import net.minecraft.world.level.biome.BiomeManager;
  import net.minecraft.world.level.biome.Climate;
+ import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
 -import net.minecraft.world.level.biome.BiomeResolver;
 +import net.minecraft.world.level.biome.NoiseBiomeResolver;
  import net.minecraft.world.level.block.state.BlockState;
@@ -30,7 +31,7 @@
  
  /**
   * The world generator of one dimension, put together once from the game's own rules (or a data pack's) and the seed.
-@@ -47,9 +42,7 @@
+@@ -49,9 +44,7 @@
  	int cellW, cellH, minY, height, cellsY, levels;
  	int[] heights;
  	Atlas atlas;
@@ -41,7 +42,7 @@
  	/** null: no liquids of its own under the ground */
  	Wells wells;
  	private Fn[] kept;
-@@ -68,11 +61,9 @@
+@@ -70,11 +63,9 @@
  	private final ThreadLocal<Ground> grounds = ThreadLocal.withInitial(() -> new Ground(this));
  	private final ThreadLocal<Filler> filler = ThreadLocal.withInitial(() -> new Filler(this));
  
@@ -54,7 +55,7 @@
  		boolean ok = false;
  		long t = System.nanoTime();
  		try {
-@@ -101,7 +92,6 @@
+@@ -103,7 +94,6 @@
  		NoiseSettings n = settings.noiseSettings();
  		minY = n.minY();
  		height = n.height();
@@ -62,7 +63,7 @@
  		NoiseRouter r = random.router;
  		Reader read = new Reader(this);
  		continents = climate(read, r.continents());
-@@ -163,14 +153,14 @@
+@@ -165,14 +155,14 @@
  	}
  
  	/** null: leave it to the game. */
@@ -79,7 +80,7 @@
  			}
  		}
  		return e.unfit || e.settings != settings ? null : e;
-@@ -195,13 +185,13 @@
+@@ -197,13 +187,13 @@
  	}
  
  	/** Makes the ground of a chunk; false if the game has to do it after all. */
@@ -95,7 +96,7 @@
  			return true;
  		} catch (Kinds.Full e) {
  			Nitrogenium.LOGGER.warn("[Nitrogenium] World generator left to the game: {}", e.getMessage());
-@@ -213,25 +203,19 @@
+@@ -215,15 +205,9 @@
  
  	/** What stands in a column of the world, for buildings that are being planned. */
  	public NoiseColumn column(int x, int z, Aquifer.FluidPicker open) {
@@ -113,6 +114,10 @@
 +		return c;
  	}
  
+ 	/** Whether the biomes of this source come from its list of climates and from nowhere else. */
+@@ -232,13 +216,13 @@
+ 	}
+ 
  	/** The biomes of a chunk; null if they do not come from climates. */
 -	public BiomeResolver biomes(Climate.ParameterList<net.minecraft.core.Holder<Biome>> list, int x, int y, int z, int rows) {
 +	public NoiseBiomeResolver biomes(Climate.ParameterList<net.minecraft.core.Holder<Biome>> list, int x, int y, int z, int rows) {
@@ -126,7 +131,7 @@
  		Climates<net.minecraft.core.Holder<Biome>> c = Climates.flat(list);
  		return c == null ? null : (x, y, z) -> c.find(this, x, y, z);
  	}
-@@ -282,11 +266,11 @@
+@@ -289,11 +273,11 @@
  
  	/** By how much the bands of the badlands are moved in a column. */
  	int bandShift(int x, int z) {

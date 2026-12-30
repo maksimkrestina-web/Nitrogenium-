@@ -6,6 +6,7 @@ import net.minecraft.world.level.NoiseColumn;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.biome.Climate;
+import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
 import net.minecraft.world.level.biome.BiomeResolver;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.CarvingMask;
@@ -41,6 +42,7 @@ public final class Engine {
 	public static volatile boolean off;
 
 	final RandomState random;
+	private final Trust trust = new Trust(this);
 	private final NoiseGeneratorSettings settings;
 	/** the game keeps this world to itself */
 	private volatile boolean unfit;
@@ -222,6 +224,11 @@ public final class Engine {
 	public int column(int x, int z, Aquifer.FluidPicker open, Predicate<BlockState> wanted) {
 		int y = filler.get().column(x, z, open, settings.defaultBlock(), null, wanted);
 		return y < 0 ? Integer.MIN_VALUE : minY + y + 1;
+	}
+
+	/** Whether the biomes of this source come from its list of climates and from nowhere else. */
+	public boolean trusts(MultiNoiseBiomeSource s) {
+		return trust.of(s);
 	}
 
 	/** The biomes of a chunk; null if they do not come from climates. */

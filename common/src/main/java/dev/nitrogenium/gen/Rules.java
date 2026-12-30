@@ -61,7 +61,11 @@ final class Rules {
 			for (SurfaceRules.RuleSource k : s.sequence()) if (asks(k)) return true;
 			return false;
 		}
-		return r instanceof SurfaceRules.TestRuleSource t && (asks(t.ifTrue()) || asks(t.thenRun()));
+		if (r instanceof SurfaceRules.TestRuleSource t) return asks(t.ifTrue()) || asks(t.thenRun());
+		Mixed<SurfaceRules.RuleSource> m = Mixed.of(r);
+		if (m == null) return false;
+		for (SurfaceRules.RuleSource k : m.others.values()) if (asks(k)) return true;
+		return asks(m.base);
 	}
 
 	private static boolean asks(SurfaceRules.ConditionSource c) {
@@ -84,7 +88,15 @@ final class Rules {
 			Object o = at(t.thenRun(), y, known);
 			return c > 0 || o == NEVER ? o : ASK;
 		}
-		return ASK;
+		Mixed<SurfaceRules.RuleSource> m = Mixed.of(r);
+		if (m == null) return ASK;
+		// it has to be the same in the biomes of every mod
+		Object usual = at(m.base, y, known);
+		for (SurfaceRules.RuleSource k : m.others.values()) {
+			Object o = at(k, y, known);
+			if (o != NEVER && o != usual) return ASK;
+		}
+		return usual;
 	}
 
 	/** 1: yes, -1: no, 0: depends. */
@@ -125,6 +137,11 @@ final class Rules {
 			int c = test(t.ifTrue(), biome);
 			SurfaceRules.RuleSource then = c < 0 ? null : cut(t.thenRun(), biome);
 			return then == null || c > 0 ? then : new SurfaceRules.TestRuleSource(t.ifTrue(), then);
+		}
+		Mixed<SurfaceRules.RuleSource> m = Mixed.of(r);
+		if (m != null) {
+			SurfaceRules.RuleSource own = m.own(biome);
+			return cut(own == null ? m.base : new SurfaceRules.SequenceRuleSource(List.of(own, m.base)), biome);
 		}
 		return r;
 	}

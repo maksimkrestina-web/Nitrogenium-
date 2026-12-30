@@ -44,14 +44,16 @@
  		"start.CodepointMapMixin",
  		"start.FontManagerMixin",
  		"start.FontSetMixin",
-@@ -127,18 +124,15 @@
+@@ -127,19 +124,16 @@
  		"defaultRequire": 1
  	},
  	"mixins": [
 -		"gen.ChunkAccessMixin",
+-		"gen.ClimateSamplerMixin",
 -		"gen.EndIslandsMixin",
 +		"gen.BiomeSourceMixin",
 +		"gen.ChunkGeneratorMixin",
++		"gen.EndIslandFunctionMixin",
  		"gen.GeodeFeatureMixin",
  		"gen.HeightmapMixin",
  		"gen.MultiNoiseBiomeSourceMixin",

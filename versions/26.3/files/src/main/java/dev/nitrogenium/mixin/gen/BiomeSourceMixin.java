@@ -16,9 +16,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 public abstract class BiomeSourceMixin {
 	@Inject(method = {"createUncachedResolver", "createCachingResolver"}, at = @At("HEAD"), cancellable = true)
 	private void nitrogenium$kept(RandomState random, CallbackInfoReturnable<BiomeResolver> cir) {
-		if (!((Object) this instanceof MultiNoiseBiomeSource)) return;
+		if (!((Object) this instanceof MultiNoiseBiomeSource source)) return;
 		Engine e = Engine.made(random);
-		BiomeResolver r = e == null ? null : e.biomes(((Climates.Source) this).nitrogenium$parameters());
+		BiomeResolver r = e == null || !e.trusts(source) ? null : e.biomes(((Climates.Source) this).nitrogenium$parameters());
 		if (r != null) cir.setReturnValue(r);
 	}
 }

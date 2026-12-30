@@ -277,6 +277,17 @@ public final class Climates<T> {
 		return (T) value[find(s)];
 	}
 
+	/** What the game would find out about the climate of a place; quarter coordinates. */
+	public static Climate.TargetPoint climate(Engine e, int x, int y, int z) {
+		int[] a = new int[DIMS];
+		climate(e, x, z, a);
+		Spot p = e.spot(x, z);
+		p.y = y << 2;
+		a[4] = whole((float) e.depth.at(p));
+		if (!e.flatClimate) steep(e, p, a);
+		return new Climate.TargetPoint(a[0], a[1], a[2], a[3], a[4], a[5]);
+	}
+
 	private static void climate(Engine e, int x, int z, int[] a) {
 		if (!e.flatClimate) return;
 		double[] v = e.atlas.at(x, z).v;

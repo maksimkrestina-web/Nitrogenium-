@@ -16,7 +16,7 @@
  	/** least and most of every dimension, node after node; the children of a node lie side by side */
  	private final int[] box;
  	/** first child and how many; none for a leaf */
-@@ -295,7 +295,7 @@
+@@ -306,7 +306,7 @@
  	}
  
  	/** All biomes of one chunk, found column by column; they have to be asked for in the order of the game. */
@@ -25,7 +25,7 @@
  		private final Climates<T> all;
  		private final Search search;
  		private final int x0, y0, z0;
-@@ -328,7 +328,7 @@
+@@ -339,7 +339,7 @@
  	}
  
  	/** The biomes of a chunk; its first corner and the number of rows in quarter coordinates. For this thread only. */

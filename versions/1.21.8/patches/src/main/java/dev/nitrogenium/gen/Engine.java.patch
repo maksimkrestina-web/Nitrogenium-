@@ -1,4 +1,4 @@
-@@ -112,7 +112,7 @@
+@@ -114,7 +114,7 @@
  			lava = read.read(r.lavaNoise());
  			wells = new Wells(random.aquiferRandom(), minY, height);
  		}
@@ -7,7 +7,7 @@
  		corners = read.corners.toArray(new Fn[0]);
  		kept = read.kept.toArray(new Fn[0]);
  		lazy = read.lazy;
-@@ -228,12 +228,21 @@
+@@ -235,12 +235,21 @@
  		return v;
  	}
  

@@ -18,9 +18,9 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 public abstract class ChunkAccessMixin {
 	@Inject(method = "fillBiomesFromNoise", at = @At("HEAD"), cancellable = true)
 	private void nitrogenium$biomes(BiomeResolver from, Climate.Sampler sampler, CallbackInfo ci) {
-		if (!(from instanceof MultiNoiseBiomeSource)) return;
+		if (!(from instanceof MultiNoiseBiomeSource source)) return;
 		Engine e = Engine.of(sampler);
-		Climates<Holder<Biome>> c = e == null ? null : Climates.flat(((Climates.Source) from).nitrogenium$parameters());
+		Climates<Holder<Biome>> c = e == null || !e.trusts(source) ? null : Climates.flat(((Climates.Source) from).nitrogenium$parameters());
 		if (c == null) return;
 		Climates.fill(c, e, (ChunkAccess) (Object) this);
 		ci.cancel();

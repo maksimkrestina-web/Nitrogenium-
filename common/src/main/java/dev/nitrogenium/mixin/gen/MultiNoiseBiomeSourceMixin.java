@@ -26,7 +26,7 @@ public abstract class MultiNoiseBiomeSourceMixin implements Climates.Source {
 	@Inject(method = "getNoiseBiome(IIILnet/minecraft/world/level/biome/Climate$Sampler;)Lnet/minecraft/core/Holder;", at = @At("HEAD"), cancellable = true)
 	private void nitrogenium$biome(int x, int y, int z, Climate.Sampler sampler, CallbackInfoReturnable<Holder<Biome>> cir) {
 		Engine e = Engine.of(sampler);
-		Climates<Holder<Biome>> c = e == null ? null : Climates.flat(parameters());
+		Climates<Holder<Biome>> c = e == null || !e.trusts((MultiNoiseBiomeSource) (Object) this) ? null : Climates.flat(parameters());
 		if (c != null) cir.setReturnValue(c.find(e, x, y, z));
 	}
 }

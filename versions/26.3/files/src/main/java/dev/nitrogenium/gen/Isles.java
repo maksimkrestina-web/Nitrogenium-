@@ -4,7 +4,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 
 /** How high the End's outer islands reach at a point, for the points asked about lately. The game looks at 625 of them every time. */
-final class Isles {
+public final class Isles {
 	private static final int SIZE = 64;
 
 	private record Point(int x, int z, float height) {
@@ -13,12 +13,12 @@ final class Isles {
 	private final SimplexNoise noise;
 	private final Point[] seen = new Point[SIZE * SIZE];
 
-	Isles(SimplexNoise noise) {
+	public Isles(SimplexNoise noise) {
 		this.noise = noise;
 	}
 
 	/** Coordinates in steps of eight blocks. */
-	float height(int x, int z) {
+	public float height(int x, int z) {
 		int i = (z & SIZE - 1) * SIZE + (x & SIZE - 1);
 		Point p = seen[i];
 		if (p == null || p.x != x || p.z != z) seen[i] = p = new Point(x, z, compute(x, z));

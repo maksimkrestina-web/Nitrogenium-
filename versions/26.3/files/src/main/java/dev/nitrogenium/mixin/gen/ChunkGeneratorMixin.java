@@ -26,9 +26,9 @@ public abstract class ChunkGeneratorMixin {
 
 	@Inject(method = "doCreateBiomes", at = @At("HEAD"), cancellable = true)
 	private void nitrogenium$biomes(Blender blender, RandomState random, ChunkAccess chunk, CallbackInfo ci) {
-		if (!((Object) this instanceof NoiseBasedChunkGenerator g) || !(biomeSource instanceof MultiNoiseBiomeSource) || !blender.isEmpty() || chunk.isUpgrading()) return;
+		if (!((Object) this instanceof NoiseBasedChunkGenerator g) || !(biomeSource instanceof MultiNoiseBiomeSource source) || !blender.isEmpty() || chunk.isUpgrading()) return;
 		Engine e = Engine.of(random, g.generatorSettings().value(), g);
-		if (e == null) return;
+		if (e == null || !e.trusts(source)) return;
 		BiomeResolver r = e.biomes(((Climates.Source) biomeSource).nitrogenium$parameters(), chunk.getPos().getMinBlockX() >> 2, chunk.getMinY() >> 2, chunk.getPos().getMinBlockZ() >> 2, chunk.getHeight() >> 2);
 		if (r == null) return;
 		chunk.fillBiomesFromNoise(r);
