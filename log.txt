@@ -1,0 +1,342 @@
+
+> Configure project :
+Fabric Loom: 1.20.2
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir UP-TO-DATE
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig
+> Task :generateDLIConfig
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[11:45:41] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 26.4.1 with Fabric Loader 0.20.1
+[11:45:41] [main/INFO] (FabricLoader/Mappings) Mappings not present!
+[11:45:41] [main/INFO] (FabricLoader) Loading 49 mods:
+	- fabric-advancement-api-v1 1.0.12+d014d2f6ed
+	- fabric-api 0.170.0+26.4.1
+	- fabric-api-base 2.2.0+d014d2f6ed
+	- fabric-api-lookup-api-v1 2.0.32+d014d2f6ed
+	- fabric-biome-api-v1 20.2.11+d014d2f6ed
+	- fabric-block-api-v1 3.2.1+d014d2f6ed
+	- fabric-block-getter-api-v2 2.0.16+d014d2f6ed
+	- fabric-command-api-v2 4.0.6+d014d2f6ed
+	- fabric-content-registries-v0 16.0.3+d014d2f6ed
+	- fabric-convention-tags-v2 4.12.6+a5185b5eed
+	- fabric-crash-report-info-v1 1.0.12+d014d2f6ed
+	- fabric-creative-tab-api-v1 5.0.33+d014d2f6ed
+	- fabric-data-attachment-api-v1 2.2.55+d014d2f6ed
+	- fabric-data-generation-api-v1 28.0.17+a5185b5eed
+	- fabric-debug-api-v1 1.0.13+d014d2f6ed
+	- fabric-dimensions-v1 5.1.30+d014d2f6ed
+	- fabric-entity-events-v1 6.0.12+d014d2f6ed
+	- fabric-events-interaction-v0 5.3.24+d014d2f6ed
+	- fabric-game-rule-api-v1 5.0.5+d014d2f6ed
+	- fabric-gametest-api-v1 4.0.56+d014d2f6ed
+	- fabric-item-api-v1 15.0.7+d014d2f6ed
+	- fabric-lifecycle-events-v1 4.1.16+d014d2f6ed
+	- fabric-loot-api-v3 4.0.20+d014d2f6ed
+	- fabric-menu-api-v1 2.0.50+d014d2f6ed
+	- fabric-message-api-v1 7.1.5+d014d2f6ed
+	- fabric-mod-protocol-api-v1 1.0.7+d014d2f6ed
+	- fabric-networking-api-v1 6.4.11+d014d2f6ed
+	- fabric-object-builder-api-v1 25.0.20+d014d2f6ed
+	- fabric-particles-v1 5.0.43+d014d2f6ed
+	- fabric-permission-api-v1 2.0.7+d014d2f6ed
+	- fabric-recipe-api-v1 10.0.26+d014d2f6ed
+	- fabric-registry-sync-v0 8.1.16+d014d2f6ed
+	- fabric-rendering-fluids-v1 7.0.3+d014d2f6ed
+	- fabric-resource-conditions-api-v1 7.0.4+d014d2f6ed
+	- fabric-resource-loader-v0 3.3.37+4fc5413fed
+	- fabric-resource-loader-v1 3.1.9+d014d2f6ed
+	- fabric-serialization-api-v1 2.0.14+d014d2f6ed
+	- fabric-tag-api-v1 2.1.21+d014d2f6ed
+	- fabric-transfer-api-v1 8.0.41+d014d2f6ed
+	- fabric-transitive-access-wideners-v1 9.0.9+d014d2f6ed
+	- fabricloader 0.20.1
+	- ferritecore 9.0.0
+	- java 25
+	- lithium 0.27.1+mc26.4
+	- minecraft 26.4.1
+	- mixinextras 0.5.5
+	- nitrogenium 3.1.0-alpha.12
+	- nitrogenium-gametest 1.0.0
+	- scalablelux 0.3.0-alpha.0.11+26.4.1
+[11:45:41] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[11:45:41] [main/INFO] (Lithium) Loaded configuration file for Lithium: 169 options available, 0 override(s) found.
+[11:45:41] [main/INFO] (Nitrogenium) [Nitrogenium] 'lithium' detected: disabling Nitrogenium mixins in 'logic.'
+[11:45:41] [main/INFO] (Nitrogenium) [Nitrogenium] 'ferritecore' detected: disabling Nitrogenium mixins in 'memory.BlockState'
+[11:45:41] [main/INFO] (Nitrogenium) [Nitrogenium] 'lithium' detected: disabling Nitrogenium mixins in 'memory.Paletted'
+[11:45:41] [main/INFO] (Nitrogenium) [Nitrogenium] 'ferritecore' detected: disabling Nitrogenium mixins in 'memory.Paletted'
+[11:45:41] [main/INFO] (Nitrogenium) [Nitrogenium] 'scalablelux' detected: disabling Nitrogenium mixins in 'light.'
+[11:45:41] [main/INFO] (Nitrogenium) [Nitrogenium] 'starlight' detected: disabling Nitrogenium mixins in 'light.'
+[11:45:41] [main/INFO] (Nitrogenium) [Nitrogenium] 'ferritecore' detected: disabling Nitrogenium mixins in 'memory.Voxel'
+[11:45:41] [main/INFO] (Nitrogenium) [Nitrogenium] 'lithium' detected: disabling Nitrogenium mixins in 'world.'
+[11:45:41] [main/INFO] (Nitrogenium) [Nitrogenium] 'ferritecore' detected: disabling Nitrogenium mixins in 'memory.State'
+[11:45:42] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[11:45:47] [main/INFO] (Minecraft) Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[11:45:48] [Worker-Main-2/INFO] (Minecraft) No existing world data, creating new world
+[11:45:49] [Worker-Main-3/INFO] (Minecraft) Loaded 1919 advancements
+[11:45:49] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 68 new biomes in 1.228 ms
+[11:45:49] [Server thread/INFO] (Minecraft) Starting minecraft server version 26.4.1
+[11:45:49] [Server thread/INFO] (Minecraft) Loading properties
+[11:45:49] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[11:45:49] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[11:45:49] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[11:45:49] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[11:45:49] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[11:45:49] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[11:45:49] [Server thread/INFO] (Minecraft) Preparing level "world"
+[11:45:49] [Server thread/INFO] (Minecraft) [STDOUT]: [ScalableLux] Lighting scaling is disabled (due to low parallelism in the settings)
+[11:45:49] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[11:45:50] [Worker-Main-2/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 35 ms: 12 functions by column, 8 on the grid
+[11:45:51] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[11:45:51] [Server thread/INFO] (Minecraft) Preparing spawn area: 100%
+[11:45:51] [Server thread/INFO] (Minecraft) Time elapsed: 1985 ms
+[11:45:51] [Server thread/INFO] (Minecraft) Done (2.291s)! For help, type "help"
+[11:45:51] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[11:45:51] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[11:45:51] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[11:45:51] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | signs public static net.fabricmc.fabric.api.registry.LandPathTypeRegistry$PathTypeProvider net.fabricmc.fabric.api.registry.LandPathTypeRegistry.getPathTypeProvider(net.minecraft.world.level.block.Block)
+[11:45:51] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | started after 11.4 s
+[11:45:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | memory after start 154 MB
+[11:45:53] [Server thread/INFO] (Minecraft) bench[embedded] logged in with entity id 2 at (0.0, 0.0, 0.0)
+[11:45:53] [Server thread/INFO] (Minecraft) System chat: bench joined the game
+[11:45:57] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 4578ms or 45787 ticks behind
+[11:45:57] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | gen 0 | 256 chunks: wall 4.43 s | cpu: IO-Worker 0.10 s, Server thread 0.35 s, Worker-Main 7.03 s, 
+[11:46:00] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | gen 1 | 256 chunks: wall 3.05 s | cpu: IO-Worker 0.06 s, Server thread 0.22 s, Worker-Main 4.63 s, 
+[11:46:03] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | gen 2 | 256 chunks: wall 2.82 s | cpu: IO-Worker 0.11 s, Server thread 0.26 s, Worker-Main 4.88 s, 
+[11:46:07] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | save all | 3.45 s
+[11:46:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | load 0 | 512 chunks: wall 1.78 s | cpu: IO-Worker 0.42 s, Server thread 0.54 s, Worker-Main 2.51 s, 
+[11:46:10] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | load 1 | 512 chunks: wall 0.43 s | cpu: IO-Worker 0.33 s, Server thread 0.15 s, Worker-Main 0.48 s, 
+[11:46:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | load 2 | 512 chunks: wall 0.28 s | cpu: IO-Worker 0.12 s, Server thread 0.12 s, Worker-Main 0.36 s, 
+[11:46:14] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | save 0 | 512 chunks: wall 0.89 s | cpu: IO-Worker 0.72 s, Server thread 0.10 s, Worker-Main 0.18 s, 
+[11:46:15] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | save 1 | 512 chunks: wall 0.79 s | cpu: IO-Worker 0.67 s, Server thread 0.04 s, Worker-Main 0.17 s, 
+[11:46:16] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | save 2 | 512 chunks: wall 0.74 s | cpu: IO-Worker 0.61 s, Server thread 0.04 s, Worker-Main 0.16 s, 
+[11:46:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | save 3 | 512 chunks: wall 0.69 s | cpu: IO-Worker 0.60 s, Server thread 0.03 s, Worker-Main 0.16 s, 
+[11:46:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | save 4 | 512 chunks: wall 0.68 s | cpu: IO-Worker 0.60 s, Worker-Main 0.15 s, 
+[11:46:21] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 13837ms or 138379 ticks behind
+[11:46:50] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | still there after the unloading: 182 of 512
+[11:46:51] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | read back same: 12f395b45e542cd 12f395b45e542cd
+[11:46:51] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | on disk 6209 chunks, 2910 bytes each
+[11:46:51] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 1004ms or 10046 ticks behind
+[11:46:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | memory at the end 552 MB
+[11:46:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | done
+[11:46:52] [Server thread/INFO] (Minecraft) Stopping server
+[11:46:52] [Server thread/INFO] (Minecraft) Saving players
+[11:46:52] [Server thread/INFO] (Minecraft) bench lost connection: Server closed
+[11:46:52] [Server thread/INFO] (Minecraft) System chat: bench left the game
+[11:46:52] [Server thread/INFO] (Minecraft) Saving worlds
+[11:46:52] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[11:46:54] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[11:46:54] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798631139595.json
+
+BUILD SUCCESSFUL in 1m 15s
+9 actionable tasks: 4 executed, 5 up-to-date
+
+> Configure project :
+Fabric Loom: 1.20.2
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[11:46:55] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 26.4.1 with Fabric Loader 0.20.1
+[11:46:55] [main/INFO] (FabricLoader/Mappings) Mappings not present!
+[11:46:56] [main/INFO] (FabricLoader) Loading 75 mods:
+	- c2me 0.4.2-alpha.0.175+26.4.1
+	   |-- c2me-base 0.4.2-alpha.0.175+26.4.1
+	   |-- c2me-fixes-chunkio-threading-issues 0.4.2-alpha.0.175+26.4.1
+	   |-- c2me-fixes-general-threading-issues 0.4.2-alpha.0.175+26.4.1
+	   |-- c2me-fixes-worldgen-threading-issues 0.4.2-alpha.0.175+26.4.1
+	   |-- c2me-fixes-worldgen-vanilla-bugs 0.4.2-alpha.0.175+26.4.1
+	   |-- c2me-notickvd 0.4.2-alpha.0.175+26.4.1
+	   |-- c2me-opts-allocs 0.4.2-alpha.0.175+26.4.1
+	   |-- c2me-opts-chunkio 0.4.2-alpha.0.175+26.4.1
+	   |-- c2me-opts-dfc 0.4.2-alpha.0.175+26.4.1
+	   |-- c2me-opts-math 0.4.2-alpha.0.175+26.4.1
+	   |-- c2me-opts-natives-math 0.4.2-alpha.0.175+26.4.1
+	   |-- c2me-opts-scheduling 0.4.2-alpha.0.175+26.4.1
+	   |-- c2me-opts-worldgen-general 0.4.2-alpha.0.175+26.4.1
+	   |-- c2me-opts-worldgen-vanilla 0.4.2-alpha.0.175+26.4.1
+	   |-- c2me-rewrites-chunk-serializer 0.4.2-alpha.0.175+26.4.1
+	   |-- c2me-rewrites-chunk-system 0.4.2-alpha.0.175+26.4.1
+	   |-- c2me-rewrites-chunkio 0.4.2-alpha.0.175+26.4.1
+	   |-- c2me-server-utils 0.4.2-alpha.0.175+26.4.1
+	   |-- c2me-threading-lighting 0.4.2-alpha.0.175+26.4.1
+	   |-- com_electronwill_night-config_core 3.6.5
+	   |-- com_electronwill_night-config_toml 3.6.5
+	   |-- com_github_ben-manes_caffeine_caffeine 3.2.1
+	   |-- com_ibm_async_asyncutil 0.1.0
+	   |-- io_reactivex_rxjava3_rxjava 3.1.12
+	   |-- mixinsquared 0.3.7-beta.1
+	   |-- net_objecthunter_exp4j 0.4.8
+	   |-- org_jctools_jctools-core 4.0.5
+	   \-- org_reactivestreams_reactive-streams 1.0.4
+	- fabric-advancement-api-v1 1.0.12+d014d2f6ed
+	- fabric-api 0.170.0+26.4.1
+	- fabric-api-base 2.2.0+d014d2f6ed
+	- fabric-api-lookup-api-v1 2.0.32+d014d2f6ed
+	- fabric-biome-api-v1 20.2.11+d014d2f6ed
+	- fabric-block-api-v1 3.2.1+d014d2f6ed
+	- fabric-block-getter-api-v2 2.0.16+d014d2f6ed
+	- fabric-command-api-v2 4.0.6+d014d2f6ed
+	- fabric-content-registries-v0 16.0.3+d014d2f6ed
+	- fabric-convention-tags-v2 4.12.6+a5185b5eed
+	- fabric-crash-report-info-v1 1.0.12+d014d2f6ed
+	- fabric-creative-tab-api-v1 5.0.33+d014d2f6ed
+	- fabric-data-attachment-api-v1 2.2.55+d014d2f6ed
+	- fabric-data-generation-api-v1 28.0.17+a5185b5eed
+	- fabric-debug-api-v1 1.0.13+d014d2f6ed
+	- fabric-dimensions-v1 5.1.30+d014d2f6ed
+	- fabric-entity-events-v1 6.0.12+d014d2f6ed
+	- fabric-events-interaction-v0 5.3.24+d014d2f6ed
+	- fabric-game-rule-api-v1 5.0.5+d014d2f6ed
+	- fabric-gametest-api-v1 4.0.56+d014d2f6ed
+	- fabric-item-api-v1 15.0.7+d014d2f6ed
+	- fabric-lifecycle-events-v1 4.1.16+d014d2f6ed
+	- fabric-loot-api-v3 4.0.20+d014d2f6ed
+	- fabric-menu-api-v1 2.0.50+d014d2f6ed
+	- fabric-message-api-v1 7.1.5+d014d2f6ed
+	- fabric-mod-protocol-api-v1 1.0.7+d014d2f6ed
+	- fabric-networking-api-v1 6.4.11+d014d2f6ed
+	- fabric-object-builder-api-v1 25.0.20+d014d2f6ed
+	- fabric-particles-v1 5.0.43+d014d2f6ed
+	- fabric-permission-api-v1 2.0.7+d014d2f6ed
+	- fabric-recipe-api-v1 10.0.26+d014d2f6ed
+	- fabric-registry-sync-v0 8.1.16+d014d2f6ed
+	- fabric-rendering-fluids-v1 7.0.3+d014d2f6ed
+	- fabric-resource-conditions-api-v1 7.0.4+d014d2f6ed
+	- fabric-resource-loader-v0 3.3.37+4fc5413fed
+	- fabric-resource-loader-v1 3.1.9+d014d2f6ed
+	- fabric-serialization-api-v1 2.0.14+d014d2f6ed
+	- fabric-tag-api-v1 2.1.21+d014d2f6ed
+	- fabric-transfer-api-v1 8.0.41+d014d2f6ed
+	- fabric-transitive-access-wideners-v1 9.0.9+d014d2f6ed
+	- fabricloader 0.20.1
+	- java 25
+	- minecraft 26.4.1
+	- mixinextras 0.5.5
+	- nitrogenium 3.1.0-alpha.12
+	- nitrogenium-gametest 1.0.0
+[11:46:56] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[11:46:56] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.natives_math.mixin
+[11:46:56] [main/INFO] (C2ME Config Updater) Updating config from 0 to 1
+[11:46:56] [main/INFO] (C2ME Config Updater) Updating config from 1 to 2
+[11:46:56] [main/INFO] (C2ME Config Updater) Updating config from 2 to 3
+[11:46:56] [main/INFO] (NativeLoader) Attempting to call native library. If your game crashes right after this point, native acceleration may not be available for your system.
+[11:46:56] [main/INFO] (NativeLoader) Detected maximum supported ISA target: SPR_AVX512
+[11:46:56] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.rewrites.chunk_serializer.mixin
+[11:46:56] [main/INFO] (C2ME Modules Manager) Disabling com.ishland.c2me.rewrites.chunk_serializer.mixin
+[11:46:56] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.rewrites.chunkio.mixin
+[11:46:56] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.fixes.worldgen.threading_issues.mixin
+[11:46:56] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.worldgen.general.mixin
+[11:46:56] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.fixes.chunkio.threading_issues.mixin
+[11:46:56] [main/INFO] (Nitrogenium) [Nitrogenium] 'c2me' detected: disabling Nitrogenium mixins in 'memory.Paletted'
+[11:46:56] [main/INFO] (Nitrogenium) [Nitrogenium] 'c2me' detected: disabling Nitrogenium mixins in 'world.'
+[11:46:56] [main/INFO] (Nitrogenium) [Nitrogenium] 'c2me' detected: disabling Nitrogenium mixins in 'gen.'
+[11:46:56] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.threading.lighting.mixin
+[11:46:56] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.worldgen.vanilla.mixin
+[11:46:56] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.notickvd.mixin
+[11:46:56] [main/INFO] (ModuleEntryPoint) CPU name: Intel(R) Xeon(R) 6975P-C
+[11:46:56] [main/INFO] (ModuleEntryPoint) Detected 2 available physical CPUs, 4 available logical CPUs
+[11:46:56] [main/INFO] (ModuleEntryPoint) Detected 2 available physical CPUs, 4 available logical CPUs
+[11:46:56] [main/INFO] (C2ME Config System) Global Executor Parallelism: 2 configured, 2 evaluated, 2 default evaluated
+[11:46:56] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.allocs.mixin
+[11:46:56] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.base.mixin
+[11:46:56] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.fixes.worldgen.vanilla_bugs.mixin
+[11:46:56] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.chunkio.mixin
+[11:46:56] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.scheduling.mixin
+[11:46:56] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.server.utils.mixin
+[11:46:56] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.fixes.general.threading_issues.mixin
+[11:46:56] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.rewrites.chunksystem.mixin
+[11:46:56] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.math.mixin
+[11:46:56] [main/INFO] (C2ME Modules Manager) Initializing com.ishland.c2me.opts.dfc.mixin
+[11:46:56] [main/INFO] (C2ME Modules Manager) Disabling com.ishland.c2me.opts.dfc.mixin
+[11:46:57] [main/WARN] (FabricLoader/Mixin) Error loading class: ca/spottedleaf/starlight/common/thread/SchedulingUtil (java.lang.ClassNotFoundException: ca/spottedleaf/starlight/common/thread/SchedulingUtil)
+[11:46:57] [main/WARN] (FabricLoader/Mixin) Error loading class: ca/spottedleaf/starlight/common/integration/v0/ChunkSystemHooks (java.lang.ClassNotFoundException: ca/spottedleaf/starlight/common/integration/v0/ChunkSystemHooks)
+[11:46:57] [main/WARN] (FabricLoader/Mixin) @Mixin target ca/spottedleaf/starlight/common/integration/v0/ChunkSystemHooks was not found c2me-rewrites-chunk-system.mixins.json:scalablelux.MixinChunkSystemHooks from mod c2me-rewrites-chunk-system
+[11:46:57] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[11:47:02] [main/INFO] (Minecraft) Environment: Environment[discoveryUrl=https://discovery.minecraftservices.com/minecraft/client, name=PROD]
+[11:47:03] [Worker-Main-1/INFO] (Minecraft) No existing world data, creating new world
+[11:47:03] [Worker-Main-2/INFO] (Minecraft) Loaded 1919 advancements
+[11:47:04] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 68 new biomes in 1.215 ms
+[11:47:04] [Server thread/INFO] (Minecraft) Starting minecraft server version 26.4.1
+[11:47:04] [Server thread/INFO] (Minecraft) Loading properties
+[11:47:04] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[11:47:04] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[11:47:04] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[11:47:04] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[11:47:04] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[11:47:04] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[11:47:04] [Server thread/INFO] (Minecraft) Preparing level "world"
+[11:47:04] [Server thread/INFO] (CheckedThreadLocalRandom) Enforcing safe world random access
+[11:47:04] [Server thread/INFO] (TheSpeedyObjectFactory) Using TheSpeedyObjectFactory with Unsafe
+[11:47:04] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[11:47:07] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[11:47:07] [Server thread/INFO] (Minecraft) Preparing spawn area: 100%
+[11:47:07] [Server thread/INFO] (Minecraft) Time elapsed: 2968 ms
+[11:47:07] [Server thread/INFO] (Minecraft) Done (3.336s)! For help, type "help"
+[11:47:07] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[11:47:07] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[11:47:07] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[11:47:07] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | signs public static net.fabricmc.fabric.api.registry.LandPathTypeRegistry$PathTypeProvider net.fabricmc.fabric.api.registry.LandPathTypeRegistry.getPathTypeProvider(net.minecraft.world.level.block.Block)
+[11:47:07] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | started after 12.2 s
+[11:47:08] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | memory after start 150 MB
+[11:47:08] [Server thread/INFO] (Minecraft) bench[embedded] logged in with entity id 2 at (0.0, 0.0, 0.0)
+[11:47:08] [Server thread/INFO] (Minecraft) System chat: bench joined the game
+[11:47:15] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 6341ms or 63413 ticks behind
+[11:47:15] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | gen 0 | 256 chunks: wall 6.27 s | cpu: C2ME Storage 0.07 s, Server thread 0.35 s, c2me-urgent 0.11 s, c2me-worker 11.16 s, minecraft_overworld - Light 0.32 s, 
+[11:47:19] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | gen 1 | 256 chunks: wall 4.14 s | cpu: C2ME Storage 0.08 s, Server thread 0.34 s, c2me-urgent 0.05 s, c2me-worker 7.86 s, minecraft_overworld - Light 0.27 s, 
+[11:47:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | gen 2 | 256 chunks: wall 4.23 s | cpu: C2ME Storage 0.08 s, Server thread 0.35 s, c2me-urgent 0.09 s, c2me-worker 8.12 s, minecraft_overworld - Light 0.29 s, 
+[11:47:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | save all | 1.19 s
+[11:47:26] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | load 0 | 512 chunks: wall 1.20 s | cpu: C2ME Storage 0.10 s, Server thread 0.21 s, c2me-worker 1.93 s, minecraft_overworld - Light 0.11 s, 
+[11:47:29] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | load 1 | 512 chunks: wall 1.82 s | cpu: C2ME Storage 0.21 s, Server thread 0.24 s, c2me-worker 2.76 s, minecraft_overworld - Light 0.11 s, 
+[11:47:31] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | load 2 | 512 chunks: wall 1.60 s | cpu: C2ME Storage 0.18 s, Server thread 0.22 s, c2me-worker 2.50 s, minecraft_overworld - Light 0.10 s, 
+[11:47:37] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | save 0 | 512 chunks: wall 2.13 s | cpu: C2ME Storage 0.06 s, Server thread 0.22 s, c2me-worker 3.99 s, minecraft_overworld - Light 0.11 s, 
+[11:47:39] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | save 1 | 512 chunks: wall 1.25 s | cpu: C2ME Storage 0.28 s, Server thread 0.14 s, c2me-worker 1.88 s, 
+[11:47:39] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | save 2 | 512 chunks: wall 0.66 s | cpu: C2ME Storage 0.60 s, Server thread 0.06 s, c2me-worker 1.12 s, 
+[11:47:40] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | save 3 | 512 chunks: wall 0.57 s | cpu: C2ME Storage 0.50 s, Server thread 0.04 s, c2me-worker 1.01 s, 
+[11:47:40] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | save 4 | 512 chunks: wall 0.56 s | cpu: C2ME Storage 0.51 s, Server thread 0.04 s, c2me-worker 0.91 s, 
+[11:47:42] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | still there after the unloading: 0 of 512
+[11:47:44] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | read back same: 4483961b4a0ded77 4483961b4a0ded77
+[11:47:44] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | on disk 7253 chunks, 2465 bytes each
+[11:47:45] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | memory at the end 546 MB
+[11:47:45] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | done
+[11:47:45] [Server thread/INFO] (Minecraft) Stopping server
+[11:47:45] [Server thread/INFO] (Minecraft) Saving players
+[11:47:45] [Server thread/INFO] (Minecraft) bench lost connection: Server closed
+[11:47:45] [Server thread/INFO] (Minecraft) System chat: bench left the game
+[11:47:45] [Server thread/INFO] (Minecraft) Saving worlds
+[11:47:45] [Server thread/INFO] (Minecraft) ServerLevel[world]/minecraft:overworld: waiting for 5377 chunks to unload
+[11:47:46] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[11:47:46] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[11:47:46] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[11:47:46] [C2ME Storage #3/INFO] (C2ME Storage) Storage thread Thread[#57,C2ME Storage #3,5,main] stopped
+[11:47:46] [C2ME Storage #2/INFO] (C2ME Storage) Storage thread Thread[#56,C2ME Storage #2,5,main] stopped
+[11:47:46] [C2ME Storage #1/INFO] (C2ME Storage) Storage thread Thread[#55,C2ME Storage #1,5,main] stopped
+[11:47:46] [C2ME Storage #6/INFO] (C2ME Storage) Storage thread Thread[#63,C2ME Storage #6,5,main] stopped
+[11:47:46] [C2ME Storage #5/INFO] (C2ME Storage) Storage thread Thread[#62,C2ME Storage #5,5,main] stopped
+[11:47:46] [C2ME Storage #4/INFO] (C2ME Storage) Storage thread Thread[#61,C2ME Storage #4,5,main] stopped
+[11:47:46] [C2ME Storage #9/INFO] (C2ME Storage) Storage thread Thread[#66,C2ME Storage #9,5,main] stopped
+[11:47:46] [C2ME Storage #8/INFO] (C2ME Storage) Storage thread Thread[#65,C2ME Storage #8,5,main] stopped
+[11:47:46] [C2ME Storage #7/INFO] (C2ME Storage) Storage thread Thread[#64,C2ME Storage #7,5,main] stopped
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798631215059.json
+
+BUILD SUCCESSFUL in 52s
+9 actionable tasks: 3 executed, 6 up-to-date
