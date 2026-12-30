@@ -1,0 +1,40 @@
+commit: 6dde5f52287e5e6af964fff7e8b63dc7b68cf86a
+model name	: AMD EPYC 9V74 80-Core Processor
+[Logic] lithium for 26.3: lithium-fabric-0.26.6%2Bmc26.3.jar
+[Logic] c2me-fabric for 26.3: c2me-fabric-mc26.3-0.4.2-alpha.0.134.jar
+[Logic] noisium for 26.3: 
+[Logic] scalablelux for 26.3: ScalableLux-fabric-mc26.3-0.3.0-alpha.0.7-all.jar
+[Logic] ferrite-core for 26.3: ferritecore-9.0.0-fabric.jar
+[Logic] terrablender for 26.3: TerraBlender-fabric-26.3-26.3.0.0.9.jar
+[Logic] glitchcore for 26.3: GlitchCore-fabric-26.3-26.3.0.0.5.jar
+[Logic] biomes-o-plenty for 26.3: BiomesOPlenty-fabric-26.3-26.3.0.0.22.jar
+[Logic] terralith for 26.3: Terralith_26.3_v2.6.5%2B26.3.jar
+[Logic] lithostitched for 26.3: lithostitched-2.0.8-fabric-26.3.jar
+[Logic] tectonic for 26.3: tectonic-3.1.0%2Bbeta3-fabric-26.3.jar
+[Logic] incendium for 26.3: Incendium_v6.0.1%2B26.4.jar
+[Logic] nullscape for 26.3: Nullscape_26.3_v2.0.1%2B26.3.jar
+[Logic] amplified-nether for 26.3: Amplified_Nether_26.3_v1.3.0%2B26.3.jar
+[Logic] biolith for 26.3: biolith-fabric-3.8.0-beta.2.jar
+[Logic] wwoo for 26.3: wwoo-fabric-26.3-3.0.1.jar
+> Task :compileGametestJava FAILED
+/home/runner/work/Nitrogenium-/Nitrogenium-/port/26.3/src/gametest/java/dev/nitrogenium/gametest/LightPort.java:191: warning: Unsafe is internal proprietary API and may be removed in a future release
+			var f = sun.misc.Unsafe.class.getDeclaredField("theUnsafe");
+			                ^
+--
+/home/runner/work/Nitrogenium-/Nitrogenium-/port/26.3/src/gametest/java/dev/nitrogenium/gametest/LightPort.java:153: error: unreported exception Exception; must be caught or declared to be thrown
+		w.generator.buildTerrain(c, Blender.empty(), w.random, l.structureManager(), manager, near(w), possible).join();
+		                                                                                          ^
+Note: /home/runner/work/Nitrogenium-/Nitrogenium-/port/26.3/src/gametest/java/dev/nitrogenium/gametest/LightPort.java uses or overrides a deprecated API.
+--
+  /home/runner/work/Nitrogenium-/Nitrogenium-/port/26.3/src/gametest/java/dev/nitrogenium/gametest/LightPort.java:153: error: unreported exception Exception; must be caught or declared to be thrown
+  		w.generator.buildTerrain(c, Blender.empty(), w.random, l.structureManager(), manager, near(w), possible).join();
+  		                                                                                          ^
+  Note: /home/runner/work/Nitrogenium-/Nitrogenium-/port/26.3/src/gametest/java/dev/nitrogenium/gametest/LightPort.java uses or overrides a deprecated API.
+--
+/home/runner/work/Nitrogenium-/Nitrogenium-/port/26.3/src/gametest/java/dev/nitrogenium/gametest/LightPort.java:153: error: unreported exception Exception; must be caught or declared to be thrown
+		w.generator.buildTerrain(c, Blender.empty(), w.random, l.structureManager(), manager, near(w), possible).join();
+		                                                                                          ^
+Note: /home/runner/work/Nitrogenium-/Nitrogenium-/port/26.3/src/gametest/java/dev/nitrogenium/gametest/LightPort.java uses or overrides a deprecated API.
+--
+BUILD FAILED in 47s
+3 actionable tasks: 3 executed
