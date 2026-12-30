@@ -51,9 +51,56 @@
  accessible	field	net/minecraft/world/level/chunk/LevelChunkSection	nonEmptyBlockCount	S
  accessible	field	net/minecraft/world/level/chunk/LevelChunkSection	tickingBlockCount	S
  accessible	field	net/minecraft/world/level/chunk/LevelChunkSection	tickingFluidCount	S
-@@ -86,4 +88,5 @@
+@@ -86,32 +88,29 @@
  accessible	field	net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState	itemTransform	Lnet/minecraft/client/resources/model/cuboid/ItemTransform;
  accessible	field	net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState	localTransform	Lorg/joml/Matrix4f;
  accessible	field	net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState	extents	Ljava/util/function/Supplier;
 +accessible	field	net/minecraft/client/renderer/rendertype/RenderType	nonOitPipeline	Lcom/mojang/blaze3d/pipeline/RenderPipeline;
++accessible	field	net/minecraft/world/level/levelgen/RandomState	router	Lnet/minecraft/world/level/levelgen/NoiseRouter;
++accessible	field	net/minecraft/world/level/levelgen/RandomState	densityFunctionCompiler	Lnet/minecraft/world/level/levelgen/densityfunction/DensityFunctionCompiler;
++accessible	field	net/minecraft/world/level/levelgen/densityfunction/DensityFunctionCompiler	context	Lnet/minecraft/world/level/levelgen/densityfunction/DensityFunction$CompileContext;
+ accessible	class	net/minecraft/world/level/levelgen/synth/NoiseStack$Layer
+-accessible	field	net/minecraft/world/level/chunk/CarvingMask	height	I
+-accessible	field	net/minecraft/world/level/chunk/CarvingMask	mask	Ljava/util/BitSet;
+-accessible	field	net/minecraft/world/level/chunk/CarvingMask	minY	I
+-accessible	field	net/minecraft/world/level/chunk/LevelChunkSection	fluidCount	S
+-accessible	field	net/minecraft/world/level/biome/BiomeManager	noiseBiomeSource	Lnet/minecraft/world/level/biome/BiomeResolver;
+-accessible	field	net/minecraft/world/level/levelgen/Beardifier	affectedBox	Lnet/minecraft/world/level/levelgen/structure/BoundingBox;
+-accessible	field	net/minecraft/world/level/levelgen/Beardifier	junctions	Ljava/util/List;
+-accessible	field	net/minecraft/world/level/levelgen/Beardifier	pieces	Ljava/util/List;
+-accessible	field	net/minecraft/world/level/levelgen/RandomState	densityFunctionCompiler	Lnet/minecraft/world/level/levelgen/densityfunction/DensityFunctionCompiler;
+-accessible	field	net/minecraft/world/level/levelgen/RandomState	router	Lnet/minecraft/world/level/levelgen/NoiseRouter;
+-accessible	field	net/minecraft/world/level/levelgen/densityfunction/DensityFunctionCompiler	context	Lnet/minecraft/world/level/levelgen/densityfunction/DensityFunction$CompileContext;
+-accessible	field	net/minecraft/world/level/levelgen/material/MaterialRuleContext	lastMinSurfaceLevelUpdate	J
+-accessible	field	net/minecraft/world/level/levelgen/material/MaterialRuleContext	lastUpdateXZ	J
+-accessible	field	net/minecraft/world/level/levelgen/material/MaterialRuleContext	minSurfaceLevel	I
+-accessible	field	net/minecraft/world/level/levelgen/material/MaterialSystem	clayBands	[Lnet/minecraft/world/level/block/state/BlockState;
+-accessible	field	net/minecraft/world/level/levelgen/material/MaterialSystem	clayBandsOffsetNoise	Lnet/minecraft/world/level/levelgen/synth/Noise;
++accessible	field	net/minecraft/world/level/levelgen/synth/NoiseStack	layers	[Lnet/minecraft/world/level/levelgen/synth/NoiseStack$Layer;
++accessible	field	net/minecraft/world/level/levelgen/synth/GradientNoise	perms	[B
+ accessible	field	net/minecraft/world/level/levelgen/synth/GradientNoise	offsetX	D
+ accessible	field	net/minecraft/world/level/levelgen/synth/GradientNoise	offsetY	D
+ accessible	field	net/minecraft/world/level/levelgen/synth/GradientNoise	offsetZ	D
+-accessible	field	net/minecraft/world/level/levelgen/synth/GradientNoise	perms	[B
+-accessible	field	net/minecraft/world/level/levelgen/synth/NoiseStack	layers	[Lnet/minecraft/world/level/levelgen/synth/NoiseStack$Layer;
+ accessible	field	net/minecraft/world/level/levelgen/synth/SmearedPerlinNoise	fudgeYScale	D
+-accessible	method	net/minecraft/world/level/levelgen/material/MaterialRuleContext	<init>	(Lnet/minecraft/world/level/levelgen/material/MaterialSystem;Lnet/minecraft/world/level/levelgen/RandomState;Lnet/minecraft/world/level/levelgen/densityfunction/DensityVolume;Lnet/minecraft/world/level/levelgen/densityfunction/DensitySamplerSet;Ljava/util/function/Function;Lnet/minecraft/world/level/levelgen/WorldGenerationContext;Ljava/util/Set;)V
+-accessible	method	net/minecraft/world/level/levelgen/material/MaterialRuleContext	updateXZ	(IIII)V
+-accessible	method	net/minecraft/world/level/levelgen/material/MaterialRuleContext	updateY	(IIII)V
+-accessible	method	net/minecraft/world/level/levelgen/material/MaterialSystem	erodedBadlandsExtension	(Lnet/minecraft/world/level/chunk/BlockColumn;IIILnet/minecraft/world/level/LevelHeightAccessor;)V
+-accessible	method	net/minecraft/world/level/levelgen/material/MaterialSystem	frozenOceanExtension	(ILnet/minecraft/world/level/biome/Biome;Lnet/minecraft/world/level/chunk/BlockColumn;Lnet/minecraft/core/BlockPos$MutableBlockPos;III)V
++accessible	field	net/minecraft/world/level/levelgen/Beardifier	pieces	Ljava/util/List;
++accessible	field	net/minecraft/world/level/levelgen/Beardifier	junctions	Ljava/util/List;
++accessible	field	net/minecraft/world/level/levelgen/Beardifier	affectedBox	Lnet/minecraft/world/level/levelgen/structure/BoundingBox;
++accessible	field	net/minecraft/world/level/levelgen/material/MaterialSystem	clayBands	[Lnet/minecraft/world/level/block/state/BlockState;
++accessible	field	net/minecraft/world/level/levelgen/material/MaterialSystem	clayBandsOffsetNoise	Lnet/minecraft/world/level/levelgen/synth/Noise;
++accessible	field	net/minecraft/world/level/levelgen/material/MaterialRuleContext	minSurfaceLevel	I
++accessible	field	net/minecraft/world/level/levelgen/material/MaterialRuleContext	lastMinSurfaceLevelUpdate	J
++accessible	field	net/minecraft/world/level/levelgen/material/MaterialRuleContext	lastUpdateXZ	J
++accessible	field	net/minecraft/world/level/chunk/CarvingMask	mask	Ljava/util/BitSet;
++accessible	field	net/minecraft/world/level/chunk/CarvingMask	minY	I
++accessible	field	net/minecraft/world/level/chunk/CarvingMask	height	I
++accessible	field	net/minecraft/world/level/levelgen/NoiseColumn	blocks	[Lnet/minecraft/world/level/block/state/BlockState;
++accessible	field	net/minecraft/world/level/levelgen/NoiseColumn	topIndexY	I
++accessible	field	net/minecraft/world/level/chunk/LevelChunkSection	fluidCount	S
  

@@ -1,0 +1,113 @@
+@@ -9,8 +9,8 @@
+ import net.minecraft.world.level.chunk.ImposterProtoChunk;
+ import net.minecraft.world.level.chunk.LevelChunkSection;
+ import net.minecraft.world.level.levelgen.Heightmap;
++import net.minecraft.world.level.levelgen.feature.BlockReplacement;
+ import net.minecraft.world.level.levelgen.feature.OreFeature;
+-import net.minecraft.world.level.levelgen.feature.configurations.OreConfiguration;
+ import net.minecraft.world.level.levelgen.structure.templatesystem.AlwaysTrueTest;
+ import net.minecraft.world.level.levelgen.structure.templatesystem.BlockMatchTest;
+ import net.minecraft.world.level.levelgen.structure.templatesystem.BlockStateMatchTest;
+@@ -34,7 +34,7 @@
+ 	private long[] seen = new long[256];
+ 	private final LevelChunkSection[] sections = new LevelChunkSection[4 * 4 * 26];
+ 
+-	private OreConfiguration ore;
++	private OreFeature ore;
+ 	/** Bit per target: 0 cannot be, 1 can be; negative: the rule rolls dice, the game's way then. */
+ 	private final BlockState[] states = new BlockState[32];
+ 	private final long[] takes = new long[32];
+@@ -49,14 +49,14 @@
+ 	private Lode() {
+ 	}
+ 
+-	public static boolean place(WorldGenLevel world, RandomSource random, BlockPos at, OreConfiguration ore) {
++	public static boolean place(WorldGenLevel world, RandomSource random, BlockPos at, OreFeature ore) {
+ 		return OWN.get().put(world, random, at, ore);
+ 	}
+ 
+-	private boolean put(WorldGenLevel world, RandomSource random, BlockPos at, OreConfiguration ore) {
++	private boolean put(WorldGenLevel world, RandomSource random, BlockPos at, OreFeature ore) {
+ 		float angle = random.nextFloat() * (float) Math.PI;
+-		float reach = ore.size / 8.0F;
+-		int thick = Mth.ceil((ore.size / 16.0F * 2.0F + 1.0F) / 2.0F);
++		float reach = ore.size() / 8.0F;
++		int thick = Mth.ceil((ore.size() / 16.0F * 2.0F + 1.0F) / 2.0F);
+ 		double x0 = at.getX() + Math.sin(angle) * reach;
+ 		double x1 = at.getX() - Math.sin(angle) * reach;
+ 		double z0 = at.getZ() + Math.cos(angle) * reach;
+@@ -90,8 +90,8 @@
+ 		return false;
+ 	}
+ 
+-	private boolean dig(WorldGenLevel world, RandomSource random, OreConfiguration ore, double x0, double x1, double z0, double z1, double y0, double y1, int bx, int by, int bz, int w, int h) {
+-		int size = ore.size, put = 0;
++	private boolean dig(WorldGenLevel world, RandomSource random, OreFeature ore, double x0, double x1, double z0, double z1, double y0, double y1, int bx, int by, int bz, int w, int h) {
++		int size = ore.size(), put = 0;
+ 		if (balls.length < size * 4) balls = new double[size * 4];
+ 		double[] b = balls;
+ 		for (int i = 0; i < size; i++) {
+@@ -125,6 +125,7 @@
+ 		open(world, bx, bz);
+ 		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
+ 		int low = world.getMinY(), high = low + world.getHeight();
++		float chance = ore.discardChanceOnAirExposure();
+ 		for (int i = 0; i < size; i++) {
+ 			double r = b[i * 4 + 3];
+ 			if (r < 0.0) continue;
+@@ -152,16 +153,16 @@
+ 							while (can != 0) {
+ 								int t = Long.numberOfTrailingZeros(can);
+ 								can &= can - 1;
+-								if (OreFeature.shouldSkipAirCheck(random, ore.discardChanceOnAirExposure) || !airy(px, py, pz)) {
+-									s.setBlockState(px & 15, py & 15, pz & 15, ore.targetStates.get(t).state, false);
++								if (free(random, chance) || !airy(px, py, pz)) {
++									s.setBlockState(px & 15, py & 15, pz & 15, ore.targetStates().get(t).state(), false);
+ 									put++;
+ 									break;
+ 								}
+ 							}
+ 						} else {
+-							for (OreConfiguration.TargetBlockState t : ore.targetStates) {
+-								if (t.target.test(here, random) && (OreFeature.shouldSkipAirCheck(random, ore.discardChanceOnAirExposure) || !airy(px, py, pz))) {
+-									s.setBlockState(px & 15, py & 15, pz & 15, t.state, false);
++							for (BlockReplacement t : ore.targetStates()) {
++								if (t.target().test(here, p.set(px, py, pz), random) && (free(random, chance) || !airy(px, py, pz))) {
++									s.setBlockState(px & 15, py & 15, pz & 15, t.state(), false);
+ 									put++;
+ 									break;
+ 								}
+@@ -176,13 +177,18 @@
+ 		return put > 0;
+ 	}
+ 
+-	private void learn(OreConfiguration ore) {
++	/** Whether this block does not mind if there is air beside it. */
++	private static boolean free(RandomSource random, float chance) {
++		return chance <= 0.0F || chance < 1.0F && random.nextFloat() >= chance;
++	}
++
++	private void learn(OreFeature ore) {
+ 		if (this.ore == ore) return;
+ 		this.ore = ore;
+ 		Arrays.fill(states, null);
+-		plain = ore.targetStates.size() <= 64;
+-		for (OreConfiguration.TargetBlockState t : ore.targetStates) {
+-			Class<? extends RuleTest> c = t.target.getClass();
++		plain = ore.targetStates().size() <= 64;
++		for (BlockReplacement t : ore.targetStates()) {
++			Class<? extends RuleTest> c = t.target().getClass();
+ 			if (c != TagMatchTest.class && c != BlockMatchTest.class && c != BlockStateMatchTest.class && c != AlwaysTrueTest.class) plain = false;
+ 		}
+ 	}
+@@ -191,8 +197,8 @@
+ 		int at = System.identityHashCode(s) & 31;
+ 		if (states[at] == s) return takes[at];
+ 		long m = 0;
+-		List<OreConfiguration.TargetBlockState> all = ore.targetStates;
+-		for (int i = 0; i < all.size(); i++) if (all.get(i).target.test(s, null)) m |= 1L << i;
++		List<BlockReplacement> all = ore.targetStates();
++		for (int i = 0; i < all.size(); i++) if (all.get(i).target().test(s, BlockPos.ZERO, null)) m |= 1L << i;
+ 		states[at] = s;
+ 		return takes[at] = m;
+ 	}

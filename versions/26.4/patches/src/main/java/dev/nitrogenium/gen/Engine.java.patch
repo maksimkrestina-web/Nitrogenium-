@@ -1,0 +1,142 @@
+@@ -1,28 +1,23 @@
+ package dev.nitrogenium.gen;
+ 
+ import dev.nitrogenium.Nitrogenium;
+-import net.minecraft.world.level.LevelHeightAccessor;
+-import net.minecraft.world.level.NoiseColumn;
+ import net.minecraft.world.level.biome.Biome;
+-import net.minecraft.world.level.biome.BiomeManager;
+ import net.minecraft.world.level.biome.Climate;
+-import net.minecraft.world.level.biome.BiomeResolver;
++import net.minecraft.world.level.biome.NoiseBiomeResolver;
+ import net.minecraft.world.level.block.state.BlockState;
+ import net.minecraft.world.level.chunk.CarvingMask;
+ import net.minecraft.world.level.chunk.ChunkAccess;
+-import net.minecraft.world.level.chunk.ChunkGenerator;
+ import net.minecraft.world.level.levelgen.Aquifer;
+ import net.minecraft.world.level.levelgen.Beardifier;
++import net.minecraft.world.level.levelgen.NoiseColumn;
+ import net.minecraft.world.level.levelgen.NoiseGeneratorSettings;
+ import net.minecraft.world.level.levelgen.NoiseRouter;
+ import net.minecraft.world.level.levelgen.NoiseSettings;
+ import net.minecraft.world.level.levelgen.RandomState;
+-import net.minecraft.world.level.levelgen.WorldGenerationContext;
+ import net.minecraft.world.level.levelgen.densityfunction.DensityFunction;
+ import net.minecraft.world.level.levelgen.densityfunction.generator.SimpleDensityFunction;
+ import net.minecraft.world.level.levelgen.densityfunction.op.BinaryFunction;
+-
+-import java.util.function.Predicate;
++import net.minecraft.world.level.levelgen.material.MaterialSystem;
+ 
+ /**
+  * The world generator of one dimension, put together once from the game's own rules (or a data pack's) and the seed.
+@@ -47,9 +42,7 @@
+ 	int cellW, cellH, minY, height, cellsY, levels;
+ 	int[] heights;
+ 	Atlas atlas;
+-	final Kinds kinds;
+-	/** the heights that rules count from */
+-	final WorldGenerationContext span;
++	final Kinds kinds = new Kinds(null);
+ 	/** null: no liquids of its own under the ground */
+ 	Wells wells;
+ 	private Fn[] kept;
+@@ -68,11 +61,9 @@
+ 	private final ThreadLocal<Ground> grounds = ThreadLocal.withInitial(() -> new Ground(this));
+ 	private final ThreadLocal<Filler> filler = ThreadLocal.withInitial(() -> new Filler(this));
+ 
+-	private Engine(RandomState random, NoiseGeneratorSettings settings, ChunkGenerator generator) {
++	private Engine(RandomState random, NoiseGeneratorSettings settings) {
+ 		this.random = random;
+ 		this.settings = settings;
+-		kinds = new Kinds(settings.defaultBlock());
+-		span = new WorldGenerationContext(generator, LevelHeightAccessor.create(settings.noiseSettings().minY(), settings.noiseSettings().height()));
+ 		boolean ok = false;
+ 		long t = System.nanoTime();
+ 		try {
+@@ -101,7 +92,6 @@
+ 		NoiseSettings n = settings.noiseSettings();
+ 		minY = n.minY();
+ 		height = n.height();
+-		if (settings.defaultBlock().isAir() || !settings.defaultBlock().getFluidState().isEmpty()) throw new Reader.Unfit("a world of no rock");
+ 		NoiseRouter r = random.router;
+ 		Reader read = new Reader(this);
+ 		continents = climate(read, r.continents());
+@@ -163,14 +153,14 @@
+ 	}
+ 
+ 	/** null: leave it to the game. */
+-	public static Engine of(RandomState random, NoiseGeneratorSettings settings, ChunkGenerator generator) {
++	public static Engine of(RandomState random, NoiseGeneratorSettings settings) {
+ 		if (off) return null;
+ 		Holder h = (Holder) (Object) random;
+ 		Engine e = h.nitrogenium$engine();
+ 		if (e == null) {
+ 			synchronized (random) {
+ 				e = h.nitrogenium$engine();
+-				if (e == null) h.nitrogenium$engine(e = new Engine(random, settings, generator));
++				if (e == null) h.nitrogenium$engine(e = new Engine(random, settings));
+ 			}
+ 		}
+ 		return e.unfit || e.settings != settings ? null : e;
+@@ -195,13 +185,13 @@
+ 	}
+ 
+ 	/** Makes the ground of a chunk; false if the game has to do it after all. */
+-	public boolean build(ChunkAccess chunk, Beardifier buildings, Aquifer.FluidPicker open, CarvingMask caves, BiomeManager biomes, BiomeManager apart) {
++	public boolean build(ChunkAccess chunk, Beardifier buildings, Aquifer.FluidPicker open, CarvingMask caves) {
+ 		int x = chunk.getPos().getMinBlockX(), z = chunk.getPos().getMinBlockZ();
+ 		try {
+ 			Water water = wells == null ? null : new Water(this, x, z, x + 15, z + 15, open);
+ 			Filler f = filler.get();
+ 			f.fill(x, z, water, open, Beard.of(buildings));
+-			grounds.get().build(chunk, f, caves, water, biomes, apart);
++			grounds.get().build(chunk, f, caves, water, random.materialSystem().surfaceExtensions());
+ 			return true;
+ 		} catch (Kinds.Full e) {
+ 			Nitrogenium.LOGGER.warn("[Nitrogenium] World generator left to the game: {}", e.getMessage());
+@@ -213,25 +203,19 @@
+ 
+ 	/** What stands in a column of the world, for buildings that are being planned. */
+ 	public NoiseColumn column(int x, int z, Aquifer.FluidPicker open) {
+-		BlockState[] all = new BlockState[height];
+-		filler.get().column(x, z, open, settings.defaultBlock(), all, null);
+-		return new NoiseColumn(minY, all);
+-	}
+-
+-	/** The height over the highest block of a column that is wanted; Integer.MIN_VALUE if there is none. */
+-	public int column(int x, int z, Aquifer.FluidPicker open, Predicate<BlockState> wanted) {
+-		int y = filler.get().column(x, z, open, settings.defaultBlock(), null, wanted);
+-		return y < 0 ? Integer.MIN_VALUE : minY + y + 1;
++		NoiseColumn c = new NoiseColumn(minY, height);
++		c.topIndexY = filler.get().column(x, z, open, null, c.blocks, null);
++		return c;
+ 	}
+ 
+ 	/** The biomes of a chunk; null if they do not come from climates. */
+-	public BiomeResolver biomes(Climate.ParameterList<net.minecraft.core.Holder<Biome>> list, int x, int y, int z, int rows) {
++	public NoiseBiomeResolver biomes(Climate.ParameterList<net.minecraft.core.Holder<Biome>> list, int x, int y, int z, int rows) {
+ 		Climates<net.minecraft.core.Holder<Biome>> c = Climates.flat(list);
+ 		return c == null ? null : Climates.chunk(c, this, x, y, z, rows);
+ 	}
+ 
+ 	/** The biomes of any place. */
+-	public BiomeResolver biomes(Climate.ParameterList<net.minecraft.core.Holder<Biome>> list) {
++	public NoiseBiomeResolver biomes(Climate.ParameterList<net.minecraft.core.Holder<Biome>> list) {
+ 		Climates<net.minecraft.core.Holder<Biome>> c = Climates.flat(list);
+ 		return c == null ? null : (x, y, z) -> c.find(this, x, y, z);
+ 	}
+@@ -282,11 +266,11 @@
+ 
+ 	/** By how much the bands of the badlands are moved in a column. */
+ 	int bandShift(int x, int z) {
+-		return Math.round(random.surfaceSystem().clayBandsOffsetNoise.get(x, 0.0, z) * 4.0F);
++		return Math.round(random.materialSystem().clayBandsOffsetNoise.get(x, 0.0, z) * 4.0F);
+ 	}
+ 
+ 	BlockState band(int y) {
+-		BlockState[] b = random.surfaceSystem().clayBands;
++		BlockState[] b = random.materialSystem().clayBands;
+ 		return b[(y + b.length) % b.length];
+ 	}
+ 

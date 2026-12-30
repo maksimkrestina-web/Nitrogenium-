@@ -1,0 +1,14 @@
+@@ -10,11 +10,11 @@
+ 
+ 	static final class Place {
+ 		final int x, z;
+-		final double[] v;
++		final float[] v;
+ 		/** the rough height of the ground; {@link Integer#MIN_VALUE} until somebody asks */
+ 		int ground = Integer.MIN_VALUE;
+ 
+-		Place(int x, int z, double[] v) {
++		Place(int x, int z, float[] v) {
+ 			this.x = x;
+ 			this.z = z;
+ 			this.v = v;

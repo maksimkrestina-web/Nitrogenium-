@@ -1,0 +1,36 @@
+@@ -2,7 +2,7 @@
+ 
+ import net.minecraft.world.level.biome.Biome;
+ import net.minecraft.world.level.biome.Climate;
+-import net.minecraft.world.level.biome.BiomeResolver;
++import net.minecraft.world.level.biome.NoiseBiomeResolver;
+ 
+ import java.util.ArrayList;
+ import java.util.Arrays;
+@@ -16,7 +16,7 @@
+ public final class Climates<T> {
+ 	private static final int DIMS = 7;
+ 	/** how far under its upper end a range of this version of the game ends */
+-	private static final int SHORT = 0;
++	private static final int SHORT = 1;
+ 	/** least and most of every dimension, node after node; the children of a node lie side by side */
+ 	private final int[] box;
+ 	/** first child and how many; none for a leaf */
+@@ -295,7 +295,7 @@
+ 	}
+ 
+ 	/** All biomes of one chunk, found column by column; they have to be asked for in the order of the game. */
+-	private static final class Chunk<T> implements BiomeResolver {
++	private static final class Chunk<T> implements NoiseBiomeResolver {
+ 		private final Climates<T> all;
+ 		private final Search search;
+ 		private final int x0, y0, z0;
+@@ -328,7 +328,7 @@
+ 	}
+ 
+ 	/** The biomes of a chunk; its first corner and the number of rows in quarter coordinates. For this thread only. */
+-	public static BiomeResolver chunk(Climates<net.minecraft.core.Holder<Biome>> c, Engine e, int x0, int y0, int z0, int rows) {
++	public static NoiseBiomeResolver chunk(Climates<net.minecraft.core.Holder<Biome>> c, Engine e, int x0, int y0, int z0, int rows) {
+ 		if (!e.flatClimate || c.under == null || c.count[0] == 0) return (x, y, z) -> c.find(e, x, y, z);
+ 		Search s = c.search.get();
+ 		if (s.column == null) s.column = new Column(c.low.length);

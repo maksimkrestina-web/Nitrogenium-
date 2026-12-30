@@ -1,0 +1,20 @@
+@@ -15,8 +15,7 @@
+ 	static final class Column {
+ 		final int gridX, gridZ;
+ 		final int[] x, y, z;
+-		/** near the chunk that is made the game rounds some numbers to its grid of four blocks, farther away it does not */
+-		final Aquifer.FluidStatus[] rounded, plain;
++		final Aquifer.FluidStatus[] status;
+ 
+ 		private Column(int gridX, int gridZ, int n) {
+ 			this.gridX = gridX;
+@@ -24,8 +23,7 @@
+ 			x = new int[n];
+ 			y = new int[n];
+ 			z = new int[n];
+-			rounded = new Aquifer.FluidStatus[n];
+-			plain = new Aquifer.FluidStatus[n];
++			status = new Aquifer.FluidStatus[n];
+ 		}
+ 	}
+ 
