@@ -1,0 +1,67 @@
+commit: e9c9a21ce9f94279bec23a27a42e3e665c8cb35f
+model name	: Intel(R) Xeon(R) 6973P-C
+[Logic] lithium for 1.21.11: lithium-fabric-0.21.4%2Bmc1.21.11.jar
+[Logic] c2me-fabric for 1.21.11: c2me-fabric-mc1.21.11-0.4.0-alpha.0.28.jar
+[Logic] noisium for 1.21.11: 
+[Logic] scalablelux for 1.21.11: ScalableLux-fabric-0.3.0-alpha.0.3-all.jar
+[Logic] ferrite-core for 1.21.11: ferritecore-8.2.0-fabric.jar
+[Logic] terrablender for 1.21.11: TerraBlender-fabric-1.21.11-21.11.0.0.jar
+[Logic] glitchcore for 1.21.11: GlitchCore-fabric-1.21.11-21.11.0.4.jar
+[Logic] biomes-o-plenty for 1.21.11: BiomesOPlenty-fabric-1.21.11-21.11.0.33.jar
+[Logic] terralith for 1.21.11: Terralith_1.21.11_v2.6.1_Fabric.jar
+[Logic] lithostitched for 1.21.11: lithostitched-1.7.2-fabric-21.11.jar
+[Logic] tectonic for 1.21.11: tectonic-3.0.19-fabric-1.21.11.jar
+[Logic] incendium for 1.21.11: 
+[Logic] nullscape for 1.21.11: Nullscape_1.21.x_v1.2.17.jar
+[Logic] amplified-nether for 1.21.11: Amplified_Nether_26.2_v1.2.16.jar
+[Logic] biolith for 1.21.11: biolith-fabric-3.5.3.jar
+[Logic] wwoo for 1.21.11: wwoo-fabric-2.6.4.jar
+[Logic] yungs-api for 1.21.11: 
+[Logic] yungs-better-strongholds for 1.21.11: 
+[Logic] yungs-better-mineshafts for 1.21.11: 
+[Logic] yungs-better-dungeons for 1.21.11: 
+[Logic] yungs-better-desert-temples for 1.21.11: 
+BUILD SUCCESSFUL in 51s
+4 actionable tasks: 4 executed
+[11:46:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | signs public static net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$PathNodeTypeProvider net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry.getPathNodeTypeProvider(net.minecraft.world.level.block.Block)
+[11:46:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | started after 17.9 s
+[11:46:05] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | memory after start 184 MB
+[11:46:10] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | gen 0 | 256 chunks: wall 5.04 s | cpu: IO-Worker 0.10 s, Server thread 0.35 s, Worker-Main 6.33 s, 
+[11:46:14] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | gen 1 | 256 chunks: wall 3.28 s | cpu: IO-Worker 0.07 s, Server thread 0.23 s, Worker-Main 4.44 s, 
+[11:46:18] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | gen 2 | 256 chunks: wall 3.87 s | cpu: IO-Worker 0.53 s, Server thread 0.25 s, Worker-Main 5.01 s, 
+[11:46:21] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | save all | 3.18 s
+[11:46:24] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | load 0 | 512 chunks: wall 1.95 s | cpu: IO-Worker 0.34 s, Server thread 0.63 s, Worker-Main 2.31 s, 
+[11:46:24] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | load 1 | 512 chunks: wall 0.22 s | cpu: IO-Worker 0.17 s, Server thread 0.08 s, Worker-Main 0.23 s, 
+[11:46:26] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | load 2 | 512 chunks: wall 0.82 s | cpu: IO-Worker 0.61 s, Server thread 0.19 s, Worker-Main 0.94 s, 
+[11:46:28] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | save 0 | 512 chunks: wall 0.75 s | cpu: IO-Worker 0.57 s, Server thread 0.08 s, Worker-Main 0.11 s, 
+[11:46:29] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | save 1 | 512 chunks: wall 0.61 s | cpu: IO-Worker 0.51 s, Server thread 0.04 s, Worker-Main 0.10 s, 
+[11:46:29] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | save 2 | 512 chunks: wall 0.58 s | cpu: IO-Worker 0.49 s, Server thread 0.03 s, Worker-Main 0.09 s, 
+[11:46:30] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | save 3 | 512 chunks: wall 0.57 s | cpu: IO-Worker 0.49 s, Worker-Main 0.09 s, 
+[11:46:31] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | save 4 | 512 chunks: wall 0.61 s | cpu: IO-Worker 0.52 s, Server thread 0.03 s, Worker-Main 0.09 s, 
+[11:47:03] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | still there after the unloading: 161 of 512
+[11:47:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | read back same: 321d28764c2280e7 321d28764c2280e7
+[11:47:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | on disk 6210 chunks, 2616 bytes each
+[11:47:05] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | memory at the end 583 MB
+[11:47:05] [bench/INFO] (Minecraft) [STDOUT]: [Logic] lux | done
+[11:47:17] [main/WARN] (FabricLoader/Mixin) Error loading class: ca/spottedleaf/starlight/common/thread/SchedulingUtil (java.lang.ClassNotFoundException: ca/spottedleaf/starlight/common/thread/SchedulingUtil)
+[11:47:17] [main/WARN] (FabricLoader/Mixin) Error loading class: ca/spottedleaf/starlight/common/integration/v0/ChunkSystemHooks (java.lang.ClassNotFoundException: ca/spottedleaf/starlight/common/integration/v0/ChunkSystemHooks)
+[11:47:28] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | signs public static net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry$PathNodeTypeProvider net.fabricmc.fabric.api.registry.LandPathNodeTypesRegistry.getPathNodeTypeProvider(net.minecraft.world.level.block.Block)
+[11:47:28] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | started after 19.0 s
+[11:47:29] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | memory after start 181 MB
+[11:47:38] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | gen 0 | 256 chunks: wall 8.08 s | cpu: C2ME Storage 0.05 s, Server thread 0.37 s, Worker-Main 0.03 s, c2me-worker 15.05 s, minecraft_overworld - Light 0.24 s, 
+[11:47:45] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | gen 1 | 256 chunks: wall 6.88 s | cpu: C2ME Storage 0.07 s, Server thread 0.63 s, c2me-worker 12.50 s, minecraft_overworld - Light 0.26 s, 
+[11:47:52] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | gen 2 | 256 chunks: wall 7.30 s | cpu: C2ME Storage 0.07 s, Server thread 0.72 s, c2me-worker 13.50 s, minecraft_overworld - Light 0.29 s, 
+[11:47:54] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | save all | 1.46 s
+[11:47:55] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | load 0 | 512 chunks: wall 0.95 s | cpu: C2ME Storage 0.04 s, Server thread 0.15 s, c2me-worker 1.23 s, minecraft_overworld - Light 0.06 s, 
+[11:47:57] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | load 1 | 512 chunks: wall 1.20 s | cpu: C2ME Storage 0.16 s, Server thread 0.17 s, c2me-worker 1.93 s, minecraft_overworld - Light 0.07 s, 
+[11:47:59] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | load 2 | 512 chunks: wall 1.43 s | cpu: C2ME Storage 0.22 s, Server thread 0.18 s, c2me-worker 2.39 s, minecraft_overworld - Light 0.09 s, 
+[11:48:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | save 0 | 512 chunks: wall 2.59 s | cpu: C2ME Storage 0.06 s, Server thread 0.23 s, c2me-worker 4.97 s, minecraft_overworld - Light 0.11 s, 
+[11:48:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | save 1 | 512 chunks: wall 2.08 s | cpu: C2ME Storage 0.16 s, Server thread 0.20 s, c2me-worker 3.75 s, minecraft_overworld - Light 0.07 s, 
+[11:48:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | save 2 | 512 chunks: wall 0.64 s | cpu: C2ME Storage 0.44 s, Server thread 0.09 s, c2me-worker 0.92 s, 
+[11:48:10] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | save 3 | 512 chunks: wall 0.39 s | cpu: C2ME Storage 0.33 s, Server thread 0.03 s, c2me-worker 0.68 s, 
+[11:48:10] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | save 4 | 512 chunks: wall 0.41 s | cpu: C2ME Storage 0.31 s, Server thread 0.03 s, c2me-worker 0.67 s, 
+[11:48:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | still there after the unloading: 0 of 512
+[11:48:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | read back same: ef7f8f38f781317 ef7f8f38f781317
+[11:48:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | on disk 7252 chunks, 2255 bytes each
+[11:48:15] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | memory at the end 582 MB
+[11:48:15] [bench/INFO] (Minecraft) [STDOUT]: [Logic] c2me | done
