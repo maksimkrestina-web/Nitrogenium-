@@ -1,0 +1,38 @@
+commit: a1a0f01819347d4266b073b8a2e25dc5caeb5e17
+model name	: AMD EPYC 9V74 80-Core Processor
+[Logic] lithium for 1.21.8: lithium-fabric-0.18.1%2Bmc1.21.8.jar
+[Logic] c2me-fabric for 1.21.8: c2me-fabric-mc1.21.8-0.3.5%2Balpha.0.9.jar
+[Logic] noisium for 1.21.8: 
+[Logic] scalablelux for 1.21.8: ScalableLux-0.1.5.1%2Bfabric.abdeefa-all.jar
+[Logic] ferrite-core for 1.21.8: ferritecore-8.0.4-fabric.jar
+[Logic] terrablender for 1.21.8: TerraBlender-fabric-1.21.8-6.0.0.3.jar
+[Logic] glitchcore for 1.21.8: GlitchCore-fabric-1.21.8-21.8.0.0.jar
+[Logic] biomes-o-plenty for 1.21.8: BiomesOPlenty-fabric-1.21.8-21.8.0.18.jar
+[Logic] terralith for 1.21.8: Terralith_1.21.x_v2.5.13.jar
+[Logic] lithostitched for 1.21.8: lithostitched-1.5.0%2Bbeta5-fabric-1.21.8.jar
+[Logic] tectonic for 1.21.8: tectonic-3.0.13-fabric-1.21.8.jar
+[Logic] incendium for 1.21.8: 
+[Logic] nullscape for 1.21.8: Nullscape_1.21.x_v1.2.14.jar
+[Logic] amplified-nether for 1.21.8: Amplified_Nether_26.2_v1.2.16.jar
+[Logic] biolith for 1.21.8: biolith-fabric-3.3.8.jar
+[Logic] wwoo for 1.21.8: wwoo-2.5.3.jar
+[Logic] yungs-api for 1.21.8: 
+[Logic] yungs-better-strongholds for 1.21.8: 
+[Logic] yungs-better-mineshafts for 1.21.8: 
+[Logic] yungs-better-dungeons for 1.21.8: 
+[Logic] yungs-better-desert-temples for 1.21.8: 
+BUILD SUCCESSFUL in 1m
+4 actionable tasks: 4 executed
+[08:47:43] [main/ERROR] (FabricLoader/Mixin) Mixin apply for mod lithostitched failed lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched -> net.minecraft.world.level.chunk.ChunkGenerator: org.spongepowered.asm.mixin.gen.throwables.InvalidAccessorException No candidates were found matching field_12761:Lnet/minecraft/world/level/biome/BiomeSource; in net/minecraft/world/level/chunk/ChunkGenerator for lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched->@Accessor[FIELD_GETTER]::getBiomeSource()Lnet/minecraft/world/level/biome/BiomeSource; [ACCESSOR Applicator Phase -> lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched -> Apply Accessors ->  -> Locate -> lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched->@Accessor[FIELD_GETTER]::getBiomeSource()Lnet/minecraft/world/level/biome/BiomeSource;]
+org.spongepowered.asm.mixin.gen.throwables.InvalidAccessorException: No candidates were found matching field_12761:Lnet/minecraft/world/level/biome/BiomeSource; in net/minecraft/world/level/chunk/ChunkGenerator for lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched->@Accessor[FIELD_GETTER]::getBiomeSource()Lnet/minecraft/world/level/biome/BiomeSource; [ACCESSOR Applicator Phase -> lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched -> Apply Accessors ->  -> Locate -> lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched->@Accessor[FIELD_GETTER]::getBiomeSource()Lnet/minecraft/world/level/biome/BiomeSource;]
+net.fabricmc.loader.impl.FormattedException: java.lang.ExceptionInInitializerError
+	at net.fabricmc.loader.impl.FormattedException.ofLocalized(FormattedException.java:63) ~[fabric-loader-0.20.1.jar:?]
+Caused by: java.lang.ExceptionInInitializerError
+Caused by: java.lang.RuntimeException: Mixin transformation of net.minecraft.world.level.chunk.ChunkGenerator failed
+Caused by: org.spongepowered.asm.mixin.transformer.throwables.MixinTransformerError: An unexpected critical error was encountered
+Caused by: org.spongepowered.asm.mixin.throwables.MixinApplyError: Mixin [lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched] from phase [DEFAULT] in config [lithostitched.mixins.json] FAILED during APPLY
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.handleMixinError(MixinProcessor.java:685) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7]
+	at org.spongepowered.asm.mixin.transformer.MixinProcessor.handleMixinApplyError(MixinProcessor.java:636) ~[sponge-mixin-0.17.5+mixin.0.8.7.jar:0.17.5+mixin.0.8.7]
+Caused by: org.spongepowered.asm.mixin.gen.throwables.InvalidAccessorException: No candidates were found matching field_12761:Lnet/minecraft/world/level/biome/BiomeSource; in net/minecraft/world/level/chunk/ChunkGenerator for lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched->@Accessor[FIELD_GETTER]::getBiomeSource()Lnet/minecraft/world/level/biome/BiomeSource; [ACCESSOR Applicator Phase -> lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched -> Apply Accessors ->  -> Locate -> lithostitched.mixins.json:common.ChunkGeneratorAccessor from mod lithostitched->@Accessor[FIELD_GETTER]::getBiomeSource()Lnet/minecraft/world/level/biome/BiomeSource;]
+> Task :runLogic FAILED
+BUILD FAILED in 15s
