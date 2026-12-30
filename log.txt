@@ -1,0 +1,130 @@
+
+> Configure project :
+Fabric Loom: 1.20.2
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir UP-TO-DATE
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig
+> Task :generateDLIConfig
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[10:14:27] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 26.2 with Fabric Loader 0.20.1
+[10:14:27] [main/INFO] (FabricLoader/Mappings) Mappings not present!
+[10:14:27] [main/INFO] (FabricLoader) Loading 45 mods:
+	- fabric-advancement-api-v1 1.0.1+58719a3b9e
+	- fabric-api 0.161.2+26.2
+	- fabric-api-base 2.0.5+ece063239e
+	- fabric-api-lookup-api-v1 2.0.19+11e1c9a39e
+	- fabric-biome-api-v1 18.0.7+c7bd5b8e9e
+	- fabric-block-api-v1 3.1.1+53515aab9e
+	- fabric-block-getter-api-v2 2.0.8+ec56b6019e
+	- fabric-command-api-v2 3.1.1+00cb03469e
+	- fabric-content-registries-v0 11.3.3+37b1aa249e
+	- fabric-convention-tags-v2 4.7.2+1f023a9e9e
+	- fabric-crash-report-info-v1 1.0.6+086d547a9e
+	- fabric-creative-tab-api-v1 5.0.16+6468574f9e
+	- fabric-data-attachment-api-v1 2.2.21+515ac5339e
+	- fabric-data-generation-api-v1 25.6.2+c0da0b829e
+	- fabric-debug-api-v1 1.0.3+c792624d9e
+	- fabric-dimensions-v1 5.1.13+515ac5339e
+	- fabric-entity-events-v1 5.0.6+06488ac19e
+	- fabric-events-interaction-v0 5.2.10+515ac5339e
+	- fabric-game-rule-api-v1 4.0.9+46a6d00c9e
+	- fabric-gametest-api-v1 4.0.24+4a7fa0819e
+	- fabric-item-api-v1 14.5.1+c68f6cbe9e
+	- fabric-lifecycle-events-v1 4.1.5+29b6eb019e
+	- fabric-loot-api-v3 3.0.18+06488ac19e
+	- fabric-menu-api-v1 2.0.19+086d547a9e
+	- fabric-message-api-v1 7.1.0+ee5cf7869e
+	- fabric-networking-api-v1 6.3.6+7c7bbfe49e
+	- fabric-object-builder-api-v1 24.1.3+6fcd5f039e
+	- fabric-particles-v1 5.0.21+d1756aa99e
+	- fabric-permission-api-v1 1.0.7+42def1f39e
+	- fabric-recipe-api-v1 9.0.24+11e1c9a39e
+	- fabric-registry-sync-v0 7.1.3+c7bd5b8e9e
+	- fabric-rendering-fluids-v1 6.0.5+06488ac19e
+	- fabric-resource-conditions-api-v1 6.1.1+10e9a28b9e
+	- fabric-resource-loader-v0 3.3.21+4fc5413f9e
+	- fabric-resource-loader-v1 2.0.14+ae00412c9e
+	- fabric-serialization-api-v1 2.0.5+11a26f319e
+	- fabric-tag-api-v1 2.1.5+515ac5339e
+	- fabric-transfer-api-v1 8.0.14+11dbb7d79e
+	- fabric-transitive-access-wideners-v1 8.1.5+67c847259e
+	- fabricloader 0.20.1
+	- java 25
+	- minecraft 26.2
+	- mixinextras 0.5.5
+	- nitrogenium 3.1.0-alpha.11
+	- nitrogenium-gametest 1.0.0
+[10:14:27] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.5+mixin.0.8.7/cef8519a91129d0c21fa03bb9378f0e8ca810e5/sponge-mixin-0.17.5+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[10:14:27] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.5).
+[10:14:33] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, profilesHost=https://api.mojang.com, name=PROD]
+[10:14:34] [Worker-Main-2/INFO] (Minecraft) No existing world data, creating new world
+[10:14:34] [main/INFO] (Minecraft) Loaded 1585 recipes
+[10:14:34] [main/INFO] (Minecraft) Loaded 1688 advancements
+[10:14:34] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 66 new biomes in 1.242 ms
+[10:14:34] [Server thread/INFO] (Minecraft) Starting minecraft server version 26.2
+[10:14:34] [Server thread/INFO] (Minecraft) Loading properties
+[10:14:34] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[10:14:34] [Server thread/INFO] (Minecraft) Generating keypair
+[10:14:35] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[10:14:35] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[10:14:35] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[10:14:35] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[10:14:35] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[10:14:35] [Server thread/INFO] (Minecraft) Preparing level "world"
+[10:14:35] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[10:14:37] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 13 ms: 15 functions by column, 8 on the grid
+[10:14:38] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[10:14:38] [Server thread/INFO] (Minecraft) Preparing spawn area: 100%
+[10:14:38] [Server thread/INFO] (Minecraft) Time elapsed: 2806 ms
+[10:14:38] [Server thread/INFO] (Minecraft) Done (3.065s)! For help, type "help"
+[10:14:38] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[10:14:38] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[10:14:38] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[10:14:38] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[10:14:38] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[10:14:38] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[10:14:38] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[10:14:38] [bench/INFO] (Minecraft) [STDOUT]: [Logic] light 26.2
+[10:14:43] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start overworld place 0 | 169 chunks | game 0.398 ms, ours 0.231 ms per chunk | 420951 steps, 420951
+[10:14:50] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start overworld place 1 | 169 chunks | game 0.521 ms, ours 0.240 ms per chunk | 751209 steps, 751209
+[10:14:56] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start overworld place 2 | 169 chunks | game 0.606 ms, ours 0.277 ms per chunk | 834820 steps, 834820
+[10:14:57] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes overworld | 1 at once | game 57.1 us, ours 32.7 us
+[10:14:58] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes overworld | 12 at once | game 293.7 us, ours 143.0 us
+[10:14:58] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes overworld | 200 at once | game 1260.9 us, ours 598.7 us
+[10:14:59] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes overworld | 60 at once | game 567.0 us, ours 277.2 us
+[10:15:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start overworld place 3 | 169 chunks | game 0.682 ms, ours 0.249 ms per chunk | 1286714 steps, 1286714
+[10:15:07] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start overworld place 4 | 169 chunks | game 0.279 ms, ours 0.139 ms per chunk | 382805 steps, 382805
+[10:15:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start overworld place 5 | 169 chunks | game 0.667 ms, ours 0.292 ms per chunk | 1006866 steps, 1006866
+[10:15:15] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld light | 0 of 4747 differ
+[10:15:15] [Worker-Main-3/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 1 functions by column, 1 on the grid
+[10:15:16] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start the_end place 0 | 169 chunks | game 0.350 ms, ours 0.153 ms per chunk | 634019 steps, 634019
+[10:15:19] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start the_end place 1 | 169 chunks | game 0.421 ms, ours 0.183 ms per chunk | 791953 steps, 791953
+[10:15:22] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start the_end place 2 | 169 chunks | game 0.674 ms, ours 0.287 ms per chunk | 1156532 steps, 1156532
+[10:15:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes the_end | 1 at once | game 47.2 us, ours 26.2 us
+[10:15:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes the_end | 12 at once | game 301.9 us, ours 140.1 us
+[10:15:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes the_end | 200 at once | game 1474.4 us, ours 650.3 us
+[10:15:24] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes the_end | 60 at once | game 803.3 us, ours 352.9 us
+[10:15:24] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same the_end light | 0 of 2381 differ
+[10:15:24] [Worker-Main-3/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 2 functions by column, 1 on the grid
+[10:15:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start the_nether place 0 | 169 chunks | game 1.159 ms, ours 0.439 ms per chunk | 2223853 steps, 2223853
+[10:15:30] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start the_nether place 1 | 169 chunks | game 1.448 ms, ours 0.533 ms per chunk | 2287598 steps, 2287598
+[10:15:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] start the_nether place 2 | 169 chunks | game 0.831 ms, ours 0.323 ms per chunk | 1132961 steps, 1132961
+[10:15:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes the_nether | 1 at once | game 23.0 us, ours 12.9 us
+[10:15:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes the_nether | 12 at once | game 157.3 us, ours 65.2 us
+[10:15:33] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes the_nether | 200 at once | game 496.0 us, ours 208.4 us
+[10:15:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] changes the_nether | 60 at once | game 297.5 us, ours 125.9 us
+[10:15:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same the_nether light | 0 of 2381 differ
+[10:15:34] [bench/INFO] (Minecraft) [STDOUT]: [Logic] done
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_4-1798625665719.json
+
+BUILD SUCCESSFUL in 1m 9s
+9 actionable tasks: 4 executed, 5 up-to-date
