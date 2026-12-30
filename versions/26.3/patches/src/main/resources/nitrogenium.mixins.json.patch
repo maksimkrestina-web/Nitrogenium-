@@ -44,16 +44,17 @@
  		"start.CodepointMapMixin",
  		"start.FontManagerMixin",
  		"start.FontSetMixin",
-@@ -127,19 +124,16 @@
- 		"defaultRequire": 1
- 	},
+@@ -129,23 +126,20 @@
  	"mixins": [
+ 		"gen.BiomeManagerMixin",
+ 		"gen.BlockStateBaseMixin",
 -		"gen.ChunkAccessMixin",
 -		"gen.ClimateSamplerMixin",
 -		"gen.EndIslandsMixin",
 +		"gen.BiomeSourceMixin",
 +		"gen.ChunkGeneratorMixin",
 +		"gen.EndIslandFunctionMixin",
+ 		"gen.FoliagePlacerMixin",
  		"gen.GeodeFeatureMixin",
  		"gen.HeightmapMixin",
  		"gen.MultiNoiseBiomeSourceMixin",
@@ -62,8 +63,19 @@
  		"gen.OreFeatureMixin",
  		"gen.ParameterListMixin",
 -		"gen.PlacedFeatureMixin",
+ 		"gen.PoiTypesMixin",
+ 		"gen.ProtoChunkMixin",
  		"gen.RandomStateMixin",
+ 		"gen.StructureTemplateMixin",
 -		"gen.SurfaceSystemMixin",
+ 		"gen.TreeFeatureMixin",
  		"gen.WorldGenRegionMixin",
- 		"logic.AttributeMapMixin",
- 		"logic.AttributeMixin",
+ 		"light.ChunkAccessMixin",
+@@ -207,7 +201,6 @@
+ 		"world.LongArrayTagMixin",
+ 		"world.LongArrayTypeMixin",
+ 		"world.PalettedContainerMixin",
+-		"world.PalettedDataMixin",
+ 		"world.RegionFileVersionMixin"
+ 	]
+ }

@@ -1,0 +1,41 @@
+@@ -4,6 +4,7 @@
+ import com.llamalad7.mixinextras.injector.wrapoperation.WrapOperation;
+ import dev.nitrogenium.light.Glow;
+ import it.unimi.dsi.fastutil.longs.LongArrayFIFOQueue;
++import net.minecraft.core.BlockPos;
+ import net.minecraft.core.Direction;
+ import net.minecraft.world.level.block.state.BlockState;
+ import net.minecraft.world.level.chunk.LightChunk;
+@@ -29,19 +30,19 @@
+ 	protected abstract LightChunk getChunk(int x, int z);
+ 
+ 	@Shadow
+-	protected abstract int getOpacity(BlockState s);
++	protected abstract int getOpacity(BlockState s, BlockPos at);
+ 
+ 	@Shadow
+-	protected abstract boolean shapeOccludes(BlockState a, BlockState b, Direction d);
++	protected abstract boolean shapeOccludes(long pa, BlockState a, long pb, BlockState b, Direction d);
+ 
+ 	@Override
+ 	public boolean nitrogenium$blocks(BlockState from, long a, BlockState to, long b, Direction d) {
+-		return shapeOccludes(from, to, d);
++		return shapeOccludes(a, from, b, to, d);
+ 	}
+ 
+ 	@Override
+ 	public int nitrogenium$dims(BlockState s, long at) {
+-		return getOpacity(s);
++		return getOpacity(s, s.cache != null ? BlockPos.ZERO : BlockPos.of(at));
+ 	}
+ 
+ 	@Override
+@@ -51,7 +52,7 @@
+ 
+ 	@Override
+ 	public boolean nitrogenium$same(BlockState s) {
+-		return true;
++		return s.cache != null;
+ 	}
+ 
+ 	@WrapOperation(method = "runLightUpdates", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/level/lighting/LightEngine;propagateDecreases()I"))

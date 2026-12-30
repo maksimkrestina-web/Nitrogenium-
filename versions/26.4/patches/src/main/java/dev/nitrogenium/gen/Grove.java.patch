@@ -1,0 +1,9 @@
+@@ -493,7 +493,7 @@
+ 	/** A leaf next to something that is so far from a log wants to be looked after, once. */
+ 	private void leaf(BlockState s, int known, int beside, int x, int y, int z) {
+ 		int i = (beside == NONE ? 7 : beside) + 1;
+-		if (i == 1 && known >> OWN == 1) return;
++		if (known >> OWN == i) return;
+ 		int c = ((x - x0 + 1) * (sy + 2) + y - y0 + 1) * (sz + 2) + z - z0 + 1;
+ 		if ((told[c >> 6] & 1L << c) != 0) return;
+ 		told[c >> 6] |= 1L << c;

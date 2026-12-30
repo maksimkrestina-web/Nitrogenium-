@@ -41,6 +41,7 @@ public final class Lode {
 	private final long[] takes = new long[32];
 	private boolean plain;
 
+	private final BlockPos.MutableBlockPos at = new BlockPos.MutableBlockPos();
 	private WorldGenLevel world;
 	private int cx;
 	private int cz;
@@ -107,10 +108,17 @@ public final class Lode {
 			b[i * 4 + 2] = z;
 			b[i * 4 + 3] = r;
 		}
-		// balls inside others are left out
+		// balls inside others are left out; those further along the string than the widest differs from the narrowest cannot be
+		double least = Double.MAX_VALUE, most = 0.0;
+		for (int i = 0; i < size; i++) {
+			least = Math.min(least, b[i * 4 + 3]);
+			most = Math.max(most, b[i * 4 + 3]);
+		}
+		double step = Math.sqrt((x1 - x0) * (x1 - x0) + (y1 - y0) * (y1 - y0) + (z1 - z0) * (z1 - z0)) / size;
+		int reach = (int) Math.min(size, Math.ceil((most - least) * 1.001 / step) + 1.0);
 		for (int i = 0; i < size - 1; i++) {
 			if (b[i * 4 + 3] <= 0.0) continue;
-			for (int j = i + 1; j < size; j++) {
+			for (int j = i + 1, e = Math.min(size, i + 1 + reach); j < e; j++) {
 				if (b[j * 4 + 3] <= 0.0) continue;
 				double dx = b[i * 4] - b[j * 4], dy = b[i * 4 + 1] - b[j * 4 + 1], dz = b[i * 4 + 2] - b[j * 4 + 2], dr = b[i * 4 + 3] - b[j * 4 + 3];
 				if (dr * dr > dx * dx + dy * dy + dz * dz) {
@@ -124,12 +132,12 @@ public final class Lode {
 			up = new double[w + h];
 			across = new double[w + h];
 		}
-		int words = (w + w * h + w * h * w >> 6) + 1;
-		if (seen.length < words) seen = new long[words * 2];
-		else Arrays.fill(seen, 0, words, 0L);
+		// a number for every row of blocks along z, a bit for every block that has been looked at
+		int rows = w * h;
+		if (seen.length < rows) seen = new long[rows * 2];
+		else Arrays.fill(seen, 0, rows, 0L);
 		learn(ore);
 		open(world, bx, bz);
-		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
 		int low = world.getMinY(), high = low + world.getHeight();
 		for (int i = 0; i < size; i++) {
 			double r = b[i * 4 + 3];
@@ -146,52 +154,77 @@ public final class Lode {
 				double d = (v + 0.5 - y) / r;
 				up[v - ya] = d * d;
 			}
+			int mid = 0, last = zb - za;
 			for (int v = za; v <= zb; v++) {
 				double d = (v + 0.5 - z) / r;
 				across[v - za] = d * d;
+				if (d * d < across[mid]) mid = v - za;
 			}
+			int from = mid, to = mid;
 			for (int px = xa; px <= xb; px++) {
 				double dx = along[px - xa];
 				if (dx >= 1.0) continue;
 				for (int py = ya; py <= yb; py++) {
 					double dy = dx + up[py - ya];
-					if (dy >= 1.0 || py < low || py >= high) continue;
-					for (int pz = za; pz <= zb; pz++) {
-						if (dy + across[pz - za] >= 1.0) continue;
-						int k = px - bx + (py - by) * w + (pz - bz) * w * h;
-						if ((seen[k >> 6] & 1L << k) != 0) continue;
-						seen[k >> 6] |= 1L << k;
-						if (!world.ensureCanWrite(p.set(px, py, pz))) continue;
-						LevelChunkSection s = section(px, py, pz);
-						if (s == null) continue;
-						BlockState here = s.getBlockState(px & 15, py & 15, pz & 15);
-						if (plain) {
-							long can = takes(here);
-							while (can != 0) {
-								int t = Long.numberOfTrailingZeros(can);
-								can &= can - 1;
-								if (OreFeature.shouldSkipAirCheck(random, ore.discardChanceOnAirExposure) || !airy(px, py, pz)) {
-									s.setBlockState(px & 15, py & 15, pz & 15, ore.targetStates.get(t).state, false);
-									put++;
-									break;
-								}
-							}
-						} else {
-							for (OreConfiguration.TargetBlockState t : ore.targetStates) {
-								if (t.target.test(here, random) && (OreFeature.shouldSkipAirCheck(random, ore.discardChanceOnAirExposure) || !airy(px, py, pz))) {
-									s.setBlockState(px & 15, py & 15, pz & 15, t.state, false);
-									put++;
-									break;
-								}
-							}
-						}
+					if (dy >= 1.0 || py < low || py >= high || dy + across[mid] >= 1.0) continue;
+					// what lies inside the ball lies side by side, and about where it did in the row before
+					if (dy + across[from] < 1.0) {
+						while (from > 0 && dy + across[from - 1] < 1.0) from--;
+					} else {
+						do from++; while (dy + across[from] >= 1.0);
 					}
+					if (dy + across[to] < 1.0) {
+						while (to < last && dy + across[to + 1] < 1.0) to++;
+					} else {
+						do to--; while (dy + across[to] >= 1.0);
+					}
+					int row = px - bx + (py - by) * w;
+					long m = (2L << to - from) - 1 << za - bz + from & ~seen[row];
+					if (m == 0) continue;
+					seen[row] |= m;
+					put += row(world, random, ore, px, py, bz, m);
 				}
 			}
 		}
 		Arrays.fill(sections, null);
 		this.world = null;
 		return put > 0;
+	}
+
+	/** The blocks of one row that have not been looked at, a bit for each. */
+	private int row(WorldGenLevel world, RandomSource random, OreConfiguration ore, int px, int py, int bz, long m) {
+		int put = 0, chunk = Integer.MIN_VALUE;
+		LevelChunkSection s = null;
+		for (; m != 0; m &= m - 1) {
+			int pz = bz + Long.numberOfTrailingZeros(m);
+			if (pz >> 4 != chunk) {
+				chunk = pz >> 4;
+				s = world.ensureCanWrite(at.set(px, py, pz)) ? section(px, py, pz) : null;
+			}
+			if (s == null) continue;
+			BlockState here = s.getBlockState(px & 15, py & 15, pz & 15);
+			if (plain) {
+				long can = takes(here);
+				while (can != 0) {
+					int t = Long.numberOfTrailingZeros(can);
+					can &= can - 1;
+					if (OreFeature.shouldSkipAirCheck(random, ore.discardChanceOnAirExposure) || !airy(px, py, pz)) {
+						s.setBlockState(px & 15, py & 15, pz & 15, ore.targetStates.get(t).state, false);
+						put++;
+						break;
+					}
+				}
+			} else {
+				for (OreConfiguration.TargetBlockState t : ore.targetStates) {
+					if (t.target.test(here, random) && (OreFeature.shouldSkipAirCheck(random, ore.discardChanceOnAirExposure) || !airy(px, py, pz))) {
+						s.setBlockState(px & 15, py & 15, pz & 15, t.state, false);
+						put++;
+						break;
+					}
+				}
+			}
+		}
+		return put;
 	}
 
 	private void learn(OreConfiguration ore) {

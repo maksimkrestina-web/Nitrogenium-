@@ -6,11 +6,14 @@ import net.minecraft.world.level.levelgen.DensityFunctions;
 import net.minecraft.world.level.levelgen.synth.BlendedNoise;
 import net.minecraft.world.level.levelgen.synth.NormalNoise;
 
+import java.lang.reflect.Method;
+import java.lang.reflect.RecordComponent;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Random;
 
 /** Turns the game's trees of density functions, the ones of data packs included, into {@link Fn}s and {@link CellFn}s. */
 final class Reader {
@@ -178,8 +181,74 @@ final class Reader {
 		if (f instanceof DensityFunctions.EndIslandDensityFunction) return add(new Fn.Foreign(f, true));
 		if (f instanceof DensityFunctions.FindTopSurface t) return level(new Fn.Top(part(t.density()), part(t.upperBound()), t.lowerBound(), t.cellHeight()));
 		if (f.minValue() == f.maxValue()) return add(new Fn.Const(f.minValue()));
+		if (fixed(f)) return add(new Fn.Const(f.compute(new DensityFunction.SinglePointContext(0, 0, 0))));
+		Fn through = through(f);
+		if (through != null) return through;
 		// for every chunk the game makes copies of all functions that know what has been interpolated there; none of that is here
 		throw new Unfit("an unknown function: " + f.getClass().getName());
+	}
+
+	/** Whether an unknown function of other functions comes out the same everywhere because all of those do. */
+	private boolean fixed(DensityFunction f) {
+		if (!f.getClass().isRecord()) return false;
+		try {
+			for (RecordComponent c : f.getClass().getRecordComponents()) {
+				if (c.getType().isPrimitive()) continue;
+				if (!DensityFunction.class.isAssignableFrom(c.getType())) return false;
+				Method m = c.getAccessor();
+				m.setAccessible(true);
+				if (!(read((DensityFunction) m.invoke(f)) instanceof Fn.Const)) return false;
+			}
+		} catch (ReflectiveOperationException | RuntimeException e) {
+			return false;
+		}
+		Random r = new Random(1);
+		double v = f.compute(new DensityFunction.SinglePointContext(0, 0, 0));
+		for (int i = 0; i < 500; i++) {
+			if (f.compute(new DensityFunction.SinglePointContext(r.nextInt(200000) - 100000, engine.minY + r.nextInt(engine.height), r.nextInt(200000) - 100000)) != v) return false;
+		}
+		return true;
+	}
+
+	/**
+	 * An unknown function that only does something with the number another one gives it: the same function is made once
+	 * more around a place holder, and has to give the same as the first at places picked at random.
+	 */
+	private Fn through(DensityFunction f) {
+		if (!f.getClass().isRecord()) return null;
+		try {
+			RecordComponent[] parts = f.getClass().getRecordComponents();
+			Object[] v = new Object[parts.length];
+			Class<?>[] types = new Class<?>[parts.length];
+			DensityFunction input = null;
+			for (int i = 0; i < parts.length; i++) {
+				Method m = parts[i].getAccessor();
+				m.setAccessible(true);
+				v[i] = m.invoke(f);
+				types[i] = parts[i].getType();
+				if (types[i].isPrimitive()) continue;
+				if (types[i] != DensityFunction.class || input != null) return null;
+				input = (DensityFunction) v[i];
+				v[i] = Fn.Through.CARRIED;
+			}
+			if (input == null) return null;
+			var made = f.getClass().getDeclaredConstructor(types);
+			made.setAccessible(true);
+			DensityFunction of = (DensityFunction) made.newInstance(v);
+			Random r = new Random(1);
+			Spot s = new Spot();
+			for (int i = 0; i < 500; i++) {
+				s.to(r.nextInt(200000) - 100000, engine.minY + r.nextInt(engine.height), r.nextInt(200000) - 100000);
+				double game = f.compute(s);
+				s.carried = input.compute(s);
+				s.to(r.nextInt(2000) - 1000, engine.minY + r.nextInt(engine.height), r.nextInt(2000) - 1000);
+				if (Double.doubleToLongBits(of.compute(s)) != Double.doubleToLongBits(game)) return null;
+			}
+			return add(new Fn.Through(f, of, part(input)));
+		} catch (ReflectiveOperationException | RuntimeException e) {
+			if (e instanceof Unfit u) throw u;
+			return null;
+		}
 	}
 
 	/** One number for a whole column that is made of others; buildings would make it a different one in every chunk. */

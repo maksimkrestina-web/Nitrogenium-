@@ -1,0 +1,9 @@
+@@ -17,7 +17,7 @@
+ 	 */
+ 	@Overwrite
+ 	private static boolean isEdgeOccluded(BlockState above, BlockState below) {
+-		if (below.getLightBlock() != 0) return true;
++		if (below.getLightDampening() != 0) return true;
+ 		if (LightEngine.isEmptyShape(above) && LightEngine.isEmptyShape(below)) return false;
+ 		return Shapes.faceShapeOccludes(LightEngine.getOcclusionShape(above, Direction.DOWN), LightEngine.getOcclusionShape(below, Direction.UP));
+ 	}

@@ -127,9 +127,12 @@
 		"defaultRequire": 1
 	},
 	"mixins": [
+		"gen.BiomeManagerMixin",
+		"gen.BlockStateBaseMixin",
 		"gen.ChunkAccessMixin",
 		"gen.ClimateSamplerMixin",
 		"gen.EndIslandsMixin",
+		"gen.FoliagePlacerMixin",
 		"gen.GeodeFeatureMixin",
 		"gen.HeightmapMixin",
 		"gen.MultiNoiseBiomeSourceMixin",
@@ -138,9 +141,17 @@
 		"gen.OreFeatureMixin",
 		"gen.ParameterListMixin",
 		"gen.PlacedFeatureMixin",
+		"gen.PoiTypesMixin",
+		"gen.ProtoChunkMixin",
 		"gen.RandomStateMixin",
+		"gen.StructureTemplateMixin",
 		"gen.SurfaceSystemMixin",
+		"gen.TreeFeatureMixin",
 		"gen.WorldGenRegionMixin",
+		"light.ChunkAccessMixin",
+		"light.ChunkSkyLightSourcesMixin",
+		"light.DataLayerStorageMapMixin",
+		"light.LightEngineMixin",
 		"logic.AttributeMapMixin",
 		"logic.AttributeMixin",
 		"logic.BehaviorBuilderInstanceMixin",
@@ -197,6 +208,7 @@
 		"world.LongArrayTagMixin",
 		"world.LongArrayTypeMixin",
 		"world.PalettedContainerMixin",
+		"world.PalettedDataMixin",
 		"world.RegionFileVersionMixin"
 	]
 }

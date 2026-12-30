@@ -350,6 +350,52 @@ abstract class Fn {
 		}
 	}
 
+	/** A function of another mod that makes one number out of another and does not look at the place. */
+	static final class Through extends Fn {
+		/** stands in the function instead of what it was made around */
+		static final DensityFunction CARRIED = new DensityFunction.SimpleFunction() {
+			@Override
+			public double compute(DensityFunction.FunctionContext c) {
+				return ((Spot) c).carried;
+			}
+
+			@Override
+			public double minValue() {
+				return Double.NEGATIVE_INFINITY;
+			}
+
+			@Override
+			public double maxValue() {
+				return Double.POSITIVE_INFINITY;
+			}
+
+			@Override
+			public net.minecraft.util.KeyDispatchDataCodec<? extends DensityFunction> codec() {
+				throw new UnsupportedOperationException();
+			}
+		};
+		final DensityFunction source, of;
+		final Fn input;
+
+		Through(DensityFunction source, DensityFunction of, Fn input) {
+			this.source = source;
+			this.of = of;
+			this.input = input;
+			flat = input.flat;
+		}
+
+		@Override
+		double one(Spot s) {
+			s.carried = input.at(s);
+			return of.compute(s);
+		}
+
+		@Override
+		Object key() {
+			return java.util.List.of("through", System.identityHashCode(source));
+		}
+	}
+
 	/** Noise that is stretched where another function says the caves are rare. */
 	static final class Rare extends Fn {
 		private static final double[] CAVE = {0.75, 1.0, 1.5, 2.0}, TUNNEL = {0.5, 0.75, 1.0, 2.0, 3.0};

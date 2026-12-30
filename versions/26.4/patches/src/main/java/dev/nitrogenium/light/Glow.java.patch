@@ -1,0 +1,9 @@
+@@ -257,7 +257,7 @@
+ 		p.chunk = c;
+ 		if (c == null) {
+ 			p.kind = 4;
+-		} else if (c.getClass() == ProtoChunk.class || c.getClass() == ImposterProtoChunk.class || c.getClass() == LevelChunk.class && !((LevelChunk) c).getLevel().isDebug()) {
++		} else if (c.getClass() == ProtoChunk.class || c.getClass() == ImposterProtoChunk.class || c.getClass() == LevelChunk.class) {
+ 			ChunkAccess a = (ChunkAccess) c;
+ 			int i = a.getSectionIndexFromSectionY(p.y);
+ 			LevelChunkSection[] all = a.getSections();

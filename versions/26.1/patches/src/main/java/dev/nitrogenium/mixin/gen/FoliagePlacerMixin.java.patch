@@ -1,0 +1,26 @@
+@@ -4,7 +4,7 @@
+ import net.minecraft.core.BlockPos;
+ import net.minecraft.server.level.WorldGenRegion;
+ import net.minecraft.util.RandomSource;
+-import net.minecraft.world.level.LevelSimulatedReader;
++import net.minecraft.world.level.WorldGenLevel;
+ import net.minecraft.world.level.block.state.BlockState;
+ import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+ import net.minecraft.world.level.levelgen.feature.configurations.TreeConfiguration;
+@@ -19,14 +19,14 @@
+ @Mixin(FoliagePlacer.class)
+ public abstract class FoliagePlacerMixin {
+ 	@Inject(method = "tryPlaceLeaf", at = @At("HEAD"), cancellable = true)
+-	private static void nitrogenium$leaf(LevelSimulatedReader level, FoliagePlacer.FoliageSetter to, RandomSource random, TreeConfiguration tree, BlockPos at, CallbackInfoReturnable<Boolean> cir) {
++	private static void nitrogenium$leaf(WorldGenLevel level, FoliagePlacer.FoliageSetter to, RandomSource random, TreeConfiguration tree, BlockPos at, CallbackInfoReturnable<Boolean> cir) {
+ 		if (Grove.off || !(level instanceof WorldGenRegion r)) return;
+ 		BlockState here = r.getBlockState(at);
+ 		if (!Grove.room(here)) {
+ 			cir.setReturnValue(false);
+ 			return;
+ 		}
+-		BlockState leaf = tree.foliageProvider.getState(random, at);
++		BlockState leaf = tree.foliageProvider.getState(level, random, at);
+ 		if (leaf.hasProperty(BlockStateProperties.WATERLOGGED)) {
+ 			boolean wet = here.getFluidState().isSourceOfType(Fluids.WATER);
+ 			if (leaf.getValue(BlockStateProperties.WATERLOGGED) != wet) leaf = leaf.setValue(BlockStateProperties.WATERLOGGED, wet);

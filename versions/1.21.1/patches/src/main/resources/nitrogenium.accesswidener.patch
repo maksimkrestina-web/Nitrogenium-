@@ -107,7 +107,7 @@
  accessible	method	net/minecraft/world/level/levelgen/placement/PlacementFilter	shouldPlace	(Lnet/minecraft/world/level/levelgen/placement/PlacementContext;Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos;)Z
  accessible	method	net/minecraft/world/level/levelgen/placement/RepeatingPlacement	count	(Lnet/minecraft/util/RandomSource;Lnet/minecraft/core/BlockPos;)I
  accessible	field	net/minecraft/world/level/levelgen/placement/HeightRangePlacement	height	Lnet/minecraft/world/level/levelgen/heightproviders/HeightProvider;
-@@ -153,10 +165,7 @@
+@@ -153,12 +165,9 @@
  accessible	field	net/minecraft/world/level/chunk/PalettedContainer	registry	Lnet/minecraft/core/IdMap;
  accessible	field	net/minecraft/world/level/levelgen/Beardifier	pieceIterator	Lit/unimi/dsi/fastutil/objects/ObjectListIterator;
  accessible	field	net/minecraft/world/level/levelgen/Beardifier	junctionIterator	Lit/unimi/dsi/fastutil/objects/ObjectListIterator;
@@ -119,4 +119,13 @@
 -accessible	field	net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState	transform	Lnet/minecraft/client/renderer/block/model/ItemTransform;
 -accessible	field	net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState	extents	Ljava/util/function/Supplier;
 -accessible	field	net/minecraft/client/renderer/item/ItemStackRenderState	displayContext	Lnet/minecraft/world/item/ItemDisplayContext;
+ accessible	field	net/minecraft/world/level/lighting/LayerLightSectionStorage	updatingSectionData	Lnet/minecraft/world/level/lighting/DataLayerStorageMap;
+ accessible	field	net/minecraft/world/level/lighting/LayerLightSectionStorage	changedSections	Lit/unimi/dsi/fastutil/longs/LongSet;
+ accessible	field	net/minecraft/world/level/lighting/LayerLightSectionStorage	sectionsAffectedByLightUpdates	Lit/unimi/dsi/fastutil/longs/LongSet;
+@@ -166,4 +175,6 @@
+ accessible	method	net/minecraft/world/level/lighting/LayerLightSectionStorage	lightOnInSection	(J)Z
+ accessible	method	net/minecraft/world/level/lighting/LightEngine	isEmptyShape	(Lnet/minecraft/world/level/block/state/BlockState;)Z
+ accessible	field	net/minecraft/world/level/chunk/DataLayer	data	[B
++accessible	class	net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase$Cache
++accessible	field	net/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase	cache	Lnet/minecraft/world/level/block/state/BlockBehaviour$BlockStateBase$Cache;
  

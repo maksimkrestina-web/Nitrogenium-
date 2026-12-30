@@ -3,7 +3,6 @@ package dev.nitrogenium.mixin.logic;
 import dev.nitrogenium.logic.Near;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
-import net.minecraft.server.level.WorldGenRegion;
 import net.minecraft.world.level.biome.Biome;
 import net.minecraft.world.level.biome.BiomeManager;
 import net.minecraft.world.level.chunk.LevelChunk;
@@ -30,13 +29,10 @@ public abstract class BiomeManagerMixin {
 		BiomeManager.NoiseBiomeSource s = noiseBiomeSource;
 		// a point beyond the edge of the chunk may not be there yet, or cost more than the numbers
 		if ((x & 3) == 3 || (z & 3) == 3) return;
-		if (s instanceof Near near) {
-			LevelChunk c = near.nitrogenium$near(x >> 2, z >> 2);
-			if (c == null) return;
-			s = c;
-		} else if (!(s instanceof WorldGenRegion)) {
-			return;
-		}
+		if (!(s instanceof Near near)) return;
+		LevelChunk c = near.nitrogenium$near(x >> 2, z >> 2);
+		if (c == null) return;
+		s = c;
 		Holder<Biome> b = s.getNoiseBiome(x, y, z);
 		if (s.getNoiseBiome(x + 1, y + 1, z + 1) != b || s.getNoiseBiome(x + 1, y, z) != b || s.getNoiseBiome(x, y, z + 1) != b || s.getNoiseBiome(x, y + 1, z) != b
 				|| s.getNoiseBiome(x + 1, y, z + 1) != b || s.getNoiseBiome(x + 1, y + 1, z) != b || s.getNoiseBiome(x, y + 1, z + 1) != b) return;

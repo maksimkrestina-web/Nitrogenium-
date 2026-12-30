@@ -31,6 +31,7 @@ public final class NitrogeniumMixinPlugin implements IMixinConfigPlugin {
 	private static final Map<String, String[]> OVERLAPS = Map.ofEntries(
 			Map.entry("world.", new String[]{"lithium", "c2me"}),
 			Map.entry("logic.", new String[]{"lithium", "radium", "canary"}),
+			Map.entry("light.", new String[]{"scalablelux", "starlight", "moonrise", "phosphor"}),
 			Map.entry("gen.", new String[]{"c2me", "noisium", "noisiumforked", "noisiumed", "fastnoise", "zfastnoise"}),
 			Map.entry("cull.Entity", new String[]{"entityculling"}),
 			Map.entry("cull.BlockEntity", new String[]{"entityculling"}),
@@ -47,7 +48,7 @@ public final class NitrogeniumMixinPlugin implements IMixinConfigPlugin {
 			Map.entry("start.Util", new String[]{"modernfix", "lazydfu", "lazyfix"}));
 
 	/** Everything that changes rendering or game behaviour; safe mode leaves all of these out. */
-	static final String[] MODULES = {"cull.", "render.terrain.", "render.shader.", "render.entity.", "render.vertex.", "render.pass.", "render.draw.", "render.maps.", "anim.", "util.", "world.", "inv.", "gen.", "logic.", "memory.", "start."};
+	static final String[] MODULES = {"cull.", "render.terrain.", "render.shader.", "render.entity.", "render.vertex.", "render.pass.", "render.draw.", "render.maps.", "anim.", "util.", "world.", "inv.", "gen.", "light.", "logic.", "memory.", "start."};
 
 	/**
 	 * Packages that must never load next to these mods, whatever yieldToOtherMods says: both would

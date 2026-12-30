@@ -51,7 +51,7 @@
  accessible	field	net/minecraft/world/level/chunk/LevelChunkSection	nonEmptyBlockCount	S
  accessible	field	net/minecraft/world/level/chunk/LevelChunkSection	tickingBlockCount	S
  accessible	field	net/minecraft/world/level/chunk/LevelChunkSection	tickingFluidCount	S
-@@ -86,32 +88,29 @@
+@@ -86,34 +88,31 @@
  accessible	field	net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState	itemTransform	Lnet/minecraft/client/resources/model/cuboid/ItemTransform;
  accessible	field	net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState	localTransform	Lorg/joml/Matrix4f;
  accessible	field	net/minecraft/client/renderer/item/ItemStackRenderState$LayerRenderState	extents	Ljava/util/function/Supplier;
@@ -103,4 +103,6 @@
 +accessible	field	net/minecraft/world/level/levelgen/NoiseColumn	blocks	[Lnet/minecraft/world/level/block/state/BlockState;
 +accessible	field	net/minecraft/world/level/levelgen/NoiseColumn	topIndexY	I
 +accessible	field	net/minecraft/world/level/chunk/LevelChunkSection	fluidCount	S
- 
+ accessible	field	net/minecraft/world/level/lighting/LayerLightSectionStorage	updatingSectionData	Lnet/minecraft/world/level/lighting/DataLayerStorageMap;
+ accessible	field	net/minecraft/world/level/lighting/LayerLightSectionStorage	changedSections	Lit/unimi/dsi/fastutil/longs/LongSet;
+ accessible	field	net/minecraft/world/level/lighting/LayerLightSectionStorage	sectionsAffectedByLightUpdates	Lit/unimi/dsi/fastutil/longs/LongSet;

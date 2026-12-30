@@ -1,17 +1,16 @@
-@@ -1,11 +1,11 @@
+@@ -1,10 +1,10 @@
  package dev.nitrogenium.mixin.logic;
  
  import dev.nitrogenium.logic.Near;
 -import net.minecraft.core.BlockPos;
  import net.minecraft.core.Holder;
- import net.minecraft.server.level.WorldGenRegion;
  import net.minecraft.world.level.biome.Biome;
  import net.minecraft.world.level.biome.BiomeManager;
 +import net.minecraft.world.level.biome.BiomeResolver;
  import net.minecraft.world.level.chunk.LevelChunk;
  import org.spongepowered.asm.mixin.Final;
  import org.spongepowered.asm.mixin.Mixin;
-@@ -22,12 +22,12 @@
+@@ -21,12 +21,12 @@
  public abstract class BiomeManagerMixin {
  	@Shadow
  	@Final
@@ -28,4 +27,4 @@
 +		BiomeResolver s = noiseBiomeSource;
  		// a point beyond the edge of the chunk may not be there yet, or cost more than the numbers
  		if ((x & 3) == 3 || (z & 3) == 3) return;
- 		if (s instanceof Near near) {
+ 		if (!(s instanceof Near near)) return;

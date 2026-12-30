@@ -17,7 +17,7 @@
  	/** Bit per target: 0 cannot be, 1 can be; negative: the rule rolls dice, the game's way then. */
  	private final BlockState[] states = new BlockState[32];
  	private final long[] takes = new long[32];
-@@ -50,14 +50,14 @@
+@@ -51,14 +51,14 @@
  	private Lode() {
  	}
  
@@ -36,7 +36,7 @@
  		double x0 = at.getX() + Math.sin(angle) * reach;
  		double x1 = at.getX() - Math.sin(angle) * reach;
  		double z0 = at.getZ() + Math.cos(angle) * reach;
-@@ -91,8 +91,8 @@
+@@ -92,8 +92,8 @@
  		return false;
  	}
  
@@ -47,38 +47,41 @@
  		if (balls.length < size * 4) balls = new double[size * 4];
  		double[] b = balls;
  		for (int i = 0; i < size; i++) {
-@@ -131,6 +131,7 @@
- 		open(world, bx, bz);
- 		BlockPos.MutableBlockPos p = new BlockPos.MutableBlockPos();
- 		int low = world.getMinY(), high = low + world.getHeight();
+@@ -192,8 +192,9 @@
+ 	}
+ 
+ 	/** The blocks of one row that have not been looked at, a bit for each. */
+-	private int row(WorldGenLevel world, RandomSource random, OreConfiguration ore, int px, int py, int bz, long m) {
++	private int row(WorldGenLevel world, RandomSource random, OreFeature ore, int px, int py, int bz, long m) {
+ 		int put = 0, chunk = Integer.MIN_VALUE;
 +		float chance = ore.discardChanceOnAirExposure();
- 		for (int i = 0; i < size; i++) {
- 			double r = b[i * 4 + 3];
- 			if (r < 0.0) continue;
-@@ -170,16 +171,16 @@
- 							while (can != 0) {
- 								int t = Long.numberOfTrailingZeros(can);
- 								can &= can - 1;
--								if (OreFeature.shouldSkipAirCheck(random, ore.discardChanceOnAirExposure) || !airy(px, py, pz)) {
--									s.setBlockState(px & 15, py & 15, pz & 15, ore.targetStates.get(t).state, false);
-+								if (free(random, chance) || !airy(px, py, pz)) {
-+									s.setBlockState(px & 15, py & 15, pz & 15, ore.targetStates().get(t).state(), false);
- 									put++;
- 									break;
- 								}
- 							}
- 						} else {
--							for (OreConfiguration.TargetBlockState t : ore.targetStates) {
--								if (t.target.test(here, random) && (OreFeature.shouldSkipAirCheck(random, ore.discardChanceOnAirExposure) || !airy(px, py, pz))) {
--									s.setBlockState(px & 15, py & 15, pz & 15, t.state, false);
-+							for (BlockReplacement t : ore.targetStates()) {
-+								if (t.target().test(here, p.set(px, py, pz), random) && (free(random, chance) || !airy(px, py, pz))) {
-+									s.setBlockState(px & 15, py & 15, pz & 15, t.state(), false);
- 									put++;
- 									break;
- 								}
-@@ -194,13 +195,18 @@
- 		return put > 0;
+ 		LevelChunkSection s = null;
+ 		for (; m != 0; m &= m - 1) {
+ 			int pz = bz + Long.numberOfTrailingZeros(m);
+@@ -208,16 +209,16 @@
+ 				while (can != 0) {
+ 					int t = Long.numberOfTrailingZeros(can);
+ 					can &= can - 1;
+-					if (OreFeature.shouldSkipAirCheck(random, ore.discardChanceOnAirExposure) || !airy(px, py, pz)) {
+-						s.setBlockState(px & 15, py & 15, pz & 15, ore.targetStates.get(t).state, false);
++					if (free(random, chance) || !airy(px, py, pz)) {
++						s.setBlockState(px & 15, py & 15, pz & 15, ore.targetStates().get(t).state(), false);
+ 						put++;
+ 						break;
+ 					}
+ 				}
+ 			} else {
+-				for (OreConfiguration.TargetBlockState t : ore.targetStates) {
+-					if (t.target.test(here, random) && (OreFeature.shouldSkipAirCheck(random, ore.discardChanceOnAirExposure) || !airy(px, py, pz))) {
+-						s.setBlockState(px & 15, py & 15, pz & 15, t.state, false);
++				for (BlockReplacement t : ore.targetStates()) {
++					if (t.target().test(here, at.set(px, py, pz), random) && (free(random, chance) || !airy(px, py, pz))) {
++						s.setBlockState(px & 15, py & 15, pz & 15, t.state(), false);
+ 						put++;
+ 						break;
+ 					}
+@@ -227,13 +228,18 @@
+ 		return put;
  	}
  
 -	private void learn(OreConfiguration ore) {
@@ -100,7 +103,7 @@
  			if (c != TagMatchTest.class && c != BlockMatchTest.class && c != BlockStateMatchTest.class && c != AlwaysTrueTest.class) plain = false;
  		}
  	}
-@@ -209,8 +215,8 @@
+@@ -242,8 +248,8 @@
  		int at = System.identityHashCode(s) & 31;
  		if (states[at] == s) return takes[at];
  		long m = 0;

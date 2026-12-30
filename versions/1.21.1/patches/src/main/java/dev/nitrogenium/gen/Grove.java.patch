@@ -1,0 +1,63 @@
+@@ -7,16 +7,12 @@
+ import net.minecraft.core.Direction;
+ import net.minecraft.server.level.WorldGenRegion;
+ import net.minecraft.tags.BlockTags;
+-import net.minecraft.util.RandomSource;
+ import net.minecraft.world.entity.ai.village.poi.PoiTypes;
+ import net.minecraft.world.level.LevelAccessor;
+-import net.minecraft.world.level.LevelReader;
+-import net.minecraft.world.level.ScheduledTickAccess;
+ import net.minecraft.world.level.block.Blocks;
+ import net.minecraft.world.level.block.LeavesBlock;
+ import net.minecraft.world.level.block.state.BlockBehaviour;
+ import net.minecraft.world.level.block.state.BlockState;
+-import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+ import net.minecraft.world.level.chunk.ChunkAccess;
+ import net.minecraft.world.level.chunk.LevelChunkSection;
+ import net.minecraft.world.level.chunk.ProtoChunk;
+@@ -62,7 +58,7 @@
+ 	private static final int LARGEST = 1 << 16;
+ 	/** the order of the blocks in a hash set is only known while they are numbered like this */
+ 	private static final boolean USUAL = usual();
+-	private static final Class<?>[] LOOKS = {BlockState.class, LevelReader.class, ScheduledTickAccess.class, BlockPos.class, Direction.class, BlockPos.class, BlockState.class, RandomSource.class};
++	private static final Class<?>[] LOOKS = {BlockState.class, Direction.class, BlockState.class, LevelAccessor.class, BlockPos.class, BlockPos.class};
+ 
+ 	private static final ClassValue<Integer> SHAPE = new ClassValue<>() {
+ 		@Override
+@@ -128,8 +124,7 @@
+ 
+ 	public static short learn(BlockState s) {
+ 		int m = KNOWN;
+-		boolean kept = s.hasProperty(BlockStateProperties.PERSISTENT) && s.getValue(BlockStateProperties.PERSISTENT);
+-		if (!kept && (s.isAir() || s.is(BlockTags.REPLACEABLE_BY_TREES))) m |= ROOM;
++		if (s.isAir() || s.is(BlockTags.REPLACEABLE_BY_TREES)) m |= ROOM;
+ 		if (PoiTypes.hasPoi(s)) m |= HOME;
+ 		int own = s.hasProperty(LeavesBlock.DISTANCE) ? s.getValue(LeavesBlock.DISTANCE) : 0;
+ 		int shape = SHAPE.get(s.getBlock().getClass());
+@@ -184,7 +179,7 @@
+ 			}
+ 		}
+ 		level = r;
+-		bottom = r.getMinY() >> 4;
++		bottom = r.getMinBuildHeight() >> 4;
+ 		floors = r.getHeight() >> 4;
+ 		return true;
+ 	}
+@@ -471,7 +466,7 @@
+ 			} else {
+ 				at.set(ax, ay, az);
+ 				beside.set(bx, by, bz);
+-				BlockState now = a.updateShape(level, level, at, d, beside, b, level.getRandom());
++				BlockState now = a.updateShape(d, b, level, at, beside);
+ 				if (now != a) {
+ 					level.setBlock(at, now, flags);
+ 					ka = of(a = now);
+@@ -484,7 +479,7 @@
+ 			} else {
+ 				at.set(bx, by, bz);
+ 				beside.set(ax, ay, az);
+-				BlockState now = b.updateShape(level, level, at, d.getOpposite(), beside, a, level.getRandom());
++				BlockState now = b.updateShape(d.getOpposite(), a, level, at, beside);
+ 				if (now != b) level.setBlock(at, now, flags);
+ 			}
+ 		}

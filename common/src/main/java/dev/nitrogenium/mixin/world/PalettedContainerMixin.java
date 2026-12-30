@@ -58,4 +58,34 @@ public abstract class PalettedContainerMixin {
 		ci.cancel();
 		for (int i = 0; i < known; i++) if (n[i] != 0) to.accept(p.valueFor(i), n[i]);
 	}
+
+	/** Which kinds there are, in the order in which they first turn up: asked for the biomes of nine chunks whenever something is to grow. */
+	@SuppressWarnings({"unchecked", "rawtypes"})
+	@Inject(method = "getAll", at = @At("HEAD"), cancellable = true)
+	private void nitrogenium$kinds(java.util.function.Consumer to, CallbackInfo ci) {
+		PalettedContainer.Data<?> d = ((PalettedContainer<?>) (Object) this).data;
+		Palette<?> p = d.palette();
+		if (p instanceof net.minecraft.world.level.chunk.SingleValuePalette) {
+			ci.cancel();
+			to.accept(p.valueFor(0));
+			return;
+		}
+		if (!(p instanceof LinearPalette || p instanceof HashMapPalette) || !(d.storage() instanceof SimpleBitStorage s) || s.getBits() > 6) return;
+		int bits = s.getBits(), each = 64 / bits, left = s.getSize(), mask = (1 << bits) - 1, n = 0, known = Math.min(64, p.getSize());
+		int[] order = new int[mask + 1];
+		long seen = 0L;
+		all:
+		for (long v : s.getRaw()) {
+			for (int k = Math.min(each, left); k > 0; k--, v >>>= bits) {
+				int id = (int) v & mask;
+				if ((seen >>> id & 1) != 0) continue;
+				seen |= 1L << id;
+				order[n++] = id;
+				if (n == known) break all;
+			}
+			left -= each;
+		}
+		ci.cancel();
+		for (int i = 0; i < n; i++) to.accept(p.valueFor(order[i]));
+	}
 }

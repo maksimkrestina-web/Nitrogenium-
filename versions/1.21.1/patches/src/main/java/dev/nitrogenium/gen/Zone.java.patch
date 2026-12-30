@@ -1,0 +1,9 @@
+@@ -24,7 +24,7 @@
+ 		int mx = r.getCenter().getMinBlockX() >> 4, mz = r.getCenter().getMinBlockZ() >> 4;
+ 		int ca = x >> 2, cb = x + 1 >> 2, da = z >> 2, db = z + 1 >> 2;
+ 		if (ca < mx - 1 || cb > mx + 1 || da < mz - 1 || db > mz + 1) return null;
+-		int low = r.getMinY() >> 2, high = low + (r.getHeight() >> 2) - 1;
++		int low = r.getMinBuildHeight() >> 2, high = low + (r.getHeight() >> 2) - 1;
+ 		int ya = Math.max(low, Math.min(y, high)), yb = Math.max(low, Math.min(y + 1, high));
+ 		Holder<Biome> b = null;
+ 		for (int c = ca; c <= cb; c++) {

@@ -5,7 +5,7 @@
 -		ground = read.read(r.preliminarySurfaceLevel()); // only ever asked at height zero, whatever else it needs
 -		if ((read.needs & Reader.BUILDINGS) != 0) throw new Reader.Unfit("buildings in an unusual place");
 +		ground = read.read(r.initialDensityWithoutJaggedness());
-+		if (read.needs != 0) throw new Reader.Unfit("an unusual rough ground");
++		if ((read.needs & ~Reader.FIRST) != 0) throw new Reader.Unfit("an unusual rough ground");
  		corners = read.corners.toArray(new Fn[0]);
  		kept = read.kept.toArray(new Fn[0]);
  		lazy = read.lazy;
