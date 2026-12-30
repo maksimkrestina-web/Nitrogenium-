@@ -1,0 +1,128 @@
+commit: 88e52cf6b39f926db3c07bdcb21ea68e9dd77dec
+model name	: AMD EPYC 7763 64-Core Processor
+[Logic] lithium for 1.21.8: lithium-fabric-0.18.1%2Bmc1.21.8.jar
+[Logic] c2me-fabric for 1.21.8: c2me-fabric-mc1.21.8-0.3.5%2Balpha.0.9.jar
+[Logic] noisium for 1.21.8: 
+[Logic] scalablelux for 1.21.8: ScalableLux-0.1.5.1%2Bfabric.abdeefa-all.jar
+[Logic] ferrite-core for 1.21.8: ferritecore-8.0.4-fabric.jar
+[Logic] terrablender for 1.21.8: TerraBlender-fabric-1.21.8-6.0.0.3.jar
+[Logic] glitchcore for 1.21.8: GlitchCore-fabric-1.21.8-21.8.0.0.jar
+[Logic] biomes-o-plenty for 1.21.8: BiomesOPlenty-fabric-1.21.8-21.8.0.18.jar
+[Logic] terralith for 1.21.8: Terralith_1.21.x_v2.5.13.jar
+[Logic] lithostitched for 1.21.8: lithostitched-1.5.0%2Bbeta5-fabric-1.21.8.jar
+[Logic] tectonic for 1.21.8: tectonic-3.0.13-fabric-1.21.8.jar
+[Logic] incendium for 1.21.8: 
+[Logic] nullscape for 1.21.8: Nullscape_1.21.x_v1.2.14.jar
+[Logic] amplified-nether for 1.21.8: Amplified_Nether_26.2_v1.2.16.jar
+[Logic] biolith for 1.21.8: biolith-fabric-3.3.8.jar
+[Logic] wwoo for 1.21.8: wwoo-2.5.3.jar
+[Logic] yungs-api for 1.21.8: 
+[Logic] yungs-better-strongholds for 1.21.8: 
+[Logic] yungs-better-mineshafts for 1.21.8: 
+[Logic] yungs-better-dungeons for 1.21.8: 
+[Logic] yungs-better-desert-temples for 1.21.8: 
+BUILD SUCCESSFUL in 1m 11s
+4 actionable tasks: 4 executed
+[08:34:43] [bench/INFO] (Minecraft) [STDOUT]: [Logic] place minecraft:eye_of_ender_located: BlockPos{x=944, y=0, z=1584}
+[08:34:43] [bench/INFO] (Minecraft) [STDOUT]: [Logic] place minecraft:village: BlockPos{x=-512, y=0, z=-464}
+[08:35:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen overworld | round 0 | 360 chunks | game: biomes 5.67 noise 31.58 surface 8.05 ms | ours: 0.78 3.09 4.09 ms
+[08:35:36] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen overworld | round 2 | 360 chunks | game: biomes 4.35 noise 27.65 surface 6.40 ms | ours: 0.61 2.65 1.77 ms
+[08:35:36] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld | 0 of 1080 chunks differ, 0 ties of biomes
+[08:35:36] [bench/INFO] (Minecraft) [STDOUT]: [Logic] buildings {junctionIterator=53, pieceIterator=86}
+[08:35:39] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld heights | 0 of 800 differ | game 3317.4 us, ours 581.1 us
+[08:35:42] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen nether | round 0 | 108 chunks | game: biomes 1.00 noise 3.54 surface 16.51 ms | ours: 0.20 0.74 1.86 ms
+[08:35:46] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen nether | round 2 | 108 chunks | game: biomes 0.67 noise 2.83 surface 12.69 ms | ours: 0.15 0.59 1.36 ms
+[08:35:46] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same nether | 0 of 324 chunks differ, 0 ties of biomes
+[08:35:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen end | round 0 | 144 chunks | game: biomes 0.41 noise 4.26 surface 1.06 ms | ours: 0.30 0.36 0.30 ms
+[08:35:48] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen end | round 1 | 144 chunks | game: biomes 0.18 noise 3.60 surface 0.63 ms | ours: 0.17 0.23 0.16 ms
+[08:35:48] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same end | 0 of 288 chunks differ, 0 ties of biomes
+[08:35:53] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen amplified | round 0 | 108 chunks | game: biomes 6.34 noise 23.37 surface 9.33 ms | ours: 0.88 2.10 5.20 ms
+[08:35:58] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen amplified | round 1 | 108 chunks | game: biomes 4.23 noise 23.23 surface 9.48 ms | ours: 0.25 1.95 2.57 ms
+[08:35:58] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same amplified | 0 of 216 chunks differ, 0 ties of biomes
+[08:36:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen large biomes | round 0 | 108 chunks | game: biomes 4.04 noise 23.19 surface 6.49 ms | ours: 0.42 2.42 3.58 ms
+[08:36:07] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen large biomes | round 1 | 108 chunks | game: biomes 4.01 noise 23.32 surface 6.02 ms | ours: 0.22 2.22 1.58 ms
+[08:36:07] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same large biomes | 0 of 216 chunks differ, 0 ties of biomes
+[08:36:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen caves | round 0 | 72 chunks | game: biomes 0.95 noise 4.09 surface 20.18 ms | ours: 0.19 0.77 5.29 ms
+[08:36:11] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen caves | round 1 | 72 chunks | game: biomes 0.98 noise 4.49 surface 20.23 ms | ours: 0.18 0.85 5.02 ms
+[08:36:11] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same caves | 0 of 144 chunks differ, 0 ties of biomes
+[08:36:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen islands | round 0 | 72 chunks | game: biomes 0.93 noise 3.95 surface 16.64 ms | ours: 0.21 0.59 3.94 ms
+[08:36:15] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen islands | round 1 | 72 chunks | game: biomes 1.10 noise 4.18 surface 17.07 ms | ours: 0.19 0.67 3.59 ms
+[08:36:15] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same islands | 0 of 144 chunks differ, 0 ties of biomes
+[08:36:19] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 1 | round 0 | 72 chunks | game: biomes 6.51 noise 31.47 surface 6.34 ms | ours: 0.70 3.11 3.40 ms
+[08:36:19] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 1 | 0 of 72 chunks differ, 0 ties of biomes
+[08:36:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 2 | round 0 | 72 chunks | game: biomes 3.91 noise 32.58 surface 5.88 ms | ours: 0.44 3.57 3.22 ms
+[08:36:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 2 | 0 of 72 chunks differ, 0 ties of biomes
+[08:36:26] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 3 | round 0 | 72 chunks | game: biomes 3.84 noise 31.59 surface 6.57 ms | ours: 0.46 3.68 3.33 ms
+[08:36:26] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 3 | 0 of 72 chunks differ, 0 ties of biomes
+[08:36:30] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 4 | round 0 | 72 chunks | game: biomes 3.78 noise 31.85 surface 6.10 ms | ours: 0.44 3.02 3.34 ms
+[08:36:30] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 4 | 0 of 72 chunks differ, 0 ties of biomes
+[08:36:30] [bench/INFO] (Minecraft) [STDOUT]: [Logic] done
+[08:36:57] [bench/INFO] (Minecraft) [STDOUT]: [Logic] place minecraft:eye_of_ender_located: BlockPos{x=944, y=0, z=1584}
+[08:36:57] [bench/INFO] (Minecraft) [STDOUT]: [Logic] place minecraft:village: BlockPos{x=-512, y=0, z=-464}
+[08:37:19] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen overworld | round 0 | 360 chunks | game: biomes 5.68 noise 35.55 surface 7.59 ms | ours: 0.78 3.16 3.74 ms
+[08:37:54] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen overworld | round 2 | 360 chunks | game: biomes 4.08 noise 31.49 surface 6.29 ms | ours: 0.62 2.75 1.70 ms
+[08:37:54] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld | 0 of 1080 chunks differ, 0 ties of biomes
+[08:37:54] [bench/INFO] (Minecraft) [STDOUT]: [Logic] buildings {junctionIterator=53, pieceIterator=86}
+[08:37:57] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld heights | 0 of 800 differ | game 3262.1 us, ours 530.7 us
+[08:37:57] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] This world is generated by the game itself: an unusual rough ground
+[08:38:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen nether | round 0 | 108 chunks | game: biomes 4.21 noise 33.10 surface 24.12 ms | ours: 4.22 33.10 24.35 ms
+[08:38:39] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen nether | round 2 | 108 chunks | game: biomes 5.04 noise 35.46 surface 22.24 ms | ours: 5.00 35.13 22.53 ms
+[08:38:39] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same nether | 0 of 324 chunks differ, 0 ties of biomes
+[08:38:40] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen end | round 0 | 144 chunks | game: biomes 0.40 noise 4.76 surface 0.92 ms | ours: 0.35 0.41 0.45 ms
+[08:38:41] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen end | round 1 | 144 chunks | game: biomes 0.16 noise 3.38 surface 0.69 ms | ours: 0.14 0.22 0.16 ms
+[08:38:41] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same end | 0 of 288 chunks differ, 0 ties of biomes
+[08:38:46] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen amplified | round 0 | 108 chunks | game: biomes 6.55 noise 22.85 surface 9.49 ms | ours: 1.03 2.04 5.59 ms
+[08:38:51] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen amplified | round 1 | 108 chunks | game: biomes 4.15 noise 22.79 surface 8.38 ms | ours: 0.25 1.88 2.39 ms
+[08:38:51] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same amplified | 0 of 216 chunks differ, 0 ties of biomes
+[08:38:55] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen large biomes | round 0 | 108 chunks | game: biomes 4.14 noise 22.77 surface 6.10 ms | ours: 0.41 2.39 3.86 ms
+[08:38:59] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen large biomes | round 1 | 108 chunks | game: biomes 4.12 noise 23.01 surface 5.91 ms | ours: 0.24 2.23 1.60 ms
+[08:38:59] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same large biomes | 0 of 216 chunks differ, 0 ties of biomes
+[08:39:02] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen caves | round 0 | 72 chunks | game: biomes 1.24 noise 4.09 surface 20.37 ms | ours: 0.27 0.83 5.44 ms
+[08:39:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen caves | round 1 | 72 chunks | game: biomes 1.10 noise 4.01 surface 20.11 ms | ours: 0.17 0.80 4.90 ms
+[08:39:04] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same caves | 0 of 144 chunks differ, 0 ties of biomes
+[08:39:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen islands | round 0 | 72 chunks | game: biomes 1.02 noise 3.69 surface 16.08 ms | ours: 0.21 0.55 4.01 ms
+[08:39:08] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen islands | round 1 | 72 chunks | game: biomes 1.10 noise 3.79 surface 15.85 ms | ours: 0.17 0.59 3.36 ms
+[08:39:08] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same islands | 0 of 144 chunks differ, 0 ties of biomes
+[08:39:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 1 | round 0 | 72 chunks | game: biomes 6.60 noise 37.53 surface 6.99 ms | ours: 0.69 3.33 4.01 ms
+[08:39:12] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 1 | 0 of 72 chunks differ, 0 ties of biomes
+[08:39:16] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 2 | round 0 | 72 chunks | game: biomes 4.03 noise 38.45 surface 6.35 ms | ours: 0.45 4.19 3.76 ms
+[08:39:16] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 2 | 0 of 72 chunks differ, 0 ties of biomes
+[08:39:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 3 | round 0 | 72 chunks | game: biomes 4.03 noise 37.42 surface 6.53 ms | ours: 0.43 3.91 3.56 ms
+[08:39:20] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 3 | 0 of 72 chunks differ, 0 ties of biomes
+[08:39:24] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 4 | round 0 | 72 chunks | game: biomes 3.96 noise 37.44 surface 6.48 ms | ours: 0.45 3.48 3.63 ms
+[08:39:24] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 4 | 0 of 72 chunks differ, 0 ties of biomes
+[08:39:24] [bench/INFO] (Minecraft) [STDOUT]: [Logic] done
+[08:39:46] [bench/INFO] (Minecraft) [STDOUT]: [Logic] place minecraft:eye_of_ender_located: BlockPos{x=944, y=0, z=1584}
+[08:39:46] [bench/INFO] (Minecraft) [STDOUT]: [Logic] place minecraft:village: BlockPos{x=-512, y=0, z=-464}
+[08:40:09] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen overworld | round 0 | 360 chunks | game: biomes 5.40 noise 36.52 surface 7.87 ms | ours: 0.83 3.30 3.98 ms
+[08:40:44] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen overworld | round 2 | 360 chunks | game: biomes 4.29 noise 31.46 surface 6.50 ms | ours: 0.71 2.81 1.80 ms
+[08:40:44] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld | 0 of 1080 chunks differ, 0 ties of biomes
+[08:40:44] [bench/INFO] (Minecraft) [STDOUT]: [Logic] buildings {junctionIterator=53, pieceIterator=86}
+[08:40:47] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld heights | 0 of 800 differ | game 3343.3 us, ours 559.6 us
+[08:40:50] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen nether | round 0 | 108 chunks | game: biomes 0.81 noise 3.60 surface 14.74 ms | ours: 0.17 0.73 1.90 ms
+[08:40:54] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen nether | round 2 | 108 chunks | game: biomes 0.67 noise 3.06 surface 13.08 ms | ours: 0.14 0.63 1.16 ms
+[08:40:54] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same nether | 0 of 324 chunks differ, 0 ties of biomes
+[08:40:55] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen end | round 0 | 144 chunks | game: biomes 0.37 noise 4.33 surface 0.90 ms | ours: 0.31 0.38 0.28 ms
+[08:40:56] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen end | round 1 | 144 chunks | game: biomes 0.18 noise 3.55 surface 0.57 ms | ours: 0.16 0.22 0.14 ms
+[08:40:56] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same end | 0 of 288 chunks differ, 0 ties of biomes
+[08:41:01] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen amplified | round 0 | 108 chunks | game: biomes 6.58 noise 24.31 surface 9.49 ms | ours: 0.93 2.06 4.90 ms
+[08:41:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen amplified | round 1 | 108 chunks | game: biomes 4.01 noise 24.21 surface 8.70 ms | ours: 0.26 1.96 2.55 ms
+[08:41:06] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same amplified | 0 of 216 chunks differ, 0 ties of biomes
+[08:41:10] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen large biomes | round 0 | 108 chunks | game: biomes 3.94 noise 24.45 surface 6.96 ms | ours: 0.45 2.48 3.47 ms
+[08:41:14] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen large biomes | round 1 | 108 chunks | game: biomes 3.84 noise 24.33 surface 5.94 ms | ours: 0.25 2.23 1.50 ms
+[08:41:14] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same large biomes | 0 of 216 chunks differ, 0 ties of biomes
+[08:41:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen caves | round 0 | 72 chunks | game: biomes 0.98 noise 4.55 surface 20.54 ms | ours: 0.27 0.83 5.27 ms
+[08:41:19] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen caves | round 1 | 72 chunks | game: biomes 0.89 noise 4.28 surface 19.82 ms | ours: 0.18 0.78 4.90 ms
+[08:41:19] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same caves | 0 of 144 chunks differ, 0 ties of biomes
+[08:41:21] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen islands | round 0 | 72 chunks | game: biomes 0.88 noise 4.00 surface 16.21 ms | ours: 0.23 0.56 3.71 ms
+[08:41:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen islands | round 1 | 72 chunks | game: biomes 0.96 noise 4.32 surface 16.19 ms | ours: 0.19 0.62 3.40 ms
+[08:41:23] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same islands | 0 of 144 chunks differ, 0 ties of biomes
+[08:41:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 1 | round 0 | 72 chunks | game: biomes 6.13 noise 38.76 surface 6.73 ms | ours: 0.71 3.31 3.30 ms
+[08:41:27] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 1 | 0 of 72 chunks differ, 0 ties of biomes
+[08:41:31] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 2 | round 0 | 72 chunks | game: biomes 4.13 noise 39.91 surface 5.99 ms | ours: 0.48 4.03 3.09 ms
+[08:41:31] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 2 | 0 of 72 chunks differ, 0 ties of biomes
+[08:41:35] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 3 | round 0 | 72 chunks | game: biomes 3.79 noise 38.93 surface 6.82 ms | ours: 0.44 4.03 3.03 ms
+[08:41:35] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 3 | 0 of 72 chunks differ, 0 ties of biomes
+[08:41:40] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 4 | round 0 | 72 chunks | game: biomes 3.74 noise 39.22 surface 6.27 ms | ours: 0.44 3.44 2.97 ms
+[08:41:40] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 4 | 0 of 72 chunks differ, 0 ties of biomes
+[08:41:40] [bench/INFO] (Minecraft) [STDOUT]: [Logic] done
