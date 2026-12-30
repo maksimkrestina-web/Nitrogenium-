@@ -1,0 +1,56 @@
+commit: 6156d3baf244a1830fcc173711c5561e83c57169
+model name	: Intel(R) Xeon(R) 6973P-C
+BUILD SUCCESSFUL in 39s
+4 actionable tasks: 4 executed
+none: [10:47:44] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 42.8 s
+none: [10:47:50] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 6.4 s
+none: [10:47:53] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 2.4 s
+none: [10:47:58] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+none: [10:48:05] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+none2: [10:49:03] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 43.2 s
+none2: [10:49:09] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 6.0 s
+none2: [10:49:11] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 2.5 s
+none2: [10:49:16] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+none2: [10:49:22] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+ours: [10:49:57] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 21.1 s
+ours: [10:50:01] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 3.7 s
+ours: [10:50:03] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 2.3 s
+ours: [10:50:06] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+ours: [10:50:09] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+ours4: [10:50:39] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 16.6 s
+ours4: [10:50:43] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 3.2 s
+ours4: [10:50:44] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 1.4 s
+ours4: [10:50:46] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+ours4: [10:50:50] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+[Logic] ==== none and none2
+[Logic] only in one: dimensions/minecraft/overworld/poi/r.-6.5.mca (first)
+[Logic] containers with the same content in another order: 2372; versions: entities 5141: 57/57, poi 5141: 45/45, region 5141: 18673/18673
+[Logic] land before plants: {} | kinds of differences there: 0
+[Logic] compared 108 files, 18775 chunks: 50 kinds of differences
+[Logic]    3216 x region.block_ticks[].z | ('dimensions/minecraft/overworld/region/r.-24.-1.mca:310', '-353', '-359')
+[Logic]    3122 x region.PostProcessing[][] | ('dimensions/minecraft/overworld/region/r.-1.0.mca:94', '0', '1')
+[Logic]    2929 x region.block_ticks[].x | ('dimensions/minecraft/overworld/region/r.-24.-1.mca:310', '-11931', '-11936')
+[Logic]    2784 x region.block_ticks[].y | ('dimensions/minecraft/overworld/region/r.-24.-1.mca:310', '79', '77')
+[Logic]    2372 x region.sections[].block_states | ('dimensions/minecraft/overworld/region/r.-1.-1.mca:1022', "[{'': 'minecraft:air'}, {'': 'minecraft:deepslate'}, {'': 'minecraft:clay'}, {''", "[{'': 'minecraft:air'}, {'': 'minecraft:deepslate'}, {'': 'minecraft:clay'}, {''")
+[Logic]     900 x region.sections[].BlockLight | ('dimensions/minecraft/overworld/region/r.-1.0.mca:94', "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00", "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00")
+[Logic] ==== none and ours
+[Logic] containers with the same content in another order: 35438; versions: entities 5141: 57/57, poi 5141: 46/46, region 5141: 18673/18673
+[Logic] land before plants: {} | kinds of differences there: 0
+[Logic] compared 109 files, 18776 chunks: 52 kinds of differences
+[Logic]    2977 x region.block_ticks[].x | ('dimensions/minecraft/overworld/region/r.-24.-1.mca:310', '-11931', '-11936')
+[Logic]    2923 x region.block_ticks[].z | ('dimensions/minecraft/overworld/region/r.-24.-1.mca:310', '-353', '-359')
+[Logic]    2693 x region.PostProcessing[][] | ('dimensions/minecraft/overworld/region/r.-1.-1.mca:988', '0', '2')
+[Logic]    2596 x region.block_ticks[].y | ('dimensions/minecraft/overworld/region/r.-24.-1.mca:310', '79', '77')
+[Logic]    2482 x region.sections[].block_states | ('dimensions/minecraft/overworld/region/r.-1.-1.mca:988', "['minecraft:stone', 'minecraft:dirt', 'minecraft:gravel', 'minecraft:water']", "['minecraft:water', 'minecraft:stone', 'minecraft:gravel', 'minecraft:dirt']")
+[Logic]     914 x region.sections[].BlockLight | ('dimensions/minecraft/overworld/region/r.-1.0.mca:94', "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00", "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00")
+[Logic] ==== none and ours4
+[Logic] only in one: dimensions/minecraft/overworld/poi/r.-6.5.mca (first)
+[Logic] containers with the same content in another order: 35449; versions: entities 5141: 56/56, poi 5141: 45/45, region 5141: 18673/18673
+[Logic] land before plants: {} | kinds of differences there: 0
+[Logic] compared 108 files, 18775 chunks: 45 kinds of differences
+[Logic]    4175 x region.PostProcessing[][] | ('dimensions/minecraft/overworld/region/r.-1.0.mca:94', '0', '1')
+[Logic]    3429 x region.block_ticks[].z | ('dimensions/minecraft/overworld/region/r.-2.47.mca:84', '24102', '24108')
+[Logic]    3197 x region.block_ticks[].x | ('dimensions/minecraft/overworld/region/r.-2.47.mca:84', '-689', '-700')
+[Logic]    3168 x region.sections[].block_states | ('dimensions/minecraft/overworld/region/r.-1.-1.mca:927', "['minecraft:stone', 'minecraft:andesite', 'minecraft:diorite', 'minecraft:granit", "[{'': 'minecraft:water'}, {'': 'minecraft:stone'}, {'': 'minecraft:gravel'}, {''")
+[Logic]    2968 x region.block_ticks[].y | ('dimensions/minecraft/overworld/region/r.-2.47.mca:84', '56', '57')
+[Logic]    1244 x region.sections[].BlockLight | ('dimensions/minecraft/overworld/region/r.-1.-1.mca:958', "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00", "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00")
