@@ -1,11 +1,13 @@
-@@ -5,12 +5,12 @@
+@@ -5,23 +5,25 @@
  /** One edge that cells share: the values of the interpolated functions over its heights, worked out from below as far as somebody needs. */
  final class Corner {
  	/** what is this far under zero stays there whatever is done to it */
 -	static final double BELOW = -1.0E-6;
 +	static final float BELOW = -1.0E-6F;
  	private final Engine engine;
- 	private final Column column;
+-	private final Column column;
++	/** one for every grid */
++	private final Column[] columns;
  	int x, z;
  	private Atlas.Place place;
 -	final double[][] v;
@@ -13,25 +15,48 @@
  	/** the part of every row that is there */
  	private final int[] from, to;
  	/** only a few levels are wanted: rows grow downwards bit by bit */
-@@ -21,7 +21,7 @@
- 	Corner(Engine engine, Column column) {
+ 	private boolean few;
+-	/** from this level up the ground's density is under zero for certain, without a look at any noise */
++	/** from this level of the first function's grid up the ground's density is under zero for certain, without a look at any noise */
+ 	int sky;
+ 
+-	Corner(Engine engine, Column column) {
++	Corner(Engine engine, Column[] columns) {
  		this.engine = engine;
- 		this.column = column;
+-		this.column = column;
 -		v = new double[engine.corners.length][engine.levels];
-+		v = new float[engine.corners.length][engine.levels];
++		this.columns = columns;
++		v = new float[engine.corners.length][];
++		for (int i = 0; i < v.length; i++) v[i] = new float[engine.gridOf[i].heights.length];
  		from = new int[engine.corners.length];
  		to = new int[engine.corners.length];
  	}
-@@ -35,7 +35,7 @@
+@@ -33,10 +35,11 @@
+ 		place = engine.atlas.at(x >> 2, z >> 2);
+ 		Arrays.fill(from, 0);
  		Arrays.fill(to, 0);
- 		Column c = column.at(x, z, place);
+-		Column c = column.at(x, z, place);
++		Grid g = engine.gridOf[0];
++		Column c = columns[g.index].at(x, z, place);
  		Fn f = engine.corners[0];
 -		double[] l = c.take(), h = c.take();
+-		int b = engine.levels;
 +		float[] l = c.take(), h = c.take();
- 		int b = engine.levels;
++		int b = g.heights.length;
  		sky = b;
  		search:
-@@ -61,7 +61,7 @@
+ 		while (b > 0) {
+@@ -56,15 +59,20 @@
+ 		return this;
+ 	}
+ 
++	/** The grid of a function. */
++	Grid grid(int i) {
++		return engine.gridOf[i];
++	}
++
+ 	boolean unseen(int i, int level) {
+ 		return level < from[i] || level >= to[i];
  	}
  
  	/** The levels [a, b) are there afterwards. */
@@ -39,4 +64,8 @@
 +	float[] need(int i, int a, int b) {
  		int f = from[i], t = to[i];
  		if (a >= f && b <= t) return v[i];
- 		Column c = column.at(x, z, place);
+-		Column c = column.at(x, z, place);
++		Column c = columns[engine.gridOf[i].index].at(x, z, place);
+ 		Fn fn = engine.corners[i];
+ 		int low = few ? Math.max(0, a - 2) : 0;
+ 		if (f == t) {

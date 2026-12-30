@@ -26,3 +26,34 @@
  		taken++;
  		return r;
  	}
+@@ -31,11 +36,11 @@
+ 	static final class Plan {
+ 		private int x, z;
+ 		private boolean known;
+-		final double[] v;
+-		double lo, hi;
++		final float[] v;
++		float lo, hi;
+ 
+ 		private Plan(int n) {
+-			v = new double[n];
++			v = new float[n];
+ 		}
+ 	}
+ 
+@@ -46,12 +51,12 @@
+ 		Plan p = plans[index];
+ 		if (p == null) p = plans[index] = new Plan(w * w);
+ 		if (p.known && p.x == x && p.z == z) return p;
+-		p.lo = Double.POSITIVE_INFINITY;
+-		p.hi = Double.NEGATIVE_INFINITY;
++		p.lo = Float.POSITIVE_INFINITY;
++		p.hi = Float.NEGATIVE_INFINITY;
+ 		int i = 0;
+ 		for (int a = 0; a < w; a++) {
+ 			for (int b = 0; b < w; b++) {
+-				double v = p.v[i++] = fn.at(spot.to(x + a, y, z + b));
++				float v = p.v[i++] = fn.at(spot.to(x + a, y, z + b));
+ 				p.lo = Math.min(p.lo, v);
+ 				p.hi = Math.max(p.hi, v);
+ 			}

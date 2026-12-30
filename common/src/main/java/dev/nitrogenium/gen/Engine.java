@@ -53,9 +53,13 @@ public final class Engine {
 	/** functions that are interpolated; the first is the ground */
 	Fn[] corners;
 	CellFn density, toggle, ridged, gap;
+	/** the density asks about buildings on its own, besides what the game adds to it */
+	boolean bearded;
 	Fn temperature, humidity, continents, erosion, depth, weirdness;
 	/** the climate does not change with the height, its depth aside */
 	boolean flatClimate;
+	/** the climate of a place does not depend on who asks; otherwise the biomes are the game's business */
+	private boolean climates;
 	Fn barrier, flooded, spread, lava;
 	private Fn ground;
 	private volatile Rules rules;
@@ -100,13 +104,21 @@ public final class Engine {
 		humidity = climate(read, r.vegetation());
 		depth = read.read(r.depth());
 		flatClimate = temperature.flat && humidity.flat && continents.flat && erosion.flat && weirdness.flat;
+		climates = (read.needs & ~Reader.FIRST) == 0;
+		read.needs = 0;
 		density = read.cell(r.finalDensity());
+		if ((read.needs & Reader.ORDER) != 0) throw new Reader.Unfit("a cache by column over something that has a height");
+		if ((read.needs & Reader.FIRST) != 0) throw new Reader.Unfit("a value that one block hands on to the next");
+		bearded = (read.needs & Reader.BUILDINGS) != 0;
+		read.needs = 0;
 		if (read.corners.isEmpty()) throw new Reader.Unfit("a density without a grid");
 		if (settings.oreVeinsEnabled()) {
 			toggle = read.cell(r.veinToggle());
 			ridged = read.cell(r.veinRidged());
 			gap = read.cell(r.veinGap());
 		}
+		if ((read.needs & ~(Reader.INSIDE | Reader.FIRST)) != 0) throw new Reader.Unfit("unusual veins of ore");
+		read.needs = 0;
 		if (settings.isAquifersEnabled()) {
 			barrier = read.read(r.barrierNoise());
 			flooded = read.read(r.fluidLevelFloodednessNoise());
@@ -114,7 +126,9 @@ public final class Engine {
 			lava = read.read(r.lavaNoise());
 			wells = new Wells(random.aquiferRandom(), minY, height);
 		}
-		ground = read.read(r.preliminarySurfaceLevel());
+		if ((read.needs & ~Reader.FIRST) != 0) throw new Reader.Unfit("unusual water under the ground");
+		ground = read.read(r.preliminarySurfaceLevel()); // only ever asked at height zero, whatever else it needs
+		if ((read.needs & Reader.BUILDINGS) != 0) throw new Reader.Unfit("buildings in an unusual place");
 		corners = read.corners.toArray(new Fn[0]);
 		kept = read.kept.toArray(new Fn[0]);
 		lazy = read.lazy;
@@ -164,7 +178,7 @@ public final class Engine {
 		if (off) return null;
 		for (WeakReference<Engine> w : alive) {
 			Engine e = w.get();
-			if (e != null && e.sampler == s) return e;
+			if (e != null && e.sampler == s) return e.climates ? e : null;
 		}
 		return null;
 	}
@@ -178,8 +192,9 @@ public final class Engine {
 		return trust.of(s);
 	}
 
+	/** null: the game has to find out about the climate in its own way. */
 	public Climate.Sampler sampler() {
-		return sampler;
+		return climates ? sampler : null;
 	}
 
 	public boolean hasVeins() {

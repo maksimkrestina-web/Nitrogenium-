@@ -125,10 +125,29 @@ abstract class Fn {
 		}
 	}
 
+	/** What buildings do to the ground around them, where some data pack has it interpolated with everything else. */
+	static final class Buildings extends Fn {
+		@Override
+		double one(Spot s) {
+			return s.near == null ? 0.0 : s.near.compute(s);
+		}
+
+		@Override
+		void range(Column c, double[] l, double[] h, int a, int b) {
+			row(c, l, a, b);
+			System.arraycopy(l, a, h, a, b - a);
+		}
+
+		@Override
+		Object key() {
+			return "buildings";
+		}
+	}
+
 	/** From one value at the bottom to another at the top. */
 	static final class Ramp extends Fn {
 		final double from, to, a, b;
-		private double[] table;
+		private volatile double[] table;
 
 		Ramp(int from, int to, double a, double b) {
 			this.from = from;
@@ -768,6 +787,8 @@ abstract class Fn {
 		final Fn input;
 		final float[] at, slope;
 		final Fn[] value;
+		/** some data pack has the points of a curve in disorder, and then it matters how they are looked through */
+		private final boolean sorted;
 
 		Curve(Fn input, float[] at, Fn[] value, float[] slope, double lo, double hi) {
 			this.input = input;
@@ -776,8 +797,30 @@ abstract class Fn {
 			this.slope = slope;
 			flat = input.flat;
 			for (Fn v : value) flat &= v.flat;
+			boolean up = true;
+			for (int i = 1; i < at.length; i++) up &= at[i - 1] <= at[i];
+			sorted = up;
 			this.lo = lo;
 			this.hi = hi;
+		}
+
+		/** The last point that is not beyond f; -1: all of them are. */
+		private int before(float f) {
+			int i = 0, k = at.length;
+			if (sorted) {
+				while (i < k && f >= at[i]) i++;
+				return i - 1;
+			}
+			while (k > 0) {
+				int half = k / 2;
+				if (f < at[i + half]) {
+					k = half;
+				} else {
+					i += half + 1;
+					k -= half + 1;
+				}
+			}
+			return i - 1;
 		}
 
 		@Override
@@ -791,8 +834,7 @@ abstract class Fn {
 
 		private float get(Spot s) {
 			float f = (float) input.at(s);
-			int n = at.length - 1, i = -1;
-			while (i < n && f >= at[i + 1]) i++;
+			int n = at.length - 1, i = before(f);
 			if (i < 0) return end(f, value(value[0], s), 0);
 			if (i == n) return end(f, value(value[n], s), n);
 			float g = at[i], h = at[i + 1], k = (f - g) / (h - g), a = value(value[i], s), b = value(value[i + 1], s);
@@ -807,6 +849,34 @@ abstract class Fn {
 		@Override
 		Object key() {
 			return java.util.List.of("curve", input, Arrays.hashCode(at), Arrays.asList(value), Arrays.hashCode(slope));
+		}
+	}
+
+	/** Another function at one height for all of them. */
+	static final class Slice extends Fn {
+		private final Fn input;
+		private final int y;
+
+		Slice(Fn input, int y) {
+			this.input = input;
+			this.y = y;
+			flat = true;
+			lo = input.lo;
+			hi = input.hi;
+		}
+
+		@Override
+		double one(Spot s) {
+			int was = s.y;
+			s.y = y;
+			double v = input.at(s);
+			s.y = was;
+			return v;
+		}
+
+		@Override
+		Object key() {
+			return java.util.List.of("slice", input, y);
 		}
 	}
 

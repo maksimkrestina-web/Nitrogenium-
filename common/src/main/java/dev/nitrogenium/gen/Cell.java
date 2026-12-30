@@ -27,6 +27,41 @@ final class Cell {
 		return r;
 	}
 
+	/** What a function that does not depend on the height is at the blocks of a column of cells: along x, then z. */
+	static final class Plan {
+		private int x, z;
+		private boolean known;
+		final double[] v;
+		double lo, hi;
+
+		private Plan(int n) {
+			v = new double[n];
+		}
+	}
+
+	private Plan[] plans = new Plan[4];
+
+	Plan plan(int index, Fn fn) {
+		if (index >= plans.length) plans = java.util.Arrays.copyOf(plans, index + 4);
+		Plan p = plans[index];
+		if (p == null) p = plans[index] = new Plan(w * w);
+		if (p.known && p.x == x && p.z == z) return p;
+		p.lo = Double.POSITIVE_INFINITY;
+		p.hi = Double.NEGATIVE_INFINITY;
+		int i = 0;
+		for (int a = 0; a < w; a++) {
+			for (int b = 0; b < w; b++) {
+				double v = p.v[i++] = fn.at(spot.to(x + a, y, z + b));
+				p.lo = Math.min(p.lo, v);
+				p.hi = Math.max(p.hi, v);
+			}
+		}
+		p.x = x;
+		p.z = z;
+		p.known = true;
+		return p;
+	}
+
 	void give(int n) {
 		taken -= n;
 	}

@@ -16,6 +16,7 @@ public final class Filler {
 
 	private final Engine engine;
 	private final Corner[][] corners;
+	private final Column column;
 	private final Cell cell;
 	private final double[] range = new double[2], values, veins, buried;
 	private boolean exact, veined;
@@ -36,7 +37,7 @@ public final class Filler {
 
 	Filler(Engine e) {
 		engine = e;
-		Column column = new Column(e);
+		column = new Column(e);
 		int n = 16 / e.cellW + 1;
 		corners = new Corner[n][n];
 		for (Corner[] r : corners) for (int i = 0; i < n; i++) r[i] = new Corner(e, column);
@@ -56,6 +57,7 @@ public final class Filler {
 		this.water = water;
 		this.open = open;
 		this.beard = beard;
+		column.beard = e.bearded ? beard : null;
 		cell.spot.areaX = spot.areaX = x0 >> 2;
 		cell.spot.areaZ = spot.areaZ = z0 >> 2;
 		cell.spot.wide = spot.wide = 5;
@@ -78,7 +80,7 @@ public final class Filler {
 					c.level = t;
 					c.y = e.minY + t * h;
 					exact = veined = false;
-					near = beard == null ? null : beard.in(c);
+					near = c.spot.near = beard == null ? null : beard.in(c);
 					if (near != null) {
 						mixed(chunk);
 						continue;
@@ -93,7 +95,8 @@ public final class Filler {
 		this.water = null;
 		this.open = null;
 		this.beard = null;
-		near = null;
+		column.beard = null;
+		near = cell.spot.near = null;
 		Writer.write(chunk, e, kinds, states, count);
 	}
 
@@ -243,12 +246,14 @@ public final class Filler {
 		cell.spot.areaX = spot.areaX = x0 >> 2;
 		cell.spot.areaZ = spot.areaZ = z0 >> 2;
 		cell.spot.wide = spot.wide = (w >> 2) + 1;
+		// nothing is known of buildings yet
+		beard = null;
+		column.beard = null;
+		near = c.spot.near = null;
 		c.a = corners[0][0].open(x0, z0, true);
 		c.b = corners[1][0].open(x0 + w, z0, true);
 		c.c = corners[0][1].open(x0, z0 + w, true);
 		c.d = corners[1][1].open(x0 + w, z0 + w, true);
-		beard = null;
-		near = null;
 		water = null;
 		BlockState rock = e.settings.defaultBlock();
 		int dx = x - x0, dz = z - z0;

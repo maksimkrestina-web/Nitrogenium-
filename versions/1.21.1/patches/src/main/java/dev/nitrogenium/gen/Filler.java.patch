@@ -1,4 +1,4 @@
-@@ -117,6 +117,12 @@
+@@ -120,6 +120,12 @@
  		}
  	}
  
@@ -11,7 +11,7 @@
  	/** No rock in the whole cell. */
  	private void hollow(ChunkAccess chunk) {
  		Cell c = cell;
-@@ -126,13 +132,19 @@
+@@ -129,13 +135,19 @@
  		for (int y = c.y + c.h - 1; y >= c.y; y--) {
  			BlockState s = sea[y - engine.minY];
  			if (water == null || y > water.calm || s.is(Blocks.LAVA)) {
@@ -33,7 +33,7 @@
  					continue;
  				}
  			}
-@@ -173,11 +185,13 @@
+@@ -176,11 +188,13 @@
  				plain = one.at(y);
  				if (plain.is(Blocks.WATER) && (y == engine.minY || sea[y - 1 - engine.minY].is(Blocks.LAVA))) plain = null;
  			}

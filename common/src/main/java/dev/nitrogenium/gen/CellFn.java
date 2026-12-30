@@ -139,6 +139,57 @@ abstract class CellFn {
 		}
 	}
 
+	/** A function that is not interpolated and does not depend on the height. */
+	static final class Level extends CellFn {
+		final Fn fn;
+		private final int index;
+
+		/** index: its number among the functions of this kind. */
+		Level(Fn fn, int index) {
+			this.fn = fn;
+			this.index = index;
+		}
+
+		@Override
+		void range(Cell c, double[] r) {
+			Cell.Plan p = c.plan(index, fn);
+			r[0] = p.lo;
+			r[1] = p.hi;
+		}
+
+		@Override
+		void values(Cell c, double[] o) {
+			double[] v = c.plan(index, fn).v;
+			for (int i = 0; i < o.length; i += v.length) System.arraycopy(v, 0, o, i, v.length);
+		}
+
+		@Override
+		double one(Cell c, int x, int y, int z) {
+			return c.plan(index, fn).v[x * c.w + z];
+		}
+	}
+
+	/** What buildings do to the ground around them. */
+	static final class Buildings extends CellFn {
+		@Override
+		void range(Cell c, double[] r) {
+			boolean any = c.spot.near != null;
+			r[0] = any ? Double.NEGATIVE_INFINITY : 0.0;
+			r[1] = any ? Double.POSITIVE_INFINITY : 0.0;
+		}
+
+		@Override
+		void values(Cell c, double[] o) {
+			if (c.spot.near == null) java.util.Arrays.fill(o, 0.0);
+			else all(c, o);
+		}
+
+		@Override
+		double one(Cell c, int x, int y, int z) {
+			return c.spot.near == null ? 0.0 : c.spot.near.compute(c.spot.to(c.x + x, c.y + y, c.z + z));
+		}
+	}
+
 	static final class Unary extends CellFn {
 		final int kind;
 		final CellFn input;

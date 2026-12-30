@@ -5,13 +5,24 @@
 +import it.unimi.dsi.fastutil.objects.ObjectArrayList;
 +import it.unimi.dsi.fastutil.objects.ObjectListIterator;
  
- import java.util.ArrayList;
- import java.util.List;
-@@ -30,7 +32,17 @@
+ import java.lang.reflect.Field;
+ import java.lang.reflect.Modifier;
+@@ -20,7 +22,7 @@
+ public final class Beard {
+ 	private static final int REACH = 12;
+ 	/** The fields of the game's own list, if some mod has given it more of them: there may be other buildings in those. */
+-	private static final Field[] FIELDS = fields(3);
++	private static final Field[] FIELDS = fields(2);
+ 	private final DensityFunctions.BeardifierOrMarker source;
+ 	private final List<Beardifier.Rigid> pieces;
+ 	private final List<JigsawJunction> junctions;
+@@ -36,8 +38,18 @@
  		if (b == DensityFunctions.BeardifierMarker.INSTANCE) return null;
  		if (b.getClass() != Beardifier.class) return new Beard(b, null, null);
  		Beardifier k = (Beardifier) b;
+-		if (more(k, k.pieces, k.junctions)) return new Beard(b, null, null);
 -		return k.affectedBox == null || k.pieces.isEmpty() && k.junctions.isEmpty() ? null : new Beard(b, k.pieces, k.junctions);
++		if (more(k, k.pieceIterator, k.junctionIterator)) return new Beard(b, null, null);
 +		List<Beardifier.Rigid> pieces = all(k.pieceIterator);
 +		List<JigsawJunction> junctions = all(k.junctionIterator);
 +		return pieces.isEmpty() && junctions.isEmpty() ? null : new Beard(b, pieces, junctions);
@@ -25,8 +36,8 @@
 +		return l;
  	}
  
- 	/** What reaches a cell; null if nothing does. */
-@@ -52,7 +64,7 @@
+ 	private static Field[] fields(int own) {
+@@ -90,7 +102,7 @@
  			if (j == null) j = new ArrayList<>(4);
  			j.add(q);
  		}

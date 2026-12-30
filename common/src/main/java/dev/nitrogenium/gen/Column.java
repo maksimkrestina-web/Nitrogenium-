@@ -10,6 +10,8 @@ final class Column {
 	/** rows that more than one function asks for, and which part of them is there */
 	final double[][] shared;
 	final int[] from, to;
+	/** the buildings of the chunk that is being filled, if some function wants to know about them; or null */
+	Beard beard;
 	private double[][] room = new double[16][];
 	private int taken;
 
@@ -31,6 +33,7 @@ final class Column {
 		spot.to(x, 0, z);
 		spot.flat = p.v;
 		spot.ready = p.v.length;
+		spot.near = beard == null ? null : beard.in(x, z);
 		java.util.Arrays.fill(known, false);
 		java.util.Arrays.fill(to, 0);
 		java.util.Arrays.fill(from, 0);

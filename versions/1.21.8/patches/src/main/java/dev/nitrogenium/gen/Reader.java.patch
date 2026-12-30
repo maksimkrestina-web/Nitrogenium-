@@ -1,8 +1,8 @@
-@@ -139,7 +139,6 @@
+@@ -176,7 +176,6 @@
  		if (f instanceof DensityFunctions.Spline s) return curve(s.spline(), s.minValue(), s.maxValue());
  		if (f instanceof BlendedNoise b) return add(new Fn.Terrain(b, new Smeared(b)));
  		if (f instanceof DensityFunctions.EndIslandDensityFunction) return add(new Fn.Foreign(f, true));
--		if (f instanceof DensityFunctions.FindTopSurface t) return add(new Fn.Top(part(t.density()), part(t.upperBound()), t.lowerBound(), t.cellHeight()));
- 		return add(new Fn.Foreign(f, false));
- 	}
- 
+-		if (f instanceof DensityFunctions.FindTopSurface t) return level(new Fn.Top(part(t.density()), part(t.upperBound()), t.lowerBound(), t.cellHeight()));
+ 		if (f.minValue() == f.maxValue()) return add(new Fn.Const(f.minValue()));
+ 		// for every chunk the game makes copies of all functions that know what has been interpolated there; none of that is here
+ 		throw new Unfit("an unknown function: " + f.getClass().getName());

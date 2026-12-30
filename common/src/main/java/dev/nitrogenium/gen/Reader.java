@@ -28,6 +28,15 @@ final class Reader {
 	private final Map<Fn, Integer> asked = new IdentityHashMap<>();
 	final List<Fn> kept = new ArrayList<>(), corners = new ArrayList<>();
 	int lazy, shares;
+	private int plans;
+	/**
+	 * What a function depends on besides the place: the buildings of the chunk; who asked about the same column before; that
+	 * the place lies in the chunk that is being made; which block of a cell was asked about first.
+	 */
+	static final int BUILDINGS = 1, ORDER = 2, INSIDE = 4, FIRST = 8;
+	/** what holds for something that has been read since this was last cleared, and for every single function */
+	int needs;
+	private final Map<DensityFunction, Integer> needed = new IdentityHashMap<>();
 
 	Reader(Engine engine) {
 		this.engine = engine;
@@ -90,8 +99,14 @@ final class Reader {
 	Fn read(DensityFunction f) {
 		Fn r = seen.get(f);
 		if (r == null) {
+			int before = needs;
+			needs = 0;
 			r = make(f);
 			seen.put(f, r);
+			if (needs != 0) needed.put(f, needs);
+			needs |= before;
+		} else {
+			needs |= needed.getOrDefault(f, 0);
 		}
 		return r;
 	}
@@ -101,9 +116,19 @@ final class Reader {
 		if (f instanceof DensityFunctions.MarkerOrMarked m) {
 			Fn in = read(m.wrapped());
 			return switch (m.type().getSerializedName()) {
-				case "flat_cache" -> keep(in, true);
+				case "flat_cache" -> {
+					needs &= ~FIRST;
+					if (in.flat) yield keep(in, true);
+					// in the chunk itself the game asks at height zero, once for every four by four blocks
+					needs = needs & ~(ORDER | FIRST) | INSIDE;
+					yield keep(level(new Fn.Slice(in, 0)), true);
+				}
 				case "cache_2d" -> {
-					if (!in.flat) throw new Unfit("a cache by column over something that has a height");
+					if (!in.flat) needs |= ORDER;
+					yield in;
+				}
+				case "cache_once" -> {
+					if (!steady(in)) needs |= FIRST;
 					yield in;
 				}
 				default -> in;
@@ -111,11 +136,23 @@ final class Reader {
 		}
 		if (f instanceof DensityFunctions.BlendDensity b) return read(b.input());
 		if (f == DensityFunctions.BlendAlpha.INSTANCE) return add(new Fn.Const(1.0));
-		if (f == DensityFunctions.BlendOffset.INSTANCE || f == DensityFunctions.BeardifierMarker.INSTANCE) return add(new Fn.Const(0.0));
+		if (f == DensityFunctions.BlendOffset.INSTANCE) return add(new Fn.Const(0.0));
+		if (f == DensityFunctions.BeardifierMarker.INSTANCE) {
+			needs |= BUILDINGS;
+			return add(new Fn.Buildings());
+		}
 		if (f instanceof DensityFunctions.Constant c) return add(new Fn.Const(c.value()));
 		if (f instanceof DensityFunctions.YClampedGradient g) return add(new Fn.Ramp(g.fromY(), g.toY(), g.fromValue(), g.toValue()));
 		if (f instanceof DensityFunctions.MulOrAdd m) return add(new Fn.Linear(m.specificType() == DensityFunctions.MulOrAdd.Type.MUL, m.argument(), part(m.input())));
-		if (f instanceof DensityFunctions.Ap2 a) return add(new Fn.Two(two(a.type().getSerializedName()), part(a.argument1()), part(a.argument2()), a.argument2().minValue(), a.argument2().maxValue()));
+		if (f instanceof DensityFunctions.Ap2 a) {
+			Fn x = part(a.argument1());
+			int before = needs;
+			needs = 0;
+			Fn y = part(a.argument2());
+			boolean open = (needs & BUILDINGS) != 0; // they know no limits
+			needs |= before;
+			return add(new Fn.Two(two(a.type().getSerializedName()), x, y, open ? Double.NEGATIVE_INFINITY : a.argument2().minValue(), open ? Double.POSITIVE_INFINITY : a.argument2().maxValue()));
+		}
 		if (f instanceof DensityFunctions.Mapped m) return add(new Fn.Unary(unary(m.type().getSerializedName()), part(m.input())));
 		if (f instanceof DensityFunctions.Clamp c) return add(new Fn.Clamp(part(c.input()), c.minValue(), c.maxValue()));
 		if (f instanceof DensityFunctions.RangeChoice c) return add(new Fn.Choice(part(c.input()), c.minInclusive(), c.maxExclusive(), part(c.whenInRange()), part(c.whenOutOfRange())));
@@ -139,8 +176,16 @@ final class Reader {
 		if (f instanceof DensityFunctions.Spline s) return curve(s.spline(), s.minValue(), s.maxValue());
 		if (f instanceof BlendedNoise b) return add(new Fn.Terrain(b, new Smeared(b)));
 		if (f instanceof DensityFunctions.EndIslandDensityFunction) return add(new Fn.Foreign(f, true));
-		if (f instanceof DensityFunctions.FindTopSurface t) return add(new Fn.Top(part(t.density()), part(t.upperBound()), t.lowerBound(), t.cellHeight()));
-		return add(new Fn.Foreign(f, false));
+		if (f instanceof DensityFunctions.FindTopSurface t) return level(new Fn.Top(part(t.density()), part(t.upperBound()), t.lowerBound(), t.cellHeight()));
+		if (f.minValue() == f.maxValue()) return add(new Fn.Const(f.minValue()));
+		// for every chunk the game makes copies of all functions that know what has been interpolated there; none of that is here
+		throw new Unfit("an unknown function: " + f.getClass().getName());
+	}
+
+	/** One number for a whole column that is made of others; buildings would make it a different one in every chunk. */
+	private Fn level(Fn f) {
+		if ((needs & BUILDINGS) != 0) throw new Unfit("buildings in an unusual place");
+		return add(f);
 	}
 
 	private Fn curve(CubicSpline<DensityFunctions.Spline.Point, DensityFunctions.Spline.Coordinate> s, double lo, double hi) {
@@ -154,13 +199,29 @@ final class Reader {
 		return add(new Fn.Curve(part(m.coordinate().function().value()), m.locations(), v, m.derivatives(), lo - 1.0E-3 * (1.0 + Math.abs(lo)), hi + 1.0E-3 * (1.0 + Math.abs(hi))));
 	}
 
+	/** Whether a function is the same at all blocks of a cell. */
+	private boolean steady(Fn f) {
+		return f instanceof Fn.Const || engine.cellW == 4 && f instanceof Fn.Kept k && k.rounds;
+	}
+
 	/** The same tree seen from inside a cell: what is interpolated comes from its corners. */
 	CellFn cell(DensityFunction f) {
-		if (f instanceof DensityFunctions.HolderHolder h) return cell(h.function().value());
+		return cell(f, false);
+	}
+
+	/**
+	 * single: the game asks for one block after another instead of the whole cell. A value that is only to be worked out
+	 * once is then that of the first block it was asked for, all through the cell.
+	 */
+	private CellFn cell(DensityFunction f, boolean single) {
+		if (f instanceof DensityFunctions.HolderHolder h) return cell(h.function().value(), single);
 		if (f instanceof DensityFunctions.MarkerOrMarked m) {
 			String type = m.type().getSerializedName();
 			if (type.equals("interpolated")) {
+				int before = needs;
+				needs = 0;
 				Fn in = read(m.wrapped());
+				needs = needs & ~FIRST | before;
 				if (in instanceof Fn.Const c) return new CellFn.Const(c.v);
 				int i = corners.indexOf(in);
 				if (i < 0) {
@@ -169,16 +230,34 @@ final class Reader {
 				}
 				return new CellFn.Mix(i);
 			}
-			if (type.equals("flat_cache") || type.equals("cache_2d")) return new CellFn.At(read(f));
-			return cell(m.wrapped());
+			if (type.equals("flat_cache") || type.equals("cache_2d")) return plain(read(f));
+			CellFn in = cell(m.wrapped(), single);
+			if (single && type.equals("cache_once") && !(in instanceof CellFn.Const) && !(in instanceof CellFn.Level l && steady(l.fn))) needs |= FIRST;
+			return in;
 		}
-		if (f instanceof DensityFunctions.BlendDensity b) return cell(b.input());
-		if (f instanceof DensityFunctions.MulOrAdd m) return new CellFn.Linear(m.specificType() == DensityFunctions.MulOrAdd.Type.MUL, m.argument(), cell(m.input()));
-		if (f instanceof DensityFunctions.Ap2 a) return new CellFn.Two(two(a.type().getSerializedName()), cell(a.argument1()), cell(a.argument2()), a.argument2().minValue(), a.argument2().maxValue());
-		if (f instanceof DensityFunctions.Mapped m) return new CellFn.Unary(unary(m.type().getSerializedName()), cell(m.input()));
-		if (f instanceof DensityFunctions.Clamp c) return new CellFn.Clamp(cell(c.input()), c.minValue(), c.maxValue());
-		if (f instanceof DensityFunctions.RangeChoice c) return new CellFn.Choice(cell(c.input()), c.minInclusive(), c.maxExclusive(), cell(c.whenInRange()), cell(c.whenOutOfRange()));
-		Fn r = read(f);
-		return r instanceof Fn.Const c ? new CellFn.Const(c.v) : new CellFn.At(r);
+		if (f instanceof DensityFunctions.BlendDensity b) return cell(b.input(), single);
+		if (f instanceof DensityFunctions.MulOrAdd m) return new CellFn.Linear(m.specificType() == DensityFunctions.MulOrAdd.Type.MUL, m.argument(), cell(m.input(), single));
+		if (f instanceof DensityFunctions.Ap2 a) {
+			CellFn x = cell(a.argument1(), single);
+			int before = needs;
+			needs = 0;
+			CellFn y = cell(a.argument2(), single || a.type() != DensityFunctions.TwoArgumentSimpleFunction.Type.ADD);
+			boolean open = (needs & BUILDINGS) != 0;
+			needs |= before;
+			return new CellFn.Two(two(a.type().getSerializedName()), x, y, open ? Double.NEGATIVE_INFINITY : a.argument2().minValue(), open ? Double.POSITIVE_INFINITY : a.argument2().maxValue());
+		}
+		if (f == DensityFunctions.BeardifierMarker.INSTANCE) {
+			needs |= BUILDINGS;
+			return new CellFn.Buildings();
+		}
+		if (f instanceof DensityFunctions.Mapped m) return new CellFn.Unary(unary(m.type().getSerializedName()), cell(m.input(), single));
+		if (f instanceof DensityFunctions.Clamp c) return new CellFn.Clamp(cell(c.input(), single), c.minValue(), c.maxValue());
+		if (f instanceof DensityFunctions.RangeChoice c) return new CellFn.Choice(cell(c.input(), single), c.minInclusive(), c.maxExclusive(), cell(c.whenInRange(), true), cell(c.whenOutOfRange(), true));
+		return plain(read(f));
+	}
+
+	/** A function that every block asks for itself. */
+	private CellFn plain(Fn f) {
+		return f instanceof Fn.Const c ? new CellFn.Const(c.v) : f.flat ? new CellFn.Level(f, plans++) : new CellFn.At(f);
 	}
 }

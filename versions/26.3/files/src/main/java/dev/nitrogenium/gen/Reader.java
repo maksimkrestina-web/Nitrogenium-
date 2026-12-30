@@ -31,10 +31,12 @@ import net.minecraft.world.level.levelgen.synth.SimplexNoise;
 import net.minecraft.util.RandomSource;
 
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.HashMap;
 import java.util.IdentityHashMap;
 import java.util.List;
 import java.util.Map;
+import java.util.Set;
 
 /** Turns the game's trees of density functions, the ones of data packs included, into {@link Fn}s and {@link CellFn}s. */
 final class Reader {
@@ -53,7 +55,13 @@ final class Reader {
 	private final Map<Holder<NormalNoise>, Stack> noises = new HashMap<>();
 	private final Map<Fn, Integer> asked = new IdentityHashMap<>();
 	final List<Fn> kept = new ArrayList<>(), corners = new ArrayList<>();
+	/** the grid of each corner function: blocks from one level to the next */
+	final List<Integer> steps = new ArrayList<>();
 	int lazy, shares;
+	private int plans;
+	/** what has been read last depends on the buildings of a chunk, and everything that does */
+	boolean built;
+	private final Set<DensityFunction> bearded = Collections.newSetFromMap(new IdentityHashMap<>());
 
 	Reader(Engine engine) {
 		this.engine = engine;
@@ -97,8 +105,14 @@ final class Reader {
 	Fn read(DensityFunction f) {
 		Fn r = seen.get(f);
 		if (r == null) {
+			boolean before = built;
+			built = false;
 			r = make(f);
 			seen.put(f, r);
+			if (built) bearded.add(f);
+			built |= before;
+		} else if (bearded.contains(f)) {
+			built = true;
 		}
 		return r;
 	}
@@ -173,7 +187,10 @@ final class Reader {
 		}
 		if (f instanceof ConstantFunction c) return number(c.value());
 		if (f instanceof SimpleDensityFunction s) {
-			if (s == SimpleDensityFunction.BEARDIFIER) throw new Unfit("buildings in an unusual place");
+			if (s == SimpleDensityFunction.BEARDIFIER) {
+				built = true;
+				return add(new Fn.Buildings());
+			}
 			return number(s == SimpleDensityFunction.BLEND_ALPHA ? 1.0F : 0.0F);
 		}
 		if (f instanceof GradientFunction g2 && g2.axis() == Direction.Axis.Y && g2.tiling() == TilingMode.CLAMP_TO_EDGE) return add(Versed.ramp(g2, game));
@@ -223,9 +240,19 @@ final class Reader {
 			return add(new Fn.Islands(new Isles(new SimplexNoise(r, true))));
 		}
 		if (f instanceof DistanceToPointFunction d) return add(new Fn.Far(d.point().getX(), d.point().getY(), d.point().getZ(), d.metric()));
-		if (f instanceof FindTopSurfaceFunction t) return add(new Fn.Top(part(t.density()), part(t.upperBound()), t.lowerBound(), t.cellHeight()));
-		if (f instanceof SliceFunction s && s.axis() == Direction.Axis.Y) return add(new Fn.Slice(read(s.input()), s.coordinate()));
-		return add(new Fn.Foreign(f, engine.random.getSampler(f), (f.domainAxes() & DensityFunction.AXIS_Y) == 0));
+		if (f instanceof FindTopSurfaceFunction t) return flat(new Fn.Top(part(t.density()), part(t.upperBound()), t.lowerBound(), t.cellHeight()));
+		if (f instanceof SliceFunction s && s.axis() == Direction.Axis.Y) return flat(new Fn.Slice(read(s.input()), s.coordinate()));
+		Interval r = f.range();
+		if (r.min() == r.max()) return number(r.min());
+		// asked block by block it would take longer than in the game's own way, unless it is the same all over the world
+		if (f.domainAxes() == DensityFunction.AXIS_Y) return add(new Fn.Height(add(new Fn.Foreign(f, engine.random.getSampler(f)))));
+		throw new Unfit("an unknown function: " + f.getClass().getName());
+	}
+
+	/** One number for a whole column that is made of others; buildings would make it a different one in every chunk. */
+	private Fn flat(Fn f) {
+		if (built) throw new Unfit("buildings in an unusual place");
+		return add(f);
 	}
 
 	private Fn curve(CubicSpline<SplineFunction.Coordinate> s) {
@@ -244,12 +271,13 @@ final class Reader {
 		if (f instanceof CacheFunction c) return cell(c.input());
 		DensityFunction inner = Versed.between(f, engine);
 		if (inner != null) {
+			int step = engine.step, i = 0;
 			Fn in = read(inner);
 			if (in instanceof Fn.Const c) return new CellFn.Const(c.v);
-			int i = corners.indexOf(in);
-			if (i < 0) {
-				i = corners.size();
+			while (i < corners.size() && (corners.get(i) != in || steps.get(i) != step)) i++;
+			if (i == corners.size()) {
 				corners.add(in);
+				steps.add(step);
 			}
 			return new CellFn.Mix(i);
 		}
@@ -270,9 +298,14 @@ final class Reader {
 			}
 			return new CellFn.Two(two(b.type()), x, y);
 		}
+		if (f == SimpleDensityFunction.BEARDIFIER) {
+			built = true;
+			return new CellFn.Buildings();
+		}
 		if (f instanceof ClampFunction c) return new CellFn.Clamp(cell(c.input()), c.min(), c.max());
 		if (f instanceof RangeChoiceFunction c) return new CellFn.Choice(cell(c.input()), c.minInclusive(), c.maxExclusive(), cell(c.whenInRange()), cell(c.whenOutOfRange()));
 		Fn r = read(f);
-		return r instanceof Fn.Const c ? new CellFn.Const(c.v) : r instanceof Fn.Ramp p ? new CellFn.Rise(p) : new CellFn.At(r);
+		if (r instanceof Fn.Const c) return new CellFn.Const(c.v);
+		return r instanceof Fn.Ramp p ? new CellFn.Rise(p) : r instanceof Fn.Height h ? new CellFn.Tall(h) : r.flat ? new CellFn.Level(r, plans++) : new CellFn.At(r);
 	}
 }

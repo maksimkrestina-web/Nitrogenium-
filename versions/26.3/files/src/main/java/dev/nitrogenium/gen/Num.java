@@ -46,4 +46,13 @@ final class Num {
 	static double map(double v, double a, double b, double c, double d) {
 		return lerp((v - a) / (b - a), c, d);
 	}
+
+	/** The last of some rising numbers that is not beyond f, or -1; the ends count as beyond themselves. */
+	static int before(float[] at, float f) {
+		int n = at.length - 1, i = 1;
+		if (f <= at[0]) return -1;
+		if (f >= at[n]) return n;
+		while (i < n && !(f < at[i])) i++;
+		return i - 1;
+	}
 }

@@ -1,9 +1,11 @@
 package dev.nitrogenium.gen;
 
+import com.mojang.datafixers.util.Pair;
 import dev.nitrogenium.Nitrogenium;
 import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.core.Holder;
 import net.minecraft.world.level.biome.Biome;
+import net.minecraft.world.level.biome.Climate;
 import net.minecraft.world.level.biome.MultiNoiseBiomeSource;
 
 import java.lang.ref.WeakReference;
@@ -13,11 +15,11 @@ import java.util.Random;
 /**
  * Some mods put biomes of their own between those of the game. Then its list of climates is not the whole truth, and the
  * game has to be asked with everything that has been added to it. Known ones are looked for by name; any other shows when
- * a few places of the world are asked about in both ways.
+ * some places all over the world are asked about in both ways.
  */
 final class Trust {
 	private static final boolean OTHERS = FabricLoader.getInstance().isModLoaded("terrablender") || FabricLoader.getInstance().isModLoaded("biolith");
-	private static final int TRIES = 96, MOST = 8;
+	private static final int TRIES = 1000, MOST = 8;
 
 	private record Answer(WeakReference<MultiNoiseBiomeSource> to, boolean good) {
 	}
@@ -61,12 +63,21 @@ final class Trust {
 		Climates<Holder<Biome>> c = Climates.flat(((Climates.Source) s).nitrogenium$parameters());
 		if (c == null) return false;
 		Random r = new Random(engine.hashCode());
-		int other = 0;
 		for (int i = 0; i < TRIES; i++) {
 			int x = r.nextInt(40000) - 20000, y = r.nextInt(96) - 16, z = r.nextInt(40000) - 20000;
-			if (s.getNoiseBiome(x, y, z, engine.sampler) != c.find(engine, x, y, z)) other++;
+			Holder<Biome> theirs = s.getNoiseBiome(x, y, z, engine.sampler), ours = c.find(engine, x, y, z);
+			if (theirs != ours && !asNear(s, Climates.climate(engine, x, y, z), theirs, ours)) return false;
 		}
-		// two biomes can be equally near to a climate, but not twice in so few places
-		return other < 2;
+		return true;
+	}
+
+	/** Two biomes of the list can be equally near to a climate; then it depends on the place before which one it is. */
+	private static boolean asNear(MultiNoiseBiomeSource s, Climate.TargetPoint at, Holder<Biome> a, Holder<Biome> b) {
+		long da = Long.MAX_VALUE, db = Long.MAX_VALUE;
+		for (Pair<Climate.ParameterPoint, Holder<Biome>> p : ((Climates.Source) s).nitrogenium$parameters().values()) {
+			if (p.getSecond() == a) da = Math.min(da, p.getFirst().fitness(at));
+			if (p.getSecond() == b) db = Math.min(db, p.getFirst().fitness(at));
+		}
+		return da == db;
 	}
 }

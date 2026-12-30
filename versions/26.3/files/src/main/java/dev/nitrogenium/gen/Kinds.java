@@ -28,13 +28,13 @@ final class Kinds {
 
 	/** What the rock is made of as long as no rule has said anything else; null: nothing, it gets its block from the rules. */
 	Kinds(BlockState rock) {
-		add(Blocks.AIR.defaultBlockState(), false);
-		add(rock, false);
+		put(AIR, Blocks.AIR.defaultBlockState(), false);
+		put(ROCK, rock, false);
+		count = 2;
 	}
 
-	private int add(BlockState s, boolean flowing) {
-		int k = count;
-		if (k == MOST) throw new Full();
+	private void put(int k, BlockState s, boolean flowing) {
+		if (k >= MOST) throw new Full();
 		state[k] = s;
 		if (s != null) {
 			air[k] = s.isAir();
@@ -42,8 +42,6 @@ final class Kinds {
 		}
 		flows[k] = flowing;
 		still[k] = (byte) (flowing ? k - 1 : k);
-		count = k + 1;
-		return k;
 	}
 
 	int count() {
@@ -55,8 +53,11 @@ final class Kinds {
 		for (int i = 0; i < n; i++) if (state[i] == s) return i;
 		synchronized (this) {
 			for (int i = n; i < count; i++) if (state[i] == s) return i;
-			int k = add(s, false);
-			if (fluid[k]) add(s, true);
+			int k = count;
+			put(k, s, false);
+			if (fluid[k]) put(k + 1, s, true);
+			// the others look without waiting: what they see has to be complete
+			count = fluid[k] ? k + 2 : k + 1;
 			return k;
 		}
 	}

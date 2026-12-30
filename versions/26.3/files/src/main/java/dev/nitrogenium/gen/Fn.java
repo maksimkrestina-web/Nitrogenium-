@@ -83,7 +83,7 @@ abstract class Fn {
 	void row(Column c, float[] o, int a, int b) {
 		Spot s = c.spot;
 		for (int k = a; k < b; k++) {
-			s.y = engine.heights[k];
+			s.y = c.grid.heights[k];
 			o[k] = one(s);
 		}
 	}
@@ -133,11 +133,34 @@ abstract class Fn {
 		}
 	}
 
+	/** What buildings do to the ground around them, where some data pack has it interpolated with everything else. */
+	static final class Buildings extends Fn {
+		@Override
+		float one(Spot s) {
+			return s.near == null ? 0.0F : s.near.sampleValue(SamplerContext.EMPTY_UNCACHED, s.x, s.y, s.z);
+		}
+
+		@Override
+		void range(Column c, float[] l, float[] h, int a, int b) {
+			row(c, l, a, b);
+			System.arraycopy(l, a, h, a, b - a);
+		}
+
+		@Override
+		Object key() {
+			return "buildings";
+		}
+	}
+
 	/** From one value at the bottom to another at the top. */
 	static final class Ramp extends Fn {
 		private final int from, low, high;
 		private final float start, step;
-		private float[] table;
+		private record Table(float[] v) {
+		}
+
+		/** by grid */
+		private volatile Table[] tables;
 
 		Ramp(int from, int to, float a, float b) {
 			if (from == to) to = from + 1;
@@ -160,25 +183,27 @@ abstract class Fn {
 			return at(s.y);
 		}
 
-		private float[] table() {
-			float[] t = table;
+		private float[] table(Grid g) {
+			Table[] all = tables;
+			if (all == null) tables = all = new Table[engine.grids.length];
+			Table t = all[g.index];
 			if (t == null) {
-				t = new float[engine.levels];
-				for (int i = 0; i < t.length; i++) t[i] = at(engine.heights[i]);
-				table = t;
+				float[] v = new float[g.heights.length];
+				for (int i = 0; i < v.length; i++) v[i] = at(g.heights[i]);
+				all[g.index] = t = new Table(v);
 			}
-			return t;
+			return t.v;
 		}
 
 		@Override
 		void row(Column c, float[] o, int f, int t) {
-			System.arraycopy(table(), f, o, f, t - f);
+			System.arraycopy(table(c.grid), f, o, f, t - f);
 		}
 
 		@Override
 		void range(Column c, float[] l, float[] h, int f, int t) {
-			System.arraycopy(table(), f, l, f, t - f);
-			System.arraycopy(table(), f, h, f, t - f);
+			System.arraycopy(table(c.grid), f, l, f, t - f);
+			System.arraycopy(table(c.grid), f, h, f, t - f);
 		}
 
 		@Override
@@ -195,7 +220,8 @@ abstract class Fn {
 		private final Object source;
 		private final Stack noise;
 		private final double xz, y;
-		private Stack.Rows rows;
+		/** by grid */
+		private volatile Stack.Rows[] rows;
 
 		Noise(Object source, Stack noise, double xz, double y) {
 			this.source = source;
@@ -216,8 +242,10 @@ abstract class Fn {
 
 		@Override
 		void row(Column c, float[] o, int a, int b) {
-			Stack.Rows r = rows;
-			if (r == null) rows = r = noise.rows(engine.heights, xz, y);
+			Stack.Rows[] all = rows;
+			if (all == null) rows = all = new Stack.Rows[engine.grids.length];
+			Stack.Rows r = all[c.grid.index];
+			if (r == null) all[c.grid.index] = r = noise.rows(c.grid.heights, xz, y);
 			noise.column(c.spot.x, c.spot.z, r, o, a, b);
 		}
 
@@ -292,7 +320,8 @@ abstract class Fn {
 	static final class Terrain extends Fn {
 		private final DensityFunction source;
 		private final Smeared noise;
-		private Smeared.Rows rows;
+		/** by grid */
+		private volatile Smeared.Rows[] rows;
 
 		Terrain(DensityFunction source, Smeared noise) {
 			this.source = source;
@@ -308,8 +337,10 @@ abstract class Fn {
 
 		@Override
 		void row(Column c, float[] o, int a, int b) {
-			Smeared.Rows r = rows;
-			if (r == null) rows = r = noise.rows(engine.heights);
+			Smeared.Rows[] all = rows;
+			if (all == null) rows = all = new Smeared.Rows[engine.grids.length];
+			Smeared.Rows r = all[c.grid.index];
+			if (r == null) all[c.grid.index] = r = noise.rows(c.grid.heights);
 			noise.column(c.spot.x, c.spot.z, r, o, a, b, c.take(), c.take());
 			c.give(2);
 		}
@@ -394,15 +425,68 @@ abstract class Fn {
 		}
 	}
 
+	/** Depends on nothing but the height, so it is worked out once for the whole world. */
+	static final class Height extends Fn {
+		private record Table(float[] v) {
+		}
+
+		private final Fn input;
+		/** as part of a volume, and asked alone */
+		private volatile Table part, single;
+
+		Height(Fn input) {
+			this.input = input;
+			pure = input.pure;
+			lo = input.lo;
+			hi = input.hi;
+		}
+
+		private Table table(boolean volume) {
+			Table t = volume ? part : single;
+			if (t != null) return t;
+			Spot s = new Spot();
+			s.volume = volume;
+			float[] v = new float[engine.height + 1];
+			for (int i = 0; i < v.length; i++) v[i] = input.one(s.to(0, engine.minY + i, 0));
+			t = new Table(v);
+			if (volume) part = t;
+			else single = t;
+			return t;
+		}
+
+		float at(int y, boolean volume) {
+			int i = y - engine.minY;
+			if (i >= 0 && i <= engine.height) return table(volume).v[i];
+			Spot s = new Spot();
+			s.volume = volume;
+			return input.one(s.to(0, y, 0));
+		}
+
+		@Override
+		float one(Spot s) {
+			return at(s.y, s.volume);
+		}
+
+		@Override
+		void range(Column c, float[] l, float[] h, int a, int b) {
+			row(c, l, a, b);
+			System.arraycopy(l, a, h, a, b - a);
+		}
+
+		@Override
+		Object key() {
+			return List.of("height", input);
+		}
+	}
+
 	/** A function this mod does not know: the game answers, in the way it would have been asked. */
 	static final class Foreign extends Fn {
 		private final DensityFunction source;
 		private final DensitySampler sampler;
 
-		Foreign(DensityFunction source, DensitySampler sampler, boolean flat) {
+		Foreign(DensityFunction source, DensitySampler sampler) {
 			this.source = source;
 			this.sampler = sampler;
-			this.flat = flat;
 			pure = false;
 		}
 
@@ -412,13 +496,6 @@ abstract class Fn {
 			DensityBuffer b = DensityBuffer.createUnpooled(1);
 			sampler.sampleVolume(SamplerContext.EMPTY_UNCACHED, b, new DensityVolume(1, 1, 1, s.x, s.y, s.z));
 			return b.get(0);
-		}
-
-		@Override
-		void row(Column c, float[] o, int a, int b) {
-			DensityBuffer r = DensityBuffer.createUnpooled(b - a);
-			sampler.sampleVolume(SamplerContext.EMPTY_UNCACHED, r, new DensityVolume(1, b - a, 1, c.spot.x, engine.heights[a], c.spot.z, engine.cellW, engine.cellH, engine.cellW));
-			for (int i = a; i < b; i++) o[i] = r.get(i - a);
 		}
 
 		@Override
@@ -1064,6 +1141,8 @@ abstract class Fn {
 		private final Fn input;
 		private final float[] at, slope;
 		private final Fn[] value;
+		/** some data pack has the points of a curve in disorder, and then it matters how they are looked through */
+		private final boolean sorted;
 
 		Curve(Fn input, float[] at, Fn[] value, float[] slope, float lo, float hi) {
 			this.input = input;
@@ -1076,6 +1155,9 @@ abstract class Fn {
 				flat &= v.flat;
 				pure &= v.pure;
 			}
+			boolean up = true;
+			for (int i = 1; i < at.length; i++) up &= at[i - 1] <= at[i];
+			sorted = up;
 			this.lo = lo;
 			this.hi = hi;
 		}
@@ -1083,12 +1165,9 @@ abstract class Fn {
 		@Override
 		float one(Spot s) {
 			float f = input.at(s);
-			int n = at.length - 1;
-			if (f <= at[0]) return end(f, value[0].one(s), 0);
-			if (f >= at[n]) return end(f, value[n].one(s), n);
-			int j = 1;
-			while (j < n && !(f < at[j])) j++;
-			int i = j - 1;
+			int n = at.length - 1, i = sorted ? Num.before(at, f) : Versed.before(at, f), j = i + 1;
+			if (i < 0) return end(f, value[0].one(s), 0);
+			if (i == n) return end(f, value[n].one(s), n);
 			float g = at[i], a = value[i].one(s), b = value[j].one(s), d = at[j] - g, e = b - a, t = (f - g) / d;
 			float p = slope[i] * d - e, q = -slope[j] * d + e;
 			return Num.lerp(t, a, b) + t * (1.0F - t) * Num.lerp(t, p, q);

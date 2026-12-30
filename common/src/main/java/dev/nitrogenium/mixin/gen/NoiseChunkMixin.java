@@ -110,8 +110,8 @@ public abstract class NoiseChunkMixin implements Made {
 
 	@Inject(method = "cachedClimateSampler", at = @At("HEAD"), cancellable = true)
 	private void nitrogenium$climate(NoiseRouter router, List<Climate.ParameterPoint> spawn, CallbackInfoReturnable<Climate.Sampler> cir) {
-		Engine e = nitrogenium$engine;
-		if (e != null) cir.setReturnValue(e.sampler());
+		Climate.Sampler s = nitrogenium$engine == null ? null : nitrogenium$engine.sampler();
+		if (s != null) cir.setReturnValue(s);
 	}
 
 	@Override

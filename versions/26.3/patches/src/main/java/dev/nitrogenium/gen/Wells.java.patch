@@ -6,15 +6,15 @@
 -		final Aquifer.FluidStatus[] rounded, plain;
 +		final Aquifer.FluidStatus[] status;
  
- 		private Column(int gridX, int gridZ, int n) {
- 			this.gridX = gridX;
-@@ -24,8 +23,7 @@
- 			x = new int[n];
- 			y = new int[n];
- 			z = new int[n];
--			rounded = new Aquifer.FluidStatus[n];
--			plain = new Aquifer.FluidStatus[n];
-+			status = new Aquifer.FluidStatus[n];
+ 		/** With everything in place: other threads find it in the table without waiting for anybody. */
+ 		private Column(int gridX, int gridZ, int[] x, int[] y, int[] z) {
+@@ -25,8 +24,7 @@
+ 			this.x = x;
+ 			this.y = y;
+ 			this.z = z;
+-			rounded = new Aquifer.FluidStatus[x.length];
+-			plain = new Aquifer.FluidStatus[x.length];
++			status = new Aquifer.FluidStatus[x.length];
  		}
  	}
  

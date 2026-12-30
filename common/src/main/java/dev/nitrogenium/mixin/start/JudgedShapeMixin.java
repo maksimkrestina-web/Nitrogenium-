@@ -11,7 +11,7 @@ public abstract class JudgedShapeMixin implements Judged {
 	@Unique
 	private byte nitrogenium$full;
 	@Unique
-	private boolean[] nitrogenium$sides;
+	private volatile boolean[] nitrogenium$sides;
 
 	@Override
 	public byte nitrogenium$full() {

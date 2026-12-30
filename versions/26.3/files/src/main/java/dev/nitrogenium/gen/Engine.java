@@ -46,8 +46,12 @@ public final class Engine {
 	private final NoiseGeneratorSettings settings;
 	/** the game keeps this world to itself */
 	private volatile boolean unfit;
-	int cellW, cellH, minY, height, cellsY, levels;
-	int[] heights;
+	/** the size of the cells a chunk is filled by, their number from bottom to top */
+	int cellW, cellH, minY, height, cellsY;
+	/** the grid that has been read about last */
+	int step;
+	/** the different grids, and which one each of the {@link #corners} is worked out on */
+	Grid[] grids, gridOf;
 	Atlas atlas;
 	final Kinds kinds;
 	/** the heights that rules count from */
@@ -59,8 +63,8 @@ public final class Engine {
 	/** functions that are interpolated; the first is the ground */
 	Fn[] corners;
 	CellFn density;
-	/** the ground is drawn up to buildings */
-	boolean bearded;
+	/** the ground is drawn up to buildings; other functions ask about them as well */
+	boolean bearded, built;
 	Fn temperature, humidity, continents, erosion, depth, weirdness;
 	/** the climate does not change with the height, its depth aside */
 	boolean flatClimate;
@@ -89,14 +93,27 @@ public final class Engine {
 		unfit = !ok;
 	}
 
-	/** The size of the coarse grid; all functions of a world have to agree on it. */
+	/** The size of a coarse grid; all functions of a world have to agree on its width. */
 	void grid(int w, int h) {
-		if (cellW == 0) {
-			cellW = w;
-			cellH = h;
-		} else if (w != cellW || h != cellH) {
-			throw new Reader.Unfit("grids of different sizes");
+		if (cellW == 0) cellW = w;
+		else if (w != cellW) throw new Reader.Unfit("grids of different sizes");
+		step = h;
+	}
+
+	/** Which grids there are; the finest gives the cells, and the others have to fit into it. */
+	private void grids(Reader read) {
+		if (read.corners.isEmpty()) throw new Reader.Unfit("a density without a grid");
+		int[] steps = read.steps.stream().mapToInt(i -> i).sorted().distinct().toArray();
+		cellH = steps[0];
+		if (cellW < 4 || cellW % 4 != 0 || 16 % cellW != 0 || cellH > 16 || height <= 0 || (minY & 15) != 0 || (height & 15) != 0) throw new Reader.Unfit("an unusual grid");
+		grids = new Grid[steps.length];
+		for (int i = 0; i < steps.length; i++) {
+			if (steps[i] % cellH != 0 || Math.floorMod(minY, steps[i]) != 0 || height % steps[i] != 0) throw new Reader.Unfit("grids that do not fit into each other");
+			grids[i] = new Grid(i, steps[i], cellH, minY, height);
 		}
+		gridOf = new Grid[read.corners.size()];
+		for (int i = 0; i < gridOf.length; i++) gridOf[i] = grids[java.util.Arrays.binarySearch(steps, read.steps.get(i))];
+		cellsY = height / cellH;
 	}
 
 	private void read() {
@@ -113,13 +130,11 @@ public final class Engine {
 		humidity = climate(read, r.vegetation());
 		depth = read.read(r.depth());
 		flatClimate = temperature.flat && humidity.flat && continents.flat && erosion.flat && weirdness.flat;
+		if (read.built) throw new Reader.Unfit("buildings in an unusual place");
 		density = read.cell(bare(r.finalDensity()));
+		built = read.built;
+		read.built = false;
 		if (read.corners.isEmpty()) throw new Reader.Unfit("a density without a grid");
-		if (cellW < 4 || cellW % 4 != 0 || 16 % cellW != 0 || cellH > 16 || height <= 0 || Math.floorMod(minY, cellH) != 0 || height % cellH != 0 || (minY & 15) != 0 || (height & 15) != 0) throw new Reader.Unfit("an unusual grid");
-		cellsY = height / cellH;
-		levels = cellsY + 1;
-		heights = new int[levels];
-		for (int i = 0; i < levels; i++) heights[i] = minY + i * cellH;
 		Aquifer.Config a = settings.aquifers().orElse(null);
 		if (a != null) {
 			barrier = read.read(a.barrierNoise());
@@ -136,6 +151,8 @@ public final class Engine {
 		DensityFunction plane = Versed.plane(s);
 		surface = read.read(plane == null ? s : plane);
 		if (!(surface instanceof Fn.Const) && (plane == null || !surface.flat)) throw new Reader.Unfit("a rough ground of its own kind");
+		if (read.built) throw new Reader.Unfit("buildings in an unusual place");
+		grids(read);
 		corners = read.corners.toArray(new Fn[0]);
 		kept = read.kept.toArray(new Fn[0]);
 		lazy = read.lazy;

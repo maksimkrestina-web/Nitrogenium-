@@ -18,14 +18,15 @@ final class Wells {
 		/** near the chunk that is made the game rounds some numbers to its grid of four blocks, farther away it does not */
 		final Aquifer.FluidStatus[] rounded, plain;
 
-		private Column(int gridX, int gridZ, int n) {
+		/** With everything in place: other threads find it in the table without waiting for anybody. */
+		private Column(int gridX, int gridZ, int[] x, int[] y, int[] z) {
 			this.gridX = gridX;
 			this.gridZ = gridZ;
-			x = new int[n];
-			y = new int[n];
-			z = new int[n];
-			rounded = new Aquifer.FluidStatus[n];
-			plain = new Aquifer.FluidStatus[n];
+			this.x = x;
+			this.y = y;
+			this.z = z;
+			rounded = new Aquifer.FluidStatus[x.length];
+			plain = new Aquifer.FluidStatus[x.length];
 		}
 	}
 
@@ -45,14 +46,13 @@ final class Wells {
 		int i = (gridZ & SIZE - 1) * SIZE + (gridX & SIZE - 1);
 		Column c = table[i];
 		if (c != null && c.gridX == gridX && c.gridZ == gridZ) return c;
-		c = new Column(gridX, gridZ, rows);
+		int[] x = new int[rows], y = new int[rows], z = new int[rows];
 		for (int k = 0; k < rows; k++) {
 			RandomSource r = random.at(gridX, k + gridY, gridZ);
-			c.x[k] = (gridX << 4) + r.nextInt(10);
-			c.y[k] = (k + gridY) * 12 + r.nextInt(9);
-			c.z[k] = (gridZ << 4) + r.nextInt(10);
+			x[k] = (gridX << 4) + r.nextInt(10);
+			y[k] = (k + gridY) * 12 + r.nextInt(9);
+			z[k] = (gridZ << 4) + r.nextInt(10);
 		}
-		table[i] = c;
-		return c;
+		return table[i] = new Column(gridX, gridZ, x, y, z);
 	}
 }

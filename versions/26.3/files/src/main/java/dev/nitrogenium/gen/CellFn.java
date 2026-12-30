@@ -1,5 +1,8 @@
 package dev.nitrogenium.gen;
 
+import net.minecraft.world.level.levelgen.Beardifier;
+import net.minecraft.world.level.levelgen.densityfunction.SamplerContext;
+
 import java.util.Arrays;
 
 /**
@@ -42,7 +45,7 @@ abstract class CellFn {
 		@Override
 		void range(Cell c, float[] r) {
 			float l = Float.POSITIVE_INFINITY, h = Float.NEGATIVE_INFINITY;
-			int t = c.level;
+			int t = c.level / c.a.grid(i).scale;
 			for (int q = 0; q < 4; q++) {
 				Corner e = q == 0 ? c.a : q == 1 ? c.b : q == 2 ? c.c : c.d;
 				for (int k = t; k <= t + 1; k++) {
@@ -69,8 +72,9 @@ abstract class CellFn {
 
 		@Override
 		void values(Cell c, float[] o) {
-			int t = c.level;
-			Blend.cell(c.a.need(i, t, t + 2), c.b.need(i, t, t + 2), c.c.need(i, t, t + 2), c.d.need(i, t, t + 2), t, c.w, c.h, c.alone, o);
+			Grid g = c.a.grid(i);
+			int t = c.level / g.scale;
+			Blend.cell(c.a.need(i, t, t + 2), c.b.need(i, t, t + 2), c.c.need(i, t, t + 2), c.d.need(i, t, t + 2), t, c.w, g.step, (c.level - t * g.scale) * c.h, c.h, c.alone, o);
 		}
 	}
 
@@ -114,6 +118,79 @@ abstract class CellFn {
 		void values(Cell c, float[] o) {
 			for (int y = 0; y < c.h; y++) o[y] = ramp.at(c.y + y);
 			for (int i = c.h; i < o.length; i += c.h) System.arraycopy(o, 0, o, i, c.h);
+		}
+	}
+
+	/** A function that is not interpolated and does not depend on the height. */
+	static final class Level extends CellFn {
+		private final Fn fn;
+		private final int index;
+
+		/** index: its number among the functions of this kind. */
+		Level(Fn fn, int index) {
+			this.fn = fn;
+			this.index = index;
+		}
+
+		@Override
+		void range(Cell c, float[] r) {
+			Cell.Plan p = c.plan(index, fn);
+			r[0] = p.lo;
+			r[1] = p.hi;
+		}
+
+		@Override
+		void values(Cell c, float[] o) {
+			float[] v = c.plan(index, fn).v;
+			for (int i = 0; i < v.length; i++) Arrays.fill(o, i * c.h, (i + 1) * c.h, v[i]);
+		}
+	}
+
+	/** Hangs on the height alone. */
+	static final class Tall extends CellFn {
+		private final Fn.Height fn;
+
+		Tall(Fn.Height fn) {
+			this.fn = fn;
+		}
+
+		@Override
+		void range(Cell c, float[] r) {
+			float l = Float.POSITIVE_INFINITY, h = Float.NEGATIVE_INFINITY;
+			for (int y = 0; y < c.h; y++) {
+				float v = fn.at(c.y + y, true);
+				l = Math.min(l, v);
+				h = Math.max(h, v);
+			}
+			r[0] = l;
+			r[1] = h;
+		}
+
+		@Override
+		void values(Cell c, float[] o) {
+			for (int y = 0; y < c.h; y++) o[y] = fn.at(c.y + y, c.spot.volume);
+			for (int i = c.h; i < o.length; i += c.h) System.arraycopy(o, 0, o, i, c.h);
+		}
+	}
+
+	/** What buildings do to the ground around them. */
+	static final class Buildings extends CellFn {
+		@Override
+		void range(Cell c, float[] r) {
+			boolean any = c.spot.near != null;
+			r[0] = any ? Float.NEGATIVE_INFINITY : 0.0F;
+			r[1] = any ? Float.POSITIVE_INFINITY : 0.0F;
+		}
+
+		@Override
+		void values(Cell c, float[] o) {
+			Beardifier near = c.spot.near;
+			if (near == null) {
+				Arrays.fill(o, 0.0F);
+				return;
+			}
+			int i = 0;
+			for (int x = 0; x < c.w; x++) for (int z = 0; z < c.w; z++) for (int y = 0; y < c.h; y++) o[i++] = near.sampleValue(SamplerContext.EMPTY_UNCACHED, c.x + x, c.y + y, c.z + z);
 		}
 	}
 

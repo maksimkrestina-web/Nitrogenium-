@@ -32,4 +32,19 @@ final class Versed {
 	static DensityFunction plane(DensityFunction f) {
 		return f instanceof InterpolatedFunction i && i.cellSizeXz() == 16 && i.cellSizeY() == 1 ? i.input() : null;
 	}
+
+	/** The last point of a curve that is not beyond f, or -1, as the game finds it even if the points are in disorder. */
+	static int before(float[] at, float f) {
+		int i = 0, k = at.length;
+		while (k > 0) {
+			int half = k / 2;
+			if (f < at[i + half]) {
+				k = half;
+			} else {
+				i += half + 1;
+				k -= half + 1;
+			}
+		}
+		return i - 1;
+	}
 }

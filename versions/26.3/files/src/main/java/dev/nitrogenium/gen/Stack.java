@@ -47,20 +47,23 @@ final class Stack {
 		private final double[] scale;
 		private final Lattice[] lattice;
 
-		private Rows(int n) {
-			scale = new double[n];
-			lattice = new Lattice[n];
+		/** With everything in place: threads hand it on without waiting for each other. */
+		private Rows(double[] scale, Lattice[] lattice) {
+			this.scale = scale;
+			this.lattice = lattice;
 		}
 	}
 
 	/** Heights in blocks; what blocks are multiplied by along and up. */
 	Rows rows(int[] heights, double xz, double y) {
-		Rows r = new Rows(octave.length);
-		for (int i = 0; i < octave.length; i++) {
-			r.scale[i] = xz * frequency[i];
-			r.lattice[i] = Lattice.of(heights, y * frequency[i], octave[i].yo, octave[i].smear);
+		int n = octave.length;
+		double[] scale = new double[n];
+		Lattice[] lattice = new Lattice[n];
+		for (int i = 0; i < n; i++) {
+			scale[i] = xz * frequency[i];
+			lattice[i] = Lattice.of(heights, y * frequency[i], octave[i].yo, octave[i].smear);
 		}
-		return r;
+		return new Rows(scale, lattice);
 	}
 
 	/** The noise over the heights [from, to) of one column of the world, as the game has it in a volume. */

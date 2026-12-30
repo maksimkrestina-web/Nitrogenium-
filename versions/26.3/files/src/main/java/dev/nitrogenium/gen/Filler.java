@@ -16,6 +16,8 @@ final class Filler {
 	private final Engine engine;
 	private final Kinds all;
 	private final Corner[][] corners;
+	/** room for a column of each grid */
+	private final Column[] columns;
 	final Cell cell;
 	private final float[] range = new float[2], values;
 	private boolean exact;
@@ -42,10 +44,11 @@ final class Filler {
 	Filler(Engine e) {
 		engine = e;
 		all = e.kinds;
-		Column column = new Column(e);
+		columns = new Column[e.grids.length];
+		for (int i = 0; i < columns.length; i++) columns[i] = new Column(e, e.grids[i]);
 		int n = 16 / e.cellW + 1;
 		corners = new Corner[n][n];
-		for (Corner[] r : corners) for (int i = 0; i < n; i++) r[i] = new Corner(e, column);
+		for (Corner[] r : corners) for (int i = 0; i < n; i++) r[i] = new Corner(e, columns);
 		cell = new Cell(e.cellW, e.cellH);
 		values = new float[e.cellW * e.cellW * e.cellH];
 		sea = new BlockState[e.height];
@@ -74,6 +77,7 @@ final class Filler {
 		Arrays.fill(kinds, (byte) Kinds.AIR);
 		Arrays.fill(high, -1);
 		moving = false;
+		for (Column k : columns) k.beard = e.built ? beard : null;
 		for (int q = 0; q <= n; q++) for (int r = 0; r <= n; r++) corners[q][r].open(x0 + q * w, z0 + r * w, false);
 		Cell c = cell;
 		for (int q = 0; q < n; q++) {
@@ -84,7 +88,9 @@ final class Filler {
 					c.level = t;
 					c.y = e.minY + t * h;
 					exact = false;
-					near = beard == null || !e.bearded ? null : beard.in(c);
+					Beardifier around = beard == null || !e.bearded && !e.built ? null : beard.in(c);
+					near = e.bearded ? around : null;
+					c.spot.near = around;
 					boolean solid = false, hollow = false;
 					if (near == null) {
 						e.density.range(c, range);
@@ -106,7 +112,13 @@ final class Filler {
 			}
 		}
 		this.water = null;
-		near = null;
+		forget();
+	}
+
+	/** No buildings from here on. */
+	private void forget() {
+		near = cell.spot.near = null;
+		for (Column k : columns) k.beard = null;
 	}
 
 	/** Moves the cell to a column of the grid. */
@@ -259,11 +271,11 @@ final class Filler {
 		Cell c = cell;
 		c.x = cx;
 		c.z = cz;
+		forget();
 		c.a = corners[0][0].open(cx, cz, false);
 		c.b = corners[1][0].open(cx + w, cz, false);
 		c.c = corners[0][1].open(cx, cz + w, false);
 		c.d = corners[1][1].open(cx + w, cz + w, false);
-		near = null;
 		water = null;
 		for (int t = e.cellsY - 1; t >= 0; t--) {
 			c.level = t;

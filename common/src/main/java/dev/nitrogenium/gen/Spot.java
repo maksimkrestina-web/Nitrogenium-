@@ -8,6 +8,8 @@ final class Spot implements DensityFunction.FunctionContext {
 	/** values of the first {@link #ready} kept functions of this column, if it lies on the grid of four blocks */
 	double[] flat;
 	int ready;
+	/** the buildings that reach this place, for functions that ask about them; null: none */
+	DensityFunction near;
 	/** the columns for which the game rounds down to the grid of four blocks; empty when {@link #wide} is 0 */
 	int areaX, areaZ, wide;
 

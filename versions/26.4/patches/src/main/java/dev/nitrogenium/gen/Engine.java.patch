@@ -31,9 +31,9 @@
  
  /**
   * The world generator of one dimension, put together once from the game's own rules (or a data pack's) and the seed.
-@@ -49,9 +44,7 @@
- 	int cellW, cellH, minY, height, cellsY, levels;
- 	int[] heights;
+@@ -53,9 +48,7 @@
+ 	/** the different grids, and which one each of the {@link #corners} is worked out on */
+ 	Grid[] grids, gridOf;
  	Atlas atlas;
 -	final Kinds kinds;
 -	/** the heights that rules count from */
@@ -42,7 +42,7 @@
  	/** null: no liquids of its own under the ground */
  	Wells wells;
  	private Fn[] kept;
-@@ -70,11 +63,9 @@
+@@ -74,11 +67,9 @@
  	private final ThreadLocal<Ground> grounds = ThreadLocal.withInitial(() -> new Ground(this));
  	private final ThreadLocal<Filler> filler = ThreadLocal.withInitial(() -> new Filler(this));
  
@@ -55,7 +55,7 @@
  		boolean ok = false;
  		long t = System.nanoTime();
  		try {
-@@ -103,7 +94,6 @@
+@@ -120,7 +111,6 @@
  		NoiseSettings n = settings.noiseSettings();
  		minY = n.minY();
  		height = n.height();
@@ -63,7 +63,7 @@
  		NoiseRouter r = random.router;
  		Reader read = new Reader(this);
  		continents = climate(read, r.continents());
-@@ -165,14 +155,14 @@
+@@ -182,14 +172,14 @@
  	}
  
  	/** null: leave it to the game. */
@@ -80,7 +80,7 @@
  			}
  		}
  		return e.unfit || e.settings != settings ? null : e;
-@@ -197,13 +187,13 @@
+@@ -214,13 +204,13 @@
  	}
  
  	/** Makes the ground of a chunk; false if the game has to do it after all. */
@@ -96,7 +96,7 @@
  			return true;
  		} catch (Kinds.Full e) {
  			Nitrogenium.LOGGER.warn("[Nitrogenium] World generator left to the game: {}", e.getMessage());
-@@ -215,15 +205,9 @@
+@@ -232,15 +222,9 @@
  
  	/** What stands in a column of the world, for buildings that are being planned. */
  	public NoiseColumn column(int x, int z, Aquifer.FluidPicker open) {
@@ -115,7 +115,7 @@
  	}
  
  	/** Whether the biomes of this source come from its list of climates and from nowhere else. */
-@@ -232,13 +216,13 @@
+@@ -249,13 +233,13 @@
  	}
  
  	/** The biomes of a chunk; null if they do not come from climates. */
@@ -131,7 +131,7 @@
  		Climates<net.minecraft.core.Holder<Biome>> c = Climates.flat(list);
  		return c == null ? null : (x, y, z) -> c.find(this, x, y, z);
  	}
-@@ -289,11 +273,11 @@
+@@ -306,11 +290,11 @@
  
  	/** By how much the bands of the badlands are moved in a column. */
  	int bandShift(int x, int z) {

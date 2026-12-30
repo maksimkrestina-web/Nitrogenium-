@@ -37,4 +37,9 @@ final class Versed {
 	static DensityFunction plane(DensityFunction f) {
 		return f instanceof UpscaleFunction u && straight(u.x()) && straight(u.z()) && u.x().cellSize() == 16 && u.z().cellSize() == 16 && u.y().cellSize() == 1 ? u.input() : null;
 	}
+
+	/** The last point of a curve that is not beyond f, or -1, as the game finds it even if the points are in disorder. */
+	static int before(float[] at, float f) {
+		return Num.before(at, f);
+	}
 }
