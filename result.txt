@@ -1,0 +1,93 @@
+commit: 4e7379334b9033b0bfd40442869689ac2ca9ca17
+model name	: AMD EPYC 7763 64-Core Processor
+BUILD SUCCESSFUL in 1m 17s
+4 actionable tasks: 4 executed
+none: [11:18:45] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 121.8 s
+none: [11:19:03] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 17.9 s
+none: [11:19:08] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 4.9 s
+none: [11:19:12] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+none: [11:19:20] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+none2: [11:22:03] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 132.6 s
+none2: [11:22:22] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 18.7 s
+none2: [11:22:26] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 4.7 s
+none2: [11:22:31] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+none2: [11:22:38] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+ours: [11:23:31] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 27.1 s
+ours: [11:23:37] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 5.5 s
+ours: [11:23:38] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 1.6 s
+ours: [11:23:41] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+ours: [11:23:46] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+ours4: [11:24:31] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 24.7 s
+ours4: [11:24:37] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 5.3 s
+ours4: [11:24:38] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 1.7 s
+ours4: [11:24:41] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+ours4: [11:24:45] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+[Logic] ==== none and none2
+[Logic] containers with the same content in another order: 2672; versions: entities 4440: 121/121, poi 4440: 55/55, region 4440: 18985/18985
+[Logic] land before plants: {'structure_starts': 13216, 'biomes': 1112, 'carvers': 992} | kinds of differences there: 11
+[Logic]   !!   137 x region BEFORE PLANTS.sections[].block_states | ('DIM-1/region/r.-1.-1.mca:988', "[{'Name': 'minecraft:netherrack'}, {'Properties': {'axis': 'y'}, 'Name': 'minecr", "[{'Name': 'minecraft:netherrack'}, {'Properties': {'axis': 'y'}, 'Name': 'minecr")
+[Logic]   !!     9 x region BEFORE PLANTS.Heightmaps.OCEAN_FLOOR | ('region/r.0.0.mca:77', '-', '(\'L\', b"\\x1b\\x8d\\xa6\\xa3I\\xa0\\xd0g\\x1c\\x0e\\x07\\x03\\x81\\xc0\\xe0o\\x1a\\x8d&\\x83A\\x9')
+[Logic]   !!     9 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING | ('region/r.0.0.mca:77', '-', "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf")
+[Logic]   !!    10 x region BEFORE PLANTS.Heightmaps.WORLD_SURFACE | ('region/r.0.0.mca:77', '-', "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf")
+[Logic]   !!     6 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING_NO_LEAVES | ('region/r.0.0.mca:77', '-', "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf")
+[Logic]   !!    71 x region BEFORE PLANTS.PostProcessing[][] | ('region/r.15.17.mca:464', '148', '1')
+[Logic]   !!     1 x region BEFORE PLANTS.block_entities[] | ('region/r.15.17.mca:476', '1', '0')
+[Logic]   !!     5 x region BEFORE PLANTS.block_ticks[] | ('region/r.2.-1.mca:7', '13', '6')
+[Logic]   !!    19 x region BEFORE PLANTS.block_ticks[].y | ('region/r.2.-2.mca:728', '77', '86')
+[Logic]   !!    20 x region BEFORE PLANTS.block_ticks[].z | ('region/r.2.-2.mca:728', '-657', '-672')
+[Logic]   !!    14 x region BEFORE PLANTS.block_ticks[].x | ('region/r.2.-2.mca:728', '1409', '1408')
+[Logic] pairs BEFORE 5034 deepslate/sculk 1483; air/sculk_vein 1177; basalt/netherrack 622; blackstone/netherrack 441; deepslate/moss_block 237; clay/deepslate 193; sculk/stone 173; air/nether_wart_block 77; basalt/blackstone 70; moss_block/stone 63; air/crimson_roots 51; air/spruce_leaves 49; sculk_vein/sculk_vein 42; andesite/granite 42; coal_ore/stone 41; air/cave_vines_plant 40; air/cave_vines 26; sculk/tuff 25; granite/moss_block 22; air/short_grass 21; andesite/sculk 19; air/basalt 10
+[Logic] pairs after 227867 basalt/blackstone 37216; basalt/netherrack 32599; deepslate/sculk 26099; air/sculk_vein 24210; blackstone/netherrack 14409; air/nether_wart_block 11788; sculk/stone 7292; coal_ore/stone 5977; air/spruce_leaves 5405; andesite/granite 4144; deepslate/moss_block 3776; andesite/diorite 3661; clay/deepslate 3435; air/snow 3309; kelp_plant/water 3041; air/basalt 2360; diorite/granite 2325; sculk/tuff 2029; air/cave_vines_plant 1764; basalt/lava 1702; sculk_vein/sculk_vein 1560; grass_block/grass_block 1353
+[Logic] compared 174 files, 19161 chunks: 59 kinds of differences
+[Logic]    2722 x region.PostProcessing[][] | ('DIM-1/region/r.-1.-1.mca:989', '81', '85')
+[Logic]    2535 x region.sections[].block_states | ('DIM-1/region/r.-1.-1.mca:989', "[{'Properties': {'axis': 'y'}, 'Name': 'minecraft:basalt'}, {'Name': 'minecraft:", "[{'Properties': {'axis': 'y'}, 'Name': 'minecraft:basalt'}, {'Name': 'minecraft:")
+[Logic]    2276 x region.block_ticks[].x | ('region/r.-24.-1.mca:188', '-11828', '-11827')
+[Logic]    2274 x region.block_ticks[].z | ('region/r.-24.-1.mca:188', '-427', '-432')
+[Logic]    2112 x region.block_ticks[].y | ('region/r.-24.-1.mca:188', '73', '67')
+[Logic]     931 x region.sections[].BlockLight | ('DIM-1/region/r.-1.-1.mca:989', "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00", "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00")
+[Logic] ==== none and ours
+[Logic] containers with the same content in another order: 32050; versions: entities 4440: 121/121, poi 4440: 55/55, region 4440: 18985/18985
+[Logic] land before plants: {'structure_starts': 13216, 'biomes': 1112, 'carvers': 992} | kinds of differences there: 11
+[Logic]   !!   173 x region BEFORE PLANTS.sections[].block_states | ('DIM-1/region/r.-1.-1.mca:925', "[{'Name': 'minecraft:bedrock'}, {'Properties': {'axis': 'y'}, 'Name': 'minecraft", "[{'Name': 'minecraft:netherrack'}, {'Name': 'minecraft:bedrock'}, {'Properties':")
+[Logic]   !!    48 x region BEFORE PLANTS.PostProcessing[][] | ('DIM-1/region/r.-1.-1.mca:956', '27', '8')
+[Logic]   !!    12 x region BEFORE PLANTS.Heightmaps.WORLD_SURFACE | ('region/r.-2.-1.mca:315', '(\'L\', b\'!\\xd0\\xe8d2\\x19\\x0c\\x86"\\x11\\x08\\x84J\\x1d\\x0e\\x87!\\x90\\xc8d*\\x15\\x12\\x89', '(\'L\', b\'!\\xd0\\xe8d2\\x19\\x0c\\x86"\\x11\\x08\\x84J\\x1d\\x0e\\x87!\\x90\\xc8d*\\x15\\x10\\x89')
+[Logic]   !!     1 x region BEFORE PLANTS.block_entities[] | ('region/r.15.17.mca:476', '1', '0')
+[Logic]   !!     9 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING | ('region/r.16.17.mca:641', '-', "('L', b'+\\x95\\xca\\xe5r\\xbd^\\xaf+U\\xca\\xe5r\\xb9\\\\\\xae+\\xd5\\xea\\xf5z\\xbdX\\xac+\\x95")
+[Logic]   !!     4 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING_NO_LEAVES | ('region/r.16.17.mca:641', '-', "('L', b'+\\x95\\xca\\xe5r\\xbd^\\xaf+U\\xca\\xe5r\\xb9\\\\\\xae+\\xd5\\xea\\xf5z\\xbdX\\xac+\\x95")
+[Logic]   !!     9 x region BEFORE PLANTS.Heightmaps.OCEAN_FLOOR | ('region/r.16.17.mca:641', '-', "('L', b'+\\x95\\xca\\xe5r\\xbd^\\xaf+U\\xca\\xe5r\\xb9\\\\\\xae+\\xd5\\xea\\xf5z\\xbdX\\xac+\\x95")
+[Logic]   !!     8 x region BEFORE PLANTS.block_ticks[] | ('region/r.2.-1.mca:7', '13', '6')
+[Logic]   !!    20 x region BEFORE PLANTS.block_ticks[].z | ('region/r.2.-2.mca:728', '-657', '-672')
+[Logic]   !!    19 x region BEFORE PLANTS.block_ticks[].y | ('region/r.2.-2.mca:728', '77', '86')
+[Logic]   !!    14 x region BEFORE PLANTS.block_ticks[].x | ('region/r.2.-2.mca:728', '1409', '1408')
+[Logic] pairs BEFORE 11434 basalt/netherrack 4992; blackstone/netherrack 2347; basalt/blackstone 1170; deepslate/sculk 1028; air/sculk_vein 856; basalt/lava 246; sculk/stone 163; air/spruce_leaves 159; air/nether_wart_block 89; coal_ore/stone 58; deepslate/moss_block 46; sculk/tuff 37; sculk_vein/sculk_vein 30; andesite/sculk 25; diorite/granite 21; air/crimson_roots 19; air/short_grass 19; air/moss_carpet 13; blackstone/magma_block 12; andesite/granite 12; air/tall_grass 11; basalt/magma_block 10
+[Logic] pairs after 268456 basalt/blackstone 55017; basalt/netherrack 45549; deepslate/sculk 29727; air/sculk_vein 27642; blackstone/netherrack 20602; air/spruce_leaves 7831; sculk/stone 7829; coal_ore/stone 5701; air/nether_wart_block 5098; andesite/granite 4752; air/snow 4184; andesite/diorite 3907; basalt/lava 3109; air/basalt 3055; clay/deepslate 3047; diorite/granite 2822; sculk/tuff 2669; deepslate/moss_block 2369; kelp_plant/water 2230; grass_block/grass_block 1630; sculk_vein/sculk_vein 1614; air/cave_vines_plant 1542
+[Logic] compared 174 files, 19161 chunks: 66 kinds of differences
+[Logic]    2658 x region.sections[].block_states | ('DIM-1/region/r.-1.-1.mca:957', "[{'Name': 'minecraft:bedrock'}, {'Properties': {'axis': 'y'}, 'Name': 'minecraft", "[{'Name': 'minecraft:netherrack'}, {'Name': 'minecraft:bedrock'}, {'Properties':")
+[Logic]    2569 x region.PostProcessing[][] | ('DIM-1/region/r.-1.-1.mca:957', '96', '75')
+[Logic]    2448 x region.block_ticks[].z | ('region/r.-24.-1.mca:340', '-346', '-352')
+[Logic]    2403 x region.block_ticks[].y | ('region/r.-24.-1.mca:340', '74', '75')
+[Logic]    2359 x region.block_ticks[].x | ('region/r.-24.-1.mca:340', '-11968', '-11953')
+[Logic]     877 x region.sections[].BlockLight | ('DIM-1/region/r.-1.-1.mca:957', "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00", "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00")
+[Logic] ==== none and ours4
+[Logic] containers with the same content in another order: 32055; versions: entities 4440: 121/121, poi 4440: 55/55, region 4440: 18985/18985
+[Logic] land before plants: {'structure_starts': 13216, 'biomes': 1112, 'carvers': 992} | kinds of differences there: 11
+[Logic]   !!   159 x region BEFORE PLANTS.sections[].block_states | ('DIM-1/region/r.-1.-1.mca:925', "[{'Properties': {'axis': 'y'}, 'Name': 'minecraft:basalt'}, {'Name': 'minecraft:", "[{'Name': 'minecraft:air'}, {'Name': 'minecraft:netherrack'}, {'Properties': {'a")
+[Logic]   !!    58 x region BEFORE PLANTS.PostProcessing[][] | ('DIM-1/region/r.-1.-1.mca:926', '20', '13')
+[Logic]   !!    39 x region BEFORE PLANTS.block_ticks[].z | ('region/r.-24.-1.mca:319', '-367', '-353')
+[Logic]   !!    37 x region BEFORE PLANTS.block_ticks[].y | ('region/r.-24.-1.mca:319', '66', '72')
+[Logic]   !!    24 x region BEFORE PLANTS.block_ticks[].x | ('region/r.-24.-1.mca:319', '-11791', '-11792')
+[Logic]   !!     9 x region BEFORE PLANTS.Heightmaps.OCEAN_FLOOR | ('region/r.0.-1.mca:941', '-', '(\'L\', b"\\x1dNg#\\x89\\xc4\\xe0p\\x1e\\x0fg\\xa3\\xd1\\xe8\\xf4x\\x1c\\x8e\'\\x13\\x81\\xc0\\xe6u')
+[Logic]   !!     4 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING_NO_LEAVES | ('region/r.0.-1.mca:941', '-', "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf")
+[Logic]   !!    13 x region BEFORE PLANTS.Heightmaps.WORLD_SURFACE | ('region/r.0.-1.mca:941', '-', "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf")
+[Logic]   !!     9 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING | ('region/r.0.-1.mca:941', '-', "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf")
+[Logic]   !!     2 x region BEFORE PLANTS.block_entities[] | ('region/r.15.17.mca:474', '0', '1')
+[Logic]   !!     7 x region BEFORE PLANTS.block_ticks[] | ('region/r.2.-1.mca:7', '13', '6')
+[Logic] pairs BEFORE 6238 deepslate/sculk 1387; basalt/netherrack 1342; air/sculk_vein 1146; blackstone/netherrack 318; deepslate/moss_block 265; clay/deepslate 194; air/nether_wart_block 189; basalt/blackstone 184; sculk/stone 179; basalt/lava 119; air/spruce_leaves 92; air/basalt 85; air/crimson_roots 72; air/twisting_vines_plant 68; coal_ore/stone 43; moss_block/stone 40; air/cave_vines_plant 38; sculk_vein/sculk_vein 35; sculk/tuff 30; air/warped_roots 29; air/warped_wart_block 29; air/twisting_vines 27
+[Logic] pairs after 255731 basalt/blackstone 37535; basalt/netherrack 29829; deepslate/sculk 28296; air/sculk_vein 27821; blackstone/netherrack 17315; air/nether_wart_block 11809; air/spruce_leaves 8558; sculk/stone 7681; coal_ore/stone 7071; air/snow 5214; andesite/granite 4921; air/basalt 4486; andesite/diorite 4145; deepslate/moss_block 4118; diorite/granite 3700; kelp_plant/water 3063; basalt/lava 3038; sculk/tuff 2606; air/warped_wart_block 2404; clay/deepslate 2234; grass_block/grass_block 2048; air/cave_vines_plant 1793
+[Logic] compared 174 files, 19161 chunks: 63 kinds of differences
+[Logic]    4676 x region.block_ticks[].z | ('region/r.-24.-1.mca:156', '-435', '-433')
+[Logic]    4430 x region.block_ticks[].y | ('region/r.-24.-1.mca:156', '67', '71')
+[Logic]    4316 x region.block_ticks[].x | ('region/r.-24.-1.mca:156', '-11830', '-11826')
+[Logic]    3734 x region.PostProcessing[][] | ('DIM-1/region/r.-1.-1.mca:957', '1231', '3544')
+[Logic]    2907 x region.sections[].block_states | ('DIM-1/region/r.-1.-1.mca:957', "[{'Name': 'minecraft:bedrock'}, {'Properties': {'axis': 'y'}, 'Name': 'minecraft", "[{'Name': 'minecraft:netherrack'}, {'Name': 'minecraft:bedrock'}, {'Properties':")
+[Logic]    1143 x region.sections[].BlockLight | ('DIM-1/region/r.-1.-1.mca:958', "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00", "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00")
