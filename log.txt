@@ -1,0 +1,1020 @@
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir UP-TO-DATE
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig
+> Task :generateRemapClasspath
+> Task :generateDLIConfig
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[11:30:40] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.1 with Fabric Loader 0.18.4
+[11:30:40] [main/INFO] (FabricLoader) Loading 45 mods:
+	- fabric-api 0.116.19+1.21.1
+	- fabric-api-base 0.4.42+6573ed8c19
+	- fabric-api-lookup-api-v1 1.6.72+7b3d111d19
+	- fabric-biome-api-v1 13.0.31+d527f9fd19
+	- fabric-block-api-v1 1.1.0+0bc3503219
+	- fabric-block-view-api-v2 1.0.11+ebb2264e19
+	- fabric-command-api-v1 1.2.49+f71b366f19
+	- fabric-command-api-v2 2.2.28+6ced4dd919
+	- fabric-commands-v0 0.2.66+df3654b319
+	- fabric-content-registries-v0 8.0.20+b559734419
+	- fabric-convention-tags-v1 2.1.7+7f945d5b19
+	- fabric-convention-tags-v2 2.12.0+c3656daa19
+	- fabric-crash-report-info-v1 0.2.29+0af3f5a719
+	- fabric-data-attachment-api-v1 1.4.8+5b36e0f719
+	- fabric-data-generation-api-v1 20.3.2+7439032a19
+	- fabric-dimensions-v1 4.0.1+65213ef819
+	- fabric-entity-events-v1 1.8.0+2b27e0a419
+	- fabric-events-interaction-v0 0.7.14+ba9dae0619
+	- fabric-game-rule-api-v1 1.0.53+6ced4dd919
+	- fabric-gametest-api-v1 2.0.6+6fc22b9919
+	- fabric-item-api-v1 11.3.1+467044f319
+	- fabric-item-group-api-v1 4.1.8+def88e3a19
+	- fabric-lifecycle-events-v1 2.6.0+0865547519
+	- fabric-loot-api-v2 3.0.16+3f89f5a519
+	- fabric-loot-api-v3 1.0.4+3f89f5a519
+	- fabric-message-api-v1 6.0.14+8aaf3aca19
+	- fabric-networking-api-v1 4.3.1+d30f6a7919
+	- fabric-object-builder-api-v1 15.2.2+40875a9319
+	- fabric-particles-v1 4.0.2+6573ed8c19
+	- fabric-recipe-api-v1 5.0.16+2475392c19
+	- fabric-registry-sync-v0 5.3.2+e3eddc2119
+	- fabric-rendering-data-attachment-v1 0.3.49+73761d2e19
+	- fabric-rendering-fluids-v1 3.1.6+1daea21519
+	- fabric-resource-conditions-api-v1 4.4.0+7439032a19
+	- fabric-resource-loader-v0 1.3.2+c57a902519
+	- fabric-screen-handler-api-v1 1.3.91+b559734419
+	- fabric-tag-api-v1 1.3.1+1eb36c0719
+	- fabric-transfer-api-v1 5.4.5+9eaf054019
+	- fabric-transitive-access-wideners-v1 6.2.0+45b9699719
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.1
+	- mixinextras 0.5.0
+	- nitrogenium 3.1.0-alpha.12
+	- nitrogenium-gametest 1.0.0
+[11:30:40] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[11:30:40] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[11:30:40] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_17
+[11:30:40] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[11:30:40] [main/WARN] (Nitrogenium) [Nitrogenium] Safe mode: all optimization modules are disabled for this session
+[11:30:41] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[11:30:46] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[11:30:47] [main/INFO] (Minecraft) No existing world data, creating new world
+[11:30:47] [main/INFO] (Minecraft) Loaded 1290 recipes
+[11:30:47] [main/INFO] (Minecraft) Loaded 1399 advancements
+[11:30:48] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 64 new biomes in 1.189 ms
+[11:30:50] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.1
+[11:30:50] [Server thread/INFO] (Minecraft) Loading properties
+[11:30:50] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[11:30:50] [Server thread/INFO] (Minecraft) Generating keypair
+[11:30:50] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[11:30:50] [Server thread/INFO] (Minecraft) Using epoll channel type
+[11:30:50] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[11:30:50] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[11:30:50] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[11:30:50] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[11:30:50] [Server thread/INFO] (Minecraft) Preparing level "world"
+[11:30:57] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[11:30:57] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:30:58] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:30:58] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:30:59] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:30:59] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:31:00] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:31:00] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:31:01] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:31:01] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:31:02] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:31:02] [Server thread/INFO] (Minecraft) Time elapsed: 5007 ms
+[11:31:02] [Server thread/INFO] (Minecraft) Done (12.272s)! For help, type "help"
+[11:31:02] [Server thread/INFO] (Minecraft) Gamerule doMobSpawning is now set to: false
+[11:31:02] [Server thread/INFO] (Minecraft) Gamerule randomTickSpeed is now set to: 0
+[11:31:02] [Server thread/INFO] (Minecraft) Gamerule doFireTick is now set to: false
+[11:31:02] [Server thread/INFO] (Minecraft) The game is frozen
+[11:31:02] [Server thread/INFO] (Minecraft) Incorrect argument for command
+[11:31:02] [Server thread/INFO] (Minecraft) gamerule spawn_mobs false<--[HERE]
+[11:31:02] [Server thread/INFO] (Minecraft) Incorrect argument for command
+[11:31:02] [Server thread/INFO] (Minecraft) gamerule random_tick_speed 0<--[HERE]
+[11:31:14] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [0, 0] to [9, 9] to be force loaded
+[11:31:14] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 11816ms or 236 ticks behind
+[11:31:27] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [75, -44] to [84, -35] to be force loaded
+[11:31:39] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [-188, 156] to [-179, 165] to be force loaded
+[11:31:54] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [500, 562] to [509, 571] to be force loaded
+[11:32:09] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [-750, -25] to [-741, -16] to be force loaded
+[11:32:21] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [312, -938] to [321, -929] to be force loaded
+[11:32:37] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [1875, 12] to [1884, 21] to be force loaded
+[11:32:48] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [-44, 1500] to [-35, 1509] to be force loaded
+[11:32:48] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 105.4 s
+[11:32:53] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_nether from [0, 0] to [9, 9] to be force loaded
+[11:32:58] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_nether from [75, -44] to [84, -35] to be force loaded
+[11:33:03] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_nether from [-188, 156] to [-179, 165] to be force loaded
+[11:33:03] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 15.4 s
+[11:33:04] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_end from [0, 0] to [9, 9] to be force loaded
+[11:33:06] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_end from [75, -44] to [84, -35] to be force loaded
+[11:33:08] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_end from [-188, 156] to [-179, 165] to be force loaded
+[11:33:08] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 4.8 s
+[11:33:08] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 99050ms or 1981 ticks behind
+[11:33:09] [Server thread/INFO] (Minecraft) Saving the game (this may take a moment!)
+[11:33:11] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:33:11] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:33:11] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:33:11] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:33:11] [Server thread/INFO] (Minecraft) Saved the game
+[11:33:11] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+[11:33:11] [Server thread/INFO] (Minecraft) Stopping server
+[11:33:11] [Server thread/INFO] (Minecraft) Saving players
+[11:33:11] [Server thread/INFO] (Minecraft) Saving worlds
+[11:33:15] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[11:33:15] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[11:33:15] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[11:33:16] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:33:16] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:33:16] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:33:16] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:33:16] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798630237874.json
+
+BUILD SUCCESSFUL in 2m 40s
+10 actionable tasks: 5 executed, 5 up-to-date
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateRemapClasspath UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[11:33:19] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.1 with Fabric Loader 0.18.4
+[11:33:19] [main/INFO] (FabricLoader) Loading 45 mods:
+	- fabric-api 0.116.19+1.21.1
+	- fabric-api-base 0.4.42+6573ed8c19
+	- fabric-api-lookup-api-v1 1.6.72+7b3d111d19
+	- fabric-biome-api-v1 13.0.31+d527f9fd19
+	- fabric-block-api-v1 1.1.0+0bc3503219
+	- fabric-block-view-api-v2 1.0.11+ebb2264e19
+	- fabric-command-api-v1 1.2.49+f71b366f19
+	- fabric-command-api-v2 2.2.28+6ced4dd919
+	- fabric-commands-v0 0.2.66+df3654b319
+	- fabric-content-registries-v0 8.0.20+b559734419
+	- fabric-convention-tags-v1 2.1.7+7f945d5b19
+	- fabric-convention-tags-v2 2.12.0+c3656daa19
+	- fabric-crash-report-info-v1 0.2.29+0af3f5a719
+	- fabric-data-attachment-api-v1 1.4.8+5b36e0f719
+	- fabric-data-generation-api-v1 20.3.2+7439032a19
+	- fabric-dimensions-v1 4.0.1+65213ef819
+	- fabric-entity-events-v1 1.8.0+2b27e0a419
+	- fabric-events-interaction-v0 0.7.14+ba9dae0619
+	- fabric-game-rule-api-v1 1.0.53+6ced4dd919
+	- fabric-gametest-api-v1 2.0.6+6fc22b9919
+	- fabric-item-api-v1 11.3.1+467044f319
+	- fabric-item-group-api-v1 4.1.8+def88e3a19
+	- fabric-lifecycle-events-v1 2.6.0+0865547519
+	- fabric-loot-api-v2 3.0.16+3f89f5a519
+	- fabric-loot-api-v3 1.0.4+3f89f5a519
+	- fabric-message-api-v1 6.0.14+8aaf3aca19
+	- fabric-networking-api-v1 4.3.1+d30f6a7919
+	- fabric-object-builder-api-v1 15.2.2+40875a9319
+	- fabric-particles-v1 4.0.2+6573ed8c19
+	- fabric-recipe-api-v1 5.0.16+2475392c19
+	- fabric-registry-sync-v0 5.3.2+e3eddc2119
+	- fabric-rendering-data-attachment-v1 0.3.49+73761d2e19
+	- fabric-rendering-fluids-v1 3.1.6+1daea21519
+	- fabric-resource-conditions-api-v1 4.4.0+7439032a19
+	- fabric-resource-loader-v0 1.3.2+c57a902519
+	- fabric-screen-handler-api-v1 1.3.91+b559734419
+	- fabric-tag-api-v1 1.3.1+1eb36c0719
+	- fabric-transfer-api-v1 5.4.5+9eaf054019
+	- fabric-transitive-access-wideners-v1 6.2.0+45b9699719
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.1
+	- mixinextras 0.5.0
+	- nitrogenium 3.1.0-alpha.12
+	- nitrogenium-gametest 1.0.0
+[11:33:19] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[11:33:19] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[11:33:19] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_17
+[11:33:19] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[11:33:20] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[11:33:24] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[11:33:25] [main/INFO] (Minecraft) No existing world data, creating new world
+[11:33:25] [main/INFO] (Minecraft) Loaded 1290 recipes
+[11:33:25] [main/INFO] (Minecraft) Loaded 1399 advancements
+[11:33:25] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 64 new biomes in 949.2 μs
+[11:33:26] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.1
+[11:33:26] [Server thread/INFO] (Minecraft) Loading properties
+[11:33:26] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[11:33:26] [Server thread/INFO] (Minecraft) Generating keypair
+[11:33:26] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[11:33:26] [Server thread/INFO] (Minecraft) Using epoll channel type
+[11:33:26] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[11:33:26] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[11:33:26] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[11:33:26] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[11:33:26] [Server thread/INFO] (Minecraft) Preparing level "world"
+[11:33:31] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 11 ms: 13 functions by column, 8 on the grid
+[11:33:32] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[11:33:32] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:33:32] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:33:33] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:33:33] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:33:34] [Server thread/INFO] (Minecraft) Time elapsed: 1860 ms
+[11:33:34] [Server thread/INFO] (Minecraft) Done (8.001s)! For help, type "help"
+[11:33:34] [Server thread/INFO] (Minecraft) Gamerule doMobSpawning is now set to: false
+[11:33:34] [Server thread/INFO] (Minecraft) Gamerule randomTickSpeed is now set to: 0
+[11:33:34] [Server thread/INFO] (Minecraft) Gamerule doFireTick is now set to: false
+[11:33:34] [Server thread/INFO] (Minecraft) The game is frozen
+[11:33:34] [Server thread/INFO] (Minecraft) Incorrect argument for command
+[11:33:34] [Server thread/INFO] (Minecraft) gamerule spawn_mobs false<--[HERE]
+[11:33:34] [Server thread/INFO] (Minecraft) Incorrect argument for command
+[11:33:34] [Server thread/INFO] (Minecraft) gamerule random_tick_speed 0<--[HERE]
+[11:33:37] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [0, 0] to [9, 9] to be force loaded
+[11:33:37] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2631ms or 52 ticks behind
+[11:33:40] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [75, -44] to [84, -35] to be force loaded
+[11:33:42] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [-188, 156] to [-179, 165] to be force loaded
+[11:33:47] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [500, 562] to [509, 571] to be force loaded
+[11:33:50] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [-750, -25] to [-741, -16] to be force loaded
+[11:33:52] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [312, -938] to [321, -929] to be force loaded
+[11:33:54] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [1875, 12] to [1884, 21] to be force loaded
+[11:33:56] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [-44, 1500] to [-35, 1509] to be force loaded
+[11:33:56] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 22.3 s
+[11:33:56] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 6 functions by column, 1 on the grid
+[11:33:58] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_nether from [0, 0] to [9, 9] to be force loaded
+[11:33:59] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_nether from [75, -44] to [84, -35] to be force loaded
+[11:34:01] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_nether from [-188, 156] to [-179, 165] to be force loaded
+[11:34:01] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 4.4 s
+[11:34:01] [Worker-Main-3/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 1 functions by column, 1 on the grid
+[11:34:01] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_end from [0, 0] to [9, 9] to be force loaded
+[11:34:02] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_end from [75, -44] to [84, -35] to be force loaded
+[11:34:02] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_end from [-188, 156] to [-179, 165] to be force loaded
+[11:34:02] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 1.6 s
+[11:34:02] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 10896ms or 217 ticks behind
+[11:34:04] [Server thread/INFO] (Minecraft) Saving the game (this may take a moment!)
+[11:34:05] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:34:05] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:34:05] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:34:05] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:34:05] [Server thread/INFO] (Minecraft) Saved the game
+[11:34:05] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+[11:34:05] [Server thread/INFO] (Minecraft) Stopping server
+[11:34:05] [Server thread/INFO] (Minecraft) Saving players
+[11:34:05] [Server thread/INFO] (Minecraft) Saving worlds
+[11:34:07] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[11:34:07] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[11:34:07] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[11:34:07] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:34:07] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:34:07] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:34:07] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:34:08] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798630398100.json
+
+BUILD SUCCESSFUL in 51s
+10 actionable tasks: 3 executed, 7 up-to-date
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateRemapClasspath UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[11:34:51] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.1 with Fabric Loader 0.18.4
+[11:34:51] [main/INFO] (FabricLoader) Loading 45 mods:
+	- fabric-api 0.116.19+1.21.1
+	- fabric-api-base 0.4.42+6573ed8c19
+	- fabric-api-lookup-api-v1 1.6.72+7b3d111d19
+	- fabric-biome-api-v1 13.0.31+d527f9fd19
+	- fabric-block-api-v1 1.1.0+0bc3503219
+	- fabric-block-view-api-v2 1.0.11+ebb2264e19
+	- fabric-command-api-v1 1.2.49+f71b366f19
+	- fabric-command-api-v2 2.2.28+6ced4dd919
+	- fabric-commands-v0 0.2.66+df3654b319
+	- fabric-content-registries-v0 8.0.20+b559734419
+	- fabric-convention-tags-v1 2.1.7+7f945d5b19
+	- fabric-convention-tags-v2 2.12.0+c3656daa19
+	- fabric-crash-report-info-v1 0.2.29+0af3f5a719
+	- fabric-data-attachment-api-v1 1.4.8+5b36e0f719
+	- fabric-data-generation-api-v1 20.3.2+7439032a19
+	- fabric-dimensions-v1 4.0.1+65213ef819
+	- fabric-entity-events-v1 1.8.0+2b27e0a419
+	- fabric-events-interaction-v0 0.7.14+ba9dae0619
+	- fabric-game-rule-api-v1 1.0.53+6ced4dd919
+	- fabric-gametest-api-v1 2.0.6+6fc22b9919
+	- fabric-item-api-v1 11.3.1+467044f319
+	- fabric-item-group-api-v1 4.1.8+def88e3a19
+	- fabric-lifecycle-events-v1 2.6.0+0865547519
+	- fabric-loot-api-v2 3.0.16+3f89f5a519
+	- fabric-loot-api-v3 1.0.4+3f89f5a519
+	- fabric-message-api-v1 6.0.14+8aaf3aca19
+	- fabric-networking-api-v1 4.3.1+d30f6a7919
+	- fabric-object-builder-api-v1 15.2.2+40875a9319
+	- fabric-particles-v1 4.0.2+6573ed8c19
+	- fabric-recipe-api-v1 5.0.16+2475392c19
+	- fabric-registry-sync-v0 5.3.2+e3eddc2119
+	- fabric-rendering-data-attachment-v1 0.3.49+73761d2e19
+	- fabric-rendering-fluids-v1 3.1.6+1daea21519
+	- fabric-resource-conditions-api-v1 4.4.0+7439032a19
+	- fabric-resource-loader-v0 1.3.2+c57a902519
+	- fabric-screen-handler-api-v1 1.3.91+b559734419
+	- fabric-tag-api-v1 1.3.1+1eb36c0719
+	- fabric-transfer-api-v1 5.4.5+9eaf054019
+	- fabric-transitive-access-wideners-v1 6.2.0+45b9699719
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.1
+	- mixinextras 0.5.0
+	- nitrogenium 3.1.0-alpha.12
+	- nitrogenium-gametest 1.0.0
+[11:34:51] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[11:34:52] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[11:34:52] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_17
+[11:34:52] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[11:34:52] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[11:34:56] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[11:34:57] [main/INFO] (Minecraft) No existing world data, creating new world
+[11:34:57] [main/INFO] (Minecraft) Loaded 1290 recipes
+[11:34:57] [main/INFO] (Minecraft) Loaded 1399 advancements
+[11:34:58] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 64 new biomes in 1.112 ms
+[11:34:58] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.1
+[11:34:58] [Server thread/INFO] (Minecraft) Loading properties
+[11:34:58] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[11:34:58] [Server thread/INFO] (Minecraft) Generating keypair
+[11:34:58] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[11:34:58] [Server thread/INFO] (Minecraft) Using epoll channel type
+[11:34:58] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[11:34:58] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[11:34:58] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[11:34:58] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[11:34:58] [Server thread/INFO] (Minecraft) Preparing level "world"
+[11:35:04] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[11:35:04] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:35:04] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:35:05] [Worker-Main-2/INFO] (Minecraft) Preparing spawn area: 8%
+[11:35:05] [Worker-Main-2/INFO] (Minecraft) Preparing spawn area: 8%
+[11:35:06] [Worker-Main-2/INFO] (Minecraft) Preparing spawn area: 8%
+[11:35:06] [Worker-Main-2/INFO] (Minecraft) Preparing spawn area: 8%
+[11:35:07] [Worker-Main-2/INFO] (Minecraft) Preparing spawn area: 8%
+[11:35:07] [Worker-Main-2/INFO] (Minecraft) Preparing spawn area: 8%
+[11:35:08] [Worker-Main-2/INFO] (Minecraft) Preparing spawn area: 8%
+[11:35:08] [Server thread/INFO] (Minecraft) Time elapsed: 4341 ms
+[11:35:08] [Server thread/INFO] (Minecraft) Done (10.259s)! For help, type "help"
+[11:35:08] [Server thread/INFO] (Minecraft) Gamerule doMobSpawning is now set to: false
+[11:35:08] [Server thread/INFO] (Minecraft) Gamerule randomTickSpeed is now set to: 0
+[11:35:08] [Server thread/INFO] (Minecraft) Gamerule doFireTick is now set to: false
+[11:35:08] [Server thread/INFO] (Minecraft) The game is frozen
+[11:35:08] [Server thread/INFO] (Minecraft) Incorrect argument for command
+[11:35:08] [Server thread/INFO] (Minecraft) gamerule spawn_mobs false<--[HERE]
+[11:35:08] [Server thread/INFO] (Minecraft) Incorrect argument for command
+[11:35:08] [Server thread/INFO] (Minecraft) gamerule random_tick_speed 0<--[HERE]
+[11:35:18] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [0, 0] to [9, 9] to be force loaded
+[11:35:18] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 9868ms or 197 ticks behind
+[11:35:30] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [75, -44] to [84, -35] to be force loaded
+[11:35:40] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [-188, 156] to [-179, 165] to be force loaded
+[11:35:53] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [500, 562] to [509, 571] to be force loaded
+[11:36:05] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [-750, -25] to [-741, -16] to be force loaded
+[11:36:16] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [312, -938] to [321, -929] to be force loaded
+[11:36:28] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [1875, 12] to [1884, 21] to be force loaded
+[11:36:38] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [-44, 1500] to [-35, 1509] to be force loaded
+[11:36:38] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 89.6 s
+[11:36:42] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_nether from [0, 0] to [9, 9] to be force loaded
+[11:36:46] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_nether from [75, -44] to [84, -35] to be force loaded
+[11:36:50] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_nether from [-188, 156] to [-179, 165] to be force loaded
+[11:36:50] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 12.2 s
+[11:36:52] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_end from [0, 0] to [9, 9] to be force loaded
+[11:36:54] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_end from [75, -44] to [84, -35] to be force loaded
+[11:36:55] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_end from [-188, 156] to [-179, 165] to be force loaded
+[11:36:55] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 5.1 s
+[11:36:55] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 82257ms or 1645 ticks behind
+[11:36:57] [Server thread/INFO] (Minecraft) Saving the game (this may take a moment!)
+[11:36:58] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:36:58] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:36:58] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:36:58] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:36:58] [Server thread/INFO] (Minecraft) Saved the game
+[11:36:58] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+[11:36:58] [Server thread/INFO] (Minecraft) Stopping server
+[11:36:58] [Server thread/INFO] (Minecraft) Saving players
+[11:36:58] [Server thread/INFO] (Minecraft) Saving worlds
+[11:36:59] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[11:37:00] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[11:37:00] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[11:37:01] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:37:01] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:37:01] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:37:01] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:37:01] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798630490542.json
+
+BUILD SUCCESSFUL in 2m 12s
+10 actionable tasks: 3 executed, 7 up-to-date
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateRemapClasspath UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[11:37:45] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.1 with Fabric Loader 0.18.4
+[11:37:45] [main/INFO] (FabricLoader) Loading 45 mods:
+	- fabric-api 0.116.19+1.21.1
+	- fabric-api-base 0.4.42+6573ed8c19
+	- fabric-api-lookup-api-v1 1.6.72+7b3d111d19
+	- fabric-biome-api-v1 13.0.31+d527f9fd19
+	- fabric-block-api-v1 1.1.0+0bc3503219
+	- fabric-block-view-api-v2 1.0.11+ebb2264e19
+	- fabric-command-api-v1 1.2.49+f71b366f19
+	- fabric-command-api-v2 2.2.28+6ced4dd919
+	- fabric-commands-v0 0.2.66+df3654b319
+	- fabric-content-registries-v0 8.0.20+b559734419
+	- fabric-convention-tags-v1 2.1.7+7f945d5b19
+	- fabric-convention-tags-v2 2.12.0+c3656daa19
+	- fabric-crash-report-info-v1 0.2.29+0af3f5a719
+	- fabric-data-attachment-api-v1 1.4.8+5b36e0f719
+	- fabric-data-generation-api-v1 20.3.2+7439032a19
+	- fabric-dimensions-v1 4.0.1+65213ef819
+	- fabric-entity-events-v1 1.8.0+2b27e0a419
+	- fabric-events-interaction-v0 0.7.14+ba9dae0619
+	- fabric-game-rule-api-v1 1.0.53+6ced4dd919
+	- fabric-gametest-api-v1 2.0.6+6fc22b9919
+	- fabric-item-api-v1 11.3.1+467044f319
+	- fabric-item-group-api-v1 4.1.8+def88e3a19
+	- fabric-lifecycle-events-v1 2.6.0+0865547519
+	- fabric-loot-api-v2 3.0.16+3f89f5a519
+	- fabric-loot-api-v3 1.0.4+3f89f5a519
+	- fabric-message-api-v1 6.0.14+8aaf3aca19
+	- fabric-networking-api-v1 4.3.1+d30f6a7919
+	- fabric-object-builder-api-v1 15.2.2+40875a9319
+	- fabric-particles-v1 4.0.2+6573ed8c19
+	- fabric-recipe-api-v1 5.0.16+2475392c19
+	- fabric-registry-sync-v0 5.3.2+e3eddc2119
+	- fabric-rendering-data-attachment-v1 0.3.49+73761d2e19
+	- fabric-rendering-fluids-v1 3.1.6+1daea21519
+	- fabric-resource-conditions-api-v1 4.4.0+7439032a19
+	- fabric-resource-loader-v0 1.3.2+c57a902519
+	- fabric-screen-handler-api-v1 1.3.91+b559734419
+	- fabric-tag-api-v1 1.3.1+1eb36c0719
+	- fabric-transfer-api-v1 5.4.5+9eaf054019
+	- fabric-transitive-access-wideners-v1 6.2.0+45b9699719
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.1
+	- mixinextras 0.5.0
+	- nitrogenium 3.1.0-alpha.12
+	- nitrogenium-gametest 1.0.0
+[11:37:45] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[11:37:45] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[11:37:45] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_17
+[11:37:45] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[11:37:45] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[11:37:49] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[11:37:50] [main/INFO] (Minecraft) No existing world data, creating new world
+[11:37:51] [main/INFO] (Minecraft) Loaded 1290 recipes
+[11:37:51] [main/INFO] (Minecraft) Loaded 1399 advancements
+[11:37:51] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 64 new biomes in 1.082 ms
+[11:37:51] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.1
+[11:37:51] [Server thread/INFO] (Minecraft) Loading properties
+[11:37:51] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[11:37:51] [Server thread/INFO] (Minecraft) Generating keypair
+[11:37:51] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[11:37:52] [Server thread/INFO] (Minecraft) Using epoll channel type
+[11:37:52] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[11:37:52] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[11:37:52] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[11:37:52] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[11:37:52] [Server thread/INFO] (Minecraft) Preparing level "world"
+[11:37:56] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 15 ms: 13 functions by column, 8 on the grid
+[11:37:58] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[11:37:58] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:37:58] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:37:59] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:37:59] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:38:00] [Server thread/INFO] (Minecraft) Time elapsed: 1952 ms
+[11:38:00] [Server thread/INFO] (Minecraft) Done (7.928s)! For help, type "help"
+[11:38:00] [Server thread/INFO] (Minecraft) Gamerule doMobSpawning is now set to: false
+[11:38:00] [Server thread/INFO] (Minecraft) Gamerule randomTickSpeed is now set to: 0
+[11:38:00] [Server thread/INFO] (Minecraft) Gamerule doFireTick is now set to: false
+[11:38:00] [Server thread/INFO] (Minecraft) The game is frozen
+[11:38:00] [Server thread/INFO] (Minecraft) Incorrect argument for command
+[11:38:00] [Server thread/INFO] (Minecraft) gamerule spawn_mobs false<--[HERE]
+[11:38:00] [Server thread/INFO] (Minecraft) Incorrect argument for command
+[11:38:00] [Server thread/INFO] (Minecraft) gamerule random_tick_speed 0<--[HERE]
+[11:38:03] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [0, 0] to [9, 9] to be force loaded
+[11:38:03] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2996ms or 59 ticks behind
+[11:38:06] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [75, -44] to [84, -35] to be force loaded
+[11:38:08] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [-188, 156] to [-179, 165] to be force loaded
+[11:38:13] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [500, 562] to [509, 571] to be force loaded
+[11:38:15] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [-750, -25] to [-741, -16] to be force loaded
+[11:38:17] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [312, -938] to [321, -929] to be force loaded
+[11:38:20] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [1875, 12] to [1884, 21] to be force loaded
+[11:38:22] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [-44, 1500] to [-35, 1509] to be force loaded
+[11:38:22] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 22.0 s
+[11:38:22] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 2 ms: 6 functions by column, 1 on the grid
+[11:38:24] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_nether from [0, 0] to [9, 9] to be force loaded
+[11:38:25] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_nether from [75, -44] to [84, -35] to be force loaded
+[11:38:26] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_nether from [-188, 156] to [-179, 165] to be force loaded
+[11:38:26] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 4.1 s
+[11:38:26] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 1 functions by column, 1 on the grid
+[11:38:26] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_end from [0, 0] to [9, 9] to be force loaded
+[11:38:27] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_end from [75, -44] to [84, -35] to be force loaded
+[11:38:27] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_end from [-188, 156] to [-179, 165] to be force loaded
+[11:38:27] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 1.7 s
+[11:38:28] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 10242ms or 204 ticks behind
+[11:38:29] [Server thread/INFO] (Minecraft) Saving the game (this may take a moment!)
+[11:38:30] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:38:30] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:38:30] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:38:30] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:38:30] [Server thread/INFO] (Minecraft) Saved the game
+[11:38:30] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+[11:38:30] [Server thread/INFO] (Minecraft) Stopping server
+[11:38:30] [Server thread/INFO] (Minecraft) Saving players
+[11:38:30] [Server thread/INFO] (Minecraft) Saving worlds
+[11:38:32] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[11:38:33] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[11:38:33] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[11:38:33] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:38:33] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:38:33] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:38:33] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:38:33] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798630663933.json
+
+BUILD SUCCESSFUL in 51s
+10 actionable tasks: 3 executed, 7 up-to-date
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateRemapClasspath UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[11:39:17] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.1 with Fabric Loader 0.18.4
+[11:39:17] [main/INFO] (FabricLoader) Loading 45 mods:
+	- fabric-api 0.116.19+1.21.1
+	- fabric-api-base 0.4.42+6573ed8c19
+	- fabric-api-lookup-api-v1 1.6.72+7b3d111d19
+	- fabric-biome-api-v1 13.0.31+d527f9fd19
+	- fabric-block-api-v1 1.1.0+0bc3503219
+	- fabric-block-view-api-v2 1.0.11+ebb2264e19
+	- fabric-command-api-v1 1.2.49+f71b366f19
+	- fabric-command-api-v2 2.2.28+6ced4dd919
+	- fabric-commands-v0 0.2.66+df3654b319
+	- fabric-content-registries-v0 8.0.20+b559734419
+	- fabric-convention-tags-v1 2.1.7+7f945d5b19
+	- fabric-convention-tags-v2 2.12.0+c3656daa19
+	- fabric-crash-report-info-v1 0.2.29+0af3f5a719
+	- fabric-data-attachment-api-v1 1.4.8+5b36e0f719
+	- fabric-data-generation-api-v1 20.3.2+7439032a19
+	- fabric-dimensions-v1 4.0.1+65213ef819
+	- fabric-entity-events-v1 1.8.0+2b27e0a419
+	- fabric-events-interaction-v0 0.7.14+ba9dae0619
+	- fabric-game-rule-api-v1 1.0.53+6ced4dd919
+	- fabric-gametest-api-v1 2.0.6+6fc22b9919
+	- fabric-item-api-v1 11.3.1+467044f319
+	- fabric-item-group-api-v1 4.1.8+def88e3a19
+	- fabric-lifecycle-events-v1 2.6.0+0865547519
+	- fabric-loot-api-v2 3.0.16+3f89f5a519
+	- fabric-loot-api-v3 1.0.4+3f89f5a519
+	- fabric-message-api-v1 6.0.14+8aaf3aca19
+	- fabric-networking-api-v1 4.3.1+d30f6a7919
+	- fabric-object-builder-api-v1 15.2.2+40875a9319
+	- fabric-particles-v1 4.0.2+6573ed8c19
+	- fabric-recipe-api-v1 5.0.16+2475392c19
+	- fabric-registry-sync-v0 5.3.2+e3eddc2119
+	- fabric-rendering-data-attachment-v1 0.3.49+73761d2e19
+	- fabric-rendering-fluids-v1 3.1.6+1daea21519
+	- fabric-resource-conditions-api-v1 4.4.0+7439032a19
+	- fabric-resource-loader-v0 1.3.2+c57a902519
+	- fabric-screen-handler-api-v1 1.3.91+b559734419
+	- fabric-tag-api-v1 1.3.1+1eb36c0719
+	- fabric-transfer-api-v1 5.4.5+9eaf054019
+	- fabric-transitive-access-wideners-v1 6.2.0+45b9699719
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.1
+	- mixinextras 0.5.0
+	- nitrogenium 3.1.0-alpha.12
+	- nitrogenium-gametest 1.0.0
+[11:39:17] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[11:39:17] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[11:39:17] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_17
+[11:39:17] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[11:39:17] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[11:39:21] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[11:39:22] [main/INFO] (Minecraft) No existing world data, creating new world
+[11:39:23] [main/INFO] (Minecraft) Loaded 1290 recipes
+[11:39:23] [main/INFO] (Minecraft) Loaded 1399 advancements
+[11:39:23] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 64 new biomes in 1.019 ms
+[11:39:23] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.1
+[11:39:23] [Server thread/INFO] (Minecraft) Loading properties
+[11:39:23] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[11:39:23] [Server thread/INFO] (Minecraft) Generating keypair
+[11:39:23] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[11:39:23] [Server thread/INFO] (Minecraft) Using epoll channel type
+[11:39:23] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[11:39:23] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[11:39:23] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[11:39:23] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[11:39:23] [Server thread/INFO] (Minecraft) Preparing level "world"
+[11:39:27] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 12 ms: 13 functions by column, 8 on the grid
+[11:39:28] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[11:39:28] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:39:29] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:39:30] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:39:30] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:39:30] [Server thread/INFO] (Minecraft) Time elapsed: 1771 ms
+[11:39:30] [Server thread/INFO] (Minecraft) Done (6.728s)! For help, type "help"
+[11:39:30] [Server thread/INFO] (Minecraft) Gamerule doMobSpawning is now set to: false
+[11:39:30] [Server thread/INFO] (Minecraft) Gamerule randomTickSpeed is now set to: 0
+[11:39:30] [Server thread/INFO] (Minecraft) Gamerule doFireTick is now set to: false
+[11:39:30] [Server thread/INFO] (Minecraft) The game is frozen
+[11:39:30] [Server thread/INFO] (Minecraft) Incorrect argument for command
+[11:39:30] [Server thread/INFO] (Minecraft) gamerule spawn_mobs false<--[HERE]
+[11:39:30] [Server thread/INFO] (Minecraft) Incorrect argument for command
+[11:39:30] [Server thread/INFO] (Minecraft) gamerule random_tick_speed 0<--[HERE]
+[11:39:33] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [0, 0] to [9, 9] to be force loaded
+[11:39:33] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 3192ms or 63 ticks behind
+[11:39:36] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [75, -44] to [84, -35] to be force loaded
+[11:39:38] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [-188, 156] to [-179, 165] to be force loaded
+[11:39:43] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [500, 562] to [509, 571] to be force loaded
+[11:39:46] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [-750, -25] to [-741, -16] to be force loaded
+[11:39:48] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [312, -938] to [321, -929] to be force loaded
+[11:39:50] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [1875, 12] to [1884, 21] to be force loaded
+[11:39:52] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [-44, 1500] to [-35, 1509] to be force loaded
+[11:39:52] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 21.8 s
+[11:39:52] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 2 ms: 6 functions by column, 1 on the grid
+[11:39:54] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_nether from [0, 0] to [9, 9] to be force loaded
+[11:39:55] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_nether from [75, -44] to [84, -35] to be force loaded
+[11:39:56] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_nether from [-188, 156] to [-179, 165] to be force loaded
+[11:39:56] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 3.9 s
+[11:39:56] [Worker-Main-3/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 1 functions by column, 1 on the grid
+[11:39:56] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_end from [0, 0] to [9, 9] to be force loaded
+[11:39:57] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_end from [75, -44] to [84, -35] to be force loaded
+[11:39:58] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_end from [-188, 156] to [-179, 165] to be force loaded
+[11:39:58] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 1.8 s
+[11:39:58] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 9623ms or 192 ticks behind
+[11:39:59] [Server thread/INFO] (Minecraft) Saving the game (this may take a moment!)
+[11:40:01] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:40:01] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:40:01] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:40:01] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:40:01] [Server thread/INFO] (Minecraft) Saved the game
+[11:40:01] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+[11:40:01] [Server thread/INFO] (Minecraft) Stopping server
+[11:40:01] [Server thread/INFO] (Minecraft) Saving players
+[11:40:01] [Server thread/INFO] (Minecraft) Saving worlds
+[11:40:05] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[11:40:05] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[11:40:05] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[11:40:05] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:40:05] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:40:05] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:40:05] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:40:05] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798630755963.json
+
+BUILD SUCCESSFUL in 51s
+10 actionable tasks: 3 executed, 7 up-to-date
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateRemapClasspath UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[11:40:29] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.1 with Fabric Loader 0.18.4
+[11:40:29] [main/INFO] (FabricLoader) Loading 45 mods:
+	- fabric-api 0.116.19+1.21.1
+	- fabric-api-base 0.4.42+6573ed8c19
+	- fabric-api-lookup-api-v1 1.6.72+7b3d111d19
+	- fabric-biome-api-v1 13.0.31+d527f9fd19
+	- fabric-block-api-v1 1.1.0+0bc3503219
+	- fabric-block-view-api-v2 1.0.11+ebb2264e19
+	- fabric-command-api-v1 1.2.49+f71b366f19
+	- fabric-command-api-v2 2.2.28+6ced4dd919
+	- fabric-commands-v0 0.2.66+df3654b319
+	- fabric-content-registries-v0 8.0.20+b559734419
+	- fabric-convention-tags-v1 2.1.7+7f945d5b19
+	- fabric-convention-tags-v2 2.12.0+c3656daa19
+	- fabric-crash-report-info-v1 0.2.29+0af3f5a719
+	- fabric-data-attachment-api-v1 1.4.8+5b36e0f719
+	- fabric-data-generation-api-v1 20.3.2+7439032a19
+	- fabric-dimensions-v1 4.0.1+65213ef819
+	- fabric-entity-events-v1 1.8.0+2b27e0a419
+	- fabric-events-interaction-v0 0.7.14+ba9dae0619
+	- fabric-game-rule-api-v1 1.0.53+6ced4dd919
+	- fabric-gametest-api-v1 2.0.6+6fc22b9919
+	- fabric-item-api-v1 11.3.1+467044f319
+	- fabric-item-group-api-v1 4.1.8+def88e3a19
+	- fabric-lifecycle-events-v1 2.6.0+0865547519
+	- fabric-loot-api-v2 3.0.16+3f89f5a519
+	- fabric-loot-api-v3 1.0.4+3f89f5a519
+	- fabric-message-api-v1 6.0.14+8aaf3aca19
+	- fabric-networking-api-v1 4.3.1+d30f6a7919
+	- fabric-object-builder-api-v1 15.2.2+40875a9319
+	- fabric-particles-v1 4.0.2+6573ed8c19
+	- fabric-recipe-api-v1 5.0.16+2475392c19
+	- fabric-registry-sync-v0 5.3.2+e3eddc2119
+	- fabric-rendering-data-attachment-v1 0.3.49+73761d2e19
+	- fabric-rendering-fluids-v1 3.1.6+1daea21519
+	- fabric-resource-conditions-api-v1 4.4.0+7439032a19
+	- fabric-resource-loader-v0 1.3.2+c57a902519
+	- fabric-screen-handler-api-v1 1.3.91+b559734419
+	- fabric-tag-api-v1 1.3.1+1eb36c0719
+	- fabric-transfer-api-v1 5.4.5+9eaf054019
+	- fabric-transitive-access-wideners-v1 6.2.0+45b9699719
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.1
+	- mixinextras 0.5.0
+	- nitrogenium 3.1.0-alpha.12
+	- nitrogenium-gametest 1.0.0
+[11:40:29] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[11:40:29] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[11:40:29] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[11:40:30] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[11:40:34] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[11:40:35] [main/INFO] (Minecraft) No existing world data, creating new world
+[11:40:36] [main/INFO] (Minecraft) Loaded 1290 recipes
+[11:40:36] [main/INFO] (Minecraft) Loaded 1399 advancements
+[11:40:36] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 64 new biomes in 932.9 μs
+[11:40:36] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.1
+[11:40:36] [Server thread/INFO] (Minecraft) Loading properties
+[11:40:36] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[11:40:36] [Server thread/INFO] (Minecraft) Generating keypair
+[11:40:36] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[11:40:36] [Server thread/INFO] (Minecraft) Using epoll channel type
+[11:40:37] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[11:40:37] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[11:40:37] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[11:40:37] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[11:40:37] [Server thread/INFO] (Minecraft) Preparing level "world"
+[11:40:40] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 10 ms: 13 functions by column, 8 on the grid
+[11:40:41] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[11:40:42] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:40:42] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:40:43] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:40:43] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:40:43] [Server thread/INFO] (Minecraft) Time elapsed: 1986 ms
+[11:40:43] [Server thread/INFO] (Minecraft) Done (6.872s)! For help, type "help"
+[11:40:44] [Server thread/INFO] (Minecraft) Gamerule doMobSpawning is now set to: false
+[11:40:44] [Server thread/INFO] (Minecraft) Gamerule randomTickSpeed is now set to: 0
+[11:40:44] [Server thread/INFO] (Minecraft) Gamerule doFireTick is now set to: false
+[11:40:44] [Server thread/INFO] (Minecraft) The game is frozen
+[11:40:44] [Server thread/INFO] (Minecraft) Incorrect argument for command
+[11:40:44] [Server thread/INFO] (Minecraft) gamerule spawn_mobs false<--[HERE]
+[11:40:44] [Server thread/INFO] (Minecraft) Incorrect argument for command
+[11:40:44] [Server thread/INFO] (Minecraft) gamerule random_tick_speed 0<--[HERE]
+[11:40:47] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [0, 0] to [9, 9] to be force loaded
+[11:40:47] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 3084ms or 61 ticks behind
+[11:40:50] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [75, -44] to [84, -35] to be force loaded
+[11:40:52] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [-188, 156] to [-179, 165] to be force loaded
+[11:40:57] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [500, 562] to [509, 571] to be force loaded
+[11:40:59] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [-750, -25] to [-741, -16] to be force loaded
+[11:41:01] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [312, -938] to [321, -929] to be force loaded
+[11:41:04] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [1875, 12] to [1884, 21] to be force loaded
+[11:41:06] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [-44, 1500] to [-35, 1509] to be force loaded
+[11:41:06] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 22.4 s
+[11:41:06] [Worker-Main-2/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 6 functions by column, 1 on the grid
+[11:41:08] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_nether from [0, 0] to [9, 9] to be force loaded
+[11:41:09] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_nether from [75, -44] to [84, -35] to be force loaded
+[11:41:10] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_nether from [-188, 156] to [-179, 165] to be force loaded
+[11:41:10] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 4.3 s
+[11:41:10] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 1 functions by column, 1 on the grid
+[11:41:11] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_end from [0, 0] to [9, 9] to be force loaded
+[11:41:11] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_end from [75, -44] to [84, -35] to be force loaded
+[11:41:12] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_end from [-188, 156] to [-179, 165] to be force loaded
+[11:41:12] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 1.9 s
+[11:41:12] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 10750ms or 215 ticks behind
+[11:41:14] [Server thread/INFO] (Minecraft) Saving the game (this may take a moment!)
+[11:41:15] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:41:15] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:41:15] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:41:15] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:41:15] [Server thread/INFO] (Minecraft) Saved the game
+[11:41:15] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+[11:41:15] [Server thread/INFO] (Minecraft) Stopping server
+[11:41:15] [Server thread/INFO] (Minecraft) Saving players
+[11:41:15] [Server thread/INFO] (Minecraft) Saving worlds
+[11:41:17] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[11:41:17] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[11:41:17] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[11:41:17] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:41:17] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:41:17] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:41:17] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:41:17] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798630828066.json
+
+BUILD SUCCESSFUL in 51s
+10 actionable tasks: 3 executed, 7 up-to-date
+
+> Configure project :
+Fabric Loom: 1.14.1
+
+> Task :compileJava UP-TO-DATE
+> Task :processResources UP-TO-DATE
+> Task :classes UP-TO-DATE
+> Task :compileGametestJava UP-TO-DATE
+> Task :deleteGameTestRunDir
+> Task :acceptGameTestEula
+> Task :generateLog4jConfig UP-TO-DATE
+> Task :generateRemapClasspath UP-TO-DATE
+> Task :generateDLIConfig UP-TO-DATE
+> Task :configureLaunch
+> Task :processGametestResources UP-TO-DATE
+> Task :gametestClasses UP-TO-DATE
+
+> Task :runLogic
+[11:42:01] [main/INFO] (FabricLoader/GameProvider) Loading Minecraft 1.21.1 with Fabric Loader 0.18.4
+[11:42:01] [main/INFO] (FabricLoader) Loading 45 mods:
+	- fabric-api 0.116.19+1.21.1
+	- fabric-api-base 0.4.42+6573ed8c19
+	- fabric-api-lookup-api-v1 1.6.72+7b3d111d19
+	- fabric-biome-api-v1 13.0.31+d527f9fd19
+	- fabric-block-api-v1 1.1.0+0bc3503219
+	- fabric-block-view-api-v2 1.0.11+ebb2264e19
+	- fabric-command-api-v1 1.2.49+f71b366f19
+	- fabric-command-api-v2 2.2.28+6ced4dd919
+	- fabric-commands-v0 0.2.66+df3654b319
+	- fabric-content-registries-v0 8.0.20+b559734419
+	- fabric-convention-tags-v1 2.1.7+7f945d5b19
+	- fabric-convention-tags-v2 2.12.0+c3656daa19
+	- fabric-crash-report-info-v1 0.2.29+0af3f5a719
+	- fabric-data-attachment-api-v1 1.4.8+5b36e0f719
+	- fabric-data-generation-api-v1 20.3.2+7439032a19
+	- fabric-dimensions-v1 4.0.1+65213ef819
+	- fabric-entity-events-v1 1.8.0+2b27e0a419
+	- fabric-events-interaction-v0 0.7.14+ba9dae0619
+	- fabric-game-rule-api-v1 1.0.53+6ced4dd919
+	- fabric-gametest-api-v1 2.0.6+6fc22b9919
+	- fabric-item-api-v1 11.3.1+467044f319
+	- fabric-item-group-api-v1 4.1.8+def88e3a19
+	- fabric-lifecycle-events-v1 2.6.0+0865547519
+	- fabric-loot-api-v2 3.0.16+3f89f5a519
+	- fabric-loot-api-v3 1.0.4+3f89f5a519
+	- fabric-message-api-v1 6.0.14+8aaf3aca19
+	- fabric-networking-api-v1 4.3.1+d30f6a7919
+	- fabric-object-builder-api-v1 15.2.2+40875a9319
+	- fabric-particles-v1 4.0.2+6573ed8c19
+	- fabric-recipe-api-v1 5.0.16+2475392c19
+	- fabric-registry-sync-v0 5.3.2+e3eddc2119
+	- fabric-rendering-data-attachment-v1 0.3.49+73761d2e19
+	- fabric-rendering-fluids-v1 3.1.6+1daea21519
+	- fabric-resource-conditions-api-v1 4.4.0+7439032a19
+	- fabric-resource-loader-v0 1.3.2+c57a902519
+	- fabric-screen-handler-api-v1 1.3.91+b559734419
+	- fabric-tag-api-v1 1.3.1+1eb36c0719
+	- fabric-transfer-api-v1 5.4.5+9eaf054019
+	- fabric-transitive-access-wideners-v1 6.2.0+45b9699719
+	- fabricloader 0.18.4
+	- java 21
+	- minecraft 1.21.1
+	- mixinextras 0.5.0
+	- nitrogenium 3.1.0-alpha.12
+	- nitrogenium-gametest 1.0.0
+[11:42:02] [main/INFO] (FabricLoader/Mixin) SpongePowered MIXIN Subsystem Version=0.8.7 Source=file:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/sponge-mixin/0.17.0+mixin.0.8.7/cf31463202f72d03b0ef1e1e38e8ee71b7faaab6/sponge-mixin-0.17.0+mixin.0.8.7.jar Service=Knot/Fabric Env=SERVER
+[11:42:02] [main/INFO] (FabricLoader/Mixin) Loaded Fabric development mappings for mixin remapper!
+[11:42:02] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_17
+[11:42:02] [main/INFO] (FabricLoader/Mixin) Compatibility level set to JAVA_21
+[11:42:02] [main/INFO] (FabricLoader/MixinExtras|Service) Initializing MixinExtras via com.llamalad7.mixinextras.service.MixinExtrasServiceImpl(version=0.5.0).
+[11:42:06] [main/INFO] (Minecraft) Environment: Environment[sessionHost=https://sessionserver.mojang.com, servicesHost=https://api.minecraftservices.com, name=PROD]
+[11:42:07] [main/INFO] (Minecraft) No existing world data, creating new world
+[11:42:08] [main/INFO] (Minecraft) Loaded 1290 recipes
+[11:42:08] [main/INFO] (Minecraft) Loaded 1399 advancements
+[11:42:08] [main/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 64 new biomes in 1.229 ms
+[11:42:08] [Server thread/INFO] (Minecraft) Starting minecraft server version 1.21.1
+[11:42:08] [Server thread/INFO] (Minecraft) Loading properties
+[11:42:08] [Server thread/INFO] (Minecraft) Default game type: SURVIVAL
+[11:42:08] [Server thread/INFO] (Minecraft) Generating keypair
+[11:42:08] [Server thread/INFO] (Minecraft) Starting Minecraft server on *:25599
+[11:42:08] [Server thread/INFO] (Minecraft) Using epoll channel type
+[11:42:08] [Server thread/WARN] (Minecraft) **** SERVER IS RUNNING IN OFFLINE/INSECURE MODE!
+[11:42:08] [Server thread/WARN] (Minecraft) The server will make no attempt to authenticate usernames. Beware.
+[11:42:08] [Server thread/WARN] (Minecraft) While this makes the game possible to play without internet access, it also opens up the ability for hackers to connect with any username they choose.
+[11:42:08] [Server thread/WARN] (Minecraft) To change this, set "online-mode" to "true" in the server.properties file.
+[11:42:08] [Server thread/INFO] (Minecraft) Preparing level "world"
+[11:42:13] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 9 ms: 13 functions by column, 8 on the grid
+[11:42:14] [Server thread/INFO] (Minecraft) Preparing start region for dimension minecraft:overworld
+[11:42:15] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:42:15] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:42:16] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:42:16] [Worker-Main-1/INFO] (Minecraft) Preparing spawn area: 2%
+[11:42:16] [Server thread/INFO] (Minecraft) Time elapsed: 1898 ms
+[11:42:16] [Server thread/INFO] (Minecraft) Done (7.853s)! For help, type "help"
+[11:42:16] [Server thread/INFO] (Minecraft) Gamerule doMobSpawning is now set to: false
+[11:42:16] [Server thread/INFO] (Minecraft) Gamerule randomTickSpeed is now set to: 0
+[11:42:16] [Server thread/INFO] (Minecraft) Gamerule doFireTick is now set to: false
+[11:42:16] [Server thread/INFO] (Minecraft) The game is frozen
+[11:42:16] [Server thread/INFO] (Minecraft) Incorrect argument for command
+[11:42:16] [Server thread/INFO] (Minecraft) gamerule spawn_mobs false<--[HERE]
+[11:42:16] [Server thread/INFO] (Minecraft) Incorrect argument for command
+[11:42:16] [Server thread/INFO] (Minecraft) gamerule random_tick_speed 0<--[HERE]
+[11:42:20] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [0, 0] to [9, 9] to be force loaded
+[11:42:20] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 3260ms or 65 ticks behind
+[11:42:23] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [75, -44] to [84, -35] to be force loaded
+[11:42:25] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [-188, 156] to [-179, 165] to be force loaded
+[11:42:30] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [500, 562] to [509, 571] to be force loaded
+[11:42:32] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [-750, -25] to [-741, -16] to be force loaded
+[11:42:35] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [312, -938] to [321, -929] to be force loaded
+[11:42:37] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [1875, 12] to [1884, 21] to be force loaded
+[11:42:39] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:overworld from [-44, 1500] to [-35, 1509] to be force loaded
+[11:42:39] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 22.8 s
+[11:42:39] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 6 functions by column, 1 on the grid
+[11:42:41] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_nether from [0, 0] to [9, 9] to be force loaded
+[11:42:42] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_nether from [75, -44] to [84, -35] to be force loaded
+[11:42:44] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_nether from [-188, 156] to [-179, 165] to be force loaded
+[11:42:44] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 4.3 s
+[11:42:44] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 0 ms: 1 functions by column, 1 on the grid
+[11:42:44] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_end from [0, 0] to [9, 9] to be force loaded
+[11:42:45] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_end from [75, -44] to [84, -35] to be force loaded
+[11:42:45] [Server thread/INFO] (Minecraft) Marked 100 chunks in minecraft:the_end from [-188, 156] to [-179, 165] to be force loaded
+[11:42:45] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 1.8 s
+[11:42:46] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 10957ms or 219 ticks behind
+[11:42:47] [Server thread/INFO] (Minecraft) Saving the game (this may take a moment!)
+[11:42:48] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:42:48] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:42:48] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:42:48] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:42:48] [Server thread/INFO] (Minecraft) Saved the game
+[11:42:48] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+[11:42:48] [Server thread/INFO] (Minecraft) Stopping server
+[11:42:48] [Server thread/INFO] (Minecraft) Saving players
+[11:42:48] [Server thread/INFO] (Minecraft) Saving worlds
+[11:42:50] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:overworld
+[11:42:51] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_end
+[11:42:51] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[world]'/minecraft:the_nether
+[11:42:51] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[11:42:51] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[11:42:51] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[11:42:51] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[11:42:51] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798630920790.json
+
+BUILD SUCCESSFUL in 52s
+10 actionable tasks: 3 executed, 7 up-to-date
