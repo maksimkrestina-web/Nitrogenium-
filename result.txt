@@ -1,0 +1,77 @@
+commit: 6156d3baf244a1830fcc173711c5561e83c57169
+model name	: Intel(R) Xeon(R) 6975P-C
+BUILD SUCCESSFUL in 1m
+4 actionable tasks: 4 executed
+none: [10:48:42] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 68.3 s
+none: [10:48:55] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 13.3 s
+none: [10:49:00] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 4.2 s
+none: [10:49:04] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+none: [10:49:08] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+none2: [10:50:35] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 68.5 s
+none2: [10:50:48] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 13.4 s
+none2: [10:50:52] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 3.9 s
+none2: [10:50:56] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+none2: [10:51:01] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+ours: [10:51:37] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 20.6 s
+ours: [10:51:41] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 3.7 s
+ours: [10:51:42] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 1.7 s
+ours: [10:51:45] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+ours: [10:51:48] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+ours4: [10:52:20] [maker/INFO] (Minecraft) [STDOUT]: [Logic] overworld: 800 chunks in 17.9 s
+ours4: [10:52:24] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_nether: 300 chunks in 3.7 s
+ours4: [10:52:25] [maker/INFO] (Minecraft) [STDOUT]: [Logic] the_end: 300 chunks in 1.5 s
+ours4: [10:52:28] [maker/INFO] (Minecraft) [STDOUT]: [Logic] made
+ours4: [10:52:30] [Server thread/INFO] (Minecraft) [STDOUT]: [Logic] stopped
+[Logic] ==== none and none2
+[Logic] containers with the same content in another order: 2706; versions: entities 4671: 57/57, poi 4671: 45/45, region 4671: 18673/18673
+[Logic] land before plants: {'structure_starts': 13024, 'biomes': 1088, 'carvers': 968} | kinds of differences there: 7
+[Logic]   !!   167 x region BEFORE PLANTS.sections[].block_states | ('DIM-1/region/r.-1.-1.mca:925', "[{'Name': 'minecraft:bedrock'}, {'Properties': {'axis': 'y'}, 'Name': 'minecraft", "[{'Name': 'minecraft:bedrock'}, {'Properties': {'axis': 'y'}, 'Name': 'minecraft")
+[Logic]   !!     7 x region BEFORE PLANTS.Heightmaps.WORLD_SURFACE | ('region/r.-6.4.mca:896', "('L', b'\\x1fO\\xa7\\xd3\\xe1\\xf0\\xf8{ O\\xe7\\xf3\\xf9\\xf8\\xfc~\\x1fO\\xa7\\xc3\\xe1\\xf1\\x", "('L', b'\\x1fO\\xa7\\xd3\\xe1\\xf0\\xf8{ O\\xe7\\xf3\\xf9\\xf8\\xfc~\\x1fO\\xa7\\xc3\\xe1\\xf1\\x")
+[Logic]   !!   106 x region BEFORE PLANTS.PostProcessing[][] | ('region/r.0.-1.mca:1005', '2144', '192')
+[Logic]   !!     6 x region BEFORE PLANTS.Heightmaps.OCEAN_FLOOR | ('region/r.0.0.mca:77', '-', '(\'L\', b"\\x1b\\x8d\\xa6\\xa3I\\xa0\\xd0g\\x1c\\x0e\\x07\\x03\\x81\\xc0\\xe0o\\x1a\\x8d&\\x83A\\x9')
+[Logic]   !!     3 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING_NO_LEAVES | ('region/r.0.0.mca:77', '-', "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf")
+[Logic]   !!     6 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING | ('region/r.0.0.mca:77', '-', "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf")
+[Logic]   !!     4 x region BEFORE PLANTS.block_ticks[] | ('region/r.2.-2.mca:520', '47', '29')
+[Logic] compared 178 files, 18775 chunks: 56 kinds of differences
+[Logic]    4331 x region.PostProcessing[][] | ('DIM-1/region/r.-1.-1.mca:957', '96', '97')
+[Logic]    3033 x region.block_ticks[].z | ('region/r.-2.46.mca:955', '24031', '24023')
+[Logic]    2940 x region.block_ticks[].y | ('region/r.-2.46.mca:955', '48', '54')
+[Logic]    2872 x region.block_ticks[].x | ('region/r.-2.46.mca:955', '-590', '-582')
+[Logic]    2539 x region.sections[].block_states | ('DIM-1/region/r.-1.-1.mca:957', "[{'Name': 'minecraft:bedrock'}, {'Properties': {'axis': 'y'}, 'Name': 'minecraft", "[{'Name': 'minecraft:bedrock'}, {'Properties': {'axis': 'y'}, 'Name': 'minecraft")
+[Logic]    1011 x region.sections[].BlockLight | ('DIM-1/region/r.-1.-1.mca:957', "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00", "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00")
+[Logic] ==== none and ours
+[Logic] containers with the same content in another order: 30951; versions: entities 4671: 57/57, poi 4671: 45/45, region 4671: 18673/18673
+[Logic] land before plants: {'structure_starts': 13024, 'biomes': 1088, 'carvers': 968} | kinds of differences there: 8
+[Logic]   !!   191 x region BEFORE PLANTS.sections[].block_states | ('DIM-1/region/r.-1.-1.mca:925', "[{'Properties': {'axis': 'y'}, 'Name': 'minecraft:basalt'}, {'Name': 'minecraft:", "[{'Name': 'minecraft:air'}, {'Name': 'minecraft:netherrack'}, {'Properties': {'a")
+[Logic]   !!    52 x region BEFORE PLANTS.PostProcessing[][] | ('DIM-1/region/r.-1.-1.mca:926', '20', '13')
+[Logic]   !!    10 x region BEFORE PLANTS.Heightmaps.WORLD_SURFACE | ('region/r.-6.4.mca:896', "('L', b'\\x1fO\\xa7\\xd3\\xe1\\xf0\\xf8{ O\\xe7\\xf3\\xf9\\xf8\\xfc~\\x1fO\\xa7\\xc3\\xe1\\xf1\\x", "('L', b'\\x1fO\\xa7\\xd3\\xe1\\xf0\\xf8{ O\\xe7\\xf3\\xf9\\xf8\\xfc~\\x1fO\\xa7\\xc3\\xe1\\xf1\\x")
+[Logic]   !!     9 x region BEFORE PLANTS.Heightmaps.OCEAN_FLOOR | ('region/r.0.-1.mca:896', "('L', b'\\x1b\\x8d\\xc6\\xe3q\\xb8\\xdcn\\x1bM\\xa6\\xd3q\\xb8\\xdcn\\x1b\\x8d\\xc6\\xe3q\\xb8\\x", '-')
+[Logic]   !!     9 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING | ('region/r.0.-1.mca:896', "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf", '-')
+[Logic]   !!     5 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING_NO_LEAVES | ('region/r.0.-1.mca:896', "('L', b'\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf\\xe7\\xf3\\xf9\\xfc\\xfe\\x7f\\x1f\\xcf", '-')
+[Logic]   !!     1 x region BEFORE PLANTS.block_entities[] | ('region/r.16.17.mca:448', '1', '0')
+[Logic]   !!     6 x region BEFORE PLANTS.block_ticks[] | ('region/r.2.-1.mca:47', '7', '12')
+[Logic] compared 178 files, 18775 chunks: 59 kinds of differences
+[Logic]    2632 x region.block_ticks[].z | ('region/r.-2.46.mca:955', '24031', '24023')
+[Logic]    2581 x region.sections[].block_states | ('DIM-1/region/r.-1.-1.mca:957', "[{'Name': 'minecraft:bedrock'}, {'Properties': {'axis': 'y'}, 'Name': 'minecraft", "[{'Name': 'minecraft:netherrack'}, {'Name': 'minecraft:bedrock'}, {'Properties':")
+[Logic]    2485 x region.block_ticks[].x | ('region/r.-2.46.mca:955', '-590', '-582')
+[Logic]    2449 x region.block_ticks[].y | ('region/r.-2.46.mca:955', '48', '54')
+[Logic]    2407 x region.PostProcessing[][] | ('DIM-1/region/r.-1.-1.mca:989', '81', '85')
+[Logic]    1058 x region.sections[].BlockLight | ('DIM-1/region/r.-1.-1.mca:958', "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00", "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00")
+[Logic] ==== none and ours4
+[Logic] containers with the same content in another order: 30966; versions: entities 4671: 57/57, poi 4671: 45/45, region 4671: 18673/18673
+[Logic] land before plants: {'structure_starts': 13024, 'biomes': 1088, 'carvers': 968} | kinds of differences there: 8
+[Logic]   !!   175 x region BEFORE PLANTS.sections[].block_states | ('DIM-1/region/r.-1.-1.mca:925', "[{'Properties': {'axis': 'y'}, 'Name': 'minecraft:basalt'}, {'Name': 'minecraft:", "[{'Name': 'minecraft:air'}, {'Name': 'minecraft:netherrack'}, {'Properties': {'a")
+[Logic]   !!     7 x region BEFORE PLANTS.block_ticks[] | ('region/r.-24.-1.mca:126', '4', '11')
+[Logic]   !!    16 x region BEFORE PLANTS.Heightmaps.WORLD_SURFACE | ('region/r.-24.-1.mca:126', "('L', b'!\\xd0\\xc8d2\\x19\\x0c\\x85!\\xd0\\xe8t:\\x1d\\x0e\\x87!\\x90\\xc8d2\\x15\\x0e\\x87!\\x", "('L', b'!\\xd0\\xc8d2\\x19\\x0c\\x85!\\xd0\\xe8t:\\x1d\\x0e\\x87!\\x90\\xc8d2\\x15\\x0e\\x87!\\x")
+[Logic]   !!     9 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING | ('region/r.-24.-1.mca:126', "('L', b'!\\xd0\\xc8d2\\x19\\x0c\\x85!\\xd0\\xe8t:\\x1d\\x0e\\x87!\\x90\\xc8d2\\x15\\x0e\\x87!\\x", "('L', b'!\\xd0\\xc8d2\\x19\\x0c\\x85!\\xd0\\xe8t:\\x1d\\x0e\\x87!\\x90\\xc8d2\\x15\\x0e\\x87!\\x")
+[Logic]   !!     9 x region BEFORE PLANTS.Heightmaps.OCEAN_FLOOR | ('region/r.-24.-1.mca:126', "('L', b'!\\xd0\\xc8d2\\x19\\x0c\\x85!\\xd0\\xe8t:\\x1d\\x0e\\x87!\\x90\\xc8d2\\x15\\x0e\\x87!\\x", "('L', b'!\\xd0\\xc8d2\\x19\\x0c\\x85!\\xd0\\xe8t:\\x1d\\x0e\\x87!\\x90\\xc8d2\\x15\\x0e\\x87!\\x")
+[Logic]   !!     4 x region BEFORE PLANTS.Heightmaps.MOTION_BLOCKING_NO_LEAVES | ('region/r.-24.-1.mca:127', "('L', b'!\\xd0\\xe8t:\\x1d\\x0e\\x87!\\xd0\\xe8t:\\x1d\\x0e\\x87!\\xd0\\xe8t:\\x1d\\x0e\\x87!\\x", '-')
+[Logic]   !!   112 x region BEFORE PLANTS.PostProcessing[][] | ('region/r.0.-1.mca:1005', '2144', '192')
+[Logic]   !!     1 x region BEFORE PLANTS.block_entities[] | ('region/r.16.17.mca:448', '1', '0')
+[Logic] compared 178 files, 18775 chunks: 47 kinds of differences
+[Logic]    4161 x region.PostProcessing[][] | ('DIM-1/region/r.-1.-1.mca:989', '3230', '2479')
+[Logic]    3437 x region.block_ticks[].z | ('region/r.-2.46.mca:955', '24031', '24023')
+[Logic]    3216 x region.block_ticks[].y | ('region/r.-2.46.mca:955', '48', '54')
+[Logic]    3036 x region.block_ticks[].x | ('region/r.-2.46.mca:955', '-590', '-582')
+[Logic]    2900 x region.sections[].block_states | ('DIM-1/region/r.-1.-1.mca:957', "[{'Name': 'minecraft:bedrock'}, {'Properties': {'axis': 'y'}, 'Name': 'minecraft", "[{'Name': 'minecraft:netherrack'}, {'Name': 'minecraft:bedrock'}, {'Properties':")
+[Logic]    1115 x region.sections[].BlockLight | ('DIM-1/region/r.-1.-1.mca:989', "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00", "('B', b'\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00\\x00")
