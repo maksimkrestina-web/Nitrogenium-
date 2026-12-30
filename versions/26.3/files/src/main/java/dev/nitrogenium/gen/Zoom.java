@@ -26,12 +26,15 @@ final class Zoom {
 	private int kinds;
 	/** the biomes on a level of corners, a bit for each */
 	private long[] level = new long[0];
-	/** cells between corners: 0 nobody has asked, 1 it is one biome, 2 its blocks are known */
-	private byte[] known = new byte[0];
-	private short[] won = new short[0];
-	/** for each corner, x y z after one another: the square of the way to it for the four places of a block, first as the near corner, then as the far one */
-	private double[] way = new double[0];
-	private boolean[] thrown = new boolean[0];
+	/** cells between corners: 0 nobody has asked, -1 it is one biome, otherwise the number of its blocks in {@link #won} */
+	private int[] known = new int[0];
+	private short[] won = new short[32 * 64];
+	private int cells;
+	/** where the dice of a corner lie in {@link #way}; -1: not thrown */
+	private int[] place = new int[0];
+	/** x y z after one another: the square of the way to the corner for the four places of a block, first as the near corner, then as the far one */
+	private double[] way = new double[64 * 24];
+	private int thrown;
 	private final double[] flat = new double[8 * 16];
 
 	/** The chunk's lowest corner, and the highest block that will be asked about. */
@@ -45,15 +48,15 @@ final class Zoom {
 		if (corner.length < n) {
 			corner = new short[n];
 			level = new long[h];
-			known = new byte[n];
-			won = new short[n * 64];
-			way = new double[n * 24];
-			thrown = new boolean[n];
+			known = new int[n];
+			place = new int[n];
 		} else {
 			Arrays.fill(level, 0L);
-			Arrays.fill(known, 0, n, (byte) 0);
-			Arrays.fill(thrown, 0, n, false);
+			Arrays.fill(known, 0, n, 0);
 		}
+		Arrays.fill(place, 0, n, -1);
+		thrown = 0;
+		cells = 0;
 		kinds = 0;
 		int i = 0;
 		for (int x = 0; x < W; x++) {
@@ -107,11 +110,12 @@ final class Zoom {
 		return (Math.floorMod(l >> 24, 1024) / 1024.0 - 0.5) * 0.9;
 	}
 
-	private void dice(int i) {
-		thrown[i] = true;
+	private int dice(int i) {
+		if (place[i] >= 0) return place[i];
 		int x = x0 + i / h / W, y = y0 + i % h, z = z0 + i / h % W;
 		long m = next(next(next(next(next(next(seed, x), y), z), x), y), z);
-		int o = i * 24;
+		int o = thrown++ * 24, start = o;
+		if (way.length < o + 24) way = Arrays.copyOf(way, way.length * 2);
 		for (int axis = 0; axis < 3; axis++, o += 8) {
 			double f = nudge(m);
 			for (int u = 0; u < 4; u++) {
@@ -121,6 +125,7 @@ final class Zoom {
 			}
 			m = next(m, seed);
 		}
+		return place[i] = start;
 	}
 
 	/** The number of a block's biome. */
@@ -130,29 +135,27 @@ final class Zoom {
 			int f = W * h;
 			short b = corner[c];
 			boolean one = corner[c + 1] == b && corner[c + h] == b && corner[c + h + 1] == b && corner[c + f] == b && corner[c + f + 1] == b && corner[c + f + h] == b && corner[c + f + h + 1] == b;
-			if (!one) nearest(c);
-			known[c] = (byte) (one ? 1 : 2);
+			known[c] = one ? -1 : nearest(c);
 		}
-		return known[c] == 1 ? corner[c] : won[c << 6 | (i & 3) << 4 | (k & 3) << 2 | j & 3];
+		return known[c] < 0 ? corner[c] : won[known[c] << 6 | (i & 3) << 4 | (k & 3) << 2 | j & 3];
 	}
 
 	/** Which biome each of the 64 blocks between eight corners belongs to: x, then z, then y. */
-	private void nearest(int at) {
+	private int nearest(int at) {
+		int far = W * h, cell = ++cells, o = cell << 6;
+		if (won.length < o + 64) won = Arrays.copyOf(won, won.length * 2);
+		int x0 = dice(at), x1 = dice(at + h), x2 = dice(at + 1), x3 = dice(at + h + 1);
+		int x4 = dice(at + far) + 4, x5 = dice(at + far + h) + 4, x6 = dice(at + far + 1) + 4, x7 = dice(at + far + h + 1) + 4;
 		double[] way = this.way, flat = this.flat;
 		for (int c = 0; c < 8; c++) {
-			int i = at + (c >> 2) * W * h + (c & 1) * h + (c >> 1 & 1);
-			if (!thrown[i]) dice(i);
-			int z = i * 24 + 16 + (c & 1) * 4, y = i * 24 + 8 + (c >> 1 & 1) * 4;
+			int i = place[at + (c >> 2) * far + (c & 1) * h + (c >> 1 & 1)], z = i + 16 + (c & 1) * 4, y = i + 8 + (c >> 1 & 1) * 4;
 			for (int w = 0; w < 4; w++) for (int v = 0; v < 4; v++) flat[c << 4 | w << 2 | v] = way[z + w] + way[y + v];
 		}
-		int far = W * h, o = at << 6;
-		int x0 = at * 24, x1 = (at + h) * 24, x2 = (at + 1) * 24, x3 = (at + h + 1) * 24;
 		short b0 = corner[at], b1 = corner[at + h], b2 = corner[at + 1], b3 = corner[at + h + 1];
 		short b4 = corner[at + far], b5 = corner[at + far + h], b6 = corner[at + far + 1], b7 = corner[at + far + h + 1];
-		far = far * 24 + 4;
 		for (int u = 0; u < 4; u++) {
 			double w0 = way[x0 + u], w1 = way[x1 + u], w2 = way[x2 + u], w3 = way[x3 + u];
-			double w4 = way[far + x0 + u], w5 = way[far + x1 + u], w6 = way[far + x2 + u], w7 = way[far + x3 + u];
+			double w4 = way[x4 + u], w5 = way[x5 + u], w6 = way[x6 + u], w7 = way[x7 + u];
 			for (int f = 0; f < 16; f++) {
 				short n = b0;
 				double best = flat[f] + w0, d = flat[16 | f] + w1;
@@ -189,5 +192,6 @@ final class Zoom {
 				won[o++] = n;
 			}
 		}
+		return cell;
 	}
 }

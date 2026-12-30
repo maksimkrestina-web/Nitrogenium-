@@ -1,0 +1,9 @@
+@@ -19,7 +19,7 @@
+ public abstract class GeodeFeatureMixin {
+ 	@WrapOperation(method = "place", at = @At(value = "INVOKE", target = "Lnet/minecraft/core/BlockPos;betweenClosed(Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/BlockPos;)Ljava/lang/Iterable;"))
+ 	private Iterable<BlockPos> nitrogenium$reach(BlockPos a, BlockPos b, Operation<Iterable<BlockPos>> all, @Local(ordinal = 0) List<Pair<BlockPos, Integer>> points, @Local(ordinal = 4) double least, @Local NormalNoise noise, @Local GeodeConfiguration shape) {
+-		return Druse.off ? all.call(a, b) : Druse.reach(a, b, points, least, noise, shape.noiseMultiplier);
++		return Druse.off ? all.call(a, b) : Druse.reach(a, b, points, least, noise, shape.noiseMultiplier());
+ 	}
+ }
+ 

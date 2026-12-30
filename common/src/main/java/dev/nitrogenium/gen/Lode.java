@@ -32,6 +32,7 @@ public final class Lode {
 
 	private double[] balls = new double[256];
 	private long[] seen = new long[256];
+	private double[] along = new double[64], up = new double[64], across = new double[64];
 	private final LevelChunkSection[] sections = new LevelChunkSection[4 * 4 * 26];
 
 	private OreConfiguration ore;
@@ -118,6 +119,11 @@ public final class Lode {
 				}
 			}
 		}
+		if (along.length < w + h) {
+			along = new double[w + h];
+			up = new double[w + h];
+			across = new double[w + h];
+		}
 		int words = (w + w * h + w * h * w >> 6) + 1;
 		if (seen.length < words) seen = new long[words * 2];
 		else Arrays.fill(seen, 0, words, 0L);
@@ -131,15 +137,27 @@ public final class Lode {
 			double x = b[i * 4], y = b[i * 4 + 1], z = b[i * 4 + 2];
 			int xa = Math.max(Mth.floor(x - r), bx), ya = Math.max(Mth.floor(y - r), by), za = Math.max(Mth.floor(z - r), bz);
 			int xb = Math.max(Mth.floor(x + r), xa), yb = Math.max(Mth.floor(y + r), ya), zb = Math.max(Mth.floor(z + r), za);
+			// the parts of the distance that hang on one coordinate alone
+			for (int v = xa; v <= xb; v++) {
+				double d = (v + 0.5 - x) / r;
+				along[v - xa] = d * d;
+			}
+			for (int v = ya; v <= yb; v++) {
+				double d = (v + 0.5 - y) / r;
+				up[v - ya] = d * d;
+			}
+			for (int v = za; v <= zb; v++) {
+				double d = (v + 0.5 - z) / r;
+				across[v - za] = d * d;
+			}
 			for (int px = xa; px <= xb; px++) {
-				double dx = (px + 0.5 - x) / r;
-				if (dx * dx >= 1.0) continue;
+				double dx = along[px - xa];
+				if (dx >= 1.0) continue;
 				for (int py = ya; py <= yb; py++) {
-					double dy = (py + 0.5 - y) / r;
-					if (dx * dx + dy * dy >= 1.0) continue;
+					double dy = dx + up[py - ya];
+					if (dy >= 1.0 || py < low || py >= high) continue;
 					for (int pz = za; pz <= zb; pz++) {
-						double dz = (pz + 0.5 - z) / r;
-						if (dx * dx + dy * dy + dz * dz >= 1.0 || py < low || py >= high) continue;
+						if (dy + across[pz - za] >= 1.0) continue;
 						int k = px - bx + (py - by) * w + (pz - bz) * w * h;
 						if ((seen[k >> 6] & 1L << k) != 0) continue;
 						seen[k >> 6] |= 1L << k;

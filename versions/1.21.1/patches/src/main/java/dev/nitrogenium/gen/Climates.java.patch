@@ -1,9 +1,9 @@
-@@ -253,7 +253,7 @@
+@@ -302,7 +302,7 @@
  		Search s = c.search.get();
  		int x0 = QuartPos.fromBlock(chunk.getPos().getMinBlockX()), z0 = QuartPos.fromBlock(chunk.getPos().getMinBlockZ());
  		LevelHeightAccessor h = chunk.getHeightAccessorForGeneration();
 -		int from = h.getMinSectionY(), rows = (h.getMaxSectionY() - from + 1) * 4;
 +		int from = h.getMinSection(), rows = (h.getMaxSection() - from) * 4;
- 		if (!e.flatClimate || c.count[0] == 0) {
+ 		if (!e.flatClimate || c.under == null || c.count[0] == 0) {
  			for (int k = 0; k < rows / 4; k++) {
  				LevelChunkSection section = chunk.getSection(chunk.getSectionIndexFromSectionY(from + k));

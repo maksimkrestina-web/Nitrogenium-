@@ -29,9 +29,11 @@ public final class Zoom implements BiomeResolver {
 	private int kinds;
 	/** the biomes on a level, a bit for each */
 	private long[] level = new long[0];
-	/** for each corner, x y z after one another: the square of the way to it for the four places of a block, first as the near corner, then as the far one */
-	private double[] way = new double[0];
-	private boolean[] thrown = new boolean[0];
+	/** where the dice of a corner lie in {@link #way}; -1: not thrown */
+	private int[] place = new int[0];
+	/** x y z after one another: the square of the way to the corner for the four places of a block, first as the near corner, then as the far one */
+	private double[] way = new double[64 * 24];
+	private int thrown;
 	private final double[] flat = new double[8 * 16];
 	private final byte[] block = new byte[4096], winner = new byte[64];
 	private final int[] id = new int[64];
@@ -58,12 +60,12 @@ public final class Zoom implements BiomeResolver {
 		if (corner.length < n) {
 			corner = new byte[n];
 			level = new long[h];
-			way = new double[n * 24];
-			thrown = new boolean[n];
+			place = new int[n];
 		} else {
 			Arrays.fill(level, 0, h, 0L);
-			Arrays.fill(thrown, 0, n, false);
 		}
+		Arrays.fill(place, 0, n, -1);
+		thrown = 0;
 		kinds = 0;
 		int i = 0;
 		for (int x = 0; x < W; x++) {
@@ -103,11 +105,12 @@ public final class Zoom implements BiomeResolver {
 		return (Math.floorMod(l >> 24, 1024) / 1024.0 - 0.5) * 0.9;
 	}
 
-	private void dice(int i) {
-		thrown[i] = true;
+	private int dice(int i) {
+		if (place[i] >= 0) return place[i];
 		int x = x0 + i / h / W, y = y0 + i % h, z = z0 + i / h % W;
 		long m = next(next(next(next(next(next(seed, x), y), z), x), y), z);
-		int o = i * 24;
+		int o = thrown++ * 24, start = o;
+		if (way.length < o + 24) way = Arrays.copyOf(way, way.length * 2);
 		for (int axis = 0; axis < 3; axis++, o += 8) {
 			double f = nudge(m);
 			for (int u = 0; u < 4; u++) {
@@ -117,6 +120,7 @@ public final class Zoom implements BiomeResolver {
 			}
 			m = next(m, seed);
 		}
+		return place[i] = start;
 	}
 
 	@Override
@@ -170,22 +174,20 @@ public final class Zoom implements BiomeResolver {
 
 	/** Which biome each of the 64 blocks between eight corners belongs to: x, then z, then y. */
 	private void nearest(int at) {
+		int far = W * h;
+		int z0 = dice(at) + 16, z1 = dice(at + h) + 20, z2 = dice(at + 1) + 16, z3 = dice(at + h + 1) + 20;
+		int z4 = dice(at + far) + 16, z5 = dice(at + far + h) + 20, z6 = dice(at + far + 1) + 16, z7 = dice(at + far + h + 1) + 20;
 		double[] way = this.way, flat = this.flat;
 		for (int c = 0; c < 8; c++) {
-			int i = at + (c >> 2) * W * h + (c & 1) * h + (c >> 1 & 1);
-			if (!thrown[i]) dice(i);
-			int x = i * 24 + (c >> 2) * 4, y = i * 24 + 8 + (c >> 1 & 1) * 4;
+			int i = place[at + (c >> 2) * far + (c & 1) * h + (c >> 1 & 1)], x = i + (c >> 2) * 4, y = i + 8 + (c >> 1 & 1) * 4;
 			for (int u = 0; u < 4; u++) for (int v = 0; v < 4; v++) flat[c << 4 | u << 2 | v] = way[x + u] + way[y + v];
 		}
-		int far = W * h;
-		int z0 = at * 24 + 16, z1 = (at + h) * 24 + 20, z2 = (at + 1) * 24 + 16, z3 = (at + h + 1) * 24 + 20;
 		int b0 = corner[at], b1 = corner[at + h], b2 = corner[at + 1], b3 = corner[at + h + 1];
 		int b4 = corner[at + far], b5 = corner[at + far + h], b6 = corner[at + far + 1], b7 = corner[at + far + h + 1];
-		far *= 24;
 		for (int u = 0; u < 4; u++) {
 			for (int w = 0; w < 4; w++) {
 				double w0 = way[z0 + w], w1 = way[z1 + w], w2 = way[z2 + w], w3 = way[z3 + w];
-				double w4 = way[far + z0 + w], w5 = way[far + z1 + w], w6 = way[far + z2 + w], w7 = way[far + z3 + w];
+				double w4 = way[z4 + w], w5 = way[z5 + w], w6 = way[z6 + w], w7 = way[z7 + w];
 				for (int v = 0; v < 4; v++) {
 					int f = u << 2 | v, n = b0;
 					double best = flat[f] + w0, d = flat[16 | f] + w1;

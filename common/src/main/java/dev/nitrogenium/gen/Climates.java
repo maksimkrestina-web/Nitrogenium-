@@ -9,6 +9,7 @@ import net.minecraft.world.level.chunk.LevelChunkSection;
 import net.minecraft.world.level.chunk.PalettedContainer;
 
 import java.util.ArrayList;
+import java.util.Arrays;
 import java.util.List;
 
 /**
@@ -63,6 +64,7 @@ public final class Climates<T> {
 			}
 			if (d instanceof Climate.RTree.Leaf<T> l) value[i] = l.value;
 		}
+		ranges();
 	}
 
 	/** null if the tree holds numbers this cannot take. */
@@ -127,33 +129,59 @@ public final class Climates<T> {
 		return s.best;
 	}
 
-	/** least depth of any box; over it, the box that is nearest once stays the nearest */
-	private int least = Integer.MIN_VALUE;
+	/**
+	 * Within one column of the world only the depth changes, and all boxes together know but a handful of ranges of it. So
+	 * the nearest box of each range is looked for once per column, and a height only has to choose between those few.
+	 */
+	private static final int RANGES = 64;
+	/** the ranges of depth; for a node, a bit for each one that is found under it; null if there are too many */
+	private int[] low, high;
+	private long[] under;
+	private byte[] range;
 
-	private int least() {
-		if (least == Integer.MIN_VALUE) {
-			int l = Integer.MAX_VALUE;
-			for (int i = 0; i < count.length; i++) if (count[i] == 0) l = Math.min(l, box[(i * DIMS + 4) * 2]);
-			least = l;
+	private void ranges() {
+		int n = count.length;
+		int[] low = new int[RANGES], high = new int[RANGES];
+		long[] under = new long[n];
+		byte[] range = new byte[n];
+		int k = 0;
+		// children come after their node
+		for (int i = n - 1; i >= 0; i--) {
+			for (int c = first[i]; c < first[i] + count[i]; c++) under[i] |= under[c];
+			if (count[i] != 0) continue;
+			int a = box[(i * DIMS + 4) * 2], b = box[(i * DIMS + 4) * 2 + 1], g = 0;
+			while (g < k && (low[g] != a || high[g] != b)) g++;
+			if (g == RANGES) return;
+			if (g == k) {
+				low[k] = a;
+				high[k++] = b;
+			}
+			range[i] = (byte) g;
+			under[i] = 1L << g;
 		}
-		return least;
+		this.low = Arrays.copyOf(low, k);
+		this.high = Arrays.copyOf(high, k);
+		this.range = range;
+		this.under = under;
 	}
 
-	/** What has been found out about the climate of one column, its depth left out. */
+	/** For every range of depth the box that is nearest to a column with the depth left out. */
 	private static final class Column {
-		/** distance of the nodes as far as they have been looked at */
+		final int[] best;
 		final long[] far;
-		final int[] stamp;
-		int now;
+		/** another box is just as near */
+		final boolean[] tie;
 
-		Column(int nodes) {
-			far = new long[nodes];
-			stamp = new int[nodes];
+		Column(int ranges) {
+			best = new int[ranges];
+			far = new long[ranges];
+			tie = new boolean[ranges];
+			Arrays.fill(best, -1);
 		}
 	}
 
-	private long flat(int node, int[] at, Column c) {
-		if (c.stamp[node] == c.now) return c.far[node];
+	/** The distance of a node without the depth, or anything over the limit if it is farther. */
+	private long flat(int node, int[] at, long limit) {
 		int[] b = box;
 		long sum = 0;
 		for (int k = 0, i = node * DIMS * 2; k < DIMS; k++, i += 2) {
@@ -164,39 +192,60 @@ public final class Climates<T> {
 				if (d <= 0) continue;
 			}
 			sum += (long) d * d;
+			if (sum > limit) return sum;
 		}
-		c.stamp[node] = c.now;
-		return c.far[node] = sum;
+		return sum;
 	}
 
-	private long deep(int node, int depth) {
-		int i = (node * DIMS + 4) * 2, d = depth - box[i + 1];
-		if (d <= 0) {
-			d = box[i] - depth;
-			if (d <= 0) return 0;
+	private void nearest(int[] at, Column c) {
+		// the boxes of the column before are mostly the ones again, and at any rate not far
+		for (int g = 0; g < c.best.length; g++) {
+			c.far[g] = c.best[g] < 0 ? Long.MAX_VALUE : flat(c.best[g], at, Long.MAX_VALUE);
+			c.tie[g] = false;
 		}
-		return (long) d * d;
+		spread(0, at, c);
 	}
 
-	/** {@link #walk} for one depth of a column; true if another box is as near as the best. */
-	private boolean walk(int node, Search s, Column c, int depth, boolean tie) {
+	private void spread(int node, int[] at, Column c) {
 		int f = first[node], n = count[node];
 		for (int i = f; i < f + n; i++) {
-			long d = deep(i, depth);
-			if (d > s.distance) continue;
-			d += flat(i, s.at, c);
-			if (d > s.distance) continue;
+			long limit = 0;
+			for (long m = under[i]; m != 0; m &= m - 1) limit = Math.max(limit, c.far[Long.numberOfTrailingZeros(m)]);
+			long d = flat(i, at, limit);
+			if (d > limit) continue;
 			if (count[i] != 0) {
-				tie = walk(i, s, c, depth, tie);
-			} else if (d < s.distance) {
-				s.best = i;
-				s.distance = d;
-				tie = false;
-			} else if (i != s.best) {
+				spread(i, at, c);
+				continue;
+			}
+			int g = range[i];
+			if (d < c.far[g]) {
+				c.far[g] = d;
+				c.best[g] = i;
+				c.tie[g] = false;
+			} else if (i != c.best[g]) {
+				c.tie[g] = true;
+			}
+		}
+	}
+
+	/** The nearest box at a depth of this column, turned over if another one is as near. */
+	private int at(int depth, Column c) {
+		long least = Long.MAX_VALUE;
+		int best = 0;
+		boolean tie = false;
+		for (int g = 0; g < low.length; g++) {
+			int d = depth - high[g];
+			if (d <= 0) d = Math.max(0, low[g] - depth);
+			long far = c.far[g] + (long) d * d;
+			if (far < least) {
+				least = far;
+				best = c.best[g];
+				tie = c.tie[g];
+			} else if (far == least) {
 				tie = true;
 			}
 		}
-		return tie;
+		return tie ? ~best : best;
 	}
 
 	private static int whole(float f) {
@@ -254,7 +303,7 @@ public final class Climates<T> {
 		int x0 = QuartPos.fromBlock(chunk.getPos().getMinBlockX()), z0 = QuartPos.fromBlock(chunk.getPos().getMinBlockZ());
 		LevelHeightAccessor h = chunk.getHeightAccessorForGeneration();
 		int from = h.getMinSectionY(), rows = (h.getMaxSectionY() - from + 1) * 4;
-		if (!e.flatClimate || c.count[0] == 0) {
+		if (!e.flatClimate || c.under == null || c.count[0] == 0) {
 			for (int k = 0; k < rows / 4; k++) {
 				LevelChunkSection section = chunk.getSection(chunk.getSectionIndexFromSectionY(from + k));
 				PalettedContainer<net.minecraft.core.Holder<Biome>> to = section.getBiomes().recreate();
@@ -263,38 +312,23 @@ public final class Climates<T> {
 			}
 			return;
 		}
-		if (s.column == null) s.column = new Column(c.count.length);
+		if (s.column == null) s.column = new Column(c.low.length);
 		int[] found = new int[rows * 16];
 		int[][] at = new int[16][DIMS];
 		int[] depth = new int[rows * 16];
-		int least = c.least(), last = s.best;
 		for (int i = 0; i < 16; i++) {
 			int x = x0 + (i >> 2), z = z0 + (i & 3);
 			climate(e, x, z, at[i]);
-			System.arraycopy(at[i], 0, s.at, 0, DIMS);
-			Column m = s.column;
-			m.now++;
+			c.nearest(at[i], s.column);
 			Spot p = e.spot(x, z);
-			boolean falls = true;
+			int before = 0, last = 0;
 			for (int y = 0; y < rows; y++) {
 				p.y = from * 4 + y << 2;
-				depth[y << 4 | i] = whole((float) e.depth.at(p));
-				falls &= y == 0 || depth[y << 4 | i] <= depth[y - 1 << 4 | i];
-			}
-			int best = -1;
-			for (int y = 0; y < rows; y++) {
-				int d = depth[y << 4 | i];
-				s.best = best;
-				s.distance = best < 0 ? Long.MAX_VALUE : c.deep(best, d) + c.flat(best, s.at, m);
-				boolean tie = c.walk(0, s, m, d, false);
-				best = s.best;
-				found[y << 4 | i] = tie ? ~best : best;
-				if (falls && d <= least && c.box[(best * DIMS + 4) * 2] == least) { // open sky: nothing changes any more
-					for (y++; y < rows; y++) found[y << 4 | i] = tie ? ~best : best;
-				}
+				int d = depth[y << 4 | i] = whole((float) e.depth.at(p));
+				found[y << 4 | i] = last = y != 0 && d == before ? last : c.at(d, s.column);
+				before = d;
 			}
 		}
-		s.best = last;
 		for (int k = 0; k < rows / 4; k++) {
 			LevelChunkSection section = chunk.getSection(chunk.getSectionIndexFromSectionY(from + k));
 			PalettedContainer<net.minecraft.core.Holder<Biome>> to = section.getBiomes().recreate();

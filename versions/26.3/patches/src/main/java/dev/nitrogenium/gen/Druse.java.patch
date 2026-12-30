@@ -1,0 +1,52 @@
+@@ -2,7 +2,7 @@
+ 
+ import com.mojang.datafixers.util.Pair;
+ import net.minecraft.core.BlockPos;
+-import net.minecraft.world.level.levelgen.synth.NormalNoise;
++import net.minecraft.world.level.levelgen.synth.Noise;
+ 
+ import java.util.BitSet;
+ import java.util.Iterator;
+@@ -23,15 +23,21 @@
+ 	}
+ 
+ 	/** The blocks from one corner to the other that the shell may reach. least: what a block has to come to. */
+-	public static Iterable<BlockPos> reach(BlockPos a, BlockPos b, List<Pair<BlockPos, Integer>> points, double least, NormalNoise noise, double weight) {
++	public static Iterable<BlockPos> reach(BlockPos a, BlockPos b, List<Pair<BlockPos, Integer>> points, double least, Noise noise, double weight) {
+ 		int x0 = Math.min(a.getX(), b.getX()), y0 = Math.min(a.getY(), b.getY()), z0 = Math.min(a.getZ(), b.getZ());
+ 		int w = Math.max(a.getX(), b.getX()) - x0 + 1, h = Math.max(a.getY(), b.getY()) - y0 + 1, d = Math.max(a.getZ(), b.getZ()) - z0 + 1;
+ 		if (off || w > 128 || h > 128 || d > 128) return BlockPos.betweenClosed(a, b);
+-		Normal n = new Normal(noise);
+-		double[] y = new double[h];
++		Stack n;
++		try {
++			n = new Stack(noise);
++		} catch (Reader.Unfit e) {
++			return BlockPos.betweenClosed(a, b);
++		}
++		int[] y = new int[h];
+ 		for (int i = 0; i < h; i++) y[i] = y0 + i;
+-		Normal.Rows rows = n.rows(y);
+-		double[] sum = new double[h], spare = new double[h], out = new double[h];
++		Stack.Rows rows = n.rows(y, 1.0, 1.0);
++		double[] sum = new double[h];
++		float[] out = new float[h];
+ 		int count = points.size();
+ 		double[] px = new double[count], pz = new double[count], more = new double[count];
+ 		double[][] up = new double[count][h];
+@@ -40,13 +46,13 @@
+ 			px[c] = p.getFirst().getX();
+ 			pz[c] = p.getFirst().getZ();
+ 			more[c] = p.getSecond();
+-			for (int i = 0; i < h; i++) up[c][i] = (y[i] - p.getFirst().getY()) * (y[i] - p.getFirst().getY());
++			for (int i = 0; i < h; i++) up[c][i] = (double) (y[i] - p.getFirst().getY()) * (y[i] - p.getFirst().getY());
+ 			c++;
+ 		}
+ 		BitSet hit = new BitSet(w * h * d);
+ 		for (int z = 0; z < d; z++) {
+ 			for (int x = 0; x < w; x++) {
+-				n.column(x0 + x, z0 + z, rows, out, 0, h, spare);
++				n.column(x0 + x, z0 + z, rows, out, 0, h);
+ 				for (int i = 0; i < h; i++) sum[i] = out[i] * weight * count;
+ 				for (int k = 0; k < count; k++) {
+ 					double dx = x0 + x - px[k], dz = z0 + z - pz[k], flat = dx * dx + dz * dz + more[k];
