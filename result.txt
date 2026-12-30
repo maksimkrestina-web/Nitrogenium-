@@ -1,0 +1,61 @@
+commit: 48cd7fe4b46c68f5741f088ba93d77484dac509f
+model name	: AMD EPYC 7763 64-Core Processor
+[Logic] lithium for 1.21.1: lithium-fabric-0.15.4%2Bmc1.21.1.jar
+[Logic] c2me-fabric for 1.21.1: c2me-fabric-mc1.21.1-0.4.0-alpha.0.30.jar
+[Logic] noisium for 1.21.1: noisium-fabric-2.3.0%2Bmc1.21-1.21.1.jar
+[Logic] scalablelux for 1.21.1: ScalableLux-fabric-0.3.0-alpha.0.7-all.jar
+[Logic] ferrite-core for 1.21.1: ferritecore-7.0.3-fabric.jar
+[Logic] terrablender for 1.21.1: TerraBlender-fabric-1.21.1-4.1.0.8.jar
+[Logic] glitchcore for 1.21.1: GlitchCore-fabric-1.21.1-2.1.0.2.jar
+[Logic] biomes-o-plenty for 1.21.1: BiomesOPlenty-fabric-1.21.1-21.1.0.15.jar
+[Logic] terralith for 1.21.1: Terralith_1.21.x_v2.6.2.jar
+[Logic] lithostitched for 1.21.1: lithostitched-1.8.1-fabric-21.1.jar
+[Logic] tectonic for 1.21.1: tectonic-3.0.28-fabric-21.1.jar
+[Logic] incendium for 1.21.1: 
+[Logic] nullscape for 1.21.1: Nullscape_1.21.x_v1.2.14.jar
+[Logic] amplified-nether for 1.21.1: Amplified_Nether_26.2_v1.2.16.jar
+[Logic] biolith for 1.21.1: biolith-fabric-3.0.14.jar
+[Logic] wwoo for 1.21.1: wwoo-fabric-2.6.7.jar
+[Logic] yungs-api for 1.21.1: YungsApi-1.21.1-Fabric-5.1.9.jar
+[Logic] yungs-better-strongholds for 1.21.1: YungsBetterStrongholds-1.21.1-Fabric-5.1.3.jar
+[Logic] yungs-better-mineshafts for 1.21.1: YungsBetterMineshafts-1.21.1-Fabric-5.1.1.jar
+[Logic] yungs-better-dungeons for 1.21.1: YungsBetterDungeons-1.21.1-Fabric-5.1.4.jar
+[Logic] yungs-better-desert-temples for 1.21.1: YungsBetterDesertTemples-1.21.1-Fabric-4.1.5.jar
+BUILD SUCCESSFUL in 1m 10s
+4 actionable tasks: 4 executed
+[07:07:31] [bench/INFO] (Minecraft) [STDOUT]: [Logic] place minecraft:eye_of_ender_located: BlockPos{x=944, y=0, z=1584}
+[07:07:32] [bench/INFO] (Minecraft) [STDOUT]: [Logic] place minecraft:village: BlockPos{x=-512, y=0, z=-464}
+[07:07:53] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen overworld | round 0 | 360 chunks | game: biomes 6.05 noise 30.52 surface 8.16 ms | ours: 1.44 3.37 4.29 ms
+[07:08:26] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen overworld | round 2 | 360 chunks | game: biomes 4.69 noise 26.78 surface 6.72 ms | ours: 0.74 2.78 1.94 ms
+[07:08:26] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld | 0 of 1080 chunks differ, 0 ties of biomes
+[07:08:26] [bench/INFO] (Minecraft) [STDOUT]: [Logic] buildings {junctionIterator=39, pieceIterator=73}
+[07:08:29] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same overworld heights | 0 of 800 differ | game 3470.0 us, ours 571.2 us
+[07:08:32] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen nether | round 0 | 108 chunks | game: biomes 2.05 noise 4.26 surface 16.30 ms | ours: 0.28 0.80 2.08 ms
+[07:08:37] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen nether | round 2 | 108 chunks | game: biomes 0.96 noise 2.99 surface 12.56 ms | ours: 0.34 0.59 1.23 ms
+[07:08:37] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same nether | 0 of 324 chunks differ, 0 ties of biomes
+[07:08:38] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen end | round 0 | 144 chunks | game: biomes 0.56 noise 4.58 surface 0.73 ms | ours: 0.34 0.34 0.28 ms
+[07:08:39] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen end | round 1 | 144 chunks | game: biomes 0.50 noise 3.97 surface 0.59 ms | ours: 0.80 0.28 0.26 ms
+[07:08:39] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same end | 0 of 288 chunks differ, 0 ties of biomes
+[07:08:45] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen amplified | round 0 | 108 chunks | game: biomes 9.23 noise 24.67 surface 10.06 ms | ours: 4.66 2.52 5.98 ms
+[07:08:50] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen amplified | round 1 | 108 chunks | game: biomes 4.68 noise 23.38 surface 8.72 ms | ours: 0.60 2.20 2.72 ms
+[07:08:50] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same amplified | 0 of 216 chunks differ, 0 ties of biomes
+[07:08:54] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen large biomes | round 0 | 108 chunks | game: biomes 4.58 noise 22.95 surface 6.38 ms | ours: 0.83 2.46 3.67 ms
+[07:08:59] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen large biomes | round 1 | 108 chunks | game: biomes 4.46 noise 22.80 surface 6.09 ms | ours: 0.54 2.36 1.75 ms
+[07:08:59] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same large biomes | 0 of 216 chunks differ, 0 ties of biomes
+[07:09:01] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen caves | round 0 | 72 chunks | game: biomes 1.31 noise 4.54 surface 19.29 ms | ours: 0.55 0.85 5.68 ms
+[07:09:03] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen caves | round 1 | 72 chunks | game: biomes 1.31 noise 4.74 surface 19.38 ms | ours: 0.54 0.84 5.22 ms
+[07:09:03] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same caves | 0 of 144 chunks differ, 0 ties of biomes
+[07:09:05] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen islands | round 0 | 72 chunks | game: biomes 1.32 noise 4.43 surface 15.59 ms | ours: 0.52 0.62 4.23 ms
+[07:09:07] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen islands | round 1 | 72 chunks | game: biomes 1.29 noise 4.28 surface 16.24 ms | ours: 0.57 0.61 3.95 ms
+[07:09:07] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same islands | 0 of 144 chunks differ, 0 ties of biomes
+[07:09:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 1 | round 0 | 72 chunks | game: biomes 13.26 noise 37.58 surface 7.58 ms | ours: 7.53 3.97 4.25 ms
+[07:09:13] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 1 | 0 of 72 chunks differ, 0 ties of biomes
+[07:09:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 2 | round 0 | 72 chunks | game: biomes 4.59 noise 34.56 surface 6.17 ms | ours: 1.24 4.32 3.52 ms
+[07:09:17] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 2 | 0 of 72 chunks differ, 0 ties of biomes
+[07:09:21] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 3 | round 0 | 72 chunks | game: biomes 4.47 noise 34.03 surface 6.71 ms | ours: 0.86 4.06 3.49 ms
+[07:09:21] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 3 | 0 of 72 chunks differ, 0 ties of biomes
+[07:09:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] gen seed 4 | round 0 | 72 chunks | game: biomes 4.34 noise 33.80 surface 6.22 ms | ours: 0.79 3.44 3.32 ms
+[07:09:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] same seed 4 | 0 of 72 chunks differ, 0 ties of biomes
+[07:09:25] [bench/INFO] (Minecraft) [STDOUT]: [Logic] done
+net.fabricmc.loader.impl.FormattedException: net.fabricmc.loader.impl.lib.classtweaker.reader.ClassTweakerFormatException: line 1: Unsupported class tweaker format: v2
+Caused by: net.fabricmc.loader.impl.lib.classtweaker.reader.ClassTweakerFormatException: Unsupported class tweaker format: v2
