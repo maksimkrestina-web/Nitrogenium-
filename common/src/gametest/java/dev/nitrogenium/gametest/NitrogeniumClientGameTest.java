@@ -612,7 +612,7 @@ public class NitrogeniumClientGameTest implements FabricClientGameTest {
 			// 2b) Full bright at night, info panel.
 			world.getServer().runCommand("time set 18000");
 			context.runOnClient(client -> client.options.hideGui = true);
-			context.waitTicks(20);
+			context.waitTicks(45);
 			Path night = context.takeScreenshot("nitrogenium-night");
 			context.runOnClient(client -> NitrogeniumConfig.get().fullbright = true);
 			context.waitTicks(20);
