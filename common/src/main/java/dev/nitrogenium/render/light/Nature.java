@@ -26,7 +26,8 @@ final class Nature {
 	private static final Nature PLAIN = new Nature();
 
 	static {
-		of(Look.NEUTRAL).air(1.0f, 0.25f, 0f, 12f, 0.5f);
+		// the game itself, with light: crisp to the edge of the land, white clouds, blue water
+		of(Look.NEUTRAL).clouds(1f, 1f, 0.9f, 0f, 110f, 0f, 0.65f, 0f).light(1f, 1.1f, 1f, 0f, 0f, 1f, 0.9f).air(0.8f, 0.12f, 0f, 12f, 0.5f).water(0.8f, 1f, -0.15f, 0f, 0.8f);
 		// a late summer evening: small flocks of clouds, soft light, honey over the meadows, water at rest
 		of(Look.WARM).clouds(2f, 1.5f, 0.6f, 0f, 70f, 40f, 0.7f, 0f).cover(0.02f, 0f).light(1.06f, 0.96f, 1.7f, 0f, 0.55f, 1.35f, 0.85f)
 				.air(1.5f, 1.1f, 1.6f, 16f, 0.6f).water(0.45f, 0.75f, 0.10f, 0f, 1.0f).lens(0f, 0.15f, 0.92f);
@@ -66,9 +67,9 @@ final class Nature {
 		// nobody has cut the green for thousands of years
 		of(Look.STONE).clouds(1f, 1f, 1.25f, 0.65f, 190f, 0f, 1.0f, 0f).cover(0.03f, 0f).light(1.14f, 1.02f, 0.5f, 0f, 0.1f, 2.0f, 1.0f)
 				.air(1.3f, 0.35f, 1.4f, 10f, 1f).water(1.10f, 1.5f, 0.35f, 0f, 1.6f).tint(0.05f, 0.50f, 0.42f, 0.45f);
-		// a story: everything glows a little, large soft clouds, pale mist in the valleys
-		of(Look.OTHER).clouds(0.5f, 0.5f, 0.45f, 0.35f, 150f, 30f, 0.5f, 0f).cover(0.02f, 0f).light(1.02f, 1.15f, 2.0f, 0f, 0.7f, 1.5f, 0.7f)
-				.air(1.6f, 0.9f, 2.2f, 18f, 0.8f).water(0.50f, 0.75f, 0.25f, 0f, 1.3f).tint(0.20f, 0.45f, 0.85f, 0.45f).lens(0f, 0.30f, 0.94f);
+		// a village in another world: clean air after rain, white heaps of cloud over the wheat, clear water that somebody has just learnt to call
+		of(Look.OTHER).clouds(1f, 1f, 0.75f, 0.85f, 240f, 0f, 0.65f, 0f).cover(0.02f, 0f).light(1.05f, 1.14f, 1.3f, 0f, 0.45f, 1.7f, 0.7f)
+				.air(1.4f, 0.45f, 0.8f, 14f, 0.8f).water(0.70f, 1.0f, 0.45f, 0f, 1.8f).tint(0.05f, 0.46f, 0.74f, 0.50f).lens(0f, 0.15f, 0.98f);
 		// an old roll: flat light, veiled sky, red round everything bright
 		of(Look.FILM).clouds(0.5f, 1f, 0.8f, 0f, 80f, 0f, 0.9f, 0f).cover(0.16f, 0f).light(0.86f, 1.12f, 1.8f, 0f, 0.45f, 1.0f, 0.8f)
 				.air(0.8f, 0.9f, 1.2f, 40f, 0.2f).water(0.70f, 0.75f, -0.10f, 0f, 0.6f).lens(0f, 1f, 0.86f);
@@ -119,8 +120,39 @@ final class Nature {
 		return this;
 	}
 
-	static Nature at(Look look) {
-		return look == null ? PLAIN : ALL.getOrDefault(look, PLAIN);
+	private static Nature mixed;
+	private static Look mixedLook;
+	private static float mixedShare = -1;
+
+	/** A style as far away from the game's own look as the player wants it, see {@link Mood}. */
+	static Nature at(Look look, double strength) {
+		if (look == null) return PLAIN;
+		Nature b = ALL.getOrDefault(look, PLAIN), a = ALL.get(Look.NEUTRAL);
+		float k = Mood.share(look, strength);
+		if (k >= 1f || a == b) return b;
+		if (look == mixedLook && k == mixedShare) return mixed;
+		Nature m = new Nature();
+		// the shape of its clouds is what one knows a style by, and takes nothing from the game
+		m.clouds = lerp(a.clouds, b.clouds, 0.5f + 0.5f * k);
+		m.clouds[0] = b.clouds[0];
+		m.clouds[1] = b.clouds[1];
+		m.cover = b.cover * k;
+		m.under = b.under * k;
+		m.light = lerp(a.light, b.light, k);
+		m.air = lerp(a.air, b.air, k);
+		m.water = lerp(a.water, b.water, k);
+		for (int i = 5; i < 8; i++) m.water[i] = b.water[i];
+		m.lens = lerp(a.lens, b.lens, k);
+		mixed = m;
+		mixedLook = look;
+		mixedShare = k;
+		return m;
+	}
+
+	private static float[] lerp(float[] a, float[] b, float k) {
+		float[] c = new float[a.length];
+		for (int i = 0; i < c.length; i++) c[i] = a[i] + (b[i] - a[i]) * k;
+		return c;
 	}
 
 	// ---- factors for numbers that are there already

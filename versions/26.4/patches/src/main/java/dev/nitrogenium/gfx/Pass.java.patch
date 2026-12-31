@@ -6,7 +6,7 @@
  import java.util.Optional;
  import org.joml.Vector4f;
  import org.joml.Vector4fc;
-@@ -48,8 +49,8 @@
+@@ -51,8 +52,8 @@
  	public static Pass into(String name, Pic color, boolean empty, Pic depth, boolean far) {
  		var c = RenderSystem.getDevice().createCommandEncoder();
  		Optional<Vector4fc> clear = empty ? Optional.of(NOTHING) : Optional.empty();

@@ -14,14 +14,6 @@ vec2 onGlass(vec3 dir, vec3 at, vec3 up) {
     return vec2(dot(off, cross(v, worldAhead)), dot(off, v));
 }
 
-/** The direction that stands for one: things in the sky are made of points of this size. {@code grain}: their size. */
-vec3 onDots(vec3 dir, vec3 at, float grain) {
-    vec3 up = normalize(vec3(0.0, 1.0, 0.0) - at * at.y);
-    vec2 q = onGlass(dir, at, up);
-    if (q.x > 50.0) return -at;
-    if (grain > 0.0) q = (floor(q / grain) + 0.5) * grain;
-    return normalize(at + cross(up, at) * q.x + up * q.y);
-}
 #ifdef NITRO_HEAVEN
 #include "night.glsl"
 #include "day.glsl"
@@ -54,23 +46,43 @@ vec3 stars(vec3 dir) {
     return light;
 }
 
-uniform sampler2D Moon; // the game's own picture of it, or that of a resource pack: eight phases, four in a row
+uniform sampler2D Moon; // the game's own pictures, or those of a resource pack: eight phases of the moon, four in a row, and the sun below them
 
-/** The moon as everybody knows it, but it shines: the air round it is lit. */
-vec3 moon(vec3 dir) {
+/** A point of those pictures. {@code p}: place in the square, -1..1; {@code cell}: which one. a: 1 in the moon itself, 0 in the light round it. */
+vec4 pictured(vec2 p, ivec2 cell) {
+    if (max(abs(p.x), abs(p.y)) >= 1.0) return vec4(0.0);
+    vec2 q = vec2(0.5 - 0.5 * p.x, 0.5 + 0.5 * p.y);
+    ivec2 size = textureSize(Moon, 0) / ivec2(4, 3), at = clamp(ivec2(q * vec2(size)), ivec2(0), size - 1);
+    return texelFetch(Moon, at + size * cell, 0);
+}
+
+/**
+ * The moon as everybody knows it: on the screen it has the colours of its picture, nothing shines through it, and it lights the air round
+ * it. a: how much it hides of {@code sky}, which is behind it.
+ */
+vec4 moon(vec3 dir, vec3 sky) {
     vec3 m = -nfSun.xyz;
-    if (dot(dir, m) < 0.7) return vec3(0.0);
+    if (dot(dir, m) < 0.7) return vec4(0.0);
     vec2 p = onSquare(dir, m, 0.2);
-    float phase = nfState.w, full = 0.12 + 0.88 * abs(4.0 - phase) / 4.0;
-    vec3 tint = vec3(0.74, 0.94, 1.10) * (1.0 + vec3(nfCascade[0].w, nfCascade[1].w, nfCascade[2].w)), light = vec3(0.0);
-    if (max(abs(p.x), abs(p.y)) < 1.0) {
-        vec2 q = vec2(0.5 - 0.5 * p.x, 0.5 + 0.5 * p.y);
-        ivec2 size = textureSize(Moon, 0) / ivec2(4, 2), at = clamp(ivec2(q * vec2(size)), ivec2(0), size - 1);
-        vec4 t = texelFetch(Moon, at + size * ivec2(int(mod(phase, 4.0)), int(phase / 4.0)), 0);
-        light = toLinear(t.rgb) * t.a * 0.46;
-    }
+    float phase = nfState.w, full = 0.10 + 0.90 * abs(4.0 - phase) / 4.0;
+    vec3 tint = 1.0 + vec3(nfCascade[0].w, nfCascade[1].w, nfCascade[2].w);
+    vec4 t = pictured(p, ivec2(int(mod(phase, 4.0)), int(phase / 4.0)));
+    // the light round it: that of the picture, and more of it, without steps
     float far = length(p) * 5.0; // in half widths of the moon itself
-    return (light + full * (0.060 * exp(-max(far - 1.0, 0.0) * 1.35) + 0.016 * exp(-far * 0.33)) * smoothstep(5.0, 3.0, length(p)) * smoothstep(0.23, 0.27, max(abs(p.x), abs(p.y)))) * tint; // its dark side stays dark
+    vec3 court = asShown(t.rgb * 0.75) * 0.6 + full * (0.075 * exp(-max(far - 1.0, 0.0) * 1.1) + 0.012 * exp(-far * 0.32)) * smoothstep(5.0, 3.0, length(p)) * vec3(0.62, 0.90, 1.15);
+    if (t.a < 0.5) return vec4(court * tint, 0.0);
+    float bright = smoothstep(0.30, 0.75, luma(t.rgb));
+    // red stays red however bright it is
+    vec3 paint = pow(max(tint, 0.0) / max(tint.r, max(tint.g, tint.b)), vec3(0.45));
+    vec3 light = asShown(min(t.rgb * mix(1.0, 1.10, bright) * paint, vec3(0.985))) * mix(1.0, 1.5, bright * paint.g);
+    return vec4(max(light, sky * 0.6 + court * 0.30 * tint), 1.0); // its dark side is no hole
+}
+
+/** The sun of the game, bright enough to blind. */
+vec3 sunPicture(vec3 dir) {
+    vec4 t = pictured(onSquare(dir, nfSun.xyz, 0.3), ivec2(0, 2));
+    vec3 c = toLinear(t.rgb);
+    return c * c;
 }
 
 /** Everything behind the clouds. {@code noise}: another number for every pixel. */
@@ -95,30 +107,25 @@ vec3 heaven(vec3 dir, float noise) {
     c += nfFlash.rgb * (0.06 + 0.45 * pow(max(dot(dir, normalize(vec3(cos(nfFlash.w), 0.25, sin(nfFlash.w)))), 0.0), 5.0));
     float above = smoothstep(-0.012, 0.012, dir.y), clear = 1.0 - nfState.z;
     if (above <= 0.0) return c;
-#ifdef NITRO_HEAVEN
-    c = daySky(c, dir);
-#endif
     vec3 air = texelFetch(nitroLightTable, ivec2(6, 0), 0).rgb;
     vec3 far = vec3(0.0);
     float night = smoothstep(0.02, -0.16, nfSun.y);
     if (night > 0.0) {
+        vec4 disc = moon(dir, c);
+        disc *= smoothstep(0.0, 0.10, -nfSun.y);
+        if (disc.a < 1.0) {
 #ifdef NITRO_HEAVEN
-        vec4 body = nightBodies(dir);
-        vec2 m = onSquare(dir, -nfSun.xyz, 0.05);
-        // nothing shines through the dark side of the moon
-        float hidden = dot(dir, -nfSun.xyz) > 0.8 && max(abs(m.x), abs(m.y)) < 1.0 ? 1.0 : 0.0;
-        if (body.a < 1.0 && hidden < 0.5) far += nightSky(dir, noise) * night * (1.0 - body.a) * smoothstep(-0.02, 0.22, dir.y);
-        far += body.rgb * night * smoothstep(0.0, 0.10, dir.y);
+            far += nightSky(dir, noise) * night * smoothstep(-0.02, 0.22, dir.y);
 #else
-        far += stars(dir) * night * smoothstep(0.0, 0.25, dir.y);
+            far += stars(dir) * night * smoothstep(0.0, 0.25, dir.y);
 #endif
-        far += moon(dir) * smoothstep(0.0, 0.12, -nfSun.y);
+        }
+        // nothing shines through the moon
+        float solid = disc.a * above * clear;
+        c *= 1.0 - solid;
+        far = far * (1.0 - disc.a) + disc.rgb;
     }
     float toSun = dot(dir, nfSun.xyz);
-    if (toSun > 0.8 && nfSun.w > 0.5) {
-        vec2 p = onSquare(dir, nfSun.xyz, 0.05);
-        float m = max(abs(p.x), abs(p.y)), disc = 1.0 - smoothstep(0.97, 1.03, m);
-        far += air / max(luma(air), 0.02) * mix(2.0, 42.0, smoothstep(0.0, 0.25, nfSun.y)) * disc;
-    }
+    if (toSun > 0.7 && nfSun.w > 0.5) far += air / max(luma(air), 0.02) * mix(2.4, 46.0, smoothstep(0.0, 0.25, nfSun.y)) * sunPicture(dir);
     return c + far * above * clear;
 }

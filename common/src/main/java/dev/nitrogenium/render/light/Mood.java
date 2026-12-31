@@ -21,12 +21,15 @@ final class Mood {
 	private float[] clouds = {1, 1, 1, 1, 1, 1};
 	/** Factors for haze, glow and lamps; more clouds; wet ground at night; lines of a screen; how much brighter the dark is made. */
 	private float haze = 1, glow = 1, lamps = 1, cover, wet, scan, gain;
+	/** By day, at dusk and by night: how much brighter the sky is painted than the light it gives. The game's blue is brighter than any sky over such land. */
+	private float[] lift = {1, 1, 1};
 
 	private static final EnumMap<Look, Mood> ALL = new EnumMap<>(Look.class);
 
 	static {
-		style(Look.NEUTRAL).dusk(0.20f, 0.30f, 0.66f, 1.00f, 0.62f, 0.38f, 1.05f, 0.45f).near(1.00f, 0.36f, 0.09f, 0.75f).back(0.86f, 0.44f, 0.58f, 0.50f)
-				.low(1.06f, 0.95f, 0.88f).dim(1.00f, 0.98f, 1.03f).clouds(1f, 1f, 1f, 1.06f, 0.94f, 0.90f);
+		// the sky of the game: its blue above, its pale rim, the band over the sun when it sets, and a night that is dark
+		style(Look.NEUTRAL).day(0.13f, 0.34f, 1.00f, 0.38f, 0.60f, 1.00f, 2.00f, 0.88f).dusk(0.16f, 0.20f, 0.42f, 0.32f, 0.30f, 0.42f, 0.90f, 0.85f).night(0.10f, 0.16f, 0.44f, 0.14f, 0.21f, 0.46f, 0.42f, 0.90f)
+				.near(1.00f, 0.33f, 0.06f, 0.96f).back(0.50f, 0.46f, 0.66f, 0.15f).low(1.02f, 0.97f, 0.94f).dim(0.98f, 0.98f, 1.05f).clouds(1f, 1f, 1f, 1.00f, 0.95f, 0.97f).lift(2.0f, 0.85f, 0.42f);
 		style(Look.WARM).day(0.28f, 0.48f, 0.86f, 1.00f, 0.87f, 0.66f, 1.08f, 0.50f).dusk(0.62f, 0.36f, 0.30f, 1.00f, 0.60f, 0.18f, 1.25f, 0.80f)
 				.near(1.00f, 0.44f, 0.04f, 0.85f).back(0.95f, 0.55f, 0.36f, 0.55f).sun(1.05f, 1.00f, 0.92f).low(1.18f, 0.95f, 0.66f).shade(1.02f, 1.00f, 0.97f).dim(1.08f, 0.98f, 0.90f)
 				.clouds(1.03f, 1.00f, 0.94f, 1.16f, 0.94f, 0.68f);
@@ -54,22 +57,87 @@ final class Mood {
 				.night(0.10f, 0.14f, 0.34f, 0.34f, 0.27f, 0.34f, 1.20f, 0.60f).near(0.22f, 0.50f, 1.00f, 0.92f).back(0.72f, 0.32f, 0.18f, 0.65f).sun(1.08f, 0.98f, 0.82f).low(0.84f, 0.98f, 1.24f)
 				.shade(1.06f, 0.98f, 0.92f).dim(1.14f, 0.95f, 0.82f).clouds(1.08f, 0.94f, 0.76f, 0.96f, 0.95f, 1.02f).rest(2.4f, 1.15f, 1.0f, -0.12f, 0f, 0f, 0f);
 		style(Look.BLOOD).day(0.62f, 0.46f, 0.56f, 1.00f, 0.68f, 0.60f, 0.84f, 0.60f).dusk(0.50f, 0.07f, 0.11f, 1.00f, 0.17f, 0.07f, 1.10f, 0.95f)
-				.night(0.75f, 0.02f, 0.02f, 1.00f, 0.07f, 0.03f, 1.35f, 1.00f).near(1.00f, 0.09f, 0.02f, 0.90f).back(0.32f, 0.04f, 0.10f, 0.80f).sun(1.05f, 0.97f, 0.94f).low(1.32f, 0.58f, 0.42f)
+				.night(0.75f, 0.02f, 0.02f, 1.00f, 0.05f, 0.03f, 0.75f, 1.00f).near(1.00f, 0.09f, 0.02f, 0.90f).back(0.32f, 0.04f, 0.10f, 0.80f).sun(1.05f, 0.97f, 0.94f).low(1.32f, 0.58f, 0.42f)
 				.moon(1.90f, 0.20f, 0.10f).shade(1.04f, 0.97f, 0.98f).dim(1.22f, 0.82f, 0.84f).dark(1.60f, 0.50f, 0.42f).clouds(1.05f, 0.95f, 0.93f, 1.30f, 0.60f, 0.52f).rest(1.3f, 1.35f, 1.0f, -0.05f, 0f, 0f, 0f);
 		style(Look.DEEP).day(0.10f, 0.56f, 0.82f, 0.60f, 0.96f, 0.88f, 1.15f, 0.60f).dusk(0.05f, 0.34f, 0.60f, 0.98f, 0.76f, 0.40f, 1.15f, 0.80f)
 				.near(1.00f, 0.68f, 0.24f, 0.65f).back(0.14f, 0.60f, 0.66f, 0.60f).low(1.12f, 0.98f, 0.74f).dim(0.92f, 1.02f, 1.10f).clouds(0.97f, 1.02f, 1.02f, 1.10f, 0.96f, 0.80f).rest(1.0f, 1.2f, 1.1f, 0f, 0f, 0f, 0f);
 		style(Look.STONE).day(0.08f, 0.32f, 0.95f, 0.50f, 0.84f, 0.98f, 1.10f, 0.60f).dusk(0.22f, 0.44f, 0.62f, 0.98f, 0.80f, 0.34f, 1.15f, 0.78f)
 				.night(0.05f, 0.18f, 0.40f, 0.14f, 0.45f, 0.42f, 1.50f, 0.55f).near(1.00f, 0.78f, 0.18f, 0.65f).back(0.34f, 0.70f, 0.62f, 0.60f).sun(1.06f, 1.02f, 0.90f).low(1.12f, 1.00f, 0.72f)
 				.shade(0.94f, 1.06f, 0.94f).clouds(1.01f, 1.01f, 0.97f, 1.10f, 1.00f, 0.74f).rest(0.75f, 1.05f, 1.0f, -0.02f, 0f, 0f, 0f);
-		style(Look.OTHER).day(0.24f, 0.48f, 1.00f, 1.00f, 0.74f, 0.66f, 1.40f, 0.85f).dusk(0.52f, 0.40f, 0.90f, 1.00f, 0.62f, 0.46f, 1.30f, 0.88f)
-				.night(0.18f, 0.18f, 0.58f, 0.44f, 0.36f, 0.70f, 1.70f, 0.60f).near(1.00f, 0.56f, 0.26f, 0.65f).back(0.62f, 0.56f, 1.00f, 0.65f).sun(1.05f, 1.00f, 0.90f).low(1.14f, 0.92f, 0.86f)
-				.shade(1.02f, 0.98f, 1.06f).dim(1.02f, 0.92f, 1.16f).clouds(1.05f, 0.98f, 0.98f, 1.14f, 0.88f, 0.98f).rest(1.35f, 1.55f, 1.1f, 0.05f, 0f, 0f, 0f);
+		style(Look.OTHER).day(0.08f, 0.32f, 1.00f, 0.66f, 0.86f, 1.00f, 1.16f, 0.75f).dusk(0.26f, 0.34f, 0.78f, 1.00f, 0.74f, 0.34f, 1.20f, 0.80f)
+				.night(0.06f, 0.14f, 0.52f, 0.14f, 0.34f, 0.58f, 1.10f, 0.65f).near(1.00f, 0.58f, 0.12f, 0.80f).back(0.58f, 0.52f, 0.86f, 0.50f).sun(1.06f, 1.01f, 0.90f).low(1.18f, 0.98f, 0.70f)
+				.shade(0.96f, 1.00f, 1.05f).dim(1.02f, 0.96f, 1.06f).clouds(1.03f, 1.01f, 0.97f, 1.16f, 0.95f, 0.76f).rest(0.8f, 1.15f, 1.1f, 0.02f, 0f, 0f, 0f);
 		style(Look.FILM).dusk(0.42f, 0.40f, 0.46f, 1.00f, 0.66f, 0.36f, 1.15f, 0.60f).near(1.00f, 0.34f, 0.08f, 0.70f).back(0.70f, 0.52f, 0.46f, 0.40f).low(1.14f, 0.92f, 0.72f)
 				.clouds(1f, 1f, 1f, 1.10f, 0.94f, 0.80f).mono(1.32f, 0.97f, 0.48f, 0.58f).rest(1.2f, 1.2f, 1.0f, 0f, 0f, 0f, 0f);
 		style(Look.CUPRUM).day(0.10f, 0.46f, 0.44f, 1.00f, 0.66f, 0.42f, 1.05f, 0.82f).dusk(0.08f, 0.42f, 0.40f, 1.00f, 0.42f, 0.17f, 1.20f, 0.94f)
 				.night(0.02f, 0.26f, 0.24f, 0.62f, 0.30f, 0.16f, 1.60f, 0.88f).near(1.00f, 0.44f, 0.10f, 0.85f).back(0.08f, 0.62f, 0.50f, 0.75f).sun(1.12f, 0.96f, 0.80f).low(1.26f, 0.84f, 0.56f)
 				.moon(0.70f, 1.15f, 1.02f).shade(0.90f, 1.05f, 1.02f).clouds(1.06f, 0.98f, 0.90f, 1.22f, 0.84f, 0.62f).rest(1.3f, 1.3f, 1.15f, 0.02f, 0f, 0f, 0f);
 		style(Look.NIGHTCAM).mono(0.30f, 1.20f, 0.42f, 1.00f).rest(1.0f, 1.3f, 0.8f, 0f, 0f, 0.30f, 1.70f);
+	}
+
+	/** Styles that are a joke or a film from one end to the other: they go nearly all the way when the others go half of it. */
+	private static float far(Look l) {
+		return switch (l) {
+			case NOON, NOIR, NIGHTCAM, CUPRUM -> 1.6f;
+			case BLOOD, DUNE -> 1.4f;
+			case NEON, CODE -> 1.2f;
+			default -> 1f;
+		};
+	}
+
+	/** How much of a style is seen, for {@link Nature} as well. */
+	static float share(Look l, double strength) {
+		return Math.min(1f, (float) strength * far(l));
+	}
+
+	private static Mood mixed;
+	private static Look mixedLook;
+	private static float mixedShare = -1;
+
+	/** A style, so far away from the game's own look. */
+	private static Mood of(Look look, float k) {
+		Mood b = ALL.getOrDefault(look, NONE), a = ALL.get(Look.NEUTRAL);
+		if (k >= 1f || b == a) return b;
+		if (look == mixedLook && k == mixedShare) return mixed;
+		Mood m = new Mood();
+		m.day = mix(a.day, b.day, k);
+		m.dusk = mix(a.dusk, b.dusk, k);
+		m.night = mix(a.night, b.night, k);
+		m.near = mix(a.near, b.near, k);
+		m.back = mix(a.back, b.back, k);
+		m.sun = mix(a.sun, b.sun, k);
+		m.low = mix(a.low != null ? a.low : a.sun, b.low != null ? b.low : b.sun, k);
+		m.moon = mix(a.moon, b.moon, k);
+		m.shade = mix(a.shade, b.shade, k);
+		m.dim = mix(a.dim != null ? a.dim : a.shade, b.dim != null ? b.dim : b.shade, k);
+		m.dark = mix(a.dark != null ? a.dark : a.shade, b.dark != null ? b.dark : b.shade, k);
+		m.clouds = mix(a.clouds, b.clouds, k);
+		m.mono = b.mono.clone();
+		m.mono[3] *= k * k; // one colour over everything is what takes the game out of a picture first
+		m.lift = mix(a.lift, b.lift, k);
+		m.haze = a.haze + (b.haze - a.haze) * k;
+		m.glow = a.glow + (b.glow - a.glow) * k;
+		m.lamps = a.lamps + (b.lamps - a.lamps) * k;
+		m.cover = b.cover * k;
+		m.wet = b.wet * k;
+		m.scan = b.scan * k;
+		m.gain = b.gain * k;
+		mixed = m;
+		mixedLook = look;
+		mixedShare = k;
+		return m;
+	}
+
+	/** Of two colours with how much of them there is at the end, one that has next to nothing does not lend its white. */
+	static float[] mix(float[] a, float[] b, float k) {
+		float[] c = new float[a.length];
+		for (int i = 0; i < c.length; i++) c[i] = a[i] + (b[i] - a[i]) * k;
+		if (a.length == 8 || a.length == 4) {
+			int last = a.length - 1;
+			float wa = a[last] * (1 - k), wb = b[last] * k;
+			if (wa + wb > 1e-4f) for (int i = 0; i < last; i++) c[i] = (a[i] * wa + b[i] * wb) / (wa + wb);
+		}
+		return c;
 	}
 
 	private static Mood style(Look l) {
@@ -140,6 +208,11 @@ final class Mood {
 		return this;
 	}
 
+	private Mood lift(float... v) {
+		lift = v;
+		return this;
+	}
+
 	private Mood mono(float... v) {
 		mono = v;
 		return this;
@@ -171,8 +244,10 @@ final class Mood {
 	/**
 	 * @param up height of the sun, -1 to 1; @param y of the camera; @param eyeSky light of the sky at the eye, 0 to 1; @param dimension as in {@link SkyState}
 	 */
-	static Now at(Look look, LightSettings.Colors own, float up, float rain, float y, float eyeSky, int dimension) {
-		Mood m = look == null ? NONE : ALL.getOrDefault(look, NONE);
+	static Now at(Look look, double strength, LightSettings.Colors own, float up, float rain, float y, float eyeSky, int dimension) {
+		if (look == Look.CUSTOM) look = Look.NEUTRAL;
+		float share = look == null ? 0f : share(look, strength);
+		Mood m = look == null ? NONE : of(look, share);
 		Now n = NOW;
 		float dark = 1f - SkyState.smooth(-0.16f, 0.05f, up), low = 1f - SkyState.smooth(0.06f, 0.40f, Math.abs(up));
 		boolean mine = own != null && own.on;
@@ -195,10 +270,11 @@ final class Mood {
 		paint(n.near, m.near[0], m.near[1], m.near[2], 0.86f, m.near[3] * w1 * free * (1f - 0.75f * rain));
 		paint(n.back, m.back[0], m.back[1], m.back[2], 1.05f, m.back[3] * w1 * free * (1f - 0.75f * rain));
 		float[] lowSun = m.low != null ? m.low : m.sun, dim = m.dim != null ? m.dim : m.shade, black = m.dark != null ? m.dark : m.shade;
+		float lift = 1f + (w0 * m.lift[0] + w1 * m.lift[1] + w2 * m.lift[2] - 1f) * much;
 		for (int i = 0; i < 3; i++) {
 			n.sun[i] = m.sun[i] + (lowSun[i] - m.sun[i]) * low;
 			n.moon[i] = m.moon[i];
-			n.shade[i] = w0 * m.shade[i] + w1 * dim[i] + w2 * black[i];
+			n.shade[i] = (w0 * m.shade[i] + w1 * dim[i] + w2 * black[i]) / lift;
 			n.clouds[i] = w0 * m.clouds[i] + w1 * m.clouds[i + 3] + w2;
 		}
 		n.clouds[3] = 0f;
@@ -211,7 +287,10 @@ final class Mood {
 			if (own.all[LightSettings.Colors.CLOUDS] >= 0) tint(n.clouds, own.all[LightSettings.Colors.CLOUDS]);
 		}
 		System.arraycopy(m.mono, 0, n.mono, 0, 4);
-		if (look == Look.DEEP) deep(n.mono, dimension == 0 ? y : dimension == 2 ? 10f : dimension == 1 ? 34f : -40f);
+		if (look == Look.DEEP) {
+			deep(n.mono, dimension == 0 ? y : dimension == 2 ? 10f : dimension == 1 ? 34f : -40f);
+			n.mono[3] *= share;
+		}
 		n.haze = m.haze;
 		n.glow = m.glow;
 		n.lamps = m.lamps;

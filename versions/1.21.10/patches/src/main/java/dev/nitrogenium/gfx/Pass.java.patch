@@ -23,8 +23,8 @@
 -		blocks = s;
  	}
  
- 	/** Before a pass: it will draw quads, no more than so many at once. */
-@@ -64,8 +57,9 @@
+ 	/** Quads the list of their corners is long enough for. Land in the distance has fields of hundreds of thousands, and a list that has to be made anew for them holds the frame up. */
+@@ -67,8 +60,9 @@
  	}
  
  	public void picture(String name, Pic p, Read how) {

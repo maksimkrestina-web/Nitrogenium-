@@ -76,9 +76,9 @@ final class Storm {
 		// the rainy season: water and leaves
 		of(Look.STONE).falls(RAIN, 6500, 21, 0.9f, 0.014f, 0.46f, 0, 0).tint(0.84f, 0.96f, 0.92f).other(PETAL, 0.14f, 1.6f, 0.15f, 1f, 0, 0.20f, 0.42f, 0.08f)
 				.wind(5.5f, 2f).air(0.85f, 3f, 0.45f, 1f, 0.95f).mist(7f, 14f, 0.8f).flash(0.86f, 1f, 0.90f, 0.5f);
-		// petals, and light between them
-		of(Look.OTHER).falls(PETAL, 5200, 1.3f, 0.17f, 0, 1f, 0.12f, 1f).tint(1f, 0.62f, 0.76f).other(LIGHT, 0.35f, -0.35f, 0.050f, 0.85f, 1f, 0.72f, 0.80f, 1f).same()
-				.wind(2.6f, 1f).air(0.35f, 1.5f, 0.12f, 0.3f, 1f).mist(3.5f, 18f, 0.5f).sky(0.86f, 0.56f, 0.86f, 0.35f).flash(0.86f, 0.74f, 1f, 0.2f).silent();
+		// the great spell of the water: a tower of cloud comes up, and everything it has comes down
+		of(Look.OTHER).falls(RAIN, 8200, 23, 1.05f, 0.015f, 0.52f, 0.10f, 0).tint(0.74f, 0.90f, 1f)
+				.wind(6.5f, 2.6f).air(0.62f, 2.9f, 0.5f, 1f, 0.94f).mist(6f, 18f, 0.7f).sky(0.20f, 0.34f, 0.58f, 0.50f).flash(0.66f, 0.84f, 1f, 1f);
 		of(Look.FILM).falls(RAIN, 4800, 20, 1.0f, 0.014f, 0.52f, 0, 0).tint(1f, 0.96f, 0.86f).wind(3f, 1f).air(1f, 2.6f, 0.4f, 1f, 0.96f).mist(4f, 30f, 0.3f).flash(1f, 0.96f, 0.84f, 0.5f);
 		// a camera has a lamp: what is near it burns out
 		of(Look.NIGHTCAM).falls(RAIN, 4600, 22, 1.1f, 0.012f, 0.60f, 0.35f, 0).tint(1f, 1f, 1f).wind(2f, 1f).air(1f, 2.6f, 0.4f, 1f, 1f).mist(5f, 16f, 0.5f).flash(1f, 1f, 1f, 0.5f);

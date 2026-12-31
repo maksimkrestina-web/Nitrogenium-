@@ -1,4 +1,14 @@
-@@ -53,10 +53,11 @@
+@@ -20,8 +20,8 @@
+ 		"client.InactivityFpsLimiterMixin",
+ 		"client.LightQueueMixin",
+ 		"client.MinecraftClientInvoker",
+-		"client.PacketProcessorMixin",
+ 		"client.MinecraftClientMixin",
++		"client.TaskQueueMixin",
+ 		"client.SoundEngineMixin",
+ 		"client.WindowTimingMixin",
+ 		"cull.BillboardParticleRendererMixin",
+@@ -56,10 +56,11 @@
  		"inv.HandledScreenMixin",
  		"inv.ItemStackTooltipMixin",
  		"render.draw.ParticleLightMixin",
@@ -11,7 +21,7 @@
  		"render.entity.EntityRenderDispatcherMixin",
  		"render.entity.ItemStackRenderStateMixin",
  		"render.entity.LayerRenderStateMixin",
-@@ -79,13 +80,13 @@
+@@ -82,13 +83,13 @@
  		"render.terrain.ClientChunkCacheMixin",
  		"render.terrain.FrustumAccessor",
  		"render.terrain.LevelRendererMixin",

@@ -33,7 +33,7 @@ void main() {
     // lightning lights the clouds from inside, most where it is
     vec3 bolt = nfFlash.rgb * (0.10 + 1.5 * pow(max(dot(dir, normalize(vec3(cos(nfFlash.w), 0.45, sin(nfFlash.w)))), 0.0), 7.0));
     vec3 lamps = vec3(0.034, 0.006, 0.030) * nfCloudLook.z * smoothstep(0.05, -0.15, nfSun.y); // a town below
-    float dim = mix(1.0, 0.52, smoothstep(0.04, -0.14, nfSun.y)); // by night they are dark against the stars
+    float dim = mix(1.0, 0.30, smoothstep(0.04, -0.14, nfSun.y)); // by night they are dark against the stars
     vec3 above = skyLight(vec3(0.0, 1.0, 0.0)) * dim, below = skyLight(vec3(0.0, -1.0, 0.0)) * dim;
     int empty = 2; // where there is nothing the steps are twice as long
     for (int i = 0; i < steps && t < to; i++, t += dt) {

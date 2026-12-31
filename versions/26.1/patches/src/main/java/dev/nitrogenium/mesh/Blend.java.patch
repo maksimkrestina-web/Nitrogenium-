@@ -1,0 +1,9 @@
+@@ -42,7 +42,7 @@
+ 
+ 	/** As the game hands it out. */
+ 	private static int opaque(int c) {
+-		return c & 0xFFFFFF;
++		return c | 0xFF000000;
+ 	}
+ 
+ 	/** Whether a biome gives the same colour everywhere. */

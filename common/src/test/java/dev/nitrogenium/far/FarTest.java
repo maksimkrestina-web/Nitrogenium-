@@ -27,6 +27,10 @@ class FarTest {
 	}
 
 	private static final int LEAVES = 77;
+	static {
+		Shell.Shape.kept = true;
+	}
+
 	private static final Shell.Skin SKIN = new Shell.Skin() {
 		@Override
 		public long skin(int matter, int side) {
@@ -235,7 +239,7 @@ class FarTest {
 		assertArrayEquals(f.runs, g.runs);
 		Shell.Mesh m = new Shell().make(f, new Field[4], 0, null, 0, 9999, 0, 0, 0);
 		int top = Integer.MIN_VALUE;
-		for (int i = 0; i < m.solid.length; i += 3) top = Math.max(top, m.solid[i] >> 16);
+		for (int i = 0; i < m.solid.length; i += 3) top = Math.max(top, m.solid.at(i) >> 16);
 		assertEquals(162, top);
 	}
 
@@ -243,7 +247,7 @@ class FarTest {
 	void partsOfTheMeshFaceTheirWay() {
 		Shell.Mesh m = new Shell().make(Field.EMPTY.with(16, 16, hills(3)), new Field[4], 0, null, -64, 9999, 0, 0, 0);
 		int q = 0;
-		for (int i = 0; i < 6; i++) for (; q < m.ends[i]; q++) assertEquals(Shell.ORDER[i], m.solid[q * Shell.INTS + 1] >> 16 & 7);
+		for (int i = 0; i < 6; i++) for (; q < m.ends[i]; q++) assertEquals(Shell.ORDER[i], m.solid.at(q * Shell.INTS + 1) >> 16 & 7);
 		assertEquals(m.solid.length / Shell.INTS, q);
 	}
 
@@ -267,8 +271,8 @@ class FarTest {
 		assertEquals(1, count(fine, Shell.NORTH));
 		int dark = 0;
 		for (int v = 0; v < fine.solid.length; v += 3) {
-			int z = fine.solid[v] >> 7 & 127, y = fine.solid[v] >> 16, shade = fine.solid[v + 2] >>> 24;
-			if (shade == 255 || (fine.solid[v + 1] >>> 16 & 7) != Shell.UP) continue;
+			int z = fine.solid.at(v) >> 7 & 127, y = fine.solid.at(v) >> 16, shade = fine.solid.at(v + 2) >>> 24;
+			if (shade == 255 || (fine.solid.at(v + 1) >>> 16 & 7) != Shell.UP) continue;
 			dark++;
 			assertEquals(153, shade);
 			assertEquals(128, y);
@@ -279,7 +283,7 @@ class FarTest {
 
 	private static int count(Shell.Mesh m, int side) {
 		int n = 0;
-		for (int q = 0; q < m.solid.length; q += Shell.INTS) if ((m.solid[q + 1] >>> 16 & 7) == side) n++;
+		for (int q = 0; q < m.solid.length; q += Shell.INTS) if ((m.solid.at(q + 1) >>> 16 & 7) == side) n++;
 		return n;
 	}
 
@@ -302,7 +306,7 @@ class FarTest {
 		Field[] none = {f, f, f, f, f, f, f, f};
 		Shell.Mesh m = new Shell().make(f, none, 0, SKIN, 0, 9999, Shell.FINE | Shell.SHAPES, 0, 0);
 		int trunk = 0;
-		for (int v = 0; v < m.solid.length; v += 12) if (m.solid[v] >> 16 >= 140) trunk++;
+		for (int v = 0; v < m.solid.length; v += 12) if (m.solid.at(v) >> 16 >= 140) trunk++;
 		assertTrue(trunk >= 6, "the trunk shows all its sides");
 		assertTrue(m.thin.length > 0 && m.thin.length / Shell.INTS < 80, "leaves are merged: " + m.thin.length / Shell.INTS);
 		Shell.Mesh far = new Shell().make(f, new Field[]{f, f, f, f}, 0, SKIN, 0, 9999, 0, 0, 0);
@@ -323,16 +327,16 @@ class FarTest {
 		start[n * n] = n * n * 2;
 		Field f = new Field(start, runs);
 		Shell.Mesh m = new Shell().make(f, new Field[]{f, f, f, f, f, f, f, f}, 0, SKIN, 0, 9999, Shell.FINE, 0, 0);
-		assertEquals(3, m.solid[1] >>> 23 & 15);
+		assertEquals(3, m.solid.at(1) >>> 23 & 15);
 		// on the shore it is as light as anywhere
 		for (int i = 0; i < n * n; i++) if (i % n >= 32) runs[i * 2] = Field.run(GRASS, 0, 15, Field.SOLID, 50, 70);
 		f = new Field(start, runs);
 		m = new Shell().make(f, new Field[]{f, f, f, f, f, f, f, f}, 0, SKIN, 0, 9999, Shell.FINE, 0, 0);
 		int shore = 0;
 		for (int v = 0; v < m.solid.length; v += 3) {
-			if ((m.solid[v + 1] >>> 16 & 7) != Shell.WEST || m.solid[v] >> 16 < 2 * 63) continue;
+			if ((m.solid.at(v + 1) >>> 16 & 7) != Shell.WEST || m.solid.at(v) >> 16 < 2 * 63) continue;
 			shore++;
-			assertEquals(15, m.solid[v + 1] >>> 23 & 15);
+			assertEquals(15, m.solid.at(v + 1) >>> 23 & 15);
 		}
 		assertTrue(shore > 0);
 	}
@@ -344,7 +348,7 @@ class FarTest {
 		assertEquals(Field.N * Field.N, m.model.length / Shell.MODEL_INTS);
 		assertEquals(m.modelPlants, m.model.length / Shell.MODEL_INTS);
 		assertEquals(0, m.thin.length);
-		assertEquals(3 | 12 << 4, m.model[3] >>> 16 & 255);
-		assertEquals(71 * 32, m.model[3] & 0xffff);
+		assertEquals(3 | 12 << 4, m.model.at(3) >>> 16 & 255);
+		assertEquals(71 * 32, m.model.at(3) & 0xffff);
 	}
 }

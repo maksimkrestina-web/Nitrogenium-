@@ -403,8 +403,8 @@ public final class Benchmark {
 			all.append(all.isEmpty() ? "" : ", ").append(w).append(' ').append(Math.round(fps));
 			if (w == DrawWay.GAME) game = fps;
 			else engine = Math.max(engine, fps);
-			// a few percent are chance: then what is known to work on such devices stays
-			double fair = fps * (w == ways.get(EnvironmentDetector.get().android() ? 0 : 1) ? 1.03 : 1);
+			// a few percent are chance, and the benchmark stands still: when one moves the engine makes new chunks for a fifth of the time
+			double fair = fps * (w == DrawChoice.engine() ? 1.05 : 1);
 			if (fair > most) {
 				most = fair;
 				best = w;

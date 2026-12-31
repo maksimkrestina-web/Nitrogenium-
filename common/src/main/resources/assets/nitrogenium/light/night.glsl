@@ -7,11 +7,10 @@ uniform sampler2D nitroStars; // bright stars by place: xy in the cell, z: brigh
 
 /** Size of a point of the picture on the sky. Set before anything here is called. */
 float skyPoint = 0.001;
-#include "bodies.glsl"
+/** Direction in which the picture looks, in the space of the stars that are counted. Set before anything here is called. */
+vec3 skyAhead = vec3(0.0, 0.0, 1.0);
 /** Sideways and upwards on the picture, among the stars. */
 vec3 skyRight = vec3(1.0, 0.0, 0.0), skyUp = vec3(0.0, 1.0, 0.0);
-/** How many points of the far sky lie along a quarter of its circle: as large as those of the sun and the moon. */
-const float SKY_DOTS = 128.0;
 
 /** A small way on the sphere as the picture shows it: wide pictures draw stars out towards their edges, and stars are points. */
 vec3 onGlass(vec3 off, vec3 at) {
@@ -50,12 +49,9 @@ vec3 fromFace(vec2 p, int face) {
     return normalize(face < 2 ? vec3(s, p) : face < 4 ? vec3(p.y, s, p.x) : vec3(p, s));
 }
 
-/** The far lights, drawn with points like everything else up here: a few tones, and where two meet they are mixed point by point. */
-vec3 heavenDots(vec2 p, int face, float tones) {
-    vec2 cell = floor(p * SKY_DOTS);
-    vec3 c = textureLod(nitroHeaven, heavenUv(fromFace((cell + 0.5) / SKY_DOTS, face)), 0.0).rgb;
-    float l = luma(c), h = hash13(ivec3(ivec2(cell), face)), k = sqrt(l * 9.0) * tones, tone = floor(k + h) / tones;
-    return c * (tone * tone / 9.0) / max(l, 1e-5) * nfNight.y;
+/** The far lights behind the stars. */
+vec3 heavenDots(vec3 d) {
+    return textureLod(nitroHeaven, heavenUv(d), 0.0).rgb * nfNight.y;
 }
 
 /** Colour of a star by its heat, 0 red .. 1 blue. */
@@ -179,7 +175,7 @@ vec3 nightSky(vec3 dir, float noise) {
     skyRight = turn * worldRight;
     skyUp = cross(skyRight, skyAhead);
     vec2 p = onFace(d, face);
-    vec3 far = heavenDots(p, face, 6.0), light = far * 0.26;
+    vec3 far = heavenDots(d), light = far * 0.26;
     float up = smoothstep(0.0, 0.5, dir.y);
     float more = style == STONE ? 1.5 : style == NIGHTCAM ? 1.8 : style == NEON || style == CODE || style == NOIR ? 0.55 : 1.0;
     float crowd = sat(luma(far) * 22.0);
@@ -194,20 +190,6 @@ vec3 nightSky(vec3 dir, float noise) {
 
     if (style == COLD) light += aurora(dir, noise) * 0.105;
     return light;
-}
-
-/** The other world of the one style that has one: its light, and in a what it hides. {@code sun}: where its light comes from. */
-vec4 bodies(vec3 dir, vec3 sun) {
-    const vec3 AT = vec3(0.4207, 0.4608, -0.7814);
-    if (dot(dir, AT) < 0.6) return vec4(0.0);
-    return ringedWorld(onDots(dir, AT, 0.0095), AT, 0.125, normalize(vec3(0.34, 0.86, 0.38)), sun);
-}
-
-/** The same by night: something under the horizon still shines on them. */
-vec4 nightBodies(vec3 dir) {
-    if (NITRO_LOOK != OTHER) return vec4(0.0);
-    vec4 b = bodies(dir, normalize(vec3(-0.55, 0.50, 0.62)));
-    return vec4(b.rgb * 0.40, b.a);
 }
 
 #include "hole.glsl"

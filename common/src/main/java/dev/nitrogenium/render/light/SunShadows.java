@@ -27,8 +27,10 @@ public final class SunShadows {
 	public static final int MAPS = 3;
 	/** How far a map may be from the camera before it is drawn again, as a share of its half width. */
 	private static final double[] KEEP = {0.0, 0.03, 0.05};
-	/** Frames a map is kept at most / at least while blocks around it change. */
-	private static final int[] MOST = {1, 3, 48}, LEAST = {1, 2, 6};
+	/** Frames a map is kept at most. */
+	private static final int[] MOST = {1, 3, 48};
+	/** Milliseconds a map is kept at least while blocks around it change: new land comes all the time, and each map is the whole world once more. */
+	private static final long[] LEAST = {0, 30, 220};
 	/** The light may turn by this much before a kept map is drawn again (cosine): less than a point of the map for a tall tree. */
 	private static final float[] TURN = {(float) Math.cos(Math.toRadians(0.12)), (float) Math.cos(Math.toRadians(0.12)), (float) Math.cos(Math.toRadians(0.22))};
 
@@ -42,6 +44,7 @@ public final class SunShadows {
 		float half, depth;
 		boolean valid, due;
 		int age, revision;
+		long drawn;
 	}
 
 	private static final Map[] MAP = {new Map(), new Map(), new Map()};
@@ -137,17 +140,19 @@ public final class SunShadows {
 		}
 		used = maps;
 		int revision = Terrain.engine().changes(cx, cz, distance + 48);
+		long now = System.nanoTime() / 1_000_000L;
 		for (int i = 0; i < maps; i++) {
 			Map m = MAP[i];
 			float half = width(i, maps, distance);
 			double dx = cx - m.x, dy = cy - m.y, dz = cz - m.z, keep = half * KEEP[i];
 			m.age++;
 			m.due = !m.valid || m.half != half || m.age >= MOST[i] || dx * dx + dy * dy + dz * dz > keep * keep
-					|| light.dot(m.light) < TURN[i] || revision != m.revision && m.age >= LEAST[i];
+					|| light.dot(m.light) < TURN[i] || revision != m.revision && now - m.drawn >= LEAST[i];
 			if (m.due) {
 				aim(m, cx, cy, cz, light, axis, half);
 				m.revision = revision;
 				m.age = 0;
+				m.drawn = now;
 			}
 			// the map holds positions relative to where it was drawn from
 			m.now.set(SCALE.scaling(0.5f).setTranslation(0.5f, 0.5f, 0.5f)).mul(m.clip)

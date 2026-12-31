@@ -46,7 +46,8 @@ public final class Preset {
 			new Value(20, 0, 1, s -> s.highlightTone, (s, v) -> s.highlightTone = v),
 			new Value(21, 0, 1, s -> s.vignette, (s, v) -> s.vignette = v),
 			new Value(22, 0, 1, s -> s.grain, (s, v) -> s.grain = v),
-			new Value(23, 0, 1, s -> s.own.strength, (s, v) -> s.own.strength = v)};
+			new Value(23, 0, 1, s -> s.own.strength, (s, v) -> s.own.strength = v),
+			new Value(24, 0, 1, s -> s.styleStrength, (s, v) -> s.styleStrength = v)};
 	private static final int STYLE = 60, COLOR = 40;
 	/** The same holds for the order of the styles. */
 	private static final Look[] STYLES = {Look.NEUTRAL, Look.WARM, Look.COLD, Look.CINEMATIC, Look.VIVID, Look.NOIR, Look.NOON, Look.SUMMER, Look.NEON,

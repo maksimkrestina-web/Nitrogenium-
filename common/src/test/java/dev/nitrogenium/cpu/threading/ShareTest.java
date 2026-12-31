@@ -30,9 +30,11 @@ class ShareTest {
 		run(s, 4, 25, false, false, false, 40, true);
 		assertEquals(6, s.making);
 		assertEquals(2, s.building);
-		// frames suffer: not more than usual any longer, but not less either
+		// frames suffer: land can wait, but not for ever
 		run(s, 10, 25, false, true, true, 40, true);
-		assertEquals(4, s.making);
+		assertEquals(2, s.making);
+		run(s, 10, 25, false, false, true, 40, true);
+		assertEquals(6, s.making);
 		run(s, 9, 0, false, false, true, 40, true);
 		assertEquals(Share.Mode.WALK, s.mode());
 	}

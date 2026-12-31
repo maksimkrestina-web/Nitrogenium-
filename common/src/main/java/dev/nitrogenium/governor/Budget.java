@@ -46,4 +46,69 @@ public final class Budget {
 	public static double packets(double usual) {
 		return phone() ? Math.min(usual, 4_000_000.0) : usual;
 	}
+
+	// ---- what the server sends
+
+	private static long began, stopped, away, ending;
+	private static int chunks;
+	private static float frame = 16f;
+
+	/** Milliseconds a frame usually takes. */
+	static void usual(float ms) {
+		if (ms > 0) frame = Math.min(50f, ms);
+	}
+
+	/** The packets of this frame begin. */
+	public static void packetsBegin() {
+		began = System.nanoTime();
+		if (stopped != 0) away += began - stopped;
+		stopped = 0;
+		chunks = 0;
+	}
+
+	/** A chunk has been unpacked. */
+	public static void unpacked() {
+		chunks++;
+	}
+
+	/**
+	 * Whether the rest waits for the next frame: chunks come twenty times a second in a heap, and the frame that has to unpack all of them
+	 * is as long as two. Nothing changes places, and what the server sends in a tick is through before the next one.
+	 */
+	public static boolean packetsEnough() {
+		if (chunks == 0 || unseen()) return false;
+		long now = System.nanoTime();
+		double tick = packets(7_000_000.0);
+		if (now - began < Math.max(300_000.0, tick * 1.5 * frame / 50)) return false;
+		if (ending == 0) ending = now;
+		// it has not been empty for a while: more comes than was agreed
+		if (now - ending > 250_000_000L && now - began < tick) return false;
+		stopped = now;
+		return true;
+	}
+
+	/** Nothing waits any more. */
+	public static void packetsDone() {
+		ending = 0;
+	}
+
+	/** Time in which a heap of chunks lay waiting for a frame, since the last question: it says nothing about how long a chunk takes. */
+	public static long waited() {
+		long t = away;
+		away = 0;
+		return t;
+	}
+
+	private static long light;
+	private static int lit;
+
+	public static void lightBegin() {
+		light = System.nanoTime();
+		lit = 0;
+	}
+
+	/** Whether the light of further chunks waits for the next frame; {@code waiting}: how many there are. */
+	public static boolean lightEnough(int waiting) {
+		return lit++ > 0 && waiting < 300 && !unseen() && System.nanoTime() - light > Math.max(300_000.0, packets(7_000_000.0) * frame / 50);
+	}
 }

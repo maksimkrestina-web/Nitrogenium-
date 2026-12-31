@@ -1,0 +1,9 @@
+@@ -49,7 +49,7 @@
+ 	private static boolean even(Biome b, ColorResolver r) {
+ 		if (r == BiomeColors.WATER_COLOR_RESOLVER || r == BiomeColors.FOLIAGE_COLOR_RESOLVER || r == BiomeColors.DRY_FOLIAGE_COLOR_RESOLVER) return true;
+ 		if (r != BiomeColors.GRASS_COLOR_RESOLVER) return false;
+-		BiomeSpecialEffects.GrassColorModifier m = b.getSpecialEffects().grassColorModifier();
++		BiomeSpecialEffects.GrassColorModifier m = b.getSpecialEffects().getGrassColorModifier();
+ 		return m == BiomeSpecialEffects.GrassColorModifier.NONE || m == BiomeSpecialEffects.GrassColorModifier.DARK_FOREST;
+ 	}
+ 

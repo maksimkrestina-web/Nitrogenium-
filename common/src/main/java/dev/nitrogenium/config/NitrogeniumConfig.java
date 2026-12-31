@@ -35,7 +35,7 @@ import java.nio.file.StandardCopyOption;
  */
 public final class NitrogeniumConfig {
 	/** 2: own region renderer as the default backend. 3: tolerant loading, HUD positions validated. 4: one engine for all. */
-	public static final int CURRENT_VERSION = 4;
+	public static final int CURRENT_VERSION = 5;
 	/** Number of HudLayout.Panel values (kept here so the config needs no client classes). */
 	public static final int HUD_PANELS = 10;
 
@@ -152,7 +152,7 @@ public final class NitrogeniumConfig {
 	/** Cap Minecraft's background worker pool on phones (applies after restart). */
 	public boolean limitWorkerThreads = true;
 	/** Threads for making and building chunks follow what the player does. Off: on a PC with four cores it made no difference that could be measured. */
-	public boolean smartThreads = false;
+	public boolean smartThreads = true;
 	/** Threads that can wait stand behind the one that draws. */
 	public boolean pictureFirst = true;
 
@@ -374,6 +374,8 @@ public final class NitrogeniumConfig {
 		}
 		// v4: "regions" was the default; the engine now chooses between its two ways to draw by itself
 		if (configVersion < 4 && drawBackend == DrawBackend.REGIONS) drawBackend = DrawBackend.AUTO;
+		// v5: threads give way to the picture; until then this was an experiment
+		if (configVersion < 5) smartThreads = true;
 		if (autoWayFor == null) autoWayFor = "";
 		if (autoWayAsked == null) autoWayAsked = "";
 		if (tuneAsked == null) tuneAsked = "";

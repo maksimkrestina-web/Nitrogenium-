@@ -15,7 +15,8 @@ final class Share {
 
 	final int cores, base;
 	/** The most the two together may have, and the least the pool and the builders are left with. */
-	final int most;
+	final int most, least;
+	private final boolean phone;
 	private Mode mode = Mode.LOADING;
 	private int fast, slow, extra, busyFor;
 	/** The answer. */
@@ -26,6 +27,9 @@ final class Share {
 		this.cores = cores;
 		this.base = base;
 		most = Math.max(base, Math.min(cores - 1, base + (phone ? 2 : Math.max(2, cores / 6))));
+		// making land has become cheap: two threads keep up with somebody who flies
+		least = Math.min(base, Math.max(2, base / 2));
+		this.phone = phone;
 		making = building = Math.max(1, most);
 	}
 
@@ -36,8 +40,8 @@ final class Share {
 	int total() {
 		return switch (mode) {
 			case LOADING -> Math.max(1, cores - 1);
-			case RUSH -> Math.min(most, base + extra);
-			case WALK -> base;
+			case RUSH -> Math.max(least, Math.min(most, base + extra));
+			case WALK -> Math.max(least, base + Math.min(0, extra));
 			case CALM -> Math.max(Math.min(2, base), base - Math.max(1, base / 4));
 		};
 	}
@@ -48,7 +52,7 @@ final class Share {
 	 * @param loading no world is on the screen: nobody waits for a frame
 	 * @param speed   blocks a second, sideways
 	 * @param behind  much of the land around is not there yet
-	 * @param late    frames take clearly longer than they may
+	 * @param late    frames take clearly longer than they may, or than they did before the land came
 	 * @param hot     the device is too warm for more
 	 * @param makes   the pool has work; @param builds sections that wait for a builder
 	 * @param own     the world is made here, not by a server
@@ -69,9 +73,13 @@ final class Share {
 		else if (mode == Mode.WALK && slow >= HOLD + REST && builds < 32) mode = Mode.CALM;
 		else if (mode == Mode.CALM && (speed > SLOW || builds >= 64)) mode = Mode.WALK;
 		if (mode == Mode.RUSH) {
-			if (was != Mode.RUSH) extra = most - base;
-			else if (late || hot) extra = Math.max(0, extra - 1);
+			// a phone has slow cores among its eight, and the picture shares them all
+			if (was == Mode.LOADING) extra = phone ? 0 : most - base;
+			else if (was != Mode.RUSH) extra = phone ? Math.min(0, extra) : most - base;
+			else if (late || hot) extra = Math.max(least - base, extra - 1);
 			else extra = Math.min(most - base, extra + 1);
+		} else if (mode == Mode.WALK) {
+			extra = late || hot ? Math.max(least - base, Math.min(0, extra) - 1) : Math.min(0, extra + 1);
 		}
 
 		// work comes in bursts: a moment without any does not mean that it is over

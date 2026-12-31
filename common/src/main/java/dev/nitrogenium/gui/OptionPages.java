@@ -232,6 +232,7 @@ public final class OptionPages {
 						}, FREE, () -> Component.translatable("nitrogenium.shader.preset.custom")).withStatus(OptionPages::shaderStatus),
 				new CycleOption<>("shader_look", Arrays.stream(LightSettings.Look.values()).filter(l -> l != LightSettings.Look.CUPRUM || cfg().cuprumFound).toList(), OptionPages::shaderEnum,
 						() -> sh().look, v -> sh().applyLook(v), FREE),
+				new SliderOption("shader_strength", 0, 1, 0.05, OptionPages::percent, () -> sh().styleStrength, v -> sh().styleStrength = v, FREE),
 				new ActionOption("shader_palette", () -> open(p -> new dev.nitrogenium.util.preset.PaletteScreen(p)), FREE),
 				new ActionOption("shader_presets", () -> open(p -> new dev.nitrogenium.util.preset.PresetScreen(p)), FREE),
 				new BooleanOption("shader_auto_reduce", () -> sh().autoReduce, v -> sh().autoReduce = v, FREE),

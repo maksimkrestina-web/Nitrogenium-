@@ -21,7 +21,7 @@ public final class Pass implements AutoCloseable {
 	public enum Read { POINT, SOFT, SMALL, BLOCKS }
 
 	private static final int UNITS = 8;
-	private static int target, indices, room;
+	private static int target, indices;
 	private static final int[] SHAPES = new int[Paint.Form.values().length], SAMPLERS = new int[Read.values().length];
 	private static Buf air;
 
@@ -31,14 +31,16 @@ public final class Pass implements AutoCloseable {
 	private Pass() {
 	}
 
-	/** Before a pass: it will draw quads, no more than so many at once. */
-	public static void quads(int most) {
-		if (most <= room) return;
-		room = Math.max(4096, Integer.highestOneBit(most) * 2);
-		IntBuffer b = MemoryUtil.memAllocInt(room * 6);
-		for (int i = 0; i < room; i++) b.put(i * 4).put(i * 4 + 1).put(i * 4 + 2).put(i * 4 + 2).put(i * 4 + 3).put(i * 4);
+	/** Quads the list of their corners is long enough for. Land in the distance has fields of hundreds of thousands, and a list that has to be made anew for them holds the frame up. */
+	private static final int MOST = 65536;
+
+	/** Before a pass: it will draw quads. */
+	public static void quads() {
+		if (indices != 0) return;
+		IntBuffer b = MemoryUtil.memAllocInt(MOST * 6);
+		for (int i = 0; i < MOST; i++) b.put(i * 4).put(i * 4 + 1).put(i * 4 + 2).put(i * 4 + 2).put(i * 4 + 3).put(i * 4);
 		b.flip();
-		if (indices == 0) indices = GL15.glGenBuffers();
+		indices = GL15.glGenBuffers();
 		GL15.glBindBuffer(GL31.GL_COPY_WRITE_BUFFER, indices);
 		GL15.glBufferData(GL31.GL_COPY_WRITE_BUFFER, b, GL15.GL_STATIC_DRAW);
 		MemoryUtil.memFree(b);

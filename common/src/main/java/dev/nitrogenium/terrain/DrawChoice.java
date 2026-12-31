@@ -9,12 +9,12 @@ import net.fabricmc.loader.api.FabricLoader;
 /**
  * Who draws the world, and how. What is fastest differs from device to device: on PCs the engine with all blocks in a few
  * commands, on phones, where every command goes through a translator, sometimes the game itself. "Auto" takes what was
- * measured on this device ({@link dev.nitrogenium.bench.Benchmark#startChoice}); before that the engine on PCs and the game
- * on phones, where it was faster on the first one measured.
+ * measured on this device ({@link dev.nitrogenium.bench.Benchmark#startChoice}); before that the engine: where both draw equally
+ * fast, it needs a fifth of the processor time for chunks that are new.
  */
 public final class DrawChoice {
 	/** Counts up when the ways themselves change and an old measurement says nothing any more. */
-	private static final int EDITION = 1;
+	private static final int EDITION = 2;
 	private static String device;
 
 	private DrawChoice() {
@@ -42,7 +42,7 @@ public final class DrawChoice {
 			case VANILLA -> DrawWay.GAME;
 			case REGIONS -> DrawWay.REGIONS;
 			case AUTO -> {
-				DrawWay w = measured() ? cfg.autoWay : EnvironmentDetector.get().android() ? DrawWay.GAME : DrawWay.ALL;
+				DrawWay w = measured() ? cfg.autoWay : engine();
 				// the shadows of the built-in shaders are drawn from the engine's blocks
 				yield w == DrawWay.GAME && cfg.shaders.enabled ? engine() : w;
 			}

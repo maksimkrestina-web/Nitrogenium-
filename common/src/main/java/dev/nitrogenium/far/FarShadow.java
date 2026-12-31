@@ -8,6 +8,7 @@ import org.lwjgl.opengl.GL13;
 import org.lwjgl.opengl.GL15;
 import org.lwjgl.opengl.GL20;
 import org.lwjgl.opengl.GL30;
+import org.lwjgl.opengl.GL32;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -22,6 +23,8 @@ public final class FarShadow {
 	private static final int[] PARTS = new int[12];
 	private static final float[] CORNER = new float[4];
 	private static int vao;
+	/** Quads drawn at once, see {@link dev.nitrogenium.gfx.Pass}. */
+	private static final int MOST = 65536;
 
 	private FarShadow() {
 	}
@@ -42,13 +45,12 @@ public final class FarShadow {
 		FarWorld.around(x, z, half * 1.5f + 32f, FIELDS);
 		if (FIELDS.isEmpty()) return 0;
 		if (vao == 0) vao = GL30.glGenVertexArrays();
-		int calls = 0, most = 0;
-		for (Nodes.Node n : FIELDS) most = Math.max(most, Math.max(n.solidCount, Math.max(n.thinCount, n.modelCount)));
+		int calls = 0;
 		GL20.glUseProgram(program.id);
 		program.set("LightMat", clip);
 		program.set("Atlas", 0);
 		GL30.glBindVertexArray(vao);
-		indices.accept(most);
+		indices.accept(MOST);
 		GL20.glEnableVertexAttribArray(0);
 		GL20.glEnableVertexAttribArray(1);
 		boolean things = !Far.android() && NitrogeniumConfig.get().farPlants != NitrogeniumConfig.FarPlants.OFF && Pictures.view() != null, pictures = Pictures.view() != null;
@@ -101,7 +103,11 @@ public final class FarShadow {
 	}
 
 	private static void draw(int from, int quads) {
-		GL11.glDrawElements(GL11.GL_TRIANGLES, quads * 6, GL11.GL_UNSIGNED_INT, from * 24L);
+		for (int m; quads > 0; quads -= m, from += m) {
+			m = Math.min(quads, MOST);
+			if (from + m <= MOST) GL11.glDrawElements(GL11.GL_TRIANGLES, m * 6, GL11.GL_UNSIGNED_INT, from * 24L);
+			else GL32.glDrawElementsBaseVertex(GL11.GL_TRIANGLES, m * 6, GL11.GL_UNSIGNED_INT, 0L, from * 4);
+		}
 	}
 
 	private static void attributes(Buf b) {

@@ -1,4 +1,4 @@
-@@ -68,7 +68,7 @@
+@@ -71,7 +71,7 @@
  		int fps = cfg.targetFps, limit = o.framerateLimit().get();
  		if (limit > 0 && limit < 260) fps = Math.min(fps, limit);
  		if (o.enableVsync().get()) {

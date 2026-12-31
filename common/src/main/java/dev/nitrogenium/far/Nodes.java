@@ -8,9 +8,7 @@ import dev.nitrogenium.mesh.Swatch;
 import it.unimi.dsi.fastutil.longs.Long2ObjectOpenHashMap;
 import org.joml.FrustumIntersection;
 import org.joml.Matrix4f;
-import org.lwjgl.system.MemoryUtil;
 
-import java.nio.ByteBuffer;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -519,7 +517,10 @@ final class Nodes {
 		long end = System.nanoTime() + nanos;
 		boolean any = false;
 		for (Made m; System.nanoTime() < end && (m = MADE.poll()) != null; ) {
-			if (m.session != session) continue;
+			if (m.session != session) {
+				if (m.mesh != null) m.mesh.free();
+				continue;
+			}
 			any = true;
 			Node n = m.node;
 			n.waiting = false;
@@ -553,14 +554,12 @@ final class Nodes {
 		return any;
 	}
 
-	private static Buf buffer(int[] data) {
+	private static Buf buffer(Shell.Shape data) {
 		if (data.length == 0) return null;
-		ByteBuffer b = MemoryUtil.memAlloc(data.length * 4);
 		try {
-			b.asIntBuffer().put(data);
-			return Buf.shapes("far", b);
+			return Buf.shapes("far", data.bytes());
 		} finally {
-			MemoryUtil.memFree(b);
+			data.free();
 		}
 	}
 

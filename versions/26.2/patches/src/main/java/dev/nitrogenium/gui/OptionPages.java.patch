@@ -18,8 +18,8 @@
 +				new VanillaOption("graphics_api", Options::preferredGraphicsBackend, FREE),
  				new CycleOption<>("shader_look", Arrays.stream(LightSettings.Look.values()).filter(l -> l != LightSettings.Look.CUPRUM || cfg().cuprumFound).toList(), OptionPages::shaderEnum,
  						() -> sh().look, v -> sh().applyLook(v), FREE),
- 				new ActionOption("shader_palette", () -> open(p -> new dev.nitrogenium.util.preset.PaletteScreen(p)), FREE),
-@@ -362,7 +369,7 @@
+ 				new SliderOption("shader_strength", 0, 1, 0.05, OptionPages::percent, () -> sh().styleStrength, v -> sh().styleStrength = v, FREE),
+@@ -363,7 +370,7 @@
  							Impact.of(Level.HIGH, Target.GPU, Level.HIGH))
  							.withStatus(() -> dev.nitrogenium.compat.Compat.IRIS
  									? Component.translatable("nitrogenium.status.iris_scale").withStyle(net.minecraft.ChatFormatting.GOLD)

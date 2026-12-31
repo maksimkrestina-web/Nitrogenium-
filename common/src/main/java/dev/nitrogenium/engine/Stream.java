@@ -11,15 +11,18 @@ import org.lwjgl.system.MemoryUtil;
 /**
  * Brings data into buffers the GPU may be reading. The bytes go into a ring that stays mapped, and the GPU copies them
  * from there when it gets to it, so neither side waits. What the GPU has not read yet is guarded by one fence per frame.
- * Without mapped buffers the driver is asked to do the same with its own means.
+ * Without mapped buffers every piece goes through a small buffer of its own: a driver that is told to change a part of one the GPU
+ * is reading copies the whole of it first, tens of megabytes on many phones, or waits.
  */
 final class Stream {
 	private static final int FLAGS = GL30.GL_MAP_WRITE_BIT | GL44.GL_MAP_PERSISTENT_BIT | GL44.GL_MAP_COHERENT_BIT;
-	private static final int FRAMES = 64;
+	private static final int FRAMES = 64, SMALL = 16;
 
 	private final boolean mapped;
 	private final long size;
-	private int buffer;
+	private int buffer, turn;
+	/** Without mapped buffers: taken in turn. */
+	private final int[] small = new int[SMALL];
 	private long address;
 	/** Written up to here; read by the GPU up to there (both only grow, places in the ring are the rest by its size). */
 	private long head, tail;
@@ -45,7 +48,11 @@ final class Stream {
 		if (bytes <= 0) return;
 		GL15.glBindBuffer(GL31.GL_COPY_WRITE_BUFFER, target);
 		if (!mapped) {
-			GL15.nglBufferSubData(GL31.GL_COPY_WRITE_BUFFER, to, bytes, from);
+			int i = turn++ % SMALL;
+			if (small[i] == 0) small[i] = GL15.glGenBuffers();
+			GL15.glBindBuffer(GL31.GL_COPY_READ_BUFFER, small[i]);
+			GL15.nglBufferData(GL31.GL_COPY_READ_BUFFER, bytes, from, GL15.GL_STREAM_DRAW);
+			GL31.glCopyBufferSubData(GL31.GL_COPY_READ_BUFFER, GL31.GL_COPY_WRITE_BUFFER, 0L, to, bytes);
 			return;
 		}
 		GL15.glBindBuffer(GL31.GL_COPY_READ_BUFFER, buffer);
@@ -120,6 +127,10 @@ final class Stream {
 	void close() {
 		for (; frames > 0; frames--, oldest = (oldest + 1) % FRAMES) GL32.glDeleteSync(fence[oldest]);
 		if (buffer != 0) GL15.glDeleteBuffers(buffer);
+		for (int i = 0; i < SMALL; i++) {
+			if (small[i] != 0) GL15.glDeleteBuffers(small[i]);
+			small[i] = 0;
+		}
 		buffer = 0;
 	}
 }

@@ -32,9 +32,12 @@ public final class Pace {
 		Phases.close(now, ms, usual, pause);
 		if (ms > 0) {
 			usual += (ms - usual) * (usual == 0 ? 1 : 0.05f);
+			Budget.usual(usual);
 			frames++;
 			time += ms;
 			waited += Math.min(ms, Phases.waited());
+			lately += ms;
+			few++;
 		}
 		if (now - began < HALF) return;
 		began = now;
@@ -77,6 +80,24 @@ public final class Pace {
 	/** Frames take clearly longer than they may, for whatever reason. */
 	public static boolean late(Minecraft client) {
 		return usual > target(client, NitrogeniumConfig.get()) * 1.2f;
+	}
+
+	/** Average frames of the last twenty seconds, one for each quarter; their lower quarter is what a frame takes when nothing else goes on. */
+	private static final float[] QUARTERS = new float[80], ORDER = new float[80];
+	private static int quarters, few;
+	private static float lately;
+
+	/** Asked four times a second: frames have become clearly longer than they were a moment ago. */
+	public static boolean strained() {
+		if (few < 3) return false;
+		float ms = lately / few;
+		lately = few = 0;
+		QUARTERS[quarters++ % QUARTERS.length] = ms;
+		int n = Math.min(quarters, QUARTERS.length);
+		if (n < 12) return false;
+		System.arraycopy(QUARTERS, 0, ORDER, 0, n);
+		java.util.Arrays.sort(ORDER, 0, n);
+		return ms > ORDER[n / 4] * 1.25f + 0.4f;
 	}
 
 	/** Everything back at once, as before a measurement. */

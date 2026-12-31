@@ -56,8 +56,39 @@ final class Shell {
 	}
 
 	/** Quads of what is solid, of the water, of what is thin (of leaves with holes, if it is {@link #FINE}), and of real models. */
+	/**
+	 * A finished list of numbers on its way to the GPU. It lies outside of Java's heap: these are megabytes, there are many of them while
+	 * one flies, and what does not fit a region of the garbage collector makes its pauses long.
+	 */
+	static final class Shape {
+		/** In tests there is nobody who gives the memory back. */
+		static boolean kept;
+		final int length;
+		private int[] heap;
+		private java.nio.IntBuffer data;
+
+		private Shape(int[] from, int count) {
+			length = count;
+			if (kept) heap = Arrays.copyOf(from, count);
+			else if (count > 0) (data = org.lwjgl.system.MemoryUtil.memAllocInt(count)).put(0, from, 0, count);
+		}
+
+		int at(int i) {
+			return heap != null ? heap[i] : data.get(i);
+		}
+
+		java.nio.ByteBuffer bytes() {
+			return org.lwjgl.system.MemoryUtil.memByteBuffer(data);
+		}
+
+		void free() {
+			if (data != null) org.lwjgl.system.MemoryUtil.memFree(data);
+			data = null;
+		}
+	}
+
 	static final class Mesh {
-		int[] solid, water, thin, model;
+		Shape solid, water, thin, model;
 		/** Quads of {@link #thin} that are plants; they come first. The same for {@link #model}. */
 		int plants, modelPlants;
 		/** Where each part of {@link #ORDER} ends in {@link #solid}, in quads. */
@@ -72,9 +103,13 @@ final class Shell {
 		int bytes() {
 			return (solid.length + water.length + thin.length + model.length) * 4;
 		}
+
+		void free() {
+			for (Shape s : new Shape[]{solid, water, thin, model}) if (s != null) s.free();
+		}
 	}
 
-	private static final int[] NOTHING = new int[0];
+	private static final Shape NOTHING = new Shape(new int[0], 0);
 
 	private int[] out = new int[INTS * 4096];
 	private int count;
@@ -145,13 +180,13 @@ final class Shell {
 				else if (side == UP || wet == 0) flat(f, wet, side == UP, floor * 2);
 				if (wet == 0) m.ends[i] = count / INTS;
 			}
-			int[] made = Arrays.copyOf(out, count);
+			Shape made = new Shape(out, count);
 			if (wet == 0) m.solid = made;
 			else m.water = made;
 		}
 		count = 0;
 		m.model = NOTHING;
-		int[] leaves = NOTHING;
+		Shape leaves = NOTHING;
 		if (leafy) {
 			holed = HOLED;
 			for (int side : ORDER) {
@@ -159,7 +194,7 @@ final class Shell {
 				else flat(f, LEAFY, side == UP, floor * 2);
 			}
 			holed = 0;
-			leaves = Arrays.copyOf(out, count);
+			leaves = new Shape(out, count);
 			count = 0;
 		}
 		if (level == 0 && (what & (PLANTS | SHAPES)) != 0) {
@@ -168,7 +203,7 @@ final class Shell {
 					if ((what & things) != 0) models(whole, f, fx << Field.BITS, fz << Field.BITS, things);
 					if (things == PLANTS) m.modelPlants = count / MODEL_INTS;
 				}
-				m.model = Arrays.copyOf(out, count);
+				m.model = new Shape(out, count);
 				count = 0;
 			} else {
 				for (int things = PLANTS; things <= SHAPES; things <<= 1) {
@@ -180,7 +215,7 @@ final class Shell {
 				}
 			}
 		}
-		m.thin = leafy ? leaves : count == 0 ? NOTHING : Arrays.copyOf(out, count);
+		m.thin = leafy ? leaves : count == 0 ? NOTHING : new Shape(out, count);
 		low >>= 1;
 		high = high + 1 >> 1;
 		m.low = low;

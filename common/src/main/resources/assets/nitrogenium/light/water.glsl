@@ -163,7 +163,7 @@ vec3 waterSurface(vec3 rel, vec3 face, vec3 tint, float sky, float lamp, vec3 la
     }
     vec3 scene = textureLod(nitroScene, at, 0.0).rgb;
 
-    vec3 body = mix(tint / max(max(tint.r, max(tint.g, tint.b)), 1e-3), vec3(0.22, 0.60, 0.72), 0.55);
+    vec3 body = mix(tint / max(max(tint.r, max(tint.g, tint.b)), 1e-3), vec3(0.22, 0.60, 0.72), 0.18);
     body = mix(body, nfWaterTint.rgb / max(max(nfWaterTint.r, max(nfWaterTint.g, nfWaterTint.b)), 1e-3), nfWaterTint.w * 0.85);
     body *= mix(1.0, sat(1.35 * max(nfWaterTint.r, max(nfWaterTint.g, nfWaterTint.b))), sat(nfWaterTint.w));
     float shaded = 1.0;
@@ -181,7 +181,7 @@ vec3 waterSurface(vec3 rel, vec3 face, vec3 tint, float sky, float lamp, vec3 la
         if (behind < 1e5) scene *= farBottom(depth, length(bottom - nfCamera.xyz) / nfRange.y);
 #endif
         if (behind < 1e5 && nfLight.w > 0.0) scene *= max(mix(1.0, caustics(bottom, depth), shaded * sat(nfLight.y * 3.0) * 0.8 * nfStream.z), 0.0);
-        vec3 left = exp(-thick * waterDim(body));
+        vec3 left = exp(-(thick + 2.2 * (1.0 - sat(nfWaterTint.w * 1.6)) * smoothstep(0.0, 0.25, thick)) * waterDim(body));
         vec3 glow = waterGlow(body, sky) * (0.35 + 0.65 * shaded) + body * lampColor * lampFalloff(lamp) * 0.04 * nfLook.x;
         deep = scene * left + glow * (1.0 - left);
     }

@@ -333,7 +333,7 @@ public final class Lighting {
 		sparks = SKY.dimension == 1 && s.ownWeather ? Below.at(look(s)).sparks : null;
 		grey = storm != null ? SKY.rain * storm.grey : SKY.rain;
 		flash(client, dt);
-		mood = Mood.at(s.mood, s.own, SKY.sun.y, grey, (float) at.y, SKY.eyeSky, SKY.dimension);
+		mood = Mood.at(s.mood, s.styleStrength, s.own, SKY.sun.y, grey, (float) at.y, SKY.eyeSky, SKY.dimension);
 		if (storm != null && !s.own.on) storm.paint(mood, SKY.rain);
 		color = ((GlTexture) target.getColorTexture()).glId();
 		depth = ((GlTexture) target.getDepthTexture()).glId();
@@ -396,11 +396,11 @@ public final class Lighting {
 				SHINE[i] = SUN[i] * mood.sun[i];
 				GLEAM[i] = MOON[i] * mood.moon[i];
 			}
-			if (fresh || Math.abs(SKY.angle - skyAngle) > 7e-4f || Math.abs(SKY.rain - skyRain) > 2e-3f || skyMoon != moon + SKY.thunder || skyMood != s.mood || skyStorm != (storm != null) || skyOwn != s.own.hash()) {
+			if (fresh || Math.abs(SKY.angle - skyAngle) > 7e-4f || Math.abs(SKY.rain - skyRain) > 2e-3f || skyMoon != moon + SKY.thunder || skyMood != s.mood || skyStorm != (storm != null) || skyOwn != s.own.hash() * 31 + (int) (s.styleStrength * 1000)) {
 				PASSES.sky(SUN, MOON, grey, mood);
 				skyStorm = storm != null;
 				skyMood = s.mood;
-				skyOwn = s.own.hash();
+				skyOwn = s.own.hash() * 31 + (int) (s.styleStrength * 1000);
 				skyAngle = SKY.angle;
 				skyRain = SKY.rain;
 				skyMoon = moon + SKY.thunder;
@@ -428,7 +428,7 @@ public final class Lighting {
 		SkyState k = SKY;
 		float rain = k.rain, stormy = storm != null ? rain : 0f;
 		FrameBlock.begin();
-		Nature nature = Nature.at(look(s));
+		Nature nature = Nature.at(look(s), s.styleStrength);
 		FrameBlock.put(VIEW_PROJ);
 		FrameBlock.put(INVERSE);
 		FrameBlock.put(LAST_FROM_HERE);
@@ -445,7 +445,7 @@ public final class Lighting {
 		FrameBlock.putState(k.dimension, grey, k.moonPhase);
 		float far = dev.nitrogenium.far.FarWorld.reach(Math.max(32f, client.options.getEffectiveRenderDistance() * 16f));
 		// haze is thicker at a low sun and in rain; a wide view gets less of it, or it would hide what it shows
-		float haze = 0.0011f * (float) s.haze * mood.haze * (1f + 0.5f * (1f - SkyState.smooth(0f, 0.45f, Math.abs(k.sun.y)))) * (1f + (storm != null ? storm.haze : 3f) * rain)
+		float haze = 0.00062f * (float) s.haze * mood.haze * (1f + 0.5f * (1f - SkyState.smooth(0f, 0.45f, Math.abs(k.sun.y)))) * (1f + (storm != null ? storm.haze : 3f) * rain)
 				* Math.max(0.5f, Math.min(1.2f, 224f / far));
 		FrameBlock.put(far, maps > 0 ? SunShadows.half(maps - 1) * 0.97f : 1f, haze, 1f);
 		FrameBlock.put(k.medium, fogStart, fogEnd, k.eyeSky);
@@ -603,7 +603,7 @@ public final class Lighting {
 			float strength = 0f;
 			if (s.beams > 0 && !reduced() && SKY.fade > 0f && SunShadows.maps() > 0
 					&& (SKY.medium == SkyState.AIR || SKY.medium == SkyState.WATER)) {
-				strength = (float) s.beams * Nature.at(look(s)).beams() * (0.35f + 0.5f * (1f - SkyState.smooth(0.05f, 0.6f, SKY.light.y)));
+				strength = (float) s.beams * Nature.at(look(s), s.styleStrength).beams() * (0.35f + 0.5f * (1f - SkyState.smooth(0.05f, 0.6f, SKY.light.y)));
 			}
 			PASSES.beams(color, depth, strength);
 			FrameBlock.stage(FrameBlock.HAND);
@@ -640,12 +640,12 @@ public final class Lighting {
 			}
 			int glow = PASSES.glow(light, fresh ? 1f : 1f - (float) Math.exp(-dt * 1.7f), (float) s.adaptation * (SKY.dimension == 0 ? 1f : 0.45f));
 			// a closed sky by night would leave the eye next to nothing
-			set(GRADE, (float) Math.pow(2, s.exposure) * mood.exposure * Nature.at(look(s)).exposure() * (storm != null ? 1f - (1f - storm.bright) * SKY.rain : 1f) * (1f + (look(s) == LightSettings.Look.NOIR ? 2.6f : 0.9f) * grey * (1f - SkyState.smooth(-0.16f, 0.04f, SKY.sun.y))), (float) s.contrast, (float) s.saturation * mood.colour, (float) s.warmth);
+			set(GRADE, (float) Math.pow(2, s.exposure) * mood.exposure * Nature.at(look(s), s.styleStrength).exposure() * (storm != null ? 1f - (1f - storm.bright) * SKY.rain : 1f) * (1f + (look(s) == LightSettings.Look.NOIR ? 2.6f : 0.9f) * grey * (1f - SkyState.smooth(-0.16f, 0.04f, SKY.sun.y))), (float) s.contrast, (float) s.saturation * mood.colour, (float) s.warmth);
 			set(LENS, (float) s.glow * mood.glow, (float) s.vignette, (float) s.sharpness, (float) s.grain);
 			tint(TONES, s.shadowHue, s.shadowTone);
 			tint(LIGHTS, s.highlightHue, s.highlightTone);
 			if (!same) picture = PASSES.small();
-			PASSES.picture(light, glow, picture, w, h, GRADE, LENS, TONES, LIGHTS, mood.mono, mood.scan, Nature.at(look(s)).film());
+			PASSES.picture(light, glow, picture, w, h, GRADE, LENS, TONES, LIGHTS, mood.mono, mood.scan, Nature.at(look(s), s.styleStrength).film());
 			if ((storm != null && SKY.rain > 0.01f || sparks != null) && SKY.medium == SkyState.AIR) {
 				PASSES.weather(client(), sparks != null ? sparks : storm, sparks != null, SKY.beat64, depth, picture, w, h, GRADE, TONES, LIGHTS, mood.mono, reduced() ? LightSettings.Detail.LOW : s.detail);
 			}

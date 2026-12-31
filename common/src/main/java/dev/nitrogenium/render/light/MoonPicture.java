@@ -12,8 +12,8 @@ import org.lwjgl.opengl.GL12;
 import org.lwjgl.system.MemoryUtil;
 
 /**
- * The game's own moon, from the game or from the resource pack in use: its eight phases in one picture, four in a row. Older versions of
- * the game keep them like that, newer ones as eight files.
+ * The game's own moon and sun, from the game or from the resource pack in use: the eight phases in one picture, four in a row, and the sun
+ * below them. Older versions of the game keep the phases like that, newer ones as eight files.
  */
 final class MoonPicture {
 	private static final String[] PHASES = {"full_moon", "waning_gibbous", "third_quarter", "waning_crescent", "new_moon", "waxing_crescent", "first_quarter", "waxing_gibbous"};
@@ -29,7 +29,7 @@ final class MoonPicture {
 		if (texture != 0 && now == packs) return texture;
 		packs = now;
 		int[] size = new int[2];
-		int[] all = read(client, size);
+		int[] all = withSun(client, solid(read(client, size), size), size);
 		if (texture == 0) texture = GL11.glGenTextures();
 		GlState.bindTex(4, texture);
 		ByteBuffer data = MemoryUtil.memAlloc(size[0] * size[1] * 4);
@@ -75,6 +75,42 @@ final class MoonPicture {
 			}
 		}
 		return all != null ? all : drawn(size);
+	}
+
+	/**
+	 * Which points are the moon itself and which only the light round it: what shines when it is full. The last is as good as black, the
+	 * moon hides what is behind it, whatever its phase.
+	 */
+	private static int[] solid(int[] all, int[] size) {
+		int w = size[0] / 4, h = size[1] / 2;
+		for (int k = 7; k >= 0; k--) {
+			for (int y = 0; y < h; y++) for (int x = 0; x < w; x++) {
+				int full = all[y * size[0] + x], i = (k / 4 * h + y) * size[0] + k % 4 * w + x, c = all[i];
+				int bright = Math.max(full >> 16 & 255, Math.max(full >> 8 & 255, full & 255)), seen = c >>> 24;
+				int r = (c >> 16 & 255) * seen / 255, g = (c >> 8 & 255) * seen / 255, b = (c & 255) * seen / 255;
+				all[i] = (full >>> 24 > 127 && bright > 76 ? 0xFF000000 : 0) | r << 16 | g << 8 | b;
+			}
+		}
+		return all;
+	}
+
+	/** One more row: the sun, in points as large as those of the moon. */
+	private static int[] withSun(Minecraft client, int[] moons, int[] size) {
+		int w = size[0], h = size[1] / 2, side = w / 4;
+		int[] all = java.util.Arrays.copyOf(moons, w * h * 3);
+		size[1] = h * 3;
+		for (String path : new String[]{"textures/environment/celestial/sun.png", "textures/environment/sun.png"}) {
+			try (NativeImage sun = open(client, path)) {
+				if (sun == null) continue;
+				int tall = Math.min(sun.getHeight(), sun.getWidth());
+				for (int y = 0; y < h; y++) for (int x = 0; x < side; x++) all[(2 * h + y) * w + x] = Ui.get(sun, x * sun.getWidth() / side, y * tall / h);
+				return all;
+			}
+		}
+		for (int y = 0; y < h; y++) for (int x = 0; x < side; x++) {
+			if (Math.abs(2 * x + 1 - side) * 4 <= side && Math.abs(2 * y + 1 - h) * 4 <= h) all[(2 * h + y) * w + x] = 0xFFFFFFF0;
+		}
+		return all;
 	}
 
 	private static NativeImage open(Minecraft client, String path) {

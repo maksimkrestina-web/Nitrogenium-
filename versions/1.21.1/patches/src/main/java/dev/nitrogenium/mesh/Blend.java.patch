@@ -1,0 +1,18 @@
+@@ -47,7 +47,7 @@
+ 
+ 	/** Whether a biome gives the same colour everywhere. */
+ 	private static boolean even(Biome b, ColorResolver r) {
+-		if (r == BiomeColors.WATER_COLOR_RESOLVER || r == BiomeColors.FOLIAGE_COLOR_RESOLVER || r == BiomeColors.DRY_FOLIAGE_COLOR_RESOLVER) return true;
++		if (r == BiomeColors.WATER_COLOR_RESOLVER || r == BiomeColors.FOLIAGE_COLOR_RESOLVER) return true;
+ 		if (r != BiomeColors.GRASS_COLOR_RESOLVER) return false;
+ 		BiomeSpecialEffects.GrassColorModifier m = b.getSpecialEffects().getGrassColorModifier();
+ 		return m == BiomeSpecialEffects.GrassColorModifier.NONE || m == BiomeSpecialEffects.GrassColorModifier.DARK_FOREST;
+@@ -56,7 +56,7 @@
+ 	/** The biome of all points in a box of two layers, null if there are several or a chunk is missing. */
+ 	@SuppressWarnings("unchecked")
+ 	private static Holder<Biome> one(ClientLevel level, int qx, int qy, int qz, int ex, int ez) {
+-		int low = level.getMinSectionY() << 2, high = (level.getMaxSectionY() << 2) + 3;
++		int low = level.getMinSection() << 2, high = (level.getMaxSection() << 2) - 1;
+ 		int ya = Math.clamp(qy, low, high), yb = Math.clamp(qy + 1, low, high);
+ 		Holder<Biome> b = null;
+ 		for (int d = qz >> 2; d <= ez >> 2; d++) {

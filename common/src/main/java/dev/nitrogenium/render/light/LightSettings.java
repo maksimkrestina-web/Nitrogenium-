@@ -74,7 +74,7 @@ public final class LightSettings {
 
 	public Colors own = new Colors();
 
-	public static final int VERSION = 3;
+	public static final int VERSION = 4;
 	/** Bumped when stored values lose their meaning: the quality level and the look are then applied again. */
 	public int version = 0;
 
@@ -83,6 +83,8 @@ public final class LightSettings {
 	public Look look = Look.NEUTRAL;
 	/** The style whose sky and mood are shown; stays when single colours are changed after choosing it. */
 	public Look mood = Look.NEUTRAL;
+	/** How far a style goes from the look of the game itself: 0 not at all .. 1 all the way. */
+	public double styleStrength = 0.6;
 	/** Beams and corner shading pause while the frame rate is too low (see Pace). */
 	public boolean autoReduce = true;
 
@@ -131,7 +133,7 @@ public final class LightSettings {
 	public double exposure = 0.0;       // stops, -2..2
 	public double adaptation = 0.55;    // 0..1: how far the eye gets used to the dark
 	public double contrast = 1.0;       // 0.7..1.4
-	public double saturation = 1.04;    // 0..1.6
+	public double saturation = 1.0;     // 0..1.6
 	public double warmth = 0.0;         // -1 cold .. 1 warm
 	public double shadowHue = 220, shadowTone = 0.0;      // tint of dark parts
 	public double highlightHue = 40, highlightTone = 0.0; // tint of bright parts
@@ -147,7 +149,10 @@ public final class LightSettings {
 		if (shadows == null) shadows = Shadows.HIGH;
 		if (detail == null) detail = Detail.HIGH;
 		if (heaven == null) heaven = preset == Preset.CUSTOM ? detail.ordinal() >= Detail.HIGH.ordinal() : preset.ordinal() >= Preset.HIGH.ordinal();
-		if (version < VERSION) {
+		if (version == 3) { // the styles have come closer to the game
+			version = VERSION;
+			if (look != Look.CUSTOM) applyColours(look);
+		} else if (version < VERSION) {
 			// written by the old shaders: their quality level and look carry over, single values do not
 			version = VERSION;
 			boolean on = enabled;
@@ -155,6 +160,7 @@ public final class LightSettings {
 			applyLook(look == Look.CUSTOM ? Look.NEUTRAL : look);
 			enabled = on;
 		}
+		styleStrength = clamp(styleStrength, 0, 1);
 		sunLight = clamp(sunLight, 0.4, 1.8);
 		skyLight = clamp(skyLight, 0.4, 1.8);
 		lampLight = clamp(lampLight, 0.3, 2);
@@ -221,9 +227,13 @@ public final class LightSettings {
 		if (l == Look.CUSTOM) return;
 		mood = l;
 		own.on = false;
+		applyColours(l);
+	}
+
+	private void applyColours(Look l) {
 		exposure = 0;
 		contrast = 1.0;
-		saturation = 1.04;
+		saturation = 1.0;
 		warmth = 0;
 		shadowTone = highlightTone = 0;
 		vignette = 0.12;
@@ -315,14 +325,14 @@ public final class LightSettings {
 				highlightTone = 0.12;
 			}
 			case OTHER -> {
-				contrast = 0.95;
-				saturation = 1.08;
-				warmth = 0.14;
-				shadowHue = 252;
-				shadowTone = 0.18;
-				highlightHue = 42;
+				contrast = 1.0;
+				saturation = 1.14;
+				warmth = 0.16;
+				shadowHue = 215;
+				shadowTone = 0.12;
+				highlightHue = 46;
 				highlightTone = 0.14;
-				vignette = 0.05;
+				vignette = 0.04;
 			}
 			case FILM -> {
 				contrast = 0.94;
@@ -349,6 +359,19 @@ public final class LightSettings {
 			default -> {
 			}
 		}
+		if (l == Look.NOIR || l == Look.NIGHTCAM) return;
+		// a style is seen in its sky, its clouds and its light; the blocks keep the colours they have in the game
+		contrast = near(1, contrast);
+		saturation = near(1.0, saturation);
+		warmth = near(0, warmth);
+		shadowTone = near(0, shadowTone);
+		highlightTone = near(0, highlightTone);
+		vignette = near(0.10, vignette);
+		grain = near(0, grain);
+	}
+
+	private static double near(double usual, double v) {
+		return Math.round((usual + (v - usual) * 0.55) * 100) / 100.0;
 	}
 
 	/** Changes whenever {@link #defines} does. */

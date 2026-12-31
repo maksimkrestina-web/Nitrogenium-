@@ -30,10 +30,13 @@ public final class Pass implements AutoCloseable {
 		blocks = s;
 	}
 
-	/** Before a pass: it will draw quads, no more than so many at once. */
-	public static void quads(int most) {
+	/** Quads the list of their corners is long enough for. Land in the distance has fields of hundreds of thousands, and a list that has to be made anew for them holds the frame up. */
+	private static final int MOST = 65536;
+
+	/** Before a pass: it will draw quads. */
+	public static void quads() {
 		var all = RenderSystem.getSequentialBuffer(VertexFormat.Mode.QUADS);
-		indices = all.getBuffer(most * 6);
+		indices = all.getBuffer(MOST * 6);
 		type = all.type();
 	}
 
@@ -73,7 +76,11 @@ public final class Pass implements AutoCloseable {
 	}
 
 	public void draw(int quad, int quads) {
-		pass.drawIndexed(0, quad * 6, quads * 6, 1);
+		for (int m; quads > 0; quads -= m, quad += m) {
+			m = Math.min(quads, MOST);
+			boolean first = quad + m <= MOST;
+			pass.drawIndexed(first ? 0 : quad * 4, first ? quad * 6 : 0, m * 6, 1);
+		}
 	}
 
 	/** One triangle over everything. */

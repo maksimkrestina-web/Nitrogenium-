@@ -34,7 +34,7 @@
  		sparks = SKY.dimension == 1 && s.ownWeather ? Below.at(look(s)).sparks : null;
 @@ -335,8 +334,8 @@
  		flash(client, dt);
- 		mood = Mood.at(s.mood, s.own, SKY.sun.y, grey, (float) at.y, SKY.eyeSky, SKY.dimension);
+ 		mood = Mood.at(s.mood, s.styleStrength, s.own, SKY.sun.y, grey, (float) at.y, SKY.eyeSky, SKY.dimension);
  		if (storm != null && !s.own.on) storm.paint(mood, SKY.rain);
 -		color = ((GlTexture) target.getColorTexture()).glId();
 -		depth = ((GlTexture) target.getDepthTexture()).glId();

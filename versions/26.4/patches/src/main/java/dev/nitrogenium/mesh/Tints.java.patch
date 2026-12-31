@@ -127,7 +127,7 @@
 -		byte best = 0;
 -		for (int p = 0; p < 8; p++) {
 -			int a = p >> 2, b = p >> 1 & 1, o = p & 1, cell = at + a + b * up + o * wide, t = cell * 3;
--			if (Double.isNaN(moved[t])) move(t, l + a, m + b, n + o);
+-			if (Double.isNaN(moved[t])) move(moved, t, seed, l + a, m + b, n + o);
 -			double u = f - o + moved[t + 2], v = e - b + moved[t + 1], w = d - a + moved[t], far = u * u + v * v + w * w;
 -			if (least > far) {
 -				least = far;
@@ -137,7 +137,7 @@
 -		return best;
 -	}
 -
--	private void move(int to, int x, int y, int z) {
+-	static void move(double[] moved, int to, long seed, int x, int y, int z) {
 -		long s = next(seed, x);
 -		s = next(s, y);
 -		s = next(s, z);

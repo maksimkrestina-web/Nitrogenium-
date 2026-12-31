@@ -50,20 +50,18 @@ final class Tiles {
 	void end(double x, double y, double z) {
 		drawn = Nodes.DRAWN.size();
 		going = Math.min(Nodes.GOING.size(), MOST - drawn);
-		int most = 1;
 		for (int i = 0; i < drawn + going; i++) {
 			Nodes.Node n = node(i);
 			double s = Field.N << n.level;
 			bytes.position(head + one * i);
 			bytes.putFloat((float) (n.x * s - x)).putFloat((float) -y).putFloat((float) (n.z * s - z)).putFloat(1 << n.level);
 			bytes.putFloat((float) ((long) n.x * (long) s & Cover.SIDE * 16 - 1)).putFloat((float) ((long) n.z * (long) s & Cover.SIDE * 16 - 1)).putFloat(n.in().partly ? 1f : 0f).putFloat(Nodes.fade(n));
-			most = Math.max(most, Math.max(Math.max(n.solidCount, n.modelCount), Math.max(n.waterCount, n.thinCount)));
 		}
 		bytes.position(0).limit(head + one * Math.max(1, drawn + going));
 		step = (step + 1) % buffers.length;
 		if (buffers[step] == null) buffers[step] = Buf.numbers("far uniforms", head + one * MOST);
 		buffers[step].write(bytes);
-		Pass.quads(most);
+		Pass.quads();
 		calls = 0;
 	}
 

@@ -19,7 +19,7 @@ vec3 direct() {
     vec3 power = (sun ? SunPower : MoonPower) / PI;
     vec3 air = texture(Transmittance, airTableUv(EYE, nfLight.y)).rgb;
     // ... and to the colour of a low sun
-    air = mix(air, vec3(luma(air)), 0.14);
+    air = mix(air, vec3(luma(air)), 0.32); // the game knows no orange land
     return power * air * nfLight.w * (1.0 - 0.92 * Overcast);
 }
 

@@ -91,7 +91,7 @@ public final class SmartThreads {
 		chunks = have;
 		boolean behind = own && have < Math.PI * r * r * 0.75 && waiting < 12;
 		Engine e = Terrain.engine();
-		s.next(false, speed, behind, Pace.late(client), ThermalProbe.isHot(), crew == null || crew.busy(), e == null ? 0 : e.missing(), own);
+		s.next(false, speed, behind, Pace.late(client) | Pace.strained(), ThermalProbe.isHot(), crew == null || crew.busy(), e == null ? 0 : e.missing(), own);
 	}
 
 	private static void hand(int making, int building) {
