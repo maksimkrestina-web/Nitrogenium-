@@ -71,11 +71,12 @@ vec4 moon(vec3 dir, vec3 sky) {
     float far = length(p) * 5.0; // in half widths of the moon itself
     vec3 court = asShown(t.rgb * 0.75) * 0.6 + full * (0.075 * exp(-max(far - 1.0, 0.0) * 1.1) + 0.012 * exp(-far * 0.32)) * smoothstep(5.0, 3.0, length(p)) * vec3(0.62, 0.90, 1.15);
     if (t.a < 0.5) return vec4(court * tint, 0.0);
-    float bright = smoothstep(0.30, 0.75, luma(t.rgb));
+    float bright = smoothstep(0.24, 0.62, luma(t.rgb));
+    t.rgb *= 1.0 + 0.55 * (1.0 - full) * bright; // a thin one has only the points that are grey when it is full
     // red stays red however bright it is
     vec3 paint = pow(max(tint, 0.0) / max(tint.r, max(tint.g, tint.b)), vec3(0.45));
     vec3 light = asShown(min(t.rgb * mix(1.0, 1.10, bright) * paint, vec3(0.985))) * mix(1.0, 1.5, bright * paint.g);
-    return vec4(max(light, sky * 0.6 + court * 0.30 * tint), 1.0); // its dark side is no hole
+    return vec4(max(light, sky * 0.6 + court * 0.14 * tint), 1.0); // its dark side is no hole
 }
 
 /** The sun of the game, bright enough to blind. */
