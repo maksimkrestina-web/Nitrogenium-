@@ -1,0 +1,33 @@
+commit: da37d8f76dff7cfc112054379b1eb8e8b4663179
+83:[16:46:58] [main/INFO] (Nitrogenium) [Nitrogenium] Environment: launcher=Desktop, android=false, arch=amd64, cores=4 (big 4), soc=AMD EPYC 7763 64-Core Processor, heap=3996 MB, ram=15983 MB, renderer hint=OpenGL
+84:[16:46:58] [main/INFO] (Nitrogenium) [Nitrogenium] Worker threads: at most 3 of 4 cores (4 performance cores)
+88:[16:47:09] [Nitrogenium-Thermal/INFO] (Nitrogenium) [Nitrogenium] Temperature sensors: 0 readable
+89:[16:47:09] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Initialized
+99:com.mojang.renderpearl.api.device.BackendCreationException: Vulkan is not supported: Installed Vulkan doesn't implement the VK_KHR_surface extension
+111:[16:47:10] [Download-2/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+114:com.mojang.text2speech.Narrator$InitializeException: Failed to load library flite
+142:	Suppressed: java.io.IOException: Native library (linux-x86-64/libflite.so) not found in resource path (/home/runner/work/Nitrogenium-/Nitrogenium-/port/26.4/build/classes/java/gametest:/home/runner/work/Nitrogenium-/Nitrogenium-/port/26.4/build/resources/gametest:/home/runner/.gradle/caches/modules-2/files-2.1/net.fabricmc/fabric-loader/0.20.1/7c7f9831e9f27b303d5d08decb5f4258a9f03296/fabric-l
+149:[16:47:12] [Render thread/INFO] (Nitrogenium) [Nitrogenium] GL: renderer='llvmpipe (LLVM 20.1.2, 256 bits)', vendor='Mesa', version='4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5' -> backend=OpenGL, gpu=Unknown, workarounds: desktop OpenGL
+150:[16:47:12] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Garbage collector: G1 Young Generation, G1 Concurrent GC (beside the game), G1 Old Generation; heap up to 3996 MB; arguments: -XX:StackShadowPages=32 -XX:StartFlightRecording=filename=nitrogenium.jfr,settings=profile,dumponexit=true
+152:[16:47:12] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 190.3 ms (usually 0.0): tick 93.9, world 0.0 (chunks 0.0, drawing them 0.0), swap 7.2, garbage collector 0.0, the rest 89.2
+153:[16:47:13] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 773.8 ms (usually 49.1): tick 0.3, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.0, garbage collector 25.0, the rest 747.5
+172:java.lang.IllegalStateException: Failed to open OpenAL device
+209:[16:47:15] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 609.5 ms (usually 27.7): tick 0.2, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.2, garbage collector 0.0, the rest 608.1
+210:[16:47:15] [Download-2/INFO] (Minecraft) Could not authorize you against Realms server: java.lang.RuntimeException: Failed to parse into SignedJWT: FabricMC
+211:[16:47:16] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 157.8 ms (usually 18.7): tick 0.2, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.1, garbage collector 0.0, the rest 156.5
+217:[16:47:21] [Worker-Main-1/INFO] (Nitrogenium) [Nitrogenium] World generator ready in 35 ms: 12 functions by column, 8 on the grid
+226:[16:47:23] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 119.8 ms (usually 20.6): tick 0.3, world 0.0 (chunks 0.0, drawing them 0.0), swap 2.3, garbage collector 0.0, the rest 117.2
+240:[16:47:24] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 177.1 ms (usually 60.9): tick 0.2, world 0.0 (chunks 0.0, drawing them 0.0), swap 4.7, garbage collector 0.0, the rest 172.1
+280:[16:47:29] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 650.2 ms (usually 127.8): tick 60.3, world 432.9 (chunks 1.3, drawing them 1.9), swap 2.1, garbage collector 0.0, the rest 155.0
+328:[16:47:47] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 287.2 ms (usually 65.1): tick 2.4, world 43.9 (chunks 0.6, drawing them 38.6), swap 0.2, garbage collector 0.0, the rest 240.7
+366:[16:47:55] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] radius 2: 18000 places, 742 colours, 0 wrong | ns each: game 2523, ours 1129
+367:[16:47:58] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] radius 1: 18000 places, 260 colours, 0 wrong | ns each: game 594, ours 400
+368:[16:48:02] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] radius 5: 18000 places, 2268 colours, 0 wrong | ns each: game 5184, ours 4808
+369:[16:48:02] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 264.6 ms (usually 89.0): tick 1.5, world 59.9 (chunks 0.1, drawing them 58.7), swap 1.2, garbage collector 0.0, the rest 202.0
+370:[16:48:06] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] radius 7: 18000 places, 2751 colours, 0 wrong | ns each: game 9716, ours 9140
+371:[16:48:06] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 443.4 ms (usually 89.1): tick 0.9, world 77.4 (chunks 0.1, drawing them 73.4), swap 1.3, garbage collector 0.0, the rest 363.7
+372:[16:48:10] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] radius 0: 18000 places, 23 colours, 0 wrong | ns each: game 353, ours 123
+373:[16:48:10] [Test thread/INFO] (Minecraft) [STDOUT]: [Light] end
+386:BUILD SUCCESSFUL in 1m 27s
+BUILD SUCCESSFUL in 1m
+8 actionable tasks: 8 executed
