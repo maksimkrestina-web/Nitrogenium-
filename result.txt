@@ -1,0 +1,197 @@
+commit: 9f78036002cce7b68daff955ab25224231e7ebc5
+outcome: success
+---- Nitrogenium test lines ----
+[17:20:06] [Render thread/INFO] (Nitrogenium) [Nitrogenium-Test] anisotropic filtering off value: 1
+[17:21:00] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] companion mode true, iris true, shaders active true
+[17:21:21] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] companion frame 202.3 ms
+[17:21:33] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] zoom: held 4.0x, after scroll 4.88x, released 1.0x
+[17:21:40] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] free look: third person true, player yaw -45.0 -> -45.0, camera yaw -45.0, first person after true
+[17:22:28] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] utilities: sort button true, chat copy button true
+[17:22:28] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] temperature line: Датчики температуры недоступны (sensors false)
+[17:22:30] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] custom layout: telemetry rect [149, 208, 278, 32] screen 427x240
+[17:23:38] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] shader LOW: on false, failure null, obstacle nitrogenium.status.shader_sodium, 0 sources changed, frame 206.1 ms, difference to plain 11.67%, brightness 101.4
+[17:23:46] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] shader failure: null
+[17:24:04] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] 486 chunks on the client
+[17:24:33] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] entity culling: behind wall entity hidden true chest hidden true, wall removed entity hidden false chest hidden false, image difference with culling off 0.0041%
+[17:24:43] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] full bright: brightness 23.8 -> 23.8
+[17:26:24] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] detailed text: Nitrogenium 3.1.0-alpha.13, MC 26.2 + Sodium, 10 чанков, 854x480 ×100%, llvmpipe (LLVM 20.1.2, 256 bits) | Desktop, OpenGL, 31.12.2026 17:26 | Средний FPS: 5.1 -> 5.0 (-1%) | Худший 1%, FPS: 4.5 -> 4.6 (+3%) | 99% кадров быстрее, мс: 223 -> 217 (-3%) | Обычный кадр, мс: 192 -> 200 (+4%) | Работа на кадр, мс: 195 -> 197 (+1%) | Заметной разницы нет: она меньше разброса в 2%. | runs: 5.1 / 5.0 / 5.1 / 5.1 | 1% low: 4.5 / 4.6 / 4.6 / 4.5 | Рывков нет | [off] 5.1 fps, 99% within 222.4 ms, 1% low 4.5; usual 196.7 ms (tick 0.3, world 189.9, chunks 0.0, swap 1.8, cpu 41.2, 3506 MHz); slow 222.4 ms (tick 0.4, world 215.3, chunks 0.0, swap 1.8, cpu 45.3, 3532 MHz) | [on] 5.0 fps, 99% within 216.5 ms, 1% low 4.6; usual 200.8 ms (tick 0.3, world 193.6, chunks 0.0, swap 1.9, cpu 42.0, 3439 MHz); slow 216.5 ms (tick 0.3, world 210.0, chunks 0.0, swap 1.8, cpu 44.3, 3463 MHz) | [on, no object culling] 5.0 fps, 99% within 219.2 ms, 1% low 4.6; usual 199.4 ms (tick 0.3, world 192.3, chunks 0.0, swap 1.8, cpu 41.4, 3515 MHz); slow 219.2 ms (tick 0.4, world 212.3, chunks 0.0, swap 1.8, cpu 45.8, 3581 MHz) | [on, vanilla chunk drawing] 5.0 fps, 99% within 235.2 ms, 1% low 4.3; usual 201.3 ms (tick 0.3, world 194.1, chunks 0.0, swap 1.9, cpu 41.5, 3548 MHz); slow 235.2 ms (tick 0.3, world 227.1, chunks 0.0, swap 2.3, cpu 40.8, 3527 MHz) | [on, engine, one draw call per region] 4.9 fps, 99% within 236.1 ms, 1% low 4.2; usual 202.4 ms (tick 0.3, world 195.4, chunks 0.0, swap 1.9, cpu 41.4, 3443 MHz); slow 236.1 ms (tick 0.3, world 228.6, chunks 0.0, swap 1.9, cpu 49.8, 3608 MHz) | [on, engine, single draw calls] 5.0 fps, 99% within 225.9 ms, 1% low 4.4; usual 200.1 ms (tick 0.3, world 193.2, chunks 0.0, swap 1.9, cpu 41.2, 3478 MHz); slow 225.9 ms (tick 0.3, world 219.1, chunks 0.0, swap 1.9, cpu 47.2, 3487 MHz) | [on, all animations] 5.0 fps, 99% within 231.2 ms, 1% low 4.3; usual 198.6 ms (tick 0.3, world 191.2, chunks 0.0, swap 1.8, cpu 40.9, 3540 MHz); slow 231.2 ms (tick 0.3, world 213.9, chunks 0.0, swap 1.8, cpu 46.1, 3448 MHz) | [on] 5.1 fps, 99% within 217.5 ms, 1% low 4.6; usual 197.2 ms (tick 0.3, world 190.4, chunks 0.0, swap 1.8, cpu 40.7, 3488 MHz); slow 217.5 ms (tick 0.3, world 210.8, chunks 0.0, swap 1.8, cpu 46.4, 3488 MHz) | [off] 5.1 fps, 99% within 223.2 ms, 1% low 4.5; usual 197.8 ms (tick 0.3, world 190.9, chunks 0.0, swap 1.9, cpu 41.2, 3459 MHz); slow 223.2 ms (tick 0.4, world 215.6, chunks 0.0, swap 1.8, cpu 47.4, 3578 MHz) | Java: OTHER, 3996 MB
+[17:26:24] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] benchmark text: Nitrogenium 3.1.0-alpha.13, MC 26.2 + Sodium, 10 чанков, 854x480 ×100%, llvmpipe (LLVM 20.1.2, 256 bits) | Desktop, OpenGL, 31.12.2026 17:25 | Средний FPS: 5.0 -> 5.0 (0%) | Худший 1%, FPS: 4.4 -> 4.3 (-4%) | 99% кадров быстрее, мс: 225 -> 234 (+4%) | Обычный кадр, мс: 201 -> 199 (-1%) | Работа на кадр, мс: 200 -> 200 (0%) | Заметной разницы нет: она меньше разброса в 2%. | runs: 5.0 / 5.0 / 4.9 / 5.0 | 1% low: 4.5 / 4.4 / 4.1 / 4.4 | Рывки: без мода 0, с модом 6. Причины: уборка памяти Java 1, ожидание видеочипа или экрана 1, чанки 1, игровой такт 1, ожидание драйвера или системы 1, прочее 1 | run 2, 0.0 s: 100 ms = memory (gc 90, swap 0, chunks 0, world 0, tick 0, cpu ?) | run 2, 0.0 s: 100 ms = gpu (gc 0, swap 90, chunks 0, world 0, tick 0, cpu ?) | run 2, 0.0 s: 100 ms = chunks (gc 0, swap 0, chunks 90, world 0, tick 0, cpu ?) | run 2, 0.0 s: 100 ms = tick (gc 0, swap 0, chunks 0, world 0, tick 90, cpu ?) | run 2, 0.0 s: 100 ms = waiting (gc 0, swap 0, chunks 0, world 0, tick 0, cpu 5) | run 2, 0.0 s: 100 ms = other (gc 0, swap 0, chunks 0, world 0, tick 0, cpu ?) | [off] 5.0 fps, 99% within 224.4 ms, 1% low 4.5; usual 201.3 ms (tick 0.4, world 193.9, chunks 0.0, swap 1.8, cpu 42.1, 3484 MHz); slow 224.4 ms (tick 0.4, world 217.1, chunks 0.0, swap 1.8, cpu 53.9, 3489 MHz) | [on] 5.0 fps, 99% within 225.6 ms, 1% low 4.4; usual 200.8 ms (tick 0.4, world 193.6, chunks 0.0, swap 1.8, cpu 42.1, 3469 MHz); slow 225.6 ms (tick 0.4, world 218.0, chunks 0.0, swap 1.8, cpu 49.0, 3502 MHz) | [on] 4.9 fps, 99% within 242.6 ms, 1% low 4.1; usual 203.2 ms (tick 0.5, world 195.6, chunks 0.0, swap 1.9, cpu 42.6, 3500 MHz); slow 242.6 ms (tick 0.4, world 233.5, chunks 0.0, swap 2.4, cpu 49.6, 3478 MHz) | [off] 5.0 fps, 99% within 226.4 ms, 1% low 4.4; usual 201.4 ms (tick 0.3, world 194.3, chunks 0.0, swap 1.9, cpu 42.4, 3458 MHz); slow 226.4 ms (tick 0.3, world 219.3, chunks 0.0, swap 1.8, cpu 49.0, 3491 MHz) | Java: OTHER, 3996 MB
+[17:26:24] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] benchmark: runs [4.967232455382677, 4.9810685114656765, 4.92040559230043, 4.964537467859163] fps, off 4.965884961620921 on 4.950737051883053, 1% low 4.436576894060982 -> 4.277560714615421, work 199.5173847191521 -> 200.10377020532206 ms, SAME; settings restored
+[17:26:59] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] comparison: Shown[off=nitrogenium:compare/off, on=nitrogenium:compare/on, width=854, height=480, fpsOff=4.543002330164513, fpsOn=4.516656670113216, same=true, about=llvmpipe (LLVM 20.1.2, 256 bits)  ·  Minecraft 26.2  ·  854×480  ·  10 чанков]
+[17:27:16] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] comparison: Shown[off=nitrogenium:compare/off, on=nitrogenium:compare/on, width=854, height=480, fpsOff=4.5628326945415125, fpsOn=4.527364130626799, same=false, about=llvmpipe (LLVM 20.1.2, 256 bits)  ·  Minecraft 26.2  ·  854×480  ·  10 чанков]
+[17:27:18] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] tuning: Found[goal=BALANCED, setup=Setup[shaders=OFF, scale=100, light=true, way=null, far=0], fps=6, distance=6, land=false, tries=2], set false LOW 1.0 -1 AUTO 1500 true 6 120, back false LOW 1.0 -1 AUTO 4000 true 10 120
+[17:27:53] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] new utilities: auto tool slot 1 while digging, 0 after; pickup rows 1; saved pickaxe damage 1558; drop guard kept true then dropped true; danger true; screenshot heard 3
+[17:28:10] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] streaming step 1: avg frame 179.528 ms, 1% low 5.263158 fps
+[17:28:27] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] streaming step 2: avg frame 181.40454 ms, 1% low 4.6728973 fps
+[17:28:44] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] streaming step 3: avg frame 180.98709 ms, 1% low 4.347826 fps
+[17:29:00] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] streaming step 4: avg frame 182.22914 ms, 1% low 5.1546392 fps
+---- errors ----
+Caused by: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=ErrorResponse[path=/player/attributes, error=null, errorMessage=null, details=null]]
+[17:19:58] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+[17:20:05] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=ErrorResponse[path=/player/certificates, error=null, errorMessage=null, details=null]]
+---- Nitrogenium lines ----
+[17:19:44] [main/INFO] (Nitrogenium) [Nitrogenium] Environment: launcher=Desktop, android=false, arch=amd64, cores=4 (big 4), soc=Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz, heap=3996 MB, ram=15982 MB, renderer hint=OpenGL
+[17:19:44] [main/INFO] (Nitrogenium) [Nitrogenium] Worker threads: at most 3 of 4 cores (4 performance cores)
+[17:19:44] [main/INFO] (Nitrogenium) [Nitrogenium] Sodium detected: companion mode, Sodium + Iris (shaders) draws the world
+[17:19:52] [Nitrogenium-Thermal/INFO] (Nitrogenium) [Nitrogenium] Temperature sensors: 0 readable
+[17:19:52] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Initialized
+[17:19:55] [Render thread/INFO] (Nitrogenium) [Nitrogenium] GL: renderer='llvmpipe (LLVM 20.1.2, 256 bits)', vendor='Mesa', version='4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5' -> backend=OpenGL, gpu=Unknown, workarounds: desktop OpenGL
+[17:19:55] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Garbage collector: G1 Young Generation, G1 Concurrent GC (beside the game), G1 Old Generation; heap up to 3996 MB; arguments: -XX:StackShadowPages=32 -XX:StartFlightRecording=filename=nitrogenium.jfr,settings=profile,dumponexit=true
+[17:19:56] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 642.5 ms (usually 0.0): tick 3.3, world 0.0 (chunks 0.0, drawing them 0.0), swap 5.7, garbage collector 15.0, the rest 618.5
+[17:19:58] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 803.8 ms (usually 21.7): tick 0.1, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.6, garbage collector 0.0, the rest 802.1
+[17:20:03] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 165.3 ms (usually 18.7): tick 0.1, world 0.0 (chunks 0.0, drawing them 0.0), swap 1.8, garbage collector 0.0, the rest 163.3
+[17:20:04] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 75.5 ms (usually 20.1): tick 0.1, world 0.0 (chunks 0.0, drawing them 0.0), swap 4.6, garbage collector 0.0, the rest 70.8
+[17:20:06] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 456.2 ms (usually 20.7): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 2.1, garbage collector 0.0, the rest 454.0
+[17:20:10] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 125.2 ms (usually 27.4): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 2.5, garbage collector 0.0, the rest 122.8
+[17:20:13] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 382.9 ms (usually 40.8): tick 3.3, world 265.1 (chunks 0.0, drawing them 0.0), swap 2.4, garbage collector 0.0, the rest 112.1
+[17:20:14] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 348.7 ms (usually 97.4): tick 1.6, world 299.1 (chunks 0.0, drawing them 0.0), swap 2.4, garbage collector 0.0, the rest 45.6
+[17:20:15] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 525.3 ms (usually 123.6): tick 2.2, world 207.4 (chunks 0.0, drawing them 0.0), swap 2.3, garbage collector 0.0, the rest 313.4
+[17:20:17] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 849.8 ms (usually 167.7): tick 2.6, world 812.1 (chunks 0.0, drawing them 0.0), swap 1.9, garbage collector 0.0, the rest 33.3
+[17:20:18] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 635.5 ms (usually 230.2): tick 2.4, world 604.2 (chunks 0.0, drawing them 0.0), swap 2.3, garbage collector 0.0, the rest 26.5
+[17:21:34] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 599.8 ms (usually 195.4): tick 0.6, world 592.4 (chunks 0.0, drawing them 0.0), swap 1.8, garbage collector 0.0, the rest 5.0
+[17:23:39] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 821.7 ms (usually 207.7): tick 0.9, world 261.2 (chunks 0.0, drawing them 0.0), swap 2.1, garbage collector 0.0, the rest 557.5
+[17:24:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark started
+[17:25:17] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark: 5.0 -> 5.0 fps (-0 %, runs 5.0 5.0 4.9 5.0), 1% low 4.4 -> 4.3, SAME
+[17:25:17] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [off] 5.0 fps, 99% within 224.4 ms, 1% low 4.5; usual 201.3 ms (tick 0.4, world 193.9, chunks 0.0, swap 1.8, cpu 42.1, 3484 MHz); slow 224.4 ms (tick 0.4, world 217.1, chunks 0.0, swap 1.8, cpu 53.9, 3489 MHz)
+[17:25:17] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on] 5.0 fps, 99% within 225.6 ms, 1% low 4.4; usual 200.8 ms (tick 0.4, world 193.6, chunks 0.0, swap 1.8, cpu 42.1, 3469 MHz); slow 225.6 ms (tick 0.4, world 218.0, chunks 0.0, swap 1.8, cpu 49.0, 3502 MHz)
+[17:25:17] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on] 4.9 fps, 99% within 242.6 ms, 1% low 4.1; usual 203.2 ms (tick 0.5, world 195.6, chunks 0.0, swap 1.9, cpu 42.6, 3500 MHz); slow 242.6 ms (tick 0.4, world 233.5, chunks 0.0, swap 2.4, cpu 49.6, 3478 MHz)
+[17:25:17] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [off] 5.0 fps, 99% within 226.4 ms, 1% low 4.4; usual 201.4 ms (tick 0.3, world 194.3, chunks 0.0, swap 1.9, cpu 42.4, 3458 MHz); slow 226.4 ms (tick 0.3, world 219.3, chunks 0.0, swap 1.8, cpu 49.0, 3491 MHz)
+[17:25:22] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark started
+[17:26:20] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark: 5.1 -> 5.0 fps (-1 %, runs 5.1 5.0 5.1 5.1), 1% low 4.5 -> 4.6, SAME
+[17:26:20] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [off] 5.1 fps, 99% within 222.4 ms, 1% low 4.5; usual 196.7 ms (tick 0.3, world 189.9, chunks 0.0, swap 1.8, cpu 41.2, 3506 MHz); slow 222.4 ms (tick 0.4, world 215.3, chunks 0.0, swap 1.8, cpu 45.3, 3532 MHz)
+[17:26:20] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on] 5.0 fps, 99% within 216.5 ms, 1% low 4.6; usual 200.8 ms (tick 0.3, world 193.6, chunks 0.0, swap 1.9, cpu 42.0, 3439 MHz); slow 216.5 ms (tick 0.3, world 210.0, chunks 0.0, swap 1.8, cpu 44.3, 3463 MHz)
+[17:26:20] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on, no object culling] 5.0 fps, 99% within 219.2 ms, 1% low 4.6; usual 199.4 ms (tick 0.3, world 192.3, chunks 0.0, swap 1.8, cpu 41.4, 3515 MHz); slow 219.2 ms (tick 0.4, world 212.3, chunks 0.0, swap 1.8, cpu 45.8, 3581 MHz)
+[17:26:20] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on, vanilla chunk drawing] 5.0 fps, 99% within 235.2 ms, 1% low 4.3; usual 201.3 ms (tick 0.3, world 194.1, chunks 0.0, swap 1.9, cpu 41.5, 3548 MHz); slow 235.2 ms (tick 0.3, world 227.1, chunks 0.0, swap 2.3, cpu 40.8, 3527 MHz)
+[17:26:20] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on, engine, one draw call per region] 4.9 fps, 99% within 236.1 ms, 1% low 4.2; usual 202.4 ms (tick 0.3, world 195.4, chunks 0.0, swap 1.9, cpu 41.4, 3443 MHz); slow 236.1 ms (tick 0.3, world 228.6, chunks 0.0, swap 1.9, cpu 49.8, 3608 MHz)
+[17:26:20] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on, engine, single draw calls] 5.0 fps, 99% within 225.9 ms, 1% low 4.4; usual 200.1 ms (tick 0.3, world 193.2, chunks 0.0, swap 1.9, cpu 41.2, 3478 MHz); slow 225.9 ms (tick 0.3, world 219.1, chunks 0.0, swap 1.9, cpu 47.2, 3487 MHz)
+[17:26:20] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on, all animations] 5.0 fps, 99% within 231.2 ms, 1% low 4.3; usual 198.6 ms (tick 0.3, world 191.2, chunks 0.0, swap 1.8, cpu 40.9, 3540 MHz); slow 231.2 ms (tick 0.3, world 213.9, chunks 0.0, swap 1.8, cpu 46.1, 3448 MHz)
+[17:26:20] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [on] 5.1 fps, 99% within 217.5 ms, 1% low 4.6; usual 197.2 ms (tick 0.3, world 190.4, chunks 0.0, swap 1.8, cpu 40.7, 3488 MHz); slow 217.5 ms (tick 0.3, world 210.8, chunks 0.0, swap 1.8, cpu 46.4, 3488 MHz)
+[17:26:20] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Benchmark [off] 5.1 fps, 99% within 223.2 ms, 1% low 4.5; usual 197.8 ms (tick 0.3, world 190.9, chunks 0.0, swap 1.9, cpu 41.2, 3459 MHz); slow 223.2 ms (tick 0.4, world 215.6, chunks 0.0, swap 1.8, cpu 47.4, 3578 MHz)
+[17:26:30] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Looking for settings: BALANCED
+[17:26:34] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Setup[shaders=OFF, scale=100, light=false, way=null, far=0]: 5.0 fps
+[17:26:36] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Setup[shaders=OFF, scale=100, light=true, way=null, far=0]: 5.5 fps
+[17:26:36] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Settings found: Setup[shaders=OFF, scale=100, light=true, way=null, far=0], about 6 fps, 2 tries
+[17:26:55] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Comparison: off 4.5 (4.5, 4.6), on 4.5 (4.6, 4.5)
+[17:27:12] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Comparison: off 4.6 (4.6, 4.6), on 4.5 (4.5, 4.5)
+---- Iris / Sodium lines ----
+	- iris 1.11.2+mc26.2
+	- sodium 0.9.1+mc26.2
+[17:19:44] [main/WARN] (FabricLoader/Mixin) Reference map 'iris.refmap.json' for mixins.iris.json could not be read. If this is a development environment you can ignore this message
+[17:19:44] [main/WARN] (FabricLoader/Mixin) Reference map 'iris-fabric.refmap.json' for mixins.iris.fabric.json could not be read. If this is a development environment you can ignore this message
+[17:19:44] [main/WARN] (FabricLoader/Mixin) Reference map 'iris.refmap.json' for mixins.iris.vertexformat.json could not be read. If this is a development environment you can ignore this message
+[17:19:44] [main/WARN] (FabricLoader/Mixin) Reference map 'iris.refmap.json' for mixins.iris.bettermipmaps.json could not be read. If this is a development environment you can ignore this message
+[17:19:44] [main/WARN] (FabricLoader/Mixin) Reference map 'iris.refmap.json' for mixins.iris.compat.sodium.json could not be read. If this is a development environment you can ignore this message
+[17:19:44] [main/WARN] (FabricLoader/Mixin) Reference map 'iris.refmap.json' for mixins.iris.fixes.maxfpscrash.json could not be read. If this is a development environment you can ignore this message
+[17:19:44] [main/INFO] (Sodium) Loaded configuration file for Sodium: 36 options available, 1 override(s) found
+[17:19:44] [main/INFO] (Nitrogenium) [Nitrogenium] Sodium detected: companion mode, Sodium + Iris (shaders) draws the world
+[17:19:44] [main/WARN] (Sodium) Force-disabling mixin 'features.render.world.sky.LevelRendererMixin' as rule 'mixin.features.render.world.sky' (added by mods [iris]) disables it and children
+[17:19:45] [main/INFO] (Sodium-GraphicsAdapterProbe) Searching for graphics cards...
+[17:19:45] [main/WARN] (Sodium-GraphicsAdapterProbe) Could not find any graphics adapters! Probably the device is not on a bus we can probe, or there are no devices supporting 3D acceleration.
+[17:19:45] [main/WARN] (Sodium-Workarounds) Sodium has applied one or more workarounds to prevent crashes or other issues on your system: [NO_ERROR_CONTEXT_UNSUPPORTED]
+[17:19:45] [main/WARN] (Sodium-Workarounds) This is not necessarily an issue, but it may result in certain features or optimizations being disabled. You can sometimes fix these issues by upgrading your graphics driver.
+[17:19:53] [Render thread/INFO] (Sodium) Setting exclusive fullscreen to true by default, as the user is not on Windows and the language cannot be guessed.
+[17:19:53] [ForkJoinPool.commonPool-worker-1/WARN] (Iris) [Iris Update Check] This version doesn't have an update index, skipping.
+[17:19:53] [Render thread/INFO] (Iris) Debug functionality is disabled.
+[17:19:53] [Render thread/INFO] (Iris) OpenGL 4.5 detected, enabling DSA.
+[17:19:53] [Render thread/INFO] (Iris) Profile: medium (+0 options changed by user)
+[17:19:54] [Render thread/INFO] (Iris) Using shaderpack: MakeUp-UltraFast-9.6b.zip
+[17:19:55] [Render thread/INFO] (Iris) Hardware information:
+[17:19:55] [Render thread/INFO] (Iris) CPU: 4x Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz
+[17:19:55] [Render thread/INFO] (Iris) GPU: llvmpipe (LLVM 20.1.2, 256 bits) (Supports OpenGL 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5)
+[17:19:55] [Render thread/INFO] (Iris) OS: Linux (7.0.0-1020-azure)
+[17:19:55] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, iris, nitrogenium, sodium
+[17:19:56] [Render thread/INFO] (Sodium-GlSurface) Thread[#3,Render thread,7,main]
+[17:19:56] [Render thread/INFO] (Sodium-GlSurface) OpenGL Vendor: Mesa
+[17:19:56] [Render thread/INFO] (Sodium-GlSurface) OpenGL Renderer: llvmpipe (LLVM 20.1.2, 256 bits)
+[17:19:56] [Render thread/INFO] (Sodium-GlSurface) OpenGL Version: 4.5 (Core Profile) Mesa 25.2.8-0ubuntu0.24.04.5
+[17:19:59] [Render thread/INFO] (Iris) Creating pipeline for dimension minecraft:overworld
+[17:20:04] [Render thread/INFO] (Minecraft) Reloading ResourceManager: vanilla, fabric-advancement-api-v1, fabric-api, fabric-api-base, fabric-api-lookup-api-v1, fabric-biome-api-v1, fabric-block-api-v1, fabric-block-getter-api-v2, fabric-client-gametest-api-v1, fabric-command-api-v2, fabric-content-registries-v0, fabric-convention-tags-v2, fabric-crash-report-info-v1, fabric-creative-tab-api-v1, fabric-data-attachment-api-v1, fabric-data-generation-api-v1, fabric-debug-api-v1, fabric-dimensions-v1, fabric-entity-events-v1, fabric-events-interaction-v0, fabric-game-rule-api-v1, fabric-gametest-api-v1, fabric-item-api-v1, fabric-key-mapping-api-v1, fabric-lifecycle-events-v1, fabric-loot-api-v3, fabric-menu-api-v1, fabric-message-api-v1, fabric-model-loading-api-v1, fabric-networking-api-v1, fabric-object-builder-api-v1, fabric-particles-v1, fabric-permission-api-v1, fabric-recipe-api-v1, fabric-registry-sync-v0, fabric-renderer-api-v1, fabric-renderer-indigo, fabric-rendering-fluids-v1, fabric-rendering-v1, fabric-resource-conditions-api-v1, fabric-resource-loader-v0, fabric-resource-loader-v1, fabric-screen-api-v1, fabric-serialization-api-v1, fabric-sound-api-v1, fabric-tag-api-v1, fabric-transfer-api-v1, fabric-transitive-access-wideners-v1, fabricloader, iris, nitrogenium, sodium
+[17:20:10] [Render thread/INFO] (Iris) Reloading pipeline on dimension change: minecraft:overworld => minecraft:overworld
+[17:20:10] [Render thread/INFO] (Iris) Destroying pipeline minecraft:overworld
+[17:20:10] [Render thread/INFO] (Iris) Creating pipeline for dimension minecraft:overworld
+[17:21:00] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] companion mode true, iris true, shaders active true
+[17:23:38] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] shader LOW: on false, failure null, obstacle nitrogenium.status.shader_sodium, 0 sources changed, frame 206.1 ms, difference to plain 11.67%, brightness 101.4
+[17:26:24] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] detailed text: Nitrogenium 3.1.0-alpha.13, MC 26.2 + Sodium, 10 чанков, 854x480 ×100%, llvmpipe (LLVM 20.1.2, 256 bits) | Desktop, OpenGL, 31.12.2026 17:26 | Средний FPS: 5.1 -> 5.0 (-1%) | Худший 1%, FPS: 4.5 -> 4.6 (+3%) | 99% кадров быстрее, мс: 223 -> 217 (-3%) | Обычный кадр, мс: 192 -> 200 (+4%) | Работа на кадр, мс: 195 -> 197 (+1%) | Заметной разницы нет: она меньше разброса в 2%. | runs: 5.1 / 5.0 / 5.1 / 5.1 | 1% low: 4.5 / 4.6 / 4.6 / 4.5 | Рывков нет | [off] 5.1 fps, 99% within 222.4 ms, 1% low 4.5; usual 196.7 ms (tick 0.3, world 189.9, chunks 0.0, swap 1.8, cpu 41.2, 3506 MHz); slow 222.4 ms (tick 0.4, world 215.3, chunks 0.0, swap 1.8, cpu 45.3, 3532 MHz) | [on] 5.0 fps, 99% within 216.5 ms, 1% low 4.6; usual 200.8 ms (tick 0.3, world 193.6, chunks 0.0, swap 1.9, cpu 42.0, 3439 MHz); slow 216.5 ms (tick 0.3, world 210.0, chunks 0.0, swap 1.8, cpu 44.3, 3463 MHz) | [on, no object culling] 5.0 fps, 99% within 219.2 ms, 1% low 4.6; usual 199.4 ms (tick 0.3, world 192.3, chunks 0.0, swap 1.8, cpu 41.4, 3515 MHz); slow 219.2 ms (tick 0.4, world 212.3, chunks 0.0, swap 1.8, cpu 45.8, 3581 MHz) | [on, vanilla chunk drawing] 5.0 fps, 99% within 235.2 ms, 1% low 4.3; usual 201.3 ms (tick 0.3, world 194.1, chunks 0.0, swap 1.9, cpu 41.5, 3548 MHz); slow 235.2 ms (tick 0.3, world 227.1, chunks 0.0, swap 2.3, cpu 40.8, 3527 MHz) | [on, engine, one draw call per region] 4.9 fps, 99% within 236.1 ms, 1% low 4.2; usual 202.4 ms (tick 0.3, world 195.4, chunks 0.0, swap 1.9, cpu 41.4, 3443 MHz); slow 236.1 ms (tick 0.3, world 228.6, chunks 0.0, swap 1.9, cpu 49.8, 3608 MHz) | [on, engine, single draw calls] 5.0 fps, 99% within 225.9 ms, 1% low 4.4; usual 200.1 ms (tick 0.3, world 193.2, chunks 0.0, swap 1.9, cpu 41.2, 3478 MHz); slow 225.9 ms (tick 0.3, world 219.1, chunks 0.0, swap 1.9, cpu 47.2, 3487 MHz) | [on, all animations] 5.0 fps, 99% within 231.2 ms, 1% low 4.3; usual 198.6 ms (tick 0.3, world 191.2, chunks 0.0, swap 1.8, cpu 40.9, 3540 MHz); slow 231.2 ms (tick 0.3, world 213.9, chunks 0.0, swap 1.8, cpu 46.1, 3448 MHz) | [on] 5.1 fps, 99% within 217.5 ms, 1% low 4.6; usual 197.2 ms (tick 0.3, world 190.4, chunks 0.0, swap 1.8, cpu 40.7, 3488 MHz); slow 217.5 ms (tick 0.3, world 210.8, chunks 0.0, swap 1.8, cpu 46.4, 3488 MHz) | [off] 5.1 fps, 99% within 223.2 ms, 1% low 4.5; usual 197.8 ms (tick 0.3, world 190.9, chunks 0.0, swap 1.9, cpu 41.2, 3459 MHz); slow 223.2 ms (tick 0.4, world 215.6, chunks 0.0, swap 1.8, cpu 47.4, 3578 MHz) | Java: OTHER, 3996 MB
+[17:26:24] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] benchmark text: Nitrogenium 3.1.0-alpha.13, MC 26.2 + Sodium, 10 чанков, 854x480 ×100%, llvmpipe (LLVM 20.1.2, 256 bits) | Desktop, OpenGL, 31.12.2026 17:25 | Средний FPS: 5.0 -> 5.0 (0%) | Худший 1%, FPS: 4.4 -> 4.3 (-4%) | 99% кадров быстрее, мс: 225 -> 234 (+4%) | Обычный кадр, мс: 201 -> 199 (-1%) | Работа на кадр, мс: 200 -> 200 (0%) | Заметной разницы нет: она меньше разброса в 2%. | runs: 5.0 / 5.0 / 4.9 / 5.0 | 1% low: 4.5 / 4.4 / 4.1 / 4.4 | Рывки: без мода 0, с модом 6. Причины: уборка памяти Java 1, ожидание видеочипа или экрана 1, чанки 1, игровой такт 1, ожидание драйвера или системы 1, прочее 1 | run 2, 0.0 s: 100 ms = memory (gc 90, swap 0, chunks 0, world 0, tick 0, cpu ?) | run 2, 0.0 s: 100 ms = gpu (gc 0, swap 90, chunks 0, world 0, tick 0, cpu ?) | run 2, 0.0 s: 100 ms = chunks (gc 0, swap 0, chunks 90, world 0, tick 0, cpu ?) | run 2, 0.0 s: 100 ms = tick (gc 0, swap 0, chunks 0, world 0, tick 90, cpu ?) | run 2, 0.0 s: 100 ms = waiting (gc 0, swap 0, chunks 0, world 0, tick 0, cpu 5) | run 2, 0.0 s: 100 ms = other (gc 0, swap 0, chunks 0, world 0, tick 0, cpu ?) | [off] 5.0 fps, 99% within 224.4 ms, 1% low 4.5; usual 201.3 ms (tick 0.4, world 193.9, chunks 0.0, swap 1.8, cpu 42.1, 3484 MHz); slow 224.4 ms (tick 0.4, world 217.1, chunks 0.0, swap 1.8, cpu 53.9, 3489 MHz) | [on] 5.0 fps, 99% within 225.6 ms, 1% low 4.4; usual 200.8 ms (tick 0.4, world 193.6, chunks 0.0, swap 1.8, cpu 42.1, 3469 MHz); slow 225.6 ms (tick 0.4, world 218.0, chunks 0.0, swap 1.8, cpu 49.0, 3502 MHz) | [on] 4.9 fps, 99% within 242.6 ms, 1% low 4.1; usual 203.2 ms (tick 0.5, world 195.6, chunks 0.0, swap 1.9, cpu 42.6, 3500 MHz); slow 242.6 ms (tick 0.4, world 233.5, chunks 0.0, swap 2.4, cpu 49.6, 3478 MHz) | [off] 5.0 fps, 99% within 226.4 ms, 1% low 4.4; usual 201.4 ms (tick 0.3, world 194.3, chunks 0.0, swap 1.9, cpu 42.4, 3458 MHz); slow 226.4 ms (tick 0.3, world 219.3, chunks 0.0, swap 1.8, cpu 49.0, 3491 MHz) | Java: OTHER, 3996 MB
+---- gradle output (filtered) ----
+[17:26:36] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Setup[shaders=OFF, scale=100, light=true, way=null, far=0]: 5.5 fps
+[17:26:36] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Settings found: Setup[shaders=OFF, scale=100, light=true, way=null, far=0], about 6 fps, 2 tries
+[17:26:36] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[17:26:36] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Новый мир]'/minecraft:overworld
+[17:26:36] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Новый мир]'/minecraft:the_nether
+[17:26:36] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Новый мир]'/minecraft:the_end
+[17:26:37] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 46053ms or 921 ticks behind
+[17:26:40] [Server thread/INFO] (Minecraft) Changing view distance to 10, from 6
+[17:26:40] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[17:26:40] [Render thread/INFO] (ChunkBuilder) Started 1 worker threads
+[17:26:55] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Comparison: off 4.5 (4.5, 4.6), on 4.5 (4.6, 4.5)
+[17:26:55] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[17:26:55] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Новый мир]'/minecraft:overworld
+[17:26:55] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Новый мир]'/minecraft:the_nether
+[17:26:55] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Новый мир]'/minecraft:the_end
+[17:26:59] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] comparison: Shown[off=nitrogenium:compare/off, on=nitrogenium:compare/on, width=854, height=480, fpsOff=4.543002330164513, fpsOn=4.516656670113216, same=true, about=llvmpipe (LLVM 20.1.2, 256 bits)  ·  Minecraft 26.2  ·  854×480  ·  10 чанков]
+[17:27:12] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Comparison: off 4.6 (4.6, 4.6), on 4.5 (4.5, 4.5)
+[17:27:12] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[17:27:12] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Новый мир]'/minecraft:overworld
+[17:27:12] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Новый мир]'/minecraft:the_nether
+[17:27:12] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Новый мир]'/minecraft:the_end
+[17:27:16] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] comparison: Shown[off=nitrogenium:compare/off, on=nitrogenium:compare/on, width=854, height=480, fpsOff=4.5628326945415125, fpsOn=4.527364130626799, same=false, about=llvmpipe (LLVM 20.1.2, 256 bits)  ·  Minecraft 26.2  ·  854×480  ·  10 чанков]
+[17:27:18] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] tuning: Found[goal=BALANCED, setup=Setup[shaders=OFF, scale=100, light=true, way=null, far=0], fps=6, distance=6, land=false, tries=2], set false LOW 1.0 -1 AUTO 1500 true 6 120, back false LOW 1.0 -1 AUTO 4000 true 10 120
+[17:27:18] [Server thread/INFO] (Minecraft) Режим игры игрока Player0 изменён на Режим выживания
+[17:27:18] [Server thread/INFO] (Minecraft) Удалено 1 предметов у игрока Player0
+[17:27:18] [Server thread/INFO] (Minecraft) У цели отсутствуют эффекты; убирать нечего
+[17:27:18] [Server thread/INFO] (Minecraft) Заполнено 49 блоков
+[17:27:18] [Server thread/INFO] (Minecraft) Заполнено 1 блоков
+[17:27:18] [Server thread/INFO] (Minecraft) Player0 телепортирован в точку -23.500000, -60.000000, 32.500000
+[17:27:18] [Server thread/INFO] (Minecraft) Предмет в ячейке Player0 заменён на [Земля]
+[17:27:18] [Server thread/INFO] (Minecraft) Player0 получил достижение «[И кирка без дела ржавеет]»
+[17:27:18] [Server thread/INFO] (Minecraft) Предмет в ячейке Player0 заменён на [Железная кирка]
+[17:27:18] [Render thread/INFO] (Minecraft) [System] [CHAT] 17:27 Ваш режим игры изменён на Режим выживания
+[17:27:18] [Render thread/INFO] (Minecraft) [System] [CHAT] 17:27 Player0 получил достижение «[И кирка без дела ржавеет]»
+[17:27:18] [Render thread/INFO] (Minecraft) Loaded 14 advancements
+[17:27:32] [Server thread/INFO] (Minecraft) Сущность «Изумруд» создана
+[17:27:33] [Render thread/INFO] (Minecraft) Loaded 15 advancements
+[17:27:33] [Server thread/INFO] (Minecraft) Предмет в ячейке Player0 заменён на [Алмазная кирка]
+[17:27:33] [Server thread/INFO] (Minecraft) Предмет в ячейке Player0 заменён на [Воздух]
+[17:27:33] [Server thread/INFO] (Minecraft) Заполнено 1 блоков
+[17:27:33] [Server thread/INFO] (Minecraft) Player0 телепортирован в точку -23.500000, -60.000000, 32.500000
+[17:27:40] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 47928ms or 958 ticks behind
+[17:27:46] [Server thread/INFO] (Minecraft) Нанесено 15.0 урона Player0
+[17:27:49] [Server thread/INFO] (Minecraft) Применён эффект «Исцеление» к Player0
+[17:27:50] [Render thread/INFO] (Minecraft) [System] [CHAT] 17:27 Снимок экрана сохранён как 2026-12-31_17.27.50.png
+[17:27:53] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] new utilities: auto tool slot 1 while digging, 0 after; pickup rows 1; saved pickaxe damage 1558; drop guard kept true then dropped true; danger true; screenshot heard 3
+[17:27:53] [Server thread/INFO] (Minecraft) Режим игры игрока Player0 изменён на Творческий режим
+[17:27:53] [Render thread/INFO] (Minecraft) [System] [CHAT] 17:27 Ваш режим игры изменён на Творческий режим
+[17:27:54] [Server thread/INFO] (Minecraft) Player0 телепортирован в точку 600.500000, -50.000000, 300.500000
+[17:28:10] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] streaming step 1: avg frame 179.528 ms, 1% low 5.263158 fps
+[17:28:10] [Server thread/INFO] (Minecraft) Player0 телепортирован в точку 1200.500000, -50.000000, 600.500000
+[17:28:27] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] streaming step 2: avg frame 181.40454 ms, 1% low 4.6728973 fps
+[17:28:27] [Server thread/INFO] (Minecraft) Player0 телепортирован в точку 1800.500000, -50.000000, 900.500000
+[17:28:31] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 35924ms or 718 ticks behind
+[17:28:44] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] streaming step 3: avg frame 180.98709 ms, 1% low 4.347826 fps
+[17:28:44] [Server thread/INFO] (Minecraft) Player0 телепортирован в точку 2400.500000, -50.000000, 1200.500000
+[17:29:00] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] streaming step 4: avg frame 182.22914 ms, 1% low 5.1546392 fps
+[17:29:24] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 38493ms or 769 ticks behind
+[17:29:32] [Server thread/INFO] (Minecraft) Player0 lost connection: Отключение
+[17:29:32] [Server thread/INFO] (Minecraft) Player0 покинул игру
+[17:29:32] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[17:29:32] [Server thread/INFO] (Minecraft) Stopping server
+[17:29:32] [Server thread/INFO] (Minecraft) Saving players
+[17:29:32] [Server thread/INFO] (Minecraft) Saving worlds
+[17:29:32] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Новый мир]'/minecraft:overworld
+[17:29:33] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Новый мир]'/minecraft:the_nether
+[17:29:33] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Новый мир]'/minecraft:the_end
+[17:29:33] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (world): All chunks are saved
+[17:29:33] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM-1): All chunks are saved
+[17:29:33] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage (DIM1): All chunks are saved
+[17:29:33] [Server thread/INFO] (Minecraft) ThreadedAnvilChunkStorage: All dimensions are saved
+[17:29:33] [Render thread/INFO] (ChunkBuilder) Stopping worker threads
+[17:29:33] [Render thread/ERROR] (Minecraft) ########## GL ERROR ##########
+[17:29:33] [Render thread/ERROR] (Minecraft) @ Render
+[17:29:33] [Render thread/ERROR] (Minecraft) 65547: X11: Standard cursor shape unavailable
+[17:29:33] [Render thread/INFO] (Minecraft) Stopping!
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gt-1798737580810.json
+
+BUILD SUCCESSFUL in 9m 53s
+9 actionable tasks: 6 executed, 3 up-to-date
