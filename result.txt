@@ -1,0 +1,114 @@
+commit: 9f78036002cce7b68daff955ab25224231e7ebc5
+outcome: success
+---- Nitrogenium test lines ----
+[17:17:44] [Render thread/INFO] (Nitrogenium) [Nitrogenium-Test] anisotropic filtering off value: 1
+[17:17:52] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain spawn t=0s complete=false drawn=49 installed 254, dropped 0, making 5, waiting 0, finished 5+0, stirred false, searching false, missing 1104, threads WAITING WAITING WAITING
+[17:17:57] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain spawn t=5s complete=true drawn=92 installed 510, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 1632, threads WAITING WAITING WAITING
+[17:18:01] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] vulkan: shaders active false, render scale 1.0, brightness 79.38846604215456 -> 81.70782591725215
+---- errors ----
+Caused by: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=ErrorResponse[path=/player/attributes, error=null, errorMessage=null, details=null]]
+java.util.concurrent.CompletionException: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=null]
+	at java.base/java.util.concurrent.CompletableFuture.wrapInCompletionException(CompletableFuture.java:323)
+Caused by: MinecraftClientHttpException[type=HTTP_ERROR, status=401, response=null]
+[17:17:39] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+[17:17:43] [Render thread/ERROR] (Minecraft) Error starting SoundSystem. Turning off sounds & music
+---- Nitrogenium lines ----
+[17:17:28] [main/INFO] (Nitrogenium) [Nitrogenium] Environment: launcher=Desktop, android=false, arch=amd64, cores=4 (big 4), soc=Intel(R) Xeon(R) 6975P-C, heap=3926 MB, ram=15701 MB, renderer hint=OpenGL
+[17:17:28] [main/INFO] (Nitrogenium) [Nitrogenium] Worker threads: at most 3 of 4 cores (4 performance cores)
+[17:17:35] [Nitrogenium-Thermal/INFO] (Nitrogenium) [Nitrogenium] Temperature sensors: 0 readable
+[17:17:35] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Initialized
+[17:17:37] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Rendering with Vulkan ('llvmpipe (LLVM 20.1.2, 256 bits)'): built-in shaders, render scale and light overlay need OpenGL and stay off
+[17:17:37] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Garbage collector: G1 Young Generation, G1 Concurrent GC (beside the game), G1 Old Generation; heap up to 3926 MB; arguments: -XX:StackShadowPages=32 -XX:StartFlightRecording=filename=nitrogenium.jfr,settings=profile,dumponexit=true
+[17:17:37] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 144.9 ms (usually 0.0): tick 63.6, world 0.0 (chunks 0.0, drawing them 0.0), swap 5.4, garbage collector 18.0, the rest 57.9
+[17:17:39] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 769.7 ms (usually 20.4): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 400.7, garbage collector 26.0, the rest 343.0
+[17:17:40] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 87.5 ms (usually 18.8): tick 0.2, world 0.0 (chunks 0.0, drawing them 0.0), swap 67.8, garbage collector 0.0, the rest 19.5
+[17:17:42] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 68.4 ms (usually 18.5): tick 0.2, world 0.0 (chunks 0.0, drawing them 0.0), swap 32.0, garbage collector 0.0, the rest 36.1
+[17:17:43] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 236.7 ms (usually 19.4): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 95.7, garbage collector 0.0, the rest 141.0
+[17:17:47] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 115.6 ms (usually 23.0): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 4.9, garbage collector 0.0, the rest 110.7
+[17:17:49] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 265.0 ms (usually 56.1): tick 1.6, world 4.9 (chunks 0.1, drawing them 1.1), swap 19.5, garbage collector 0.0, the rest 239.0
+[17:17:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 410.3 ms (usually 73.7): tick 2.3, world 138.4 (chunks 0.6, drawing them 132.9), swap 259.6, garbage collector 0.0, the rest 10.0
+[17:17:57] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 96.0 ms (usually 30.0): tick 0.9, world 1.3 (chunks 0.4, drawing them 0.3), swap 25.3, garbage collector 0.0, the rest 68.5
+[17:18:01] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 110.5 ms (usually 35.8): tick 2.0, world 1.4 (chunks 0.0, drawing them 0.1), swap 30.7, garbage collector 0.0, the rest 76.4
+[17:18:10] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 325.4 ms (usually 40.3): tick 0.5, world 0.0 (chunks 0.0, drawing them 0.0), swap 29.6, garbage collector 20.0, the rest 275.3
+---- Iris / Sodium lines ----
+---- gradle output (filtered) ----
+[17:17:43] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 236.7 ms (usually 19.4): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 95.7, garbage collector 0.0, the rest 141.0
+[17:17:44] [Render thread/INFO] (Nitrogenium) [Nitrogenium-Test] anisotropic filtering off value: 1
+[17:17:45] [Worker-Main-2/INFO] (Minecraft) Loaded 1919 advancements
+[17:17:45] [Render thread/INFO] (BiomeModificationImpl) Applied 0 biome modifications to 0 of 68 new biomes in 1.012 ms
+[17:17:45] [Server thread/INFO] (Minecraft) Starting integrated minecraft server version 26.4.1
+[17:17:45] [Server thread/INFO] (Minecraft) Selecting global world spawn...
+[17:17:46] [Server thread/INFO] (Minecraft) Loading 0 persistent chunks...
+[17:17:46] [Server thread/INFO] (Minecraft) Подготовка области возрождения: 16%
+[17:17:46] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Новый мир]'/minecraft:overworld
+[17:17:46] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Новый мир]'/minecraft:the_nether
+[17:17:46] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Новый мир]'/minecraft:the_end
+[17:17:46] [Server thread/INFO] (Minecraft) Loading 48 chunks for player spawn...
+[17:17:46] [Server thread/INFO] (Minecraft) Подготовка области возрождения: 16%
+[17:17:46] [Server thread/INFO] (Minecraft) Подготовка области возрождения: 18%
+[17:17:47] [Server thread/INFO] (Minecraft) Time elapsed: 1194 ms
+[17:17:47] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 115.6 ms (usually 23.0): tick 0.0, world 0.0 (chunks 0.0, drawing them 0.0), swap 4.9, garbage collector 0.0, the rest 110.7
+[17:17:47] [Server thread/INFO] (Minecraft) Player0[local:E:18f1913a] logged in with entity id 1 at (0.5, -60.0, 0.5)
+[17:17:47] [Server thread/INFO] (Minecraft) System chat: Player0 присоединился к игре
+[17:17:47] [Server thread/INFO] (Minecraft) Changing simulation distance to 12, from 0
+[17:17:47] [Render thread/INFO] (Minecraft) Loaded 2 advancements
+[17:17:47] [Render thread/WARN] (Minecraft) Requested post effect does not exist: minecraft:end_of_frame
+[17:17:47] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 2 reached during a single frame. New capacity will be 4.
+[17:17:47] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 4 reached during a single frame. New capacity will be 8.
+[17:17:48] [Render thread/INFO] (Minecraft) Resizing Dynamic Transforms UBO, capacity limit of 8 reached during a single frame. New capacity will be 16.
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Неверный аргумент для команды
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: gamerule doDaylightCycle false<--[ЗДЕСЬ]
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Неверный аргумент для команды
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: gamerule doWeatherCycle false<--[ЗДЕСЬ]
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Установлено minecraft:overworld на 6000 тактов
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Установлена ясная погода
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Режим игры игрока Player0 изменён на Творческий режим
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Заполнено 1025 блоков
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Заполнено 780 блоков
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Заполнено 845 блоков
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Заполнено 1538 блоков
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Заполнено 1980 блоков
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Заполнено 867 блоков
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Заполнено 525 блоков
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Изменён блок в точке 5, -45, 5
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Изменён блок в точке 6, -45, 5
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Заполнено 21 блоков
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Заполнено 182 блоков
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Изменён блок в точке -20, -60, 31
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Сущность «Стойка для брони» создана
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Сущность «Стойка для брони» создана
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Сущность «Свинья» создана
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Выдано 1 [Алмазная кирка] игроку Player0
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Player0 получил достижение «[Дресс-код]»
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Заменено 1 ячеек у Player0 на [Железный нагрудник]
+[17:17:48] [Server thread/INFO] (Minecraft) System chat: Player0 телепортирован в точку -1.500000, -40.000000, -1.500000
+[17:17:49] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 265.0 ms (usually 56.1): tick 1.6, world 4.9 (chunks 0.1, drawing them 1.1), swap 19.5, garbage collector 0.0, the rest 239.0
+[17:17:49] [Render thread/INFO] (Minecraft) [System] [CHAT] 17:17 Ваш режим игры изменён на Творческий режим
+[17:17:49] [Render thread/INFO] (Minecraft) [System] [CHAT] 17:17 Player0 получил достижение «[Дресс-код]»
+[17:17:49] [Render thread/INFO] (Minecraft) Loaded 10 advancements
+[17:17:50] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 410.3 ms (usually 73.7): tick 2.3, world 138.4 (chunks 0.6, drawing them 132.9), swap 259.6, garbage collector 0.0, the rest 10.0
+[17:17:52] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain spawn t=0s complete=false drawn=49 installed 254, dropped 0, making 5, waiting 0, finished 5+0, stirred false, searching false, missing 1104, threads WAITING WAITING WAITING
+[17:17:57] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] terrain spawn t=5s complete=true drawn=92 installed 510, dropped 0, making 0, waiting 0, finished 0+0, stirred false, searching false, missing 1632, threads WAITING WAITING WAITING
+[17:17:57] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 96.0 ms (usually 30.0): tick 0.9, world 1.3 (chunks 0.4, drawing them 0.3), swap 25.3, garbage collector 0.0, the rest 68.5
+[17:17:57] [Server thread/WARN] (Minecraft) Can't keep up! Is the server overloaded? Running 2005ms or 40 ticks behind
+[17:18:01] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 110.5 ms (usually 35.8): tick 2.0, world 1.4 (chunks 0.0, drawing them 0.1), swap 30.7, garbage collector 0.0, the rest 76.4
+[17:18:01] [Test thread/INFO] (Nitrogenium) [Nitrogenium-Test] vulkan: shaders active false, render scale 1.0, brightness 79.38846604215456 -> 81.70782591725215
+[17:18:01] [Server thread/INFO] (Minecraft) Saving and pausing game...
+[17:18:01] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Новый мир]'/minecraft:overworld
+[17:18:01] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Новый мир]'/minecraft:the_nether
+[17:18:01] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Новый мир]'/minecraft:the_end
+[17:18:09] [Server thread/INFO] (Minecraft) Player0 lost connection: Отключение
+[17:18:09] [Server thread/INFO] (Minecraft) System chat: Player0 покинул игру
+[17:18:09] [Server thread/INFO] (Minecraft) Stopping singleplayer server as player logged out
+[17:18:09] [Server thread/INFO] (Minecraft) Stopping server
+[17:18:09] [Server thread/INFO] (Minecraft) Saving players
+[17:18:09] [Server thread/INFO] (Minecraft) Saving worlds
+[17:18:09] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Новый мир]'/minecraft:overworld
+[17:18:09] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Новый мир]'/minecraft:the_nether
+[17:18:09] [Server thread/INFO] (Minecraft) Saving chunks for level 'ServerLevel[Новый мир]'/minecraft:the_end
+[17:18:10] [Render thread/INFO] (Nitrogenium) [Nitrogenium] Long frame: 325.4 ms (usually 40.3): tick 0.5, world 0.0 (chunks 0.0, drawing them 0.0), swap 29.6, garbage collector 20.0, the rest 275.3
+[17:18:10] [Render thread/INFO] (Minecraft) Stopping!
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/gt-1798737446074.json
+
+BUILD SUCCESSFUL in 44s
+10 actionable tasks: 6 executed, 4 up-to-date
